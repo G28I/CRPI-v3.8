@@ -1,0 +1,130 @@
+player_id,player_name,role,base_rank,base_score,evaluations,eval_pct,mean_rank,median_rank,std_rank,rank_ci_90_low,rank_ci_90_high,rank_ci_95_low,rank_ci_95_high,mean_score,std_score,score_ci_90_low,score_ci_90_high,top10_retention_prob,conditional_median_rank,reliability_tier,discipline
+796,Matthew Wade,Finisher,1,61.3,928,92.8,15.58,5.0,32.8,1.0,127.0,1.0,132.0,57.79,3.01,50.0,61.87,0.761,4.0,High Reliability,Batting
+6396,Tim David,Finisher,2,59.39,1000,100.0,19.61,13.0,18.18,2.0,57.0,1.0,68.0,55.8,2.59,51.48,59.83,0.417,13.0,Moderate Reliability,Batting
+37052,Naman Dhir,Top Order,3,59.27,982,98.2,17.19,10.0,21.62,1.0,54.0,1.0,76.0,56.62,2.98,51.69,61.41,0.504,10.0,Moderate Shortlist Evidence,Batting
+7897,Namboori Tilak Varma,Middle Order,4,58.79,1000,100.0,14.11,11.0,11.47,2.0,37.0,1.0,44.0,56.44,2.07,53.02,59.83,0.489,11.0,Moderate Reliability,Batting
+20702,Tristan Stubbs,Finisher,5,58.07,1000,100.0,20.37,16.0,16.65,3.0,54.0,2.0,66.0,55.47,2.26,51.62,58.98,0.333,16.0,Moderate Reliability,Batting
+2756,Shashank Singh,Finisher,6,57.9,1000,100.0,18.61,14.0,17.16,1.0,54.0,1.0,64.0,56.11,2.84,51.73,61.12,0.414,14.0,Moderate Reliability,Batting
+1699,Suryakumar Yadav,Middle Order,7,57.03,1000,100.0,26.75,21.0,20.4,3.0,70.0,2.0,78.0,54.71,2.49,50.53,58.77,0.231,21.0,Moderate Reliability,Batting
+8101,Ashutosh Sharma,Finisher,8,56.56,999,99.9,36.85,31.0,25.47,6.0,88.0,4.0,98.0,53.55,2.76,48.82,57.71,0.141,31.0,Sample Sensitive,Batting
+1318,Andre Russell,Finisher,9,56.34,1000,100.0,33.38,26.0,26.73,3.0,88.0,2.0,100.0,54.12,3.17,48.8,59.34,0.223,26.0,Moderate Reliability,Batting
+1077,David Miller,Middle Order,10,56.04,1000,100.0,35.34,30.0,25.05,5.0,85.0,3.0,95.0,53.71,2.8,48.96,58.11,0.151,30.0,Sample Sensitive,Batting
+2984,Sikandar Raza,Middle Order,11,55.98,1000,100.0,34.76,28.0,26.98,3.0,88.0,2.0,97.0,53.93,3.18,48.48,59.06,0.208,28.0,Moderate Reliability,Batting
+2417,Akeal Hosein,Lower/Tail,12,55.96,973,97.3,36.09,27.0,30.91,3.0,97.0,2.0,121.0,54.02,3.32,48.67,59.54,0.233,26.0,Moderate Reliability,Batting
+2436,Dasun Shanaka,Finisher,13,55.74,1000,100.0,32.48,27.0,22.14,5.0,74.0,4.0,81.0,54.01,2.53,50.0,58.29,0.165,27.0,Sample Sensitive,Batting
+6726,Romario Shepherd,Finisher,14,55.5,1000,100.0,38.18,34.0,23.21,7.0,83.0,5.0,90.0,53.33,2.46,49.18,57.43,0.102,34.0,Sample Sensitive,Batting
+4260,Heinrich Klaasen,Middle Order,15,55.49,1000,100.0,33.87,28.0,22.86,6.0,79.0,4.0,87.0,53.85,2.54,49.55,57.85,0.141,28.0,Sample Sensitive,Batting
+6460,Ayush Badoni,Middle Order,16,55.42,1000,100.0,31.9,27.0,23.19,4.0,77.0,2.0,87.1,54.14,2.71,49.58,58.62,0.197,27.0,Sample Sensitive,Batting
+3374,Mark Chapman,Middle Order,17,55.42,991,99.1,37.98,33.0,25.87,5.0,88.0,4.0,98.0,53.44,2.68,49.14,57.77,0.126,32.0,Sample Sensitive,Batting
+6423,Riyan Parag,Middle Order,18,55.26,1000,100.0,36.24,30.0,25.45,5.0,86.0,3.0,97.0,53.63,2.8,49.07,58.13,0.137,30.0,Sample Sensitive,Batting
+8182,Donovan Ferreira,Finisher,19,55.22,965,96.5,41.59,35.0,30.89,5.0,105.0,3.0,125.0,53.34,2.97,48.6,58.22,0.148,33.0,Sample Sensitive,Batting
+2680,Nurul Hasan,Finisher,20,55.1,617,61.7,75.28,79.5,50.33,4.0,134.0,2.0,136.0,52.07,3.53,47.19,58.84,0.142,33.0,Sample Sensitive,Batting
+7741,Gareth Delany,Finisher,21,55.09,966,96.6,40.09,34.0,31.28,3.0,100.0,2.0,126.0,53.58,3.2,48.62,58.98,0.186,32.0,Sample Sensitive,Batting
+8,Mahendra Singh Dhoni,Finisher,22,55.08,1000,100.0,41.94,37.0,27.09,5.0,95.0,4.0,102.0,53.04,2.96,48.1,58.06,0.104,37.0,Sample Sensitive,Batting
+3275,Alzarri Joseph,Lower/Tail,23,55.02,595,59.5,74.25,58.0,48.39,12.0,135.0,8.0,137.0,52.05,2.34,50.0,56.19,0.038,33.0,Sample Sensitive,Batting
+143,Dinesh Karthik,Finisher,24,54.99,1000,100.0,36.85,33.0,24.44,4.0,83.0,2.0,92.0,53.58,2.81,49.3,58.46,0.133,33.0,Sample Sensitive,Batting
+1107,Mohammad Nabi,Middle Order,25,54.84,1000,100.0,45.63,41.0,30.42,6.0,103.0,4.0,113.0,52.62,3.28,46.89,57.88,0.099,41.0,Sample Sensitive,Batting
+3276,Gudakesh Motie,Finisher,26,54.82,522,52.2,85.61,109.5,49.4,5.0,136.0,3.0,138.0,51.52,3.25,47.33,58.12,0.11,38.0,Sample Sensitive,Batting
+2921,Fakhar Zaman,Top Order,27,54.75,692,69.2,67.72,56.0,46.18,8.0,134.0,5.0,135.0,52.19,2.71,49.28,57.11,0.072,36.0,Sample Sensitive,Batting
+152,Ravindra Jadeja,Finisher,28,54.6,1000,100.0,43.4,41.0,18.81,17.0,78.0,13.0,86.0,52.66,1.8,49.55,55.4,0.008,41.0,Sample Sensitive,Batting
+6448,Ibrahim Zadran,Top Order,29,54.57,506,50.6,86.61,117.0,47.63,12.0,135.0,8.0,137.0,51.34,2.61,47.92,56.16,0.043,37.0,Sample Sensitive,Batting
+2463,Ryan Burl,Middle Order,30,54.29,1000,100.0,50.64,47.0,26.54,11.0,99.0,8.0,106.0,52.06,2.7,47.52,56.32,0.047,47.0,Sample Sensitive,Batting
+3323,Jimmy Neesham,Finisher,31,54.22,997,99.7,47.5,43.0,24.08,14.0,92.0,12.0,103.0,52.32,2.28,48.13,55.73,0.02,43.0,Sample Sensitive,Batting
+7905,Tanzim Sakib,Lower/Tail,32,54.18,790,79.0,58.73,47.0,42.44,8.0,133.0,5.0,135.0,52.52,2.67,49.07,57.23,0.087,38.0,Sample Sensitive,Batting
+6651,Towhid Hridoy,Middle Order,33,54.15,874,87.4,52.77,38.0,45.23,2.0,131.0,1.0,133.0,52.96,4.47,45.76,59.98,0.239,29.0,Moderate Reliability,Batting
+4986,Rovman Powell,Middle Order,34,54.06,1000,100.0,43.31,38.0,26.79,7.0,93.0,5.0,101.0,52.85,2.77,47.96,57.19,0.093,38.0,Sample Sensitive,Batting
+4755,Shivam Dube,Middle Order,35,53.96,1000,100.0,45.5,43.0,24.19,11.0,90.0,7.0,97.0,52.56,2.42,48.56,56.47,0.041,43.0,Sample Sensitive,Batting
+1101,George Dockrell,Finisher,36,53.88,999,99.9,45.74,41.0,28.99,7.0,100.0,5.0,107.0,52.63,3.07,47.37,57.35,0.092,41.0,Sample Sensitive,Batting
+3916,Jitesh Sharma,Finisher,37,53.81,1000,100.0,47.74,45.0,22.91,15.0,89.0,11.0,94.0,52.28,2.17,48.66,55.6,0.021,45.0,Sample Sensitive,Batting
+4708,Rinku Singh,Finisher,38,53.65,1000,100.0,48.25,48.0,24.62,11.0,89.0,9.0,96.0,52.31,2.44,48.52,56.48,0.05,48.0,Sample Sensitive,Batting
+2382,Jamie Overton,Finisher,39,53.61,599,59.9,78.39,68.0,45.83,15.0,135.0,11.0,137.0,51.59,2.27,49.03,55.65,0.022,40.0,Sample Sensitive,Batting
+2639,Marcus Stoinis,Middle Order,40,53.47,1000,100.0,48.18,43.5,29.78,7.0,103.0,5.0,109.0,52.4,3.14,46.96,57.33,0.095,43.5,Sample Sensitive,Batting
+3125,Nicholas Pooran,Top Order,41,53.44,1000,100.0,55.91,54.0,28.31,13.0,102.0,9.0,110.0,51.54,2.79,46.88,56.05,0.031,54.0,Sample Sensitive,Batting
+6288,Shubman Gill,Top Order,42,53.27,435,43.5,94.95,124.0,43.88,14.0,136.0,10.0,138.0,50.96,2.3,48.75,55.76,0.033,47.0,Sample Sensitive,Batting
+4773,Jaker Ali Anik,Middle Order,43,53.2,996,99.6,52.22,51.0,28.77,10.0,99.0,6.0,110.0,51.99,2.91,47.22,56.64,0.055,51.0,Sample Sensitive,Batting
+7325,Harpreet Brar,Lower/Tail,44,53.0,626,62.6,76.2,72.0,47.24,7.0,134.0,4.0,136.0,51.84,2.86,48.79,57.24,0.086,40.5,Sample Sensitive,Batting
+3647,Shreyas Iyer,Middle Order,45,52.96,1000,100.0,51.04,47.0,28.75,9.0,103.0,7.0,110.0,52.05,3.0,46.76,56.67,0.062,47.0,Sample Sensitive,Batting
+7472,Shahbaz Ahmed,Finisher,46,52.91,999,99.9,53.55,53.0,23.8,15.0,93.0,10.0,100.0,51.79,2.28,48.07,55.73,0.03,53.0,Sample Sensitive,Batting
+4722,Rashid Khan,Finisher,47,52.84,1000,100.0,49.51,47.0,27.8,9.0,98.0,6.0,104.0,52.22,2.86,47.51,56.9,0.062,47.0,Sample Sensitive,Batting
+2633,Jason Holder,Finisher,48,52.79,1000,100.0,61.29,59.0,30.54,13.0,113.0,9.0,118.0,50.98,3.19,45.52,56.02,0.035,59.0,Sample Sensitive,Batting
+6676,Azmatullah Omarzai,Finisher,49,52.78,1000,100.0,57.45,56.0,30.49,12.0,109.0,9.0,116.0,51.37,3.18,45.85,56.29,0.037,56.0,Sample Sensitive,Batting
+813,Jos Buttler,Top Order,50,52.62,696,69.6,83.33,88.0,41.7,14.0,134.0,10.0,136.0,50.49,3.14,44.97,55.77,0.031,62.0,Sample Sensitive,Batting
+7059,Nehal Wadhera,Middle Order,51,52.62,998,99.8,58.82,57.0,30.34,14.0,111.0,8.0,115.0,51.24,3.11,45.93,55.95,0.033,57.0,Sample Sensitive,Batting
+4229,George Linde,Finisher,52,52.47,531,53.1,85.77,99.5,46.5,12.0,135.0,7.0,137.0,51.33,2.55,48.18,56.3,0.043,43.0,Sample Sensitive,Batting
+5882,Afif Hossain,Middle Order,53,52.41,490,49.0,94.08,121.0,41.28,20.0,135.0,13.0,137.0,50.69,2.21,47.63,55.06,0.02,55.0,Sample Sensitive,Batting
+3297,Shimron Hetmyer,Finisher,54,52.35,1000,100.0,59.95,60.0,22.5,25.0,97.0,19.0,104.0,51.16,2.05,47.78,54.51,0.007,60.0,Sample Sensitive,Batting
+2687,Roston Chase,Middle Order,55,52.15,932,93.2,66.62,65.0,37.25,11.0,127.0,7.0,131.0,50.78,3.7,44.3,56.42,0.05,60.0,Sample Sensitive,Batting
+20006,Ramandeep Singh,Finisher,56,51.97,977,97.7,65.52,65.0,30.83,16.0,116.0,11.0,126.0,50.71,2.98,45.67,55.43,0.024,64.0,Sample Sensitive,Batting
+7808,Marco Jansen,Finisher,57,51.96,997,99.7,66.77,66.0,33.99,13.0,120.0,8.0,124.0,50.34,3.7,43.79,56.19,0.038,66.0,Sample Sensitive,Batting
+8221,Nitish Reddy,Middle Order,58,51.94,999,99.9,58.99,58.0,33.61,9.0,115.0,6.0,121.0,51.18,3.74,44.6,56.75,0.065,58.0,Sample Sensitive,Batting
+198,Manish Pandey,Top Order,59,51.73,494,49.4,100.44,119.0,33.73,40.0,135.0,32.0,137.0,50.08,1.56,47.41,52.85,0.001,73.0,Sample Sensitive,Batting
+3330,Hardik Pandya,Middle Order,60,51.61,1000,100.0,64.87,65.5,25.99,22.0,107.0,17.0,111.0,50.67,2.55,46.41,54.73,0.011,65.5,Sample Sensitive,Batting
+3926,Rahul Tewatia,Finisher,61,51.47,1000,100.0,69.39,70.5,26.3,25.0,110.0,17.0,115.0,50.2,2.6,45.7,54.34,0.008,70.5,Sample Sensitive,Batting
+1596,Moeen Ali,Finisher,62,51.41,993,99.3,65.08,64.0,32.82,14.0,116.0,10.0,122.0,50.59,3.43,44.93,55.96,0.028,64.0,Sample Sensitive,Batting
+3056,Iftikhar Ahmed,Middle Order,63,51.4,958,95.8,64.37,62.0,35.41,9.0,123.0,5.0,129.0,50.94,3.59,45.27,56.71,0.056,59.5,Sample Sensitive,Batting
+3628,Kagiso Rabada,Lower/Tail,64,51.33,720,72.0,82.08,82.0,39.3,16.0,134.0,11.0,135.0,50.54,2.71,45.85,55.64,0.023,64.0,Sample Sensitive,Batting
+4812,Harry Tector,Middle Order,65,51.32,711,71.1,75.97,71.5,41.91,13.0,134.0,7.0,136.0,51.28,2.62,47.69,56.15,0.04,54.0,Sample Sensitive,Batting
+5039,Rajat Patidar,Middle Order,66,51.27,573,57.3,86.03,95.0,44.85,10.0,134.0,6.0,136.0,51.07,2.82,47.17,56.5,0.051,51.0,Sample Sensitive,Batting
+2003,Bhanuka Rajapaksa,Middle Order,67,51.25,408,40.8,97.17,125.0,44.02,11.0,136.0,7.0,138.0,50.93,2.36,48.52,56.55,0.046,46.5,Sample Sensitive,Batting
+2876,Axar Patel,Finisher,68,51.11,1000,100.0,72.33,72.0,19.55,39.0,104.0,35.0,107.0,50.04,1.81,47.01,52.89,0.0,72.0,Sample Sensitive,Batting
+4840,Odean Smith,Finisher,69,51.03,501,50.1,94.05,121.0,44.74,7.0,136.0,4.0,139.0,50.74,3.22,45.84,57.7,0.077,61.0,Sample Sensitive,Batting
+4101,Mitchell Santner,Finisher,70,50.94,1000,100.0,74.85,76.0,25.51,30.0,112.0,23.0,117.0,49.68,2.59,45.37,53.92,0.002,76.0,Sample Sensitive,Batting
+4409,Sam Curran,Finisher,71,50.87,1000,100.0,70.9,71.0,22.17,32.0,106.0,26.0,113.0,50.11,2.15,46.53,53.64,0.001,71.0,Sample Sensitive,Batting
+6725,Sherfane Rutherford,Middle Order,72,50.78,1000,100.0,70.63,75.0,38.14,7.0,124.0,4.0,128.0,49.76,4.79,41.47,57.43,0.073,75.0,Sample Sensitive,Batting
+2847,Shardul Thakur,Finisher,73,50.76,907,90.7,81.78,90.0,37.47,14.0,130.0,9.0,132.0,49.11,4.24,41.38,55.92,0.033,83.0,Sample Sensitive,Batting
+3605,Aiden Markram,Middle Order,74,50.66,998,99.8,66.92,69.0,28.36,21.0,111.0,15.0,116.0,50.46,2.86,45.77,54.89,0.014,69.0,Sample Sensitive,Batting
+5379,Mark Adair,Finisher,75,50.63,998,99.8,69.84,72.0,29.33,18.0,115.0,10.0,121.0,50.11,3.13,44.87,55.28,0.028,72.0,Sample Sensitive,Batting
+3648,Deepak Hooda,Top Order,76,50.42,980,98.0,78.64,80.0,26.29,32.0,120.0,23.0,125.0,49.33,2.72,44.61,53.41,0.003,79.0,Sample Sensitive,Batting
+5808,Karim Janat,Middle Order,77,50.41,671,67.1,93.65,103.0,36.82,25.0,134.0,18.0,137.0,49.5,3.07,43.62,54.46,0.005,81.0,Sample Sensitive,Batting
+23450,Sai Sudharsan,Top Order,78,50.36,435,43.5,103.76,124.0,32.94,46.0,136.0,38.0,138.0,50.08,1.38,47.89,52.51,0.0,69.0,Sample Sensitive,Batting
+953,Lokesh Rahul,Top Order,79,50.3,952,95.2,78.58,81.0,28.04,30.0,122.0,23.0,129.0,49.56,2.56,45.44,53.74,0.002,80.0,Sample Sensitive,Batting
+3782,M Shahrukh Khan,Finisher,80,50.17,990,99.0,76.38,78.0,26.31,30.0,116.0,24.0,122.0,49.56,2.66,44.88,53.77,0.003,77.5,Sample Sensitive,Batting
+6433,Darwish Rasooli,Middle Order,81,50.14,684,68.4,89.86,91.0,35.36,28.0,134.0,22.0,136.0,49.98,2.38,45.72,54.02,0.003,73.0,Sample Sensitive,Batting
+4853,Glenn Phillips,Middle Order,82,49.92,980,98.0,73.59,74.0,32.67,17.0,124.0,13.0,128.0,49.76,3.48,43.8,55.14,0.016,73.0,Sample Sensitive,Batting
+494,Kieron Pollard,Middle Order,83,49.88,668,66.8,89.91,89.0,35.83,27.0,135.0,17.0,137.0,50.14,2.12,46.62,54.0,0.01,73.0,Sample Sensitive,Batting
+6355,Shaheen Afridi,Lower/Tail,84,49.82,881,88.1,78.79,82.5,36.07,15.0,130.0,8.0,132.0,49.85,3.47,43.9,55.8,0.033,74.0,Sample Sensitive,Batting
+838,Glenn Maxwell,Middle Order,85,49.77,869,86.9,75.58,80.0,42.31,2.0,130.0,1.0,134.0,50.33,4.98,42.52,59.77,0.102,71.0,Sample Sensitive,Batting
+7446,Abdul Samad,Finisher,86,49.48,999,99.9,77.71,80.0,25.5,32.0,117.0,27.0,120.0,49.34,2.67,44.69,53.43,0.0,80.0,Sample Sensitive,Batting
+5837,Mahedi Hasan,Finisher,87,49.43,938,93.8,86.06,88.0,24.77,42.0,126.0,36.0,129.0,48.87,2.47,44.39,52.61,0.001,85.0,Sample Sensitive,Batting
+2258,Sanju Samson,Top Order,88,49.26,881,88.1,86.03,88.0,30.08,33.0,130.0,27.0,133.0,49.11,2.85,44.19,53.45,0.004,83.0,Sample Sensitive,Batting
+4117,Ishan Kishan,Top Order,89,49.11,500,50.0,103.16,120.0,33.09,37.0,136.0,27.0,138.0,49.75,2.09,46.15,53.16,0.009,82.0,Sample Sensitive,Batting
+6160,Chamika Karunaratne,Finisher,90,49.0,667,66.7,99.23,101.0,28.39,49.0,134.0,40.0,136.0,49.14,2.17,45.21,52.06,0.001,86.0,Sample Sensitive,Batting
+21790,Tashinga Musekiwa,Finisher,91,48.99,700,70.0,94.46,95.0,29.98,41.0,134.0,34.0,136.0,49.48,1.99,45.73,52.77,0.001,82.0,Sample Sensitive,Batting
+7260,Dhruv Jurel,Top Order,92,48.86,999,99.9,78.74,83.0,31.33,18.0,122.0,11.0,126.0,49.11,3.65,43.21,55.13,0.025,83.0,Sample Sensitive,Batting
+4639,Wellington Masakadza,Lower/Tail,93,48.75,695,69.5,97.72,99.0,27.35,50.0,134.0,39.0,136.0,49.16,1.88,45.57,52.02,0.0,86.0,Sample Sensitive,Batting
+2490,Mohammad Nawaz,Finisher,94,48.71,1000,100.0,84.27,87.0,23.45,43.0,119.0,37.0,122.0,48.68,2.58,44.18,52.72,0.001,87.0,Sample Sensitive,Batting
+507,Mohammad Mahmudullah,Middle Order,95,48.57,454,45.4,103.92,123.0,33.17,35.0,135.0,28.0,137.0,49.95,1.71,47.04,53.48,0.0,77.0,Sample Sensitive,Batting
+5939,Cameron Green,Middle Order,96,48.27,977,97.7,82.81,89.0,30.24,24.0,123.0,15.0,127.0,48.89,3.24,43.9,54.25,0.018,88.0,Sample Sensitive,Batting
+6512,Michael Bracewell,Finisher,97,48.18,966,96.6,87.56,92.0,28.55,33.0,127.0,25.0,130.0,48.29,3.34,42.46,53.49,0.002,92.0,Sample Sensitive,Batting
+25139,Shubham Dubey,Finisher,98,48.16,600,60.0,99.38,109.0,34.21,31.0,135.0,20.0,138.0,49.42,2.72,44.42,53.55,0.008,84.0,Sample Sensitive,Batting
+21781,Clive Madande,Finisher,99,48.08,978,97.8,89.72,94.0,26.93,40.0,126.0,31.0,129.0,47.95,3.25,42.21,52.7,0.0,93.0,Sample Sensitive,Batting
+7903,Shamim Hossain,Finisher,100,48.05,907,90.7,94.41,100.0,28.41,39.0,130.0,30.0,132.0,47.82,3.4,41.9,52.94,0.006,97.0,Sample Sensitive,Batting
+3489,Salman Agha,Middle Order,101,47.97,983,98.3,87.72,91.0,26.07,39.0,124.0,31.0,127.0,48.22,3.1,42.72,52.8,0.001,90.0,Sample Sensitive,Batting
+25213,Dewald Brevis,Middle Order,102,47.6,782,78.2,94.46,108.0,36.42,24.0,134.0,14.0,135.0,48.39,4.08,40.96,54.49,0.017,91.0,Sample Sensitive,Batting
+5189,Faheem Ashraf,Finisher,103,47.42,939,93.9,88.17,94.0,29.24,32.0,127.0,24.0,131.0,48.4,3.28,42.88,53.54,0.004,91.0,Sample Sensitive,Batting
+360,Bhuvneshwar Kumar,Lower/Tail,104,47.33,831,83.1,96.72,99.0,25.77,50.0,133.0,38.0,134.0,48.32,2.55,43.76,52.01,0.0,94.0,Sample Sensitive,Batting
+4246,Nitish Rana,Top Order,105,47.21,824,82.4,75.1,81.0,42.69,9.0,133.0,5.0,134.0,50.56,3.86,43.96,56.99,0.059,66.0,Sample Sensitive,Batting
+4106,Daryl Mitchell,Middle Order,106,46.9,1000,100.0,90.5,97.0,25.6,40.0,122.0,25.0,126.0,47.82,3.12,42.57,53.22,0.004,97.0,Sample Sensitive,Batting
+4904,Kamindu Mendis,Middle Order,107,46.79,975,97.5,94.05,101.0,29.21,33.0,128.0,23.0,132.0,46.97,4.27,38.85,53.34,0.007,100.0,Sample Sensitive,Batting
+4391,Liam Livingstone,Middle Order,108,46.66,1000,100.0,90.99,97.0,27.29,35.0,124.0,26.0,127.0,47.61,3.39,42.04,53.26,0.004,97.0,Sample Sensitive,Batting
+4703,Rishabh Pant,Middle Order,109,46.53,990,99.0,88.05,94.0,29.48,28.0,126.0,21.0,129.0,47.91,3.8,41.46,53.77,0.005,93.5,Sample Sensitive,Batting
+3644,Kuldeep Yadav,Lower/Tail,110,46.52,967,96.7,99.07,104.0,22.42,54.0,126.0,37.0,129.0,47.04,2.81,42.52,51.62,0.001,103.0,Sample Sensitive,Batting
+2526,Ish Sodhi,Lower/Tail,111,46.51,661,66.1,106.96,116.0,27.41,50.0,135.0,41.0,137.0,47.94,3.43,41.34,52.01,0.002,102.0,Sample Sensitive,Batting
+4823,Washington Sundar,Middle Order,112,46.13,994,99.4,94.75,101.0,26.7,41.0,127.0,29.0,129.0,47.06,3.61,41.34,52.82,0.002,101.0,Sample Sensitive,Batting
+7544,Venkatesh Iyer,Top Order,113,46.12,709,70.9,105.16,112.0,26.31,52.0,134.0,33.0,135.0,48.0,3.04,42.63,51.95,0.003,102.0,Sample Sensitive,Batting
+29888,Harshit Rana,Finisher,114,45.72,641,64.1,106.34,113.0,25.51,56.0,134.0,46.0,136.0,48.38,2.66,43.47,51.44,0.001,98.0,Sample Sensitive,Batting
+4926,Shadab Khan,Finisher,115,44.91,698,69.8,105.63,109.5,23.6,59.0,134.0,50.0,136.0,48.16,2.58,43.15,51.2,0.0,98.0,Sample Sensitive,Batting
+1758,Patrick Cummins,Finisher,116,44.65,994,99.4,96.88,106.0,28.78,36.0,129.0,28.0,131.0,46.37,4.35,38.9,53.34,0.005,105.0,Sample Sensitive,Batting
+6464,Arshdeep Singh,Lower/Tail,117,44.54,633,63.3,115.3,121.0,18.94,75.0,135.0,65.0,137.0,46.99,3.51,40.26,50.0,0.0,111.0,Sample Sensitive,Batting
+305,Ravichandran Ashwin,Middle Order,118,44.44,954,95.4,98.27,106.0,28.01,41.0,130.0,28.0,132.0,46.56,4.19,39.08,52.55,0.004,104.0,Sample Sensitive,Batting
+7094,Curtis Campher,Middle Order,119,44.39,971,97.1,106.02,112.0,22.46,61.0,131.0,48.0,133.0,45.36,3.95,38.35,50.99,0.003,111.0,Sample Sensitive,Batting
+4219,Krunal Pandya,Middle Order,120,42.55,1000,100.0,108.46,115.0,21.4,63.0,131.0,49.0,133.0,44.52,4.01,37.51,50.9,0.0,115.0,Sample Sensitive,Batting
+786,Chris Jordan,Finisher,121,41.69,591,59.1,115.12,122.0,21.23,68.0,135.0,53.0,137.0,47.4,3.32,41.36,50.45,0.001,112.0,Sample Sensitive,Batting
+4900,Wanindu Hasaranga,Finisher,122,41.29,1000,100.0,120.59,122.0,8.44,106.0,132.0,101.0,134.0,42.48,2.56,38.0,46.39,0.0,122.0,Sample Sensitive,Batting
+4111,Khushdil Shah,Finisher,123,41.01,804,80.4,118.4,122.0,13.23,92.0,134.0,84.0,136.0,44.75,3.8,38.75,50.0,0.0,119.0,Sample Sensitive,Batting
+4895,Charith Asalanka,Middle Order,124,40.82,890,89.0,114.52,121.0,19.96,73.0,134.0,54.0,137.0,43.95,4.82,35.57,50.0,0.002,119.0,Sample Sensitive,Batting
+19316,Maheesh Theekshana,Lower/Tail,125,40.58,972,97.2,122.06,123.0,8.47,108.0,134.0,102.0,135.0,42.0,3.04,37.1,47.07,0.0,123.0,Sample Sensitive,Batting
+4494,Abhinav Manohar,Finisher,126,40.16,571,57.1,123.14,126.0,11.78,101.0,136.0,90.0,137.0,45.85,4.36,38.41,50.0,0.0,121.0,Sample Sensitive,Batting
+3298,Jofra Archer,Finisher,127,40.14,601,60.1,118.45,124.0,18.11,80.0,135.0,65.0,137.0,46.44,4.15,38.58,50.0,0.0,117.0,Sample Sensitive,Batting
+8380,Mohammad Rishad Hossain,Finisher,128,38.89,646,64.6,117.41,124.0,22.28,67.0,135.0,45.0,137.0,45.73,5.02,36.58,50.59,0.003,120.0,Sample Sensitive,Batting
+2261,Harshal Patel,Finisher,129,38.15,727,72.7,125.5,126.0,7.61,113.0,135.0,107.0,137.0,43.1,4.96,36.05,50.0,0.0,125.0,Sample Sensitive,Batting

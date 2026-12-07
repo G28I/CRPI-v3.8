@@ -1,0 +1,31 @@
+player_id,player_name,role,base_rank,base_score,evaluations,eval_pct,mean_rank,median_rank,std_rank,rank_ci_90_low,rank_ci_90_high,rank_ci_95_low,rank_ci_95_high,mean_score,std_score,score_ci_90_low,score_ci_90_high,top10_retention_prob,conditional_median_rank,reliability_tier,discipline,selection_status
+796,Matthew Wade,Finisher,1,61.3,928,92.8,15.58,5.0,32.8,1.0,127.0,1.0,132.0,57.79,3.01,50.0,61.87,0.761,4.0,High Reliability,Batting,Official Primary Top 10
+6396,Tim David,Finisher,2,59.39,1000,100.0,19.61,13.0,18.18,2.0,57.0,1.0,68.0,55.8,2.59,51.48,59.83,0.417,13.0,Moderate Reliability,Batting,Official Primary Top 10
+37052,Naman Dhir,Top Order,3,59.27,982,98.2,17.19,10.0,21.62,1.0,54.0,1.0,76.0,56.62,2.98,51.69,61.41,0.504,10.0,Moderate Shortlist Evidence,Batting,Official Primary Top 10
+7897,Namboori Tilak Varma,Middle Order,4,58.79,1000,100.0,14.11,11.0,11.47,2.0,37.0,1.0,44.0,56.44,2.07,53.02,59.83,0.489,11.0,Moderate Reliability,Batting,Official Primary Top 10
+20702,Tristan Stubbs,Finisher,5,58.07,1000,100.0,20.37,16.0,16.65,3.0,54.0,2.0,66.0,55.47,2.26,51.62,58.98,0.333,16.0,Moderate Reliability,Batting,Official Primary Top 10
+2756,Shashank Singh,Finisher,6,57.9,1000,100.0,18.61,14.0,17.16,1.0,54.0,1.0,64.0,56.11,2.84,51.73,61.12,0.414,14.0,Moderate Reliability,Batting,Official Primary Top 10
+1699,Suryakumar Yadav,Middle Order,7,57.03,1000,100.0,26.75,21.0,20.4,3.0,70.0,2.0,78.0,54.71,2.49,50.53,58.77,0.231,21.0,Moderate Reliability,Batting,Official Primary Top 10
+8101,Ashutosh Sharma,Finisher,8,56.56,999,99.9,36.85,31.0,25.47,6.0,88.0,4.0,98.0,53.55,2.76,48.82,57.71,0.141,31.0,Sample Sensitive,Batting,Official Primary Top 10
+1318,Andre Russell,Finisher,9,56.34,1000,100.0,33.38,26.0,26.73,3.0,88.0,2.0,100.0,54.12,3.17,48.8,59.34,0.223,26.0,Moderate Reliability,Batting,Official Primary Top 10
+1077,David Miller,Middle Order,10,56.04,1000,100.0,35.34,30.0,25.05,5.0,85.0,3.0,95.0,53.71,2.8,48.96,58.11,0.151,30.0,Sample Sensitive,Batting,Official Primary Top 10
+2984,Sikandar Raza,Middle Order,11,55.98,1000,100.0,34.76,28.0,26.98,3.0,88.0,2.0,97.0,53.93,3.18,48.48,59.06,0.208,28.0,Moderate Reliability,Batting,Primary Model Alternative
+2417,Akeal Hosein,Lower/Tail,12,55.96,973,97.3,36.09,27.0,30.91,3.0,97.0,2.0,121.0,54.02,3.32,48.67,59.54,0.233,26.0,Moderate Reliability,Batting,Primary Model Alternative
+2436,Dasun Shanaka,Finisher,13,55.74,1000,100.0,32.48,27.0,22.14,5.0,74.0,4.0,81.0,54.01,2.53,50.0,58.29,0.165,27.0,Sample Sensitive,Batting,Primary Model Alternative
+6726,Romario Shepherd,Finisher,14,55.5,1000,100.0,38.18,34.0,23.21,7.0,83.0,5.0,90.0,53.33,2.46,49.18,57.43,0.102,34.0,Sample Sensitive,Batting,Primary Model Alternative
+4260,Heinrich Klaasen,Middle Order,15,55.49,1000,100.0,33.87,28.0,22.86,6.0,79.0,4.0,87.0,53.85,2.54,49.55,57.85,0.141,28.0,Sample Sensitive,Batting,Primary Model Alternative
+5577,Sai Kishore,Middle Specialist,1,61.91,806,80.6,31.57,4.0,54.74,1.0,145.0,1.0,148.0,57.41,4.09,50.0,62.49,0.744,3.0,High Reliability,Bowling,Official Primary Top 10
+2417,Akeal Hosein,Multi-Phase,2,60.53,1000,100.0,10.38,7.0,11.46,1.0,32.0,1.0,44.0,57.39,2.63,52.89,61.38,0.677,7.0,High Reliability,Bowling,Official Primary Top 10
+5979,Abrar Ahmed,Middle Specialist,3,60.28,1000,100.0,7.88,6.0,6.44,1.0,21.0,1.0,25.0,57.87,2.28,54.45,62.0,0.735,6.0,High Reliability,Bowling,Official Primary Top 10
+781,Sunil Narine,Middle Specialist,4,59.25,1000,100.0,12.31,10.0,8.07,3.0,28.0,2.0,32.0,56.44,1.92,53.4,59.79,0.504,10.0,High Reliability,Bowling,Official Primary Top 10
+2490,Mohammad Nawaz,Middle Specialist,5,58.78,991,99.1,19.52,12.0,22.04,2.0,65.0,1.0,77.0,55.86,3.21,50.14,61.11,0.447,12.0,Moderate Reliability,Bowling,Official Primary Top 10
+34485,Sufiyan Muqeem,Middle Specialist,6,58.54,967,96.7,27.02,12.0,35.33,1.0,108.0,1.0,139.0,55.96,4.7,48.2,63.35,0.47,11.0,Moderate Reliability,Bowling,Official Primary Top 10
+5837,Mahedi Hasan,Multi-Phase,7,57.83,990,99.0,20.05,15.0,18.76,3.0,49.0,3.0,62.0,55.29,2.41,51.28,59.15,0.331,15.0,Moderate Reliability,Bowling,Official Primary Top 10
+3628,Kagiso Rabada,Powerplay Specialist,8,57.74,1000,100.0,32.58,24.0,27.25,4.0,88.0,2.0,102.0,53.8,3.36,48.24,59.08,0.232,24.0,Moderate Reliability,Bowling,Official Primary Top 10
+2382,Jamie Overton,Middle Specialist,9,57.54,979,97.9,21.97,14.0,24.86,3.0,65.0,2.0,101.2,55.35,2.87,50.0,59.95,0.378,14.0,Moderate Reliability,Bowling,Official Primary Top 10
+2878,Mohit Sharma,Death Specialist,10,56.67,999,99.9,27.78,17.0,28.57,2.0,92.0,2.0,105.0,54.67,3.73,48.16,60.09,0.353,17.0,Moderate Reliability,Bowling,Official Primary Top 10
+3644,Kuldeep Yadav,Middle Specialist,11,56.52,1000,100.0,23.59,19.0,18.96,3.0,63.0,3.0,78.0,54.75,2.7,50.25,59.13,0.261,19.0,Moderate Reliability,Bowling,Primary Model Alternative
+4900,Wanindu Hasaranga,Middle Specialist,12,56.05,1000,100.0,28.56,25.0,16.75,9.0,62.0,7.0,70.0,53.72,1.96,50.24,56.65,0.081,25.0,Sample Sensitive,Bowling,Primary Model Alternative
+4926,Shadab Khan,Middle Specialist,13,55.76,998,99.8,33.75,28.0,23.29,8.0,81.0,5.0,95.0,53.34,2.59,48.87,57.41,0.109,28.0,Sample Sensitive,Bowling,Primary Model Alternative
+3697,Kyle Jamieson,Multi-Phase,14,55.71,773,77.3,55.91,32.0,52.19,5.0,146.0,3.0,148.0,53.06,3.24,49.35,58.3,0.177,22.0,Sample Sensitive,Bowling,Primary Model Alternative
+2463,Ryan Burl,Middle Specialist,15,54.71,547,54.7,82.01,68.0,57.4,9.0,148.0,7.0,149.0,51.9,2.58,49.98,56.69,0.067,26.0,Sample Sensitive,Bowling,Primary Model Alternative

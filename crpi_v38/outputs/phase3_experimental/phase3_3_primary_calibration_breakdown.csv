@@ -1,0 +1,131 @@
+population,slice_type,slice_category,metric,n_obs,n_matches,mean_actual,mean_expected,mean_residual,mae,residual_std
+Primary (Policy A 20-Over),Aggregate,All Deliveries,Team Runs (All Balls),195210,826,1.4121,1.3623,0.0498,1.2572,1.7028
+Primary (Policy A 20-Over),Aggregate,All Deliveries,Batter Runs (Faced Balls),187748,826,1.3926,1.3393,0.0532,1.2876,1.7318
+Primary (Policy A 20-Over),Aggregate,All Deliveries,Bowler Runs (Legal Balls),186934,826,1.3921,1.3387,0.0533,1.2864,1.7309
+Primary (Policy A 20-Over),Aggregate,All Deliveries,Bowler Wickets (Legal Balls),186934,826,0.0528,0.0514,0.0014,0.0982,0.2231
+Primary (Policy A 20-Over),Aggregate,All Deliveries,Dot Balls (Legal Balls),186934,826,0.3534,0.3606,-0.0073,0.446,0.4717
+Primary (Policy A 20-Over),Competition Tier,Emerging,Team Runs (All Balls),6973,30,1.2718,1.3079,-0.0361,1.173,1.6388
+Primary (Policy A 20-Over),Competition Tier,Emerging,Batter Runs (Faced Balls),6735,30,1.2508,1.2836,-0.0329,1.1975,1.6656
+Primary (Policy A 20-Over),Competition Tier,Emerging,Bowler Runs (Legal Balls),6720,30,1.2506,1.2826,-0.032,1.1968,1.665
+Primary (Policy A 20-Over),Competition Tier,Emerging,Bowler Wickets (Legal Balls),6720,30,0.0539,0.0517,0.0021,0.0997,0.2256
+Primary (Policy A 20-Over),Competition Tier,Emerging,Dot Balls (Legal Balls),6720,30,0.3814,0.3609,0.0205,0.455,0.4796
+Primary (Policy A 20-Over),Competition Tier,IPL,Team Runs (All Balls),86245,360,1.4819,1.4019,0.08,1.3095,1.7511
+Primary (Policy A 20-Over),Competition Tier,IPL,Batter Runs (Faced Balls),82744,360,1.468,1.3813,0.0868,1.3434,1.7828
+Primary (Policy A 20-Over),Competition Tier,IPL,Bowler Runs (Legal Balls),82373,360,1.4678,1.3809,0.0868,1.3422,1.7818
+Primary (Policy A 20-Over),Competition Tier,IPL,Bowler Wickets (Legal Balls),82373,360,0.0498,0.0495,0.0003,0.094,0.2171
+Primary (Policy A 20-Over),Competition Tier,IPL,Dot Balls (Legal Balls),82373,360,0.3382,0.3577,-0.0195,0.4402,0.4667
+Primary (Policy A 20-Over),Competition Tier,T20I,Team Runs (All Balls),101992,436,1.3627,1.3325,0.0302,1.2188,1.6648
+Primary (Policy A 20-Over),Competition Tier,T20I,Batter Runs (Faced Balls),98269,436,1.3387,1.3078,0.0309,1.2468,1.6916
+Primary (Policy A 20-Over),Competition Tier,T20I,Bowler Runs (Legal Balls),97841,436,1.3381,1.3071,0.031,1.2456,1.6908
+Primary (Policy A 20-Over),Competition Tier,T20I,Bowler Wickets (Legal Balls),97841,436,0.0551,0.0529,0.0023,0.1017,0.2277
+Primary (Policy A 20-Over),Competition Tier,T20I,Dot Balls (Legal Balls),97841,436,0.3642,0.3631,0.0011,0.4502,0.4752
+Primary (Policy A 20-Over),Innings,Innings 1,Team Runs (All Balls),102334,826,1.4244,1.3782,0.0462,1.2572,1.7015
+Primary (Policy A 20-Over),Innings,Innings 1,Batter Runs (Faced Balls),98392,826,1.4058,1.3566,0.0492,1.289,1.7312
+Primary (Policy A 20-Over),Innings,Innings 1,Bowler Runs (Legal Balls),97954,826,1.4051,1.3559,0.0492,1.2876,1.73
+Primary (Policy A 20-Over),Innings,Innings 1,Bowler Wickets (Legal Balls),97954,826,0.0515,0.0497,0.0017,0.0957,0.2205
+Primary (Policy A 20-Over),Innings,Innings 1,Dot Balls (Legal Balls),97954,826,0.346,0.3541,-0.0082,0.4407,0.4688
+Primary (Policy A 20-Over),Innings,Innings 2,Team Runs (All Balls),92876,813,1.3986,1.3447,0.0538,1.2572,1.7043
+Primary (Policy A 20-Over),Innings,Innings 2,Batter Runs (Faced Balls),89356,813,1.378,1.3203,0.0576,1.286,1.7324
+Primary (Policy A 20-Over),Innings,Innings 2,Bowler Runs (Legal Balls),88980,813,1.3777,1.3198,0.0578,1.2851,1.7318
+Primary (Policy A 20-Over),Innings,Innings 2,Bowler Wickets (Legal Balls),88980,813,0.0542,0.0531,0.001,0.1011,0.2258
+Primary (Policy A 20-Over),Innings,Innings 2,Dot Balls (Legal Balls),88980,813,0.3615,0.3678,-0.0063,0.4517,0.4749
+Primary (Policy A 20-Over),Phase,Powerplay,Team Runs (All Balls),61375,826,1.3846,1.2933,0.0913,1.3779,1.7769
+Primary (Policy A 20-Over),Phase,Powerplay,Batter Runs (Faced Balls),59176,826,1.3526,1.2555,0.0971,1.4034,1.8008
+Primary (Policy A 20-Over),Phase,Powerplay,Bowler Runs (Legal Balls),58931,826,1.3523,1.2556,0.0968,1.4028,1.8001
+Primary (Policy A 20-Over),Phase,Powerplay,Bowler Wickets (Legal Balls),58931,826,0.0441,0.0432,0.0009,0.0835,0.2053
+Primary (Policy A 20-Over),Phase,Powerplay,Dot Balls (Legal Balls),58931,826,0.449,0.4664,-0.0174,0.4954,0.4968
+Primary (Policy A 20-Over),Phase,Middle,Team Runs (All Balls),89890,823,1.3376,1.2937,0.0439,1.1031,1.5954
+Primary (Policy A 20-Over),Phase,Middle,Batter Runs (Faced Balls),87054,823,1.323,1.2766,0.0464,1.125,1.6183
+Primary (Policy A 20-Over),Phase,Middle,Bowler Runs (Legal Balls),86795,823,1.3229,1.2763,0.0466,1.1247,1.6182
+Primary (Policy A 20-Over),Phase,Middle,Bowler Wickets (Legal Balls),86795,823,0.0468,0.0453,0.0015,0.0878,0.2111
+Primary (Policy A 20-Over),Phase,Middle,Dot Balls (Legal Balls),86795,823,0.3137,0.318,-0.0043,0.4285,0.4622
+Primary (Policy A 20-Over),Phase,Death,Team Runs (All Balls),43945,815,1.6028,1.5991,0.0038,1.4039,1.8055
+Primary (Policy A 20-Over),Phase,Death,Batter Runs (Faced Balls),41518,815,1.5954,1.5904,0.005,1.4633,1.8556
+Primary (Policy A 20-Over),Phase,Death,Bowler Runs (Legal Balls),41208,815,1.5946,1.5891,0.0055,1.4606,1.8537
+Primary (Policy A 20-Over),Phase,Death,Bowler Wickets (Legal Balls),41208,815,0.0777,0.0758,0.0019,0.1414,0.2674
+Primary (Policy A 20-Over),Phase,Death,Dot Balls (Legal Balls),41208,815,0.3002,0.2992,0.001,0.4121,0.4543
+Primary (Policy A 20-Over),Pressure Band,High Pressure (Q >= 70),Team Runs (All Balls),60219,806,1.3669,1.3389,0.028,1.2016,1.6716
+Primary (Policy A 20-Over),Pressure Band,High Pressure (Q >= 70),Batter Runs (Faced Balls),57676,806,1.3484,1.3185,0.0299,1.2388,1.7057
+Primary (Policy A 20-Over),Pressure Band,High Pressure (Q >= 70),Bowler Runs (Legal Balls),57369,806,1.347,1.3169,0.0301,1.2366,1.7042
+Primary (Policy A 20-Over),Pressure Band,High Pressure (Q >= 70),Bowler Wickets (Legal Balls),57369,806,0.0656,0.061,0.0046,0.1178,0.2469
+Primary (Policy A 20-Over),Pressure Band,High Pressure (Q >= 70),Dot Balls (Legal Balls),57369,806,0.3546,0.3548,-0.0003,0.4488,0.4741
+Primary (Policy A 20-Over),Pressure Band,Medium Pressure (30 <= Q < 70),Team Runs (All Balls),87538,823,1.4537,1.3915,0.0622,1.2571,1.7055
+Primary (Policy A 20-Over),Pressure Band,Medium Pressure (30 <= Q < 70),Batter Runs (Faced Balls),84233,823,1.438,1.3717,0.0663,1.2872,1.7347
+Primary (Policy A 20-Over),Pressure Band,Medium Pressure (30 <= Q < 70),Bowler Runs (Legal Balls),83898,823,1.4378,1.3714,0.0664,1.2861,1.7338
+Primary (Policy A 20-Over),Pressure Band,Medium Pressure (30 <= Q < 70),Bowler Wickets (Legal Balls),83898,823,0.049,0.0479,0.0011,0.092,0.2157
+Primary (Policy A 20-Over),Pressure Band,Medium Pressure (30 <= Q < 70),Dot Balls (Legal Balls),83898,823,0.3252,0.339,-0.0138,0.4307,0.4624
+Primary (Policy A 20-Over),Pressure Band,Low Pressure (Q < 30),Team Runs (All Balls),47453,826,1.3926,1.338,0.0546,1.328,1.7366
+Primary (Policy A 20-Over),Pressure Band,Low Pressure (Q < 30),Batter Runs (Faced Balls),45839,826,1.3646,1.3061,0.0585,1.3497,1.7584
+Primary (Policy A 20-Over),Pressure Band,Low Pressure (Q < 30),Bowler Runs (Legal Balls),45667,826,1.3646,1.3062,0.0584,1.3496,1.7583
+Primary (Policy A 20-Over),Pressure Band,Low Pressure (Q < 30),Bowler Wickets (Legal Balls),45667,826,0.0435,0.0456,-0.0021,0.085,0.2039
+Primary (Policy A 20-Over),Pressure Band,Low Pressure (Q < 30),Dot Balls (Legal Balls),45667,826,0.4035,0.4076,-0.0042,0.4704,0.4855
+Primary (Policy A 20-Over),Resource State,Normal,Team Runs (All Balls),108714,826,1.4848,1.41,0.0748,1.3329,1.7582
+Primary (Policy A 20-Over),Resource State,Normal,Batter Runs (Faced Balls),104541,826,1.4653,1.3853,0.08,1.3628,1.787
+Primary (Policy A 20-Over),Resource State,Normal,Bowler Runs (Legal Balls),104116,826,1.4652,1.3852,0.08,1.3621,1.7863
+Primary (Policy A 20-Over),Resource State,Normal,Bowler Wickets (Legal Balls),104116,826,0.0488,0.0476,0.0012,0.0916,0.2152
+Primary (Policy A 20-Over),Resource State,Normal,Dot Balls (Legal Balls),104116,826,0.348,0.3595,-0.0115,0.4406,0.4683
+Primary (Policy A 20-Over),Resource State,Warning,Team Runs (All Balls),58245,813,1.3719,1.3471,0.0248,1.1797,1.6415
+Primary (Policy A 20-Over),Resource State,Warning,Batter Runs (Faced Balls),55981,813,1.3561,1.3292,0.0269,1.2113,1.6716
+Primary (Policy A 20-Over),Resource State,Warning,Bowler Runs (Legal Balls),55726,813,1.3551,1.3282,0.0269,1.2094,1.67
+Primary (Policy A 20-Over),Resource State,Warning,Bowler Wickets (Legal Balls),55726,813,0.0544,0.0534,0.001,0.1015,0.2263
+Primary (Policy A 20-Over),Resource State,Warning,Dot Balls (Legal Balls),55726,813,0.3336,0.3364,-0.0028,0.4389,0.4682
+Primary (Policy A 20-Over),Resource State,Critical,Team Runs (All Balls),28251,687,1.2152,1.2102,0.005,1.1259,1.6061
+Primary (Policy A 20-Over),Resource State,Critical,Batter Runs (Faced Balls),27226,687,1.1881,1.1837,0.0044,1.1557,1.633
+Primary (Policy A 20-Over),Resource State,Critical,Bowler Runs (Legal Balls),27092,687,1.187,1.1819,0.0052,1.1541,1.6325
+Primary (Policy A 20-Over),Resource State,Critical,Bowler Wickets (Legal Balls),27092,687,0.0647,0.0616,0.0031,0.1171,0.2448
+Primary (Policy A 20-Over),Resource State,Critical,Dot Balls (Legal Balls),27092,687,0.4147,0.415,-0.0003,0.4812,0.4913
+Primary (Policy A 20-Over),Temporal Split,Year 2022,Team Runs (All Balls),41511,172,1.3449,1.3463,-0.0014,1.2091,1.6392
+Primary (Policy A 20-Over),Temporal Split,Year 2022,Batter Runs (Faced Balls),39937,172,1.3215,1.323,-0.0015,1.2361,1.6648
+Primary (Policy A 20-Over),Temporal Split,Year 2022,Bowler Runs (Legal Balls),39774,172,1.3213,1.3228,-0.0015,1.2355,1.6641
+Primary (Policy A 20-Over),Temporal Split,Year 2022,Bowler Wickets (Legal Balls),39774,172,0.0505,0.0506,-0.0,0.0955,0.2185
+Primary (Policy A 20-Over),Temporal Split,Year 2022,Dot Balls (Legal Balls),39774,172,0.3633,0.3628,0.0006,0.446,0.4722
+Primary (Policy A 20-Over),Temporal Split,Year 2023,Team Runs (All Balls),31215,131,1.4041,1.3442,0.0599,1.2346,1.6873
+Primary (Policy A 20-Over),Temporal Split,Year 2023,Batter Runs (Faced Balls),30118,131,1.3822,1.3212,0.0609,1.262,1.7133
+Primary (Policy A 20-Over),Temporal Split,Year 2023,Bowler Runs (Legal Balls),29966,131,1.3802,1.321,0.0592,1.2603,1.7112
+Primary (Policy A 20-Over),Temporal Split,Year 2023,Bowler Wickets (Legal Balls),29966,131,0.0516,0.0503,0.0013,0.0962,0.2208
+Primary (Policy A 20-Over),Temporal Split,Year 2023,Dot Balls (Legal Balls),29966,131,0.3472,0.3656,-0.0184,0.4453,0.4704
+Primary (Policy A 20-Over),Temporal Split,Year 2024,Team Runs (All Balls),44063,186,1.4097,1.3549,0.0548,1.2518,1.6992
+Primary (Policy A 20-Over),Temporal Split,Year 2024,Batter Runs (Faced Balls),42372,186,1.3875,1.3314,0.0561,1.2826,1.728
+Primary (Policy A 20-Over),Temporal Split,Year 2024,Bowler Runs (Legal Balls),42184,186,1.3864,1.3305,0.056,1.2808,1.7264
+Primary (Policy A 20-Over),Temporal Split,Year 2024,Bowler Wickets (Legal Balls),42184,186,0.0543,0.0513,0.003,0.0995,0.2261
+Primary (Policy A 20-Over),Temporal Split,Year 2024,Dot Balls (Legal Balls),42184,186,0.3539,0.361,-0.0071,0.4473,0.4727
+Primary (Policy A 20-Over),Temporal Split,Year 2025,Team Runs (All Balls),46709,202,1.4118,1.3667,0.0451,1.2701,1.7187
+Primary (Policy A 20-Over),Temporal Split,Year 2025,Batter Runs (Faced Balls),44925,202,1.3947,1.343,0.0517,1.3012,1.7491
+Primary (Policy A 20-Over),Temporal Split,Year 2025,Bowler Runs (Legal Balls),44747,202,1.395,1.342,0.0529,1.3,1.7487
+Primary (Policy A 20-Over),Temporal Split,Year 2025,Bowler Wickets (Legal Balls),44747,202,0.0541,0.0525,0.0016,0.1005,0.2257
+Primary (Policy A 20-Over),Temporal Split,Year 2025,Dot Balls (Legal Balls),44747,202,0.3591,0.3594,-0.0003,0.4486,0.4743
+Primary (Policy A 20-Over),Temporal Split,Year 2026,Team Runs (All Balls),31712,135,1.5116,1.4047,0.1069,1.3311,1.7777
+Primary (Policy A 20-Over),Temporal Split,Year 2026,Batter Runs (Faced Balls),30396,135,1.5002,1.3844,0.1158,1.3674,1.8116
+Primary (Policy A 20-Over),Temporal Split,Year 2026,Bowler Runs (Legal Balls),30263,135,1.5005,1.3839,0.1166,1.3669,1.812
+Primary (Policy A 20-Over),Temporal Split,Year 2026,Bowler Wickets (Legal Balls),30263,135,0.0527,0.0519,0.0008,0.0987,0.223
+Primary (Policy A 20-Over),Temporal Split,Year 2026,Dot Balls (Legal Balls),30263,135,0.337,0.3542,-0.0171,0.4408,0.4669
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - High Pressure,Team Runs (All Balls),3899,352,1.1541,1.1345,0.0196,1.201,1.6312
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - High Pressure,Batter Runs (Faced Balls),3762,352,1.1324,1.102,0.0303,1.2286,1.6548
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - High Pressure,Bowler Runs (Legal Balls),3747,352,1.1289,1.1022,0.0267,1.2276,1.6524
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - High Pressure,Bowler Wickets (Legal Balls),3747,352,0.0384,0.0349,0.0036,0.0705,0.1922
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - High Pressure,Dot Balls (Legal Balls),3747,352,0.5079,0.5087,-0.0008,0.4985,0.4999
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - Low Pressure,Team Runs (All Balls),32412,826,1.3826,1.3115,0.0711,1.3878,1.7738
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - Low Pressure,Batter Runs (Faced Balls),31231,826,1.3485,1.2715,0.0769,1.4114,1.7967
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - Low Pressure,Bowler Runs (Legal Balls),31110,826,1.3483,1.2717,0.0766,1.4114,1.7966
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - Low Pressure,Bowler Wickets (Legal Balls),31110,826,0.0429,0.0443,-0.0014,0.0833,0.2026
+Primary (Policy A 20-Over),Phase x Pressure,Powerplay - Low Pressure,Dot Balls (Legal Balls),31110,826,0.4503,0.4623,-0.012,0.4956,0.4971
+Primary (Policy A 20-Over),Phase x Pressure,Middle - High Pressure,Team Runs (All Balls),28641,763,1.2359,1.1904,0.0455,1.0409,1.5591
+Primary (Policy A 20-Over),Phase x Pressure,Middle - High Pressure,Batter Runs (Faced Balls),27741,763,1.2177,1.1714,0.0463,1.0627,1.581
+Primary (Policy A 20-Over),Phase x Pressure,Middle - High Pressure,Bowler Runs (Legal Balls),27651,763,1.2178,1.171,0.0468,1.0624,1.5813
+Primary (Policy A 20-Over),Phase x Pressure,Middle - High Pressure,Bowler Wickets (Legal Balls),27651,763,0.051,0.0461,0.0049,0.0922,0.2199
+Primary (Policy A 20-Over),Phase x Pressure,Middle - High Pressure,Dot Balls (Legal Balls),27651,763,0.3594,0.3605,-0.0011,0.4574,0.4787
+Primary (Policy A 20-Over),Phase x Pressure,Middle - Low Pressure,Team Runs (All Balls),12597,462,1.3705,1.3455,0.025,1.1527,1.622
+Primary (Policy A 20-Over),Phase x Pressure,Middle - Low Pressure,Batter Runs (Faced Balls),12256,462,1.3541,1.3287,0.0254,1.1682,1.6398
+Primary (Policy A 20-Over),Phase x Pressure,Middle - Low Pressure,Bowler Runs (Legal Balls),12217,462,1.3539,1.3286,0.0254,1.1684,1.6401
+Primary (Policy A 20-Over),Phase x Pressure,Middle - Low Pressure,Bowler Wickets (Legal Balls),12217,462,0.0422,0.0459,-0.0037,0.0842,0.201
+Primary (Policy A 20-Over),Phase x Pressure,Middle - Low Pressure,Dot Balls (Legal Balls),12217,462,0.308,0.2964,0.0116,0.4208,0.461
+Primary (Policy A 20-Over),Phase x Pressure,Death - High Pressure,Team Runs (All Balls),27679,790,1.5325,1.5214,0.011,1.368,1.7857
+Primary (Policy A 20-Over),Phase x Pressure,Death - High Pressure,Batter Runs (Faced Balls),26173,790,1.5179,1.5055,0.0124,1.4269,1.8353
+Primary (Policy A 20-Over),Phase x Pressure,Death - High Pressure,Bowler Runs (Legal Balls),25971,790,1.516,1.5032,0.0129,1.4233,1.8328
+Primary (Policy A 20-Over),Phase x Pressure,Death - High Pressure,Bowler Wickets (Legal Balls),25971,790,0.0851,0.0807,0.0044,0.1519,0.279
+Primary (Policy A 20-Over),Phase x Pressure,Death - High Pressure,Dot Balls (Legal Balls),25971,790,0.3273,0.3265,0.0008,0.4325,0.4653
+Primary (Policy A 20-Over),Phase x Pressure,Death - Low Pressure,Team Runs (All Balls),2444,292,1.6395,1.6511,-0.0115,1.4376,1.8044
+Primary (Policy A 20-Over),Phase x Pressure,Death - Low Pressure,Batter Runs (Faced Balls),2352,292,1.6344,1.6482,-0.0139,1.4754,1.8363
+Primary (Policy A 20-Over),Phase x Pressure,Death - Low Pressure,Bowler Runs (Legal Balls),2340,292,1.6368,1.6473,-0.0106,1.4741,1.8358
+Primary (Policy A 20-Over),Phase x Pressure,Death - Low Pressure,Bowler Wickets (Legal Balls),2340,292,0.0581,0.0617,-0.0035,0.1125,0.2341
+Primary (Policy A 20-Over),Phase x Pressure,Death - Low Pressure,Dot Balls (Legal Balls),2340,292,0.2791,0.2616,0.0175,0.3944,0.4493

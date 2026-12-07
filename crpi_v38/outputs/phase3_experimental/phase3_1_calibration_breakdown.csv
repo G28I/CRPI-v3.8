@@ -1,0 +1,105 @@
+dimension,subgroup,discipline,target_population,sample_size,match_count,actual_mean,expected_mean,mean_residual,mae,std_residual
+Overall Population,All Deliveries,Batting Runs,is_batter_ball_faced,188402,832,1.3931,1.3397,0.0534,1.2883,1.7324
+Overall Population,All Deliveries,Bowling Runs,is_legal,187585,832,1.3927,1.3392,0.0535,1.2872,1.7315
+Overall Population,All Deliveries,Bowling Wickets,is_legal,187585,832,0.0528,0.0514,0.0014,0.0983,0.2231
+Overall Population,All Deliveries,Team Total Runs,all_deliveries,195902,832,1.4127,1.3627,0.0499,1.2579,1.7033
+Competition Tier,IPL,Batting Runs,is_batter_ball_faced,82937,361,1.468,1.3812,0.0868,1.3436,1.783
+Competition Tier,IPL,Bowling Runs,is_legal,82565,361,1.4677,1.3808,0.0869,1.3424,1.7821
+Competition Tier,IPL,Bowling Wickets,is_legal,82565,361,0.0499,0.0495,0.0004,0.094,0.2172
+Competition Tier,IPL,Team Total Runs,all_deliveries,86446,361,1.4819,1.4018,0.08,1.3097,1.7513
+Competition Tier,T20I,Batting Runs,is_batter_ball_faced,98730,441,1.34,1.3088,0.0312,1.248,1.6926
+Competition Tier,T20I,Bowling Runs,is_legal,98300,441,1.3394,1.3081,0.0313,1.2469,1.6918
+Competition Tier,T20I,Bowling Wickets,is_legal,98300,441,0.0552,0.0529,0.0023,0.1018,0.2278
+Competition Tier,T20I,Team Total Runs,all_deliveries,102483,441,1.3639,1.3335,0.0304,1.2199,1.6657
+Competition Tier,Emerging,Batting Runs,is_batter_ball_faced,6735,30,1.2508,1.2839,-0.0331,1.1976,1.6656
+Competition Tier,Emerging,Bowling Runs,is_legal,6720,30,1.2506,1.2829,-0.0323,1.1969,1.665
+Competition Tier,Emerging,Bowling Wickets,is_legal,6720,30,0.0539,0.0518,0.0021,0.0997,0.2256
+Competition Tier,Emerging,Team Total Runs,all_deliveries,6973,30,1.2718,1.3081,-0.0364,1.1732,1.6388
+Innings,Innings 1,Batting Runs,is_batter_ball_faced,98820,832,1.4063,1.3567,0.0497,1.2894,1.7317
+Innings,Innings 1,Bowling Runs,is_legal,98381,832,1.4057,1.356,0.0497,1.288,1.7305
+Innings,Innings 1,Bowling Wickets,is_legal,98381,832,0.0515,0.0498,0.0017,0.0957,0.2206
+Innings,Innings 1,Team Total Runs,all_deliveries,102781,832,1.4249,1.3784,0.0465,1.2577,1.7019
+Innings,Innings 2,Batting Runs,is_batter_ball_faced,89582,816,1.3786,1.3211,0.0575,1.2871,1.7331
+Innings,Innings 2,Bowling Runs,is_legal,89204,816,1.3783,1.3207,0.0577,1.2862,1.7326
+Innings,Innings 2,Bowling Wickets,is_legal,89204,816,0.0542,0.0531,0.0011,0.1011,0.2259
+Innings,Innings 2,Team Total Runs,all_deliveries,93121,816,1.3991,1.3454,0.0537,1.2581,1.7049
+Match Phase,powerplay,Batting Runs,is_batter_ball_faced,59487,832,1.353,1.2562,0.0967,1.4038,1.801
+Match Phase,powerplay,Bowling Runs,is_legal,59240,832,1.3528,1.2564,0.0964,1.4033,1.8004
+Match Phase,powerplay,Bowling Wickets,is_legal,59240,832,0.0442,0.0434,0.0008,0.0837,0.2055
+Match Phase,powerplay,Team Total Runs,all_deliveries,61703,832,1.3851,1.2942,0.0908,1.3784,1.777
+Match Phase,middle,Batting Runs,is_batter_ball_faced,87366,828,1.3244,1.2775,0.0469,1.1265,1.6197
+Match Phase,middle,Bowling Runs,is_legal,87107,828,1.3243,1.2772,0.0471,1.1262,1.6196
+Match Phase,middle,Bowling Wickets,is_legal,87107,828,0.0468,0.0453,0.0016,0.0878,0.2112
+Match Phase,middle,Team Total Runs,all_deliveries,90222,828,1.3389,1.2945,0.0444,1.1044,1.5967
+Match Phase,death,Batting Runs,is_batter_ball_faced,41549,817,1.5952,1.5903,0.0049,1.4631,1.8555
+Match Phase,death,Bowling Runs,is_legal,41238,817,1.5944,1.589,0.0054,1.4604,1.8535
+Match Phase,death,Bowling Wickets,is_legal,41238,817,0.0777,0.0758,0.0019,0.1415,0.2675
+Match Phase,death,Team Total Runs,all_deliveries,43977,817,1.6027,1.599,0.0037,1.4037,1.8053
+Pressure Tier,Ordinary Low Pressure (Q < 30),Batting Runs,is_batter_ball_faced,45920,832,1.3655,1.3065,0.0591,1.3511,1.76
+Pressure Tier,Ordinary Low Pressure (Q < 30),Bowling Runs,is_legal,45747,832,1.3655,1.3065,0.059,1.351,1.7599
+Pressure Tier,Ordinary Low Pressure (Q < 30),Bowling Wickets,is_legal,45747,832,0.0436,0.0458,-0.0022,0.0853,0.2041
+Pressure Tier,Ordinary Low Pressure (Q < 30),Team Total Runs,all_deliveries,47543,832,1.3935,1.3383,0.0552,1.3292,1.7381
+Pressure Tier,Moderate Pressure (30 <= Q < 70),Batting Runs,is_batter_ball_faced,84080,829,1.4401,1.3729,0.0673,1.289,1.7363
+Pressure Tier,Moderate Pressure (30 <= Q < 70),Bowling Runs,is_legal,83745,829,1.44,1.3727,0.0674,1.288,1.7354
+Pressure Tier,Moderate Pressure (30 <= Q < 70),Bowling Wickets,is_legal,83745,829,0.0492,0.0479,0.0012,0.0922,0.2161
+Pressure Tier,Moderate Pressure (30 <= Q < 70),Team Total Runs,all_deliveries,87394,829,1.4558,1.3927,0.0631,1.2587,1.7069
+Pressure Tier,High Pressure (Q >= 70),Batting Runs,is_batter_ball_faced,58402,810,1.3472,1.3183,0.0289,1.2379,1.7043
+Pressure Tier,High Pressure (Q >= 70),Bowling Runs,is_legal,58093,810,1.3458,1.3167,0.0291,1.2356,1.7027
+Pressure Tier,High Pressure (Q >= 70),Bowling Wickets,is_legal,58093,810,0.0653,0.0608,0.0045,0.1173,0.2462
+Pressure Tier,High Pressure (Q >= 70),Team Total Runs,all_deliveries,60965,810,1.3658,1.3388,0.0269,1.2011,1.6703
+Resource State,normal,Batting Runs,is_batter_ball_faced,104796,832,1.4655,1.3853,0.0801,1.3632,1.7873
+Resource State,normal,Bowling Runs,is_legal,104370,832,1.4654,1.3853,0.0801,1.3625,1.7866
+Resource State,normal,Bowling Wickets,is_legal,104370,832,0.0488,0.0477,0.0011,0.0918,0.2154
+Resource State,normal,Team Total Runs,all_deliveries,108981,832,1.4849,1.41,0.0749,1.3333,1.7585
+Resource State,warning,Batting Runs,is_batter_ball_faced,56254,818,1.3566,1.33,0.0266,1.2122,1.672
+Resource State,warning,Bowling Runs,is_legal,55997,818,1.3556,1.3291,0.0265,1.2104,1.6705
+Resource State,warning,Bowling Wickets,is_legal,55997,818,0.0544,0.0533,0.0011,0.1014,0.2263
+Resource State,warning,Team Total Runs,all_deliveries,58532,818,1.3724,1.3479,0.0245,1.1804,1.6418
+Resource State,critical,Batting Runs,is_batter_ball_faced,27352,691,1.1912,1.1852,0.006,1.1579,1.636
+Resource State,critical,Bowling Runs,is_legal,27218,691,1.1902,1.1834,0.0068,1.1563,1.6355
+Resource State,critical,Bowling Wickets,is_legal,27218,691,0.0647,0.0615,0.0032,0.1169,0.2447
+Resource State,critical,Team Total Runs,all_deliveries,28389,691,1.2183,1.2119,0.0063,1.1282,1.6087
+Wicket Resource Bin,0-2 Wickets (Top),Batting Runs,is_batter_ball_faced,100054,832,1.4116,1.3257,0.0859,1.3365,1.765
+Wicket Resource Bin,0-2 Wickets (Top),Bowling Runs,is_legal,99671,832,1.4115,1.3257,0.0858,1.3358,1.7644
+Wicket Resource Bin,0-2 Wickets (Top),Bowling Wickets,is_legal,99671,832,0.0462,0.0451,0.0011,0.0871,0.2099
+Wicket Resource Bin,0-2 Wickets (Top),Team Total Runs,all_deliveries,103707,832,1.434,1.353,0.081,1.3107,1.74
+Wicket Resource Bin,3-5 Wickets (Middle),Batting Runs,is_batter_ball_faced,66032,824,1.3917,1.3552,0.0365,1.2117,1.6812
+Wicket Resource Bin,3-5 Wickets (Middle),Bowling Runs,is_legal,65740,824,1.3911,1.3545,0.0366,1.2104,1.6802
+Wicket Resource Bin,3-5 Wickets (Middle),Bowling Wickets,is_legal,65740,824,0.0525,0.0523,0.0002,0.0989,0.2226
+Wicket Resource Bin,3-5 Wickets (Middle),Team Total Runs,all_deliveries,68792,824,1.4053,1.372,0.0333,1.18,1.6499
+Wicket Resource Bin,6+ Wickets (Tail),Batting Runs,is_batter_ball_faced,22316,733,1.3146,1.3571,-0.0425,1.299,1.7295
+Wicket Resource Bin,6+ Wickets (Tail),Bowling Runs,is_legal,22174,733,1.3128,1.3547,-0.0418,1.2959,1.7277
+Wicket Resource Bin,6+ Wickets (Tail),Bowling Wickets,is_legal,22174,733,0.0833,0.0769,0.0064,0.1469,0.276
+Wicket Resource Bin,6+ Wickets (Tail),Team Total Runs,all_deliveries,23403,733,1.3397,1.3786,-0.0389,1.2528,1.6901
+Calendar Year,2022,Batting Runs,is_batter_ball_faced,40087,174,1.3221,1.3236,-0.0014,1.2374,1.666
+Calendar Year,2022,Bowling Runs,is_legal,39923,174,1.322,1.3235,-0.0015,1.2368,1.6653
+Calendar Year,2022,Bowling Wickets,is_legal,39923,174,0.0506,0.0506,-0.0,0.0956,0.2186
+Calendar Year,2022,Team Total Runs,all_deliveries,41672,174,1.3456,1.347,-0.0014,1.2102,1.6402
+Calendar Year,2023,Batting Runs,is_batter_ball_faced,30118,131,1.3822,1.3222,0.0599,1.2625,1.7133
+Calendar Year,2023,Bowling Runs,is_legal,29966,131,1.3802,1.322,0.0582,1.2608,1.7112
+Calendar Year,2023,Bowling Wickets,is_legal,29966,131,0.0516,0.0503,0.0013,0.0963,0.2207
+Calendar Year,2023,Team Total Runs,all_deliveries,31215,131,1.4041,1.3452,0.0589,1.2351,1.6873
+Calendar Year,2024,Batting Runs,is_batter_ball_faced,42565,187,1.3878,1.3318,0.056,1.2835,1.7287
+Calendar Year,2024,Bowling Runs,is_legal,42376,187,1.3867,1.3308,0.0559,1.2817,1.7271
+Calendar Year,2024,Bowling Wickets,is_legal,42376,187,0.0543,0.0513,0.0031,0.0996,0.2262
+Calendar Year,2024,Team Total Runs,all_deliveries,44264,187,1.41,1.3553,0.0547,1.2526,1.6999
+Calendar Year,2025,Batting Runs,is_batter_ball_faced,45092,204,1.3945,1.3434,0.0511,1.3009,1.7485
+Calendar Year,2025,Bowling Runs,is_legal,44913,204,1.3949,1.3425,0.0524,1.2998,1.748
+Calendar Year,2025,Bowling Wickets,is_legal,44913,204,0.0541,0.0526,0.0015,0.1005,0.2256
+Calendar Year,2025,Team Total Runs,all_deliveries,46882,204,1.4117,1.3672,0.0445,1.27,1.7182
+Calendar Year,2026,Batting Runs,is_batter_ball_faced,30540,136,1.5026,1.3839,0.1187,1.3687,1.8134
+Calendar Year,2026,Bowling Runs,is_legal,30407,136,1.5028,1.3835,0.1194,1.3682,1.8137
+Calendar Year,2026,Bowling Wickets,is_legal,30407,136,0.0529,0.0519,0.001,0.0988,0.2233
+Calendar Year,2026,Team Total Runs,all_deliveries,31869,136,1.5138,1.4042,0.1096,1.3319,1.7791
+Temporal Cohort,Burn-in (2022),Batting Runs,is_batter_ball_faced,40087,174,1.3221,1.3236,-0.0014,1.2374,1.666
+Temporal Cohort,Burn-in (2022),Bowling Runs,is_legal,39923,174,1.322,1.3235,-0.0015,1.2368,1.6653
+Temporal Cohort,Burn-in (2022),Bowling Wickets,is_legal,39923,174,0.0506,0.0506,-0.0,0.0956,0.2186
+Temporal Cohort,Burn-in (2022),Team Total Runs,all_deliveries,41672,174,1.3456,1.347,-0.0014,1.2102,1.6402
+Temporal Cohort,Expanding History (2023-2024),Batting Runs,is_batter_ball_faced,72683,318,1.3855,1.3278,0.0576,1.2748,1.7223
+Temporal Cohort,Expanding History (2023-2024),Bowling Runs,is_legal,72342,318,1.384,1.3272,0.0568,1.2731,1.7205
+Temporal Cohort,Expanding History (2023-2024),Bowling Wickets,is_legal,72342,318,0.0532,0.0509,0.0023,0.0982,0.224
+Temporal Cohort,Expanding History (2023-2024),Team Total Runs,all_deliveries,75479,318,1.4076,1.3512,0.0564,1.2454,1.6947
+Temporal Cohort,Out-of-Time Test (2025-2026),Batting Runs,is_batter_ball_faced,75632,340,1.4381,1.3598,0.0784,1.3283,1.7753
+Temporal Cohort,Out-of-Time Test (2025-2026),Bowling Runs,is_legal,75320,340,1.4384,1.359,0.0794,1.3274,1.7751
+Temporal Cohort,Out-of-Time Test (2025-2026),Bowling Wickets,is_legal,75320,340,0.0536,0.0523,0.0013,0.0998,0.2247
+Temporal Cohort,Out-of-Time Test (2025-2026),Team Total Runs,all_deliveries,78751,340,1.453,1.3822,0.0708,1.2951,1.7434

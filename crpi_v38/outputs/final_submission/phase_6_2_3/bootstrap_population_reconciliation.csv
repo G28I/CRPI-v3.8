@@ -1,0 +1,6 @@
+cohort_category,batting_count,bowling_count,combined_candidate_records,distinct_player_identities,shared_identities,notes
+1. Primary Locked Qualified Population,129,141,270,214,56,"Official baseline qualified population (Policy A, 826 matches, 2022-2026)"
+2. Primary Full Realization (1000/1000 Replicates),40,55,95,83,12,Primary players qualified in 100% of bootstrap iterations
+3. Primary Partial Realization / Shortfall (<1000 Replicates),89,86,175,154,21,Primary players failing replicate qualification threshold in >=1 draw
+"4. Dynamic Entrants (Qualified in >=1 Replicate, Non-Primary)",182,138,320,286,34,Peripheral players qualifying dynamically under favourable bootstrap draws
+5. Total Candidate Universe (Primary + Dynamic Entrants),311,279,590,446,144,Total distinct candidates evaluated across all 1000 bootstrap replicates

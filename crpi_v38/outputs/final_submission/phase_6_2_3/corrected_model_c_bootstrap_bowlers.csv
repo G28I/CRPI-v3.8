@@ -1,0 +1,142 @@
+player_id,player_name,role,base_rank,base_score,evaluations,eval_pct,mean_rank,median_rank,std_rank,rank_ci_90_low,rank_ci_90_high,rank_ci_95_low,rank_ci_95_high,mean_score,std_score,score_ci_90_low,score_ci_90_high,top10_retention_prob,conditional_median_rank,reliability_tier,discipline
+5577,Sai Kishore,Middle Specialist,1,61.91,806,80.6,31.57,4.0,54.74,1.0,145.0,1.0,148.0,57.41,4.09,50.0,62.49,0.744,3.0,High Reliability,Bowling
+2417,Akeal Hosein,Multi-Phase,2,60.53,1000,100.0,10.38,7.0,11.46,1.0,32.0,1.0,44.0,57.39,2.63,52.89,61.38,0.677,7.0,High Reliability,Bowling
+5979,Abrar Ahmed,Middle Specialist,3,60.28,1000,100.0,7.88,6.0,6.44,1.0,21.0,1.0,25.0,57.87,2.28,54.45,62.0,0.735,6.0,High Reliability,Bowling
+781,Sunil Narine,Middle Specialist,4,59.25,1000,100.0,12.31,10.0,8.07,3.0,28.0,2.0,32.0,56.44,1.92,53.4,59.79,0.504,10.0,High Reliability,Bowling
+2490,Mohammad Nawaz,Middle Specialist,5,58.78,991,99.1,19.52,12.0,22.04,2.0,65.0,1.0,77.0,55.86,3.21,50.14,61.11,0.447,12.0,Moderate Reliability,Bowling
+34485,Sufiyan Muqeem,Middle Specialist,6,58.54,967,96.7,27.02,12.0,35.33,1.0,108.0,1.0,139.0,55.96,4.7,48.2,63.35,0.47,11.0,Moderate Reliability,Bowling
+5837,Mahedi Hasan,Multi-Phase,7,57.83,990,99.0,20.05,15.0,18.76,3.0,49.0,3.0,62.0,55.29,2.41,51.28,59.15,0.331,15.0,Moderate Reliability,Bowling
+3628,Kagiso Rabada,Powerplay Specialist,8,57.74,1000,100.0,32.58,24.0,27.25,4.0,88.0,2.0,102.0,53.8,3.36,48.24,59.08,0.232,24.0,Moderate Reliability,Bowling
+2382,Jamie Overton,Middle Specialist,9,57.54,979,97.9,21.97,14.0,24.86,3.0,65.0,2.0,101.2,55.35,2.87,50.0,59.95,0.378,14.0,Moderate Reliability,Bowling
+2878,Mohit Sharma,Death Specialist,10,56.67,999,99.9,27.78,17.0,28.57,2.0,92.0,2.0,105.0,54.67,3.73,48.16,60.09,0.353,17.0,Moderate Reliability,Bowling
+3644,Kuldeep Yadav,Middle Specialist,11,56.52,1000,100.0,23.59,19.0,18.96,3.0,63.0,3.0,78.0,54.75,2.7,50.25,59.13,0.261,19.0,Moderate Reliability,Bowling
+4900,Wanindu Hasaranga,Middle Specialist,12,56.05,1000,100.0,28.56,25.0,16.75,9.0,62.0,7.0,70.0,53.72,1.96,50.24,56.65,0.081,25.0,Sample Sensitive,Bowling
+4926,Shadab Khan,Middle Specialist,13,55.76,998,99.8,33.75,28.0,23.29,8.0,81.0,5.0,95.0,53.34,2.59,48.87,57.41,0.109,28.0,Sample Sensitive,Bowling
+3697,Kyle Jamieson,Multi-Phase,14,55.71,773,77.3,55.91,32.0,52.19,5.0,146.0,3.0,148.0,53.06,3.24,49.35,58.3,0.177,22.0,Sample Sensitive,Bowling
+2463,Ryan Burl,Middle Specialist,15,54.71,547,54.7,82.01,68.0,57.4,9.0,148.0,7.0,149.0,51.9,2.58,49.98,56.69,0.067,26.0,Sample Sensitive,Bowling
+2933,Jasprit Bumrah,Multi-Phase,16,54.63,1000,100.0,38.99,36.0,21.53,11.0,82.0,9.0,90.0,52.59,2.25,48.96,56.16,0.041,36.0,Sample Sensitive,Bowling
+28,Ishant Sharma,Powerplay Specialist,17,54.6,531,53.1,93.06,120.0,54.6,5.0,148.0,3.0,150.0,51.19,3.5,46.07,58.32,0.092,40.0,Sample Sensitive,Bowling
+4641,Lungi Ngidi,Multi-Phase,18,54.45,990,99.0,36.58,30.0,27.38,5.0,91.0,4.0,102.0,53.21,2.93,48.46,58.23,0.148,30.0,Sample Sensitive,Bowling
+6256,Varun Chakravarthy,Middle Specialist,19,54.41,1000,100.0,34.3,32.0,15.05,13.0,62.0,10.0,68.0,52.95,1.66,50.26,55.73,0.027,32.0,Sample Sensitive,Bowling
+1107,Mohammad Nabi,Middle Specialist,20,54.34,958,95.8,41.17,29.0,34.85,6.0,120.0,4.0,141.0,53.02,3.1,47.68,57.95,0.127,28.0,Sample Sensitive,Bowling
+4373,Mustafizur Rahman,Multi-Phase,21,54.08,1000,100.0,38.26,34.0,21.45,11.0,81.0,9.0,90.0,52.67,2.2,48.89,56.19,0.041,34.0,Sample Sensitive,Bowling
+6355,Shaheen Afridi,Multi-Phase,22,53.96,1000,100.0,37.38,34.0,23.13,7.0,83.0,5.0,91.0,52.92,2.63,48.73,57.57,0.112,34.0,Sample Sensitive,Bowling
+6450,Mujeeb Ur Rahman,Multi-Phase,23,53.62,962,96.2,46.59,38.0,34.64,6.0,120.1,4.0,141.0,52.38,3.13,47.08,57.61,0.097,36.0,Sample Sensitive,Bowling
+4722,Rashid Khan,Middle Specialist,24,53.25,1000,100.0,44.63,43.0,18.76,17.0,81.0,15.0,87.0,51.92,1.77,48.96,54.94,0.003,43.0,Sample Sensitive,Bowling
+4101,Mitchell Santner,Middle Specialist,25,53.24,1000,100.0,43.97,43.0,19.76,16.0,81.0,13.0,89.0,51.99,1.85,49.1,55.1,0.011,43.0,Sample Sensitive,Bowling
+2681,Taskin Ahmed,Multi-Phase,26,53.18,1000,100.0,39.74,36.0,22.58,11.0,83.0,8.0,92.0,52.56,2.38,48.78,56.45,0.049,36.0,Sample Sensitive,Bowling
+6523,Blessing Muzarabani,Multi-Phase,27,52.65,953,95.3,53.83,47.0,34.42,9.0,132.0,7.0,142.0,51.6,2.85,46.87,56.37,0.056,45.0,Sample Sensitive,Bowling
+1813,Deepak Chahar,Powerplay Specialist,28,52.6,976,97.6,58.99,55.0,35.38,10.0,123.0,8.0,137.0,51.01,3.24,45.86,56.46,0.051,53.0,Sample Sensitive,Bowling
+7327,Rasikh Salam,Multi-Phase,29,52.58,952,95.2,52.95,46.0,36.36,8.0,129.0,5.0,143.0,51.83,3.12,46.89,57.22,0.073,42.5,Sample Sensitive,Bowling
+6669,Mohsin Khan,Multi-Phase,30,52.57,878,87.8,54.47,44.0,42.22,6.0,143.0,3.0,146.0,52.28,3.15,47.66,58.1,0.103,38.0,Sample Sensitive,Bowling
+6161,Rahul Chahar,Middle Specialist,31,52.56,972,97.2,51.69,46.0,29.53,15.0,107.0,12.0,136.0,51.58,2.42,47.7,55.48,0.015,45.0,Sample Sensitive,Bowling
+8661,Matheesha Pathirana,Death Specialist,32,52.41,1000,100.0,51.34,46.0,33.4,7.0,113.0,5.0,121.0,51.66,3.43,46.16,57.48,0.09,46.0,Sample Sensitive,Bowling
+5940,Riley Meredith,Multi-Phase,33,52.27,566,56.6,90.17,85.5,49.36,19.0,148.0,16.0,149.0,50.84,1.91,48.13,54.56,0.009,47.0,Sample Sensitive,Bowling
+7690,Saim Ayub,Middle Specialist,34,52.12,654,65.4,85.32,75.5,47.04,22.0,146.0,17.0,148.0,50.67,2.13,47.07,54.32,0.003,49.0,Sample Sensitive,Bowling
+278,Tim Southee,Multi-Phase,35,51.99,993,99.3,54.15,50.0,29.57,13.0,107.0,10.0,118.0,51.26,2.75,46.71,55.8,0.034,50.0,Sample Sensitive,Bowling
+2526,Ish Sodhi,Middle Specialist,36,51.76,1000,100.0,55.8,54.0,22.9,21.0,95.0,16.0,101.0,50.95,2.0,47.83,54.32,0.003,54.0,Sample Sensitive,Bowling
+4823,Washington Sundar,Middle Specialist,37,51.74,991,99.1,54.75,50.0,32.46,11.0,116.0,7.0,126.0,51.3,3.11,46.31,56.64,0.048,50.0,Sample Sensitive,Bowling
+1318,Andre Russell,Death Specialist,38,51.72,1000,100.0,57.7,53.0,37.18,7.0,125.0,5.0,133.0,51.03,3.88,44.28,57.2,0.079,53.0,Sample Sensitive,Bowling
+47050,Shamar Joseph,Multi-Phase,39,51.62,632,63.2,89.42,91.0,49.09,13.0,147.0,9.0,149.0,50.5,2.89,46.08,55.74,0.033,52.0,Sample Sensitive,Bowling
+3298,Jofra Archer,Multi-Phase,40,51.62,1000,100.0,52.4,51.0,27.48,12.0,99.0,8.0,106.0,51.4,2.66,47.43,55.98,0.043,51.0,Sample Sensitive,Bowling
+6628,Gerald Coetzee,Multi-Phase,41,51.56,794,79.4,70.18,60.0,47.57,7.0,145.0,5.0,147.0,51.33,3.3,46.3,57.2,0.075,46.0,Sample Sensitive,Bowling
+2847,Shardul Thakur,Multi-Phase,42,51.55,1000,100.0,60.9,57.0,31.39,15.0,117.0,12.0,125.0,50.57,2.87,45.69,55.32,0.016,57.0,Sample Sensitive,Bowling
+6512,Michael Bracewell,Middle Specialist,43,51.5,975,97.5,56.12,51.0,37.58,8.0,124.0,5.0,136.0,51.43,3.55,45.9,57.23,0.083,49.0,Sample Sensitive,Bowling
+22920,Jacob Duffy,Powerplay Specialist,44,51.34,997,99.7,67.95,65.0,40.8,9.0,135.0,5.0,139.0,50.03,4.24,42.93,56.83,0.067,65.0,Sample Sensitive,Bowling
+7920,Nathan Ellis,Multi-Phase,45,51.28,1000,100.0,54.38,52.0,26.99,15.0,104.0,11.0,112.0,51.14,2.54,47.1,55.45,0.023,52.0,Sample Sensitive,Bowling
+6287,Yash Thakur,Multi-Phase,46,51.28,987,98.7,60.73,56.0,29.46,18.0,114.0,14.0,123.0,50.65,2.53,46.51,54.86,0.017,56.0,Sample Sensitive,Bowling
+1389,Sean Abbott,Multi-Phase,47,51.27,773,77.3,69.26,59.5,51.52,4.0,146.0,3.0,148.0,51.8,3.84,46.05,58.75,0.145,38.0,Sample Sensitive,Bowling
+29888,Harshit Rana,Multi-Phase,48,51.14,1000,100.0,64.26,62.0,32.25,14.0,117.0,9.0,126.0,50.31,3.01,45.6,55.48,0.03,62.0,Sample Sensitive,Bowling
+22134,Luke Jongwe,Death Specialist,49,51.1,653,65.3,89.54,83.0,44.24,24.0,147.0,16.0,149.0,50.31,1.95,47.02,54.08,0.007,59.0,Sample Sensitive,Bowling
+7967,Noor Ahmad,Middle Specialist,50,51.09,1000,100.0,58.76,57.0,27.82,17.0,108.0,13.0,116.0,50.75,2.59,46.59,54.9,0.02,57.0,Sample Sensitive,Bowling
+39657,Eshan Malinga,Multi-Phase,51,50.92,995,99.5,60.69,59.0,27.39,21.0,109.0,14.0,118.0,50.59,2.4,46.71,54.46,0.015,58.0,Sample Sensitive,Bowling
+7364,Haris Rauf,Multi-Phase,52,50.87,1000,100.0,63.38,62.0,34.87,11.0,120.0,7.0,127.0,50.46,3.38,45.29,56.15,0.05,62.0,Sample Sensitive,Bowling
+4219,Krunal Pandya,Middle Specialist,53,50.73,1000,100.0,60.51,59.0,23.18,26.0,104.0,22.0,112.0,50.5,1.97,47.16,53.57,0.003,59.0,Sample Sensitive,Bowling
+25048,Umran Malik,Middle Specialist,54,50.57,958,95.8,69.52,67.0,31.98,22.0,131.0,15.0,140.0,50.04,2.53,45.88,54.24,0.009,66.0,Sample Sensitive,Bowling
+8221,Nitish Reddy,Middle Specialist,55,50.54,973,97.3,69.61,66.0,34.56,17.0,131.0,12.0,139.0,49.95,3.07,44.6,54.96,0.019,65.0,Sample Sensitive,Bowling
+1612,Yuzvendra Chahal,Middle Specialist,56,50.5,1000,100.0,67.81,68.0,21.63,32.0,103.0,27.0,110.0,49.9,1.83,46.97,53.01,0.002,68.0,Sample Sensitive,Bowling
+2636,Adam Zampa,Middle Specialist,57,50.44,1000,100.0,66.35,66.0,29.3,20.0,118.0,13.0,127.0,50.1,2.71,45.63,54.41,0.018,66.0,Sample Sensitive,Bowling
+2261,Harshal Patel,Death Specialist,58,50.31,1000,100.0,74.96,75.0,31.53,23.0,125.0,18.0,129.0,49.27,2.87,44.65,53.99,0.008,75.0,Sample Sensitive,Bowling
+8380,Mohammad Rishad Hossain,Middle Specialist,59,50.21,1000,100.0,68.56,68.0,24.75,27.0,111.0,20.0,115.0,49.84,2.06,46.42,53.44,0.001,68.0,Sample Sensitive,Bowling
+4265,T Natarajan,Multi-Phase,60,50.2,1000,100.0,67.27,68.0,28.44,22.0,114.0,15.0,121.0,50.01,2.53,46.02,54.15,0.008,68.0,Sample Sensitive,Bowling
+19316,Maheesh Theekshana,Multi-Phase,61,50.17,1000,100.0,69.77,71.0,18.62,38.0,100.0,32.0,105.0,49.73,1.5,47.37,52.33,0.0,71.0,Sample Sensitive,Bowling
+360,Bhuvneshwar Kumar,Powerplay Specialist,62,50.16,1000,100.0,71.97,73.0,33.45,17.0,126.0,11.0,132.0,49.56,3.22,44.38,54.89,0.023,73.0,Sample Sensitive,Bowling
+5944,Mohammed Siraj,Powerplay Specialist,63,50.12,1000,100.0,71.83,72.0,32.39,21.0,125.0,15.0,130.0,49.56,3.03,44.49,54.62,0.015,72.0,Sample Sensitive,Bowling
+829,Mitchell Starc,Multi-Phase,64,50.11,991,99.1,69.75,71.5,38.36,9.0,130.0,6.0,135.0,50.01,3.93,44.19,57.05,0.064,70.0,Sample Sensitive,Bowling
+1566,Mohammed Shami,Powerplay Specialist,65,50.1,1000,100.0,77.01,79.0,37.26,15.0,132.0,8.0,138.0,49.09,3.77,43.13,55.22,0.034,79.0,Sample Sensitive,Bowling
+2687,Roston Chase,Middle Specialist,66,50.1,717,71.7,88.38,84.0,40.79,27.0,146.0,22.0,149.0,49.99,2.02,46.67,53.56,0.004,68.0,Sample Sensitive,Bowling
+830,Josh Hazlewood,Multi-Phase,67,50.09,1000,100.0,70.18,69.0,30.67,21.0,121.0,16.0,127.0,49.69,2.78,45.03,54.32,0.004,69.0,Sample Sensitive,Bowling
+4692,Lockie Ferguson,Multi-Phase,68,50.08,1000,100.0,67.53,67.0,32.54,17.0,120.0,12.0,129.0,49.99,3.03,45.16,55.1,0.022,67.0,Sample Sensitive,Bowling
+2054,Jason Behrendorff,Powerplay Specialist,69,49.96,532,53.2,102.96,126.0,45.42,18.0,148.0,12.0,150.0,49.95,2.61,45.26,54.62,0.019,68.0,Sample Sensitive,Bowling
+1758,Patrick Cummins,Multi-Phase,70,49.93,999,99.9,71.37,71.0,30.87,21.0,122.0,15.0,129.0,49.64,2.79,45.09,54.36,0.01,71.0,Sample Sensitive,Bowling
+3323,Jimmy Neesham,Middle Specialist,71,49.9,952,95.2,76.54,77.0,35.09,20.0,137.0,14.0,141.0,49.49,3.01,44.51,54.49,0.017,73.0,Sample Sensitive,Bowling
+152,Ravindra Jadeja,Middle Specialist,72,49.87,1000,100.0,71.02,70.5,25.52,30.0,112.0,26.0,120.0,49.63,2.15,46.16,53.24,0.001,70.5,Sample Sensitive,Bowling
+4874,Richard Ngarava,Multi-Phase,73,49.82,962,96.2,76.91,76.0,33.36,25.0,136.0,19.0,140.0,49.35,2.79,44.55,53.73,0.004,73.0,Sample Sensitive,Bowling
+7741,Gareth Delany,Middle Specialist,74,49.75,605,60.5,95.58,101.0,45.07,20.0,147.0,12.0,149.0,50.16,2.34,46.29,54.62,0.018,65.0,Sample Sensitive,Bowling
+3275,Alzarri Joseph,Multi-Phase,75,49.73,999,99.9,78.15,78.0,35.96,21.0,134.0,16.0,139.0,48.91,3.54,42.63,54.39,0.011,78.0,Sample Sensitive,Bowling
+6464,Arshdeep Singh,Multi-Phase,76,49.71,1000,100.0,75.27,75.0,22.52,39.0,113.0,35.0,118.0,49.27,1.85,46.26,52.16,0.0,75.0,Sample Sensitive,Bowling
+5441,Barry McCarthy,Multi-Phase,77,49.46,951,95.1,80.74,78.0,32.35,32.0,137.0,27.0,141.0,49.0,2.74,43.92,52.95,0.0,76.0,Sample Sensitive,Bowling
+3174,Matt Henry,Powerplay Specialist,78,49.46,643,64.3,101.2,113.0,42.39,22.0,147.0,15.0,149.0,49.29,2.96,43.64,54.1,0.011,80.0,Sample Sensitive,Bowling
+8049,Naseem Shah,Multi-Phase,79,49.38,781,78.1,87.9,86.0,40.63,22.0,145.0,17.0,147.0,49.59,2.66,44.99,53.99,0.009,73.0,Sample Sensitive,Bowling
+3276,Gudakesh Motie,Middle Specialist,80,49.34,891,89.1,85.9,87.0,36.83,26.0,142.0,15.0,144.0,49.03,2.99,43.9,53.9,0.012,82.0,Sample Sensitive,Bowling
+2984,Sikandar Raza,Middle Specialist,81,49.34,999,99.9,75.14,75.0,28.25,30.0,120.0,24.0,125.0,49.31,2.44,45.32,53.26,0.008,75.0,Sample Sensitive,Bowling
+5809,Naveen ul Haq,Multi-Phase,82,49.3,1000,100.0,75.76,76.0,28.89,28.0,122.0,21.0,129.0,49.22,2.55,45.0,53.3,0.007,76.0,Sample Sensitive,Bowling
+5939,Cameron Green,Middle Specialist,83,49.22,980,98.0,84.93,84.0,32.18,32.0,136.0,25.0,140.0,48.44,2.95,43.23,53.02,0.002,83.0,Sample Sensitive,Bowling
+2633,Jason Holder,Multi-Phase,84,49.21,1000,100.0,74.85,75.0,28.94,26.0,121.0,22.0,126.0,49.32,2.53,45.32,53.56,0.0,75.0,Sample Sensitive,Bowling
+4391,Liam Livingstone,Middle Specialist,85,49.07,974,97.4,80.72,80.5,35.9,22.0,137.0,17.0,141.0,48.85,3.38,43.1,54.13,0.01,79.0,Sample Sensitive,Bowling
+23,Piyush Chawla,Middle Specialist,86,48.87,481,48.1,114.89,134.0,32.64,56.0,148.0,47.0,150.0,49.25,1.59,46.05,50.72,0.0,86.0,Sample Sensitive,Bowling
+38855,Mohammad Saifuddin,Multi-Phase,87,48.86,825,82.5,88.59,93.0,41.54,15.0,144.0,9.0,147.0,49.33,3.3,44.19,55.05,0.03,81.0,Sample Sensitive,Bowling
+6683,Mayank Markande,Middle Specialist,88,48.64,630,63.0,106.02,117.0,38.63,32.0,148.0,21.0,150.0,49.0,2.65,44.1,52.92,0.008,90.0,Sample Sensitive,Bowling
+7322,Yash Dayal,Multi-Phase,89,48.38,991,99.1,80.73,86.0,41.0,13.0,137.0,9.0,141.0,48.7,4.24,41.94,55.61,0.031,86.0,Sample Sensitive,Bowling
+1487,Adam Milne,Multi-Phase,90,48.35,702,70.2,99.9,121.0,46.69,11.0,147.0,7.0,149.0,48.87,4.42,40.72,56.37,0.048,88.0,Sample Sensitive,Bowling
+27960,Mayank Yadav,Multi-Phase,91,48.23,893,89.3,88.34,89.0,38.64,26.0,144.0,17.0,147.0,48.7,3.29,42.54,53.76,0.008,82.0,Sample Sensitive,Bowling
+58246,Prince Yadav,Multi-Phase,92,48.19,906,90.6,86.9,88.0,34.69,29.0,141.0,20.0,144.0,48.85,2.74,44.33,53.42,0.005,85.0,Sample Sensitive,Bowling
+2334,Dwaine Pretorius,Death Specialist,93,48.16,657,65.7,115.55,122.0,28.43,60.0,146.0,50.0,149.0,47.85,2.69,42.87,50.44,0.0,106.0,Sample Sensitive,Bowling
+7503,Ravi Bishnoi,Middle Specialist,94,48.13,1000,100.0,93.67,94.0,20.18,59.0,126.0,54.0,129.0,47.74,1.73,44.71,50.59,0.0,94.0,Sample Sensitive,Bowling
+2399,Dushmantha Chameera,Multi-Phase,95,48.12,999,99.9,85.83,88.0,30.47,33.0,131.0,26.0,136.0,48.25,2.82,43.61,52.78,0.002,88.0,Sample Sensitive,Bowling
+2876,Axar Patel,Middle Specialist,96,47.98,1000,100.0,88.75,90.0,21.41,52.0,122.0,45.0,127.0,48.15,1.85,45.17,51.17,0.0,90.0,Sample Sensitive,Bowling
+7240,FazalHaq Farooqi,Multi-Phase,97,47.78,1000,100.0,86.56,87.0,26.04,42.0,125.0,34.0,130.0,48.28,2.29,44.6,52.04,0.0,87.0,Sample Sensitive,Bowling
+395,Karn Sharma,Middle Specialist,98,47.73,835,83.5,99.7,104.0,34.49,38.0,145.0,27.0,147.0,48.07,2.95,42.8,52.57,0.0,95.0,Sample Sensitive,Bowling
+8530,Kartik Tyagi,Multi-Phase,99,47.61,503,50.3,113.23,135.0,39.73,28.0,148.0,17.0,150.0,49.18,2.84,43.46,53.24,0.017,89.0,Sample Sensitive,Bowling
+786,Chris Jordan,Death Specialist,100,47.55,981,98.1,99.18,104.0,29.88,44.0,139.0,37.0,142.0,46.97,3.17,41.55,51.86,0.002,103.0,Sample Sensitive,Bowling
+479,Adil Rashid,Middle Specialist,101,47.34,1000,100.0,95.94,100.0,27.78,47.0,133.0,34.0,136.0,47.35,2.64,43.21,51.68,0.0,100.0,Sample Sensitive,Bowling
+4639,Wellington Masakadza,Middle Specialist,102,47.24,703,70.3,107.28,113.0,32.99,48.0,146.0,39.0,149.0,48.33,2.58,43.57,51.35,0.0,96.0,Sample Sensitive,Bowling
+36982,Suyash Sharma,Middle Specialist,103,47.16,1000,100.0,95.94,100.0,28.24,42.9,132.0,30.9,136.0,47.34,2.71,43.1,51.94,0.001,100.0,Sample Sensitive,Bowling
+6676,Azmatullah Omarzai,Powerplay Specialist,104,46.93,1000,100.0,93.81,98.0,30.26,36.0,137.0,27.0,140.0,47.44,3.09,41.94,52.48,0.003,98.0,Sample Sensitive,Bowling
+3330,Hardik Pandya,Multi-Phase,105,46.88,1000,100.0,97.7,99.0,21.8,58.0,128.0,50.0,133.0,47.32,1.99,44.09,50.51,0.0,99.0,Sample Sensitive,Bowling
+2320,Trent Boult,Powerplay Specialist,106,46.79,1000,100.0,92.7,98.0,30.1,34.0,134.0,25.0,137.0,47.64,2.92,43.04,52.67,0.002,98.0,Sample Sensitive,Bowling
+6281,Abhishek Sharma,Middle Specialist,107,46.76,967,96.7,97.88,102.0,30.14,42.0,139.0,32.0,142.0,47.35,2.91,42.74,51.97,0.002,101.0,Sample Sensitive,Bowling
+1944,Keshav Maharaj,Middle Specialist,108,46.61,927,92.7,101.62,105.0,29.25,47.0,140.0,40.0,144.0,47.17,2.96,41.91,51.44,0.0,103.0,Sample Sensitive,Bowling
+2436,Dasun Shanaka,Middle Specialist,109,46.36,908,90.8,100.62,104.0,26.56,52.0,141.0,42.0,145.0,47.7,2.11,44.4,50.99,0.0,101.0,Sample Sensitive,Bowling
+3653,Avesh Khan,Multi-Phase,110,46.28,1000,100.0,102.65,106.0,20.87,63.0,131.0,55.0,135.0,46.84,1.99,43.55,50.24,0.0,106.0,Sample Sensitive,Bowling
+7905,Tanzim Sakib,Multi-Phase,111,46.26,990,99.0,104.04,105.5,20.07,67.0,132.0,60.0,137.0,46.79,1.95,43.64,50.0,0.0,105.0,Sample Sensitive,Bowling
+4489,Prasidh Krishna,Multi-Phase,112,46.23,1000,100.0,99.6,107.0,30.61,41.0,139.0,32.0,141.0,46.77,3.29,41.34,52.0,0.0,107.0,Sample Sensitive,Bowling
+5189,Faheem Ashraf,Multi-Phase,113,45.96,825,82.5,106.4,114.0,33.05,42.0,145.0,31.0,147.0,47.39,3.35,41.48,52.0,0.002,104.0,Sample Sensitive,Bowling
+4807,Joshua Little,Multi-Phase,114,45.9,996,99.6,100.68,105.0,25.09,50.0,134.0,42.0,138.0,46.98,2.41,43.09,51.3,0.0,105.0,Sample Sensitive,Bowling
+4409,Sam Curran,Multi-Phase,115,45.86,1000,100.0,101.5,104.0,21.83,62.0,133.0,53.0,137.0,46.94,2.11,43.41,50.41,0.0,104.0,Sample Sensitive,Bowling
+6806,Tushar Deshpande,Multi-Phase,116,45.8,1000,100.0,104.77,111.0,24.82,56.0,135.0,46.0,138.0,46.52,2.47,42.74,50.66,0.0,111.0,Sample Sensitive,Bowling
+1071,Jaydev Unadkat,Multi-Phase,117,45.56,756,75.6,105.92,114.0,35.25,34.0,146.0,25.0,148.0,48.03,3.15,42.74,52.6,0.005,101.0,Sample Sensitive,Bowling
+4816,Khaleel Ahmed,Powerplay Specialist,118,45.55,999,99.9,101.05,107.0,30.18,40.0,139.0,31.0,142.0,46.66,3.25,41.34,52.14,0.001,107.0,Sample Sensitive,Bowling
+7052,Dunith Wellalage,Multi-Phase,119,45.37,586,58.6,120.73,135.0,29.93,53.0,148.0,45.0,150.0,47.58,3.52,40.21,50.75,0.001,114.0,Sample Sensitive,Bowling
+4837,Obed McCoy,Multi-Phase,120,45.29,992,99.2,99.53,108.0,32.21,37.0,139.0,27.0,142.0,46.82,3.41,41.29,52.5,0.006,107.0,Sample Sensitive,Bowling
+19312,Nuwan Thushara,Multi-Phase,121,45.23,973,97.3,112.88,118.0,23.06,66.0,142.0,56.0,144.0,45.66,2.76,41.09,50.03,0.0,117.0,Sample Sensitive,Bowling
+5808,Karim Janat,Middle Specialist,122,45.12,506,50.6,123.56,137.0,28.79,59.0,149.0,41.0,151.0,48.01,3.11,41.52,50.5,0.001,114.0,Sample Sensitive,Bowling
+1596,Moeen Ali,Middle Specialist,123,45.05,961,96.1,105.36,114.0,32.13,40.0,142.0,29.0,145.0,46.26,3.72,40.04,52.07,0.001,112.0,Sample Sensitive,Bowling
+7344,Shoriful Islam,Multi-Phase,124,44.89,976,97.6,111.77,115.0,21.28,70.0,140.0,62.0,143.0,45.92,2.46,41.71,50.0,0.0,115.0,Sample Sensitive,Bowling
+305,Ravichandran Ashwin,Middle Specialist,125,44.83,1000,100.0,112.5,118.0,23.58,65.0,140.0,57.0,143.0,45.44,2.81,40.42,49.97,0.0,118.0,Sample Sensitive,Bowling
+7808,Marco Jansen,Multi-Phase,126,44.77,1000,100.0,112.19,117.0,20.61,70.0,138.0,59.0,140.0,45.74,2.27,42.23,49.49,0.0,117.0,Sample Sensitive,Bowling
+58134,Digvesh Rathi,Middle Specialist,127,44.71,546,54.6,127.73,136.0,21.08,81.0,148.0,70.0,149.0,47.32,3.17,41.52,50.0,0.0,121.5,Sample Sensitive,Bowling
+8746,Vaibhav Arora,Powerplay Specialist,128,44.61,993,99.3,99.5,109.0,34.24,32.0,141.0,23.0,144.0,46.77,3.69,40.48,52.92,0.005,108.0,Sample Sensitive,Bowling
+5379,Mark Adair,Multi-Phase,129,44.38,992,99.2,114.83,124.0,26.55,60.0,142.0,41.0,145.0,45.09,3.25,39.8,50.41,0.003,123.0,Sample Sensitive,Bowling
+2639,Marcus Stoinis,Middle Specialist,130,43.31,997,99.7,116.78,125.0,24.81,65.0,142.0,51.9,144.0,44.84,3.02,40.35,50.16,0.0,125.0,Sample Sensitive,Bowling
+6726,Romario Shepherd,Middle Specialist,131,43.28,1000,100.0,124.61,128.0,14.34,96.0,143.0,89.0,145.0,44.0,2.24,40.26,47.53,0.0,128.0,Sample Sensitive,Bowling
+3629,Corbin Bosch,Middle Specialist,132,42.89,514,51.4,132.72,138.0,19.27,97.0,149.0,72.0,150.0,46.74,3.93,39.75,50.0,0.0,131.0,Sample Sensitive,Bowling
+4755,Shivam Dube,Middle Specialist,133,42.82,984,98.4,120.93,128.0,22.97,72.0,144.0,57.0,146.0,44.08,3.47,38.42,50.0,0.002,128.0,Sample Sensitive,Bowling
+2411,Sandeep Sharma,Multi-Phase,134,42.55,1000,100.0,121.85,129.0,21.69,75.0,144.0,63.0,146.0,43.84,3.28,38.45,49.44,0.0,129.0,Sample Sensitive,Bowling
+5041,Mukesh Kumar,Multi-Phase,135,42.39,1000,100.0,122.43,127.0,18.03,85.0,143.0,74.0,146.0,44.21,2.58,40.14,48.55,0.0,127.0,Sample Sensitive,Bowling
+5738,Xavier Bartlett,Multi-Phase,136,41.91,637,63.7,126.89,135.0,22.8,80.0,148.0,61.0,150.0,46.45,3.81,39.74,50.0,0.001,126.0,Sample Sensitive,Bowling
+4487,Vyshak Kumar,Middle Specialist,137,41.83,731,73.1,122.8,135.0,29.51,57.0,148.0,36.0,149.0,45.54,4.88,37.06,50.59,0.004,128.0,Sample Sensitive,Bowling
+2315,Reece Topley,Multi-Phase,138,41.37,823,82.3,118.82,129.0,29.39,53.0,146.0,28.0,147.0,45.83,3.96,39.7,51.24,0.006,125.0,Sample Sensitive,Bowling
+21784,Brad Evans,Multi-Phase,139,41.25,600,60.0,121.95,138.0,35.79,29.0,148.0,14.0,150.0,46.65,5.41,36.92,53.18,0.02,128.0,Sample Sensitive,Bowling
+7270,Anrich Nortje,Multi-Phase,140,40.91,991,99.1,123.29,132.0,23.83,69.0,146.0,53.0,148.0,43.09,4.15,36.02,50.0,0.0,132.0,Sample Sensitive,Bowling
+7472,Shahbaz Ahmed,Middle Specialist,141,37.92,579,57.9,138.89,140.0,9.32,124.0,149.0,116.0,151.0,44.39,5.36,36.11,50.0,0.0,139.0,Sample Sensitive,Bowling

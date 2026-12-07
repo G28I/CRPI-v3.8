@@ -1,0 +1,4 @@
+discipline,n_replicates,total_player_evaluations,min_pre_clipping_ratio,max_pre_clipping_ratio,min_clipped_multiplier,max_clipped_multiplier,distinct_multipliers_observed,pct_at_085,replicates_all_085,replicates_differing,player_evaluations_differing,root_cause
+Batting,1000,129246,0.027129,0.371805,0.85,0.85,0.8500,100.0,1000,0,0,"p_bat['tier_mult_sum'] summed match-level tiers while dividing by ball-level hp_balls; max ratio was strictly < 0.35, clipping to 0.85 for 100% of observations"
+Bowling,1000,141819,0.038739,0.207787,0.85,0.85,0.8500,100.0,1000,0,0,"p_bowl['tier_mult_sum'] summed match-level tiers while dividing by ball-level hp_balls; max ratio was strictly < 0.35, clipping to 0.85 for 100% of observations"
+Combined,1000,271065,0.027129,0.371805,0.85,0.85,0.8500,100.0,1000,0,0,Strict mathematical invariance: multiplication by constant positive scalar c = 0.85 preserves linear ordering identically

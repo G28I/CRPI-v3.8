@@ -1,0 +1,80 @@
+{
+  "player_id": 5979,
+  "player_name": "Abrar Ahmed",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 2,
+  "crpi_score": 60.90983503860157,
+  "impact_rate": 65.9929241847574,
+  "resilience": 2.1461757221455366,
+  "mad": 73.74295414134869,
+  "high_pressure_balls": 310,
+  "high_pressure_matches": 26,
+  "powerplay_economy_hp": 6.857142857142857,
+  "middle_economy_hp": 4.350710900473934,
+  "death_economy_hp": 6.352941176470589,
+  "bootstrap_mean_rank": 6.76,
+  "bootstrap_90_ci": [
+    1.0,
+    20.0
+  ],
+  "top10_stability_probability": 0.81,
+  "best_pressure_spells": [
+    {
+      "match_id": 48512,
+      "match_date": "2026-01-07 00:00:00",
+      "comp_name": "Pakistan in Sri Lanka T20I Series 2026",
+      "hp_balls": 24,
+      "hp_runs": 25,
+      "hp_wkts": 3,
+      "econ": 6.25
+    },
+    {
+      "match_id": 31708,
+      "match_date": "2024-04-20 00:00:00",
+      "comp_name": "New Zealand in Pakistan T20I Series 2024",
+      "hp_balls": 23,
+      "hp_runs": 15,
+      "hp_wkts": 2,
+      "econ": 3.9130434782608696
+    },
+    {
+      "match_id": 45855,
+      "match_date": "2025-09-04 00:00:00",
+      "comp_name": "United Arab Emirates T20I Tri-Series 2025",
+      "hp_balls": 9,
+      "hp_runs": 4,
+      "hp_wkts": 2,
+      "econ": 2.6666666666666665
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 39810,
+      "match_date": "2025-03-21 00:00:00",
+      "comp_name": "Pakistan in New Zealand T20I Series 2025",
+      "hp_balls": 6,
+      "hp_runs": 14,
+      "hp_wkts": 2,
+      "econ": 14.0
+    },
+    {
+      "match_id": 45511,
+      "match_date": "2025-09-25 00:00:00",
+      "comp_name": "Asia Cup 2025",
+      "hp_balls": 6,
+      "hp_runs": 12,
+      "hp_wkts": 0,
+      "econ": 12.0
+    },
+    {
+      "match_id": 46740,
+      "match_date": "2025-10-28 00:00:00",
+      "comp_name": "South Africa in Pakistan T20I Series 2025",
+      "hp_balls": 12,
+      "hp_runs": 20,
+      "hp_wkts": 1,
+      "econ": 10.0
+    }
+  ]
+}

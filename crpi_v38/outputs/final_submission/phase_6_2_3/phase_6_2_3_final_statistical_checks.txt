@@ -1,0 +1,71 @@
+================================================================================
+CRPI v3.8 — PHASE 6.2.3: FINAL STATISTICAL CHECKS & ACCEPTANCE VERIFICATION
+================================================================================
+Audit Timestamp: 2026-11-18 16:42:22 UTC
+Governing Model: Model C (kp=5.0, uniform m_tier=1.00, weights: 60/20/-20)
+Primary Population: Policy A (826 matches, 195,210 deliveries, 2022-2026)
+
+--- 1. POINT-ESTIMATE & POPULATION LOCK CHECK ---
+Qualified Batters Count: 129 (Expected: 129) -> PASS
+Qualified Bowlers Count: 141 (Expected: 141) -> PASS
+Primary Scorer Integrity: 270 / 270 players match atol <= 1e-12 -> PASS
+Maximum Point-Estimate Score Difference: 7.11e-15
+Official Top 10 Batters Freeze: PASS
+Official Top 10 Bowlers Freeze: PASS
+
+--- 2. RETENTION DENOMINATOR AUDIT & INTEGER RECONCILIATION ---
+Matthew Wade:
+  Total Bootstrap Iterations: 1000
+  Eligible / Qualifying Iterations: 928
+  Failed Qualification Iterations: 72
+  Top-10 Appearances: 761
+  Unconditional Top-10 Probability (N=1000): 761 / 1000 = 0.7610 (76.10%)
+  Conditional Top-10 Probability (N=928):   761 / 928  = 0.8200 (82.00%)
+  Published Value: 0.761 (Unconditional (N=1000))
+Sai Kishore:
+  Total Bootstrap Iterations: 1000
+  Eligible / Qualifying Iterations: 806
+  Failed Qualification Iterations: 194
+  Top-10 Appearances: 744
+  Unconditional Top-10 Probability (N=1000): 744 / 1000 = 0.7440 (74.40%)
+  Conditional Top-10 Probability (N=806):   744 / 806  = 0.9231 (92.31%)
+  Published Value: 0.744 (Unconditional (N=1000))
+
+--- 3. POPULATION RECONCILIATION & IDENTITY AUDIT ---
+1. Primary Locked Qualified Population:
+  Batting Candidate Records: 129, Bowling Candidate Records: 141
+  Combined Candidate Records: 270
+  Distinct Human Player Identities: 214
+  Shared Cross-Discipline Identities: 56
+2. Primary Full Realization (1000/1000 Replicates):
+  Batting Candidate Records: 40, Bowling Candidate Records: 55
+  Combined Candidate Records: 95
+  Distinct Human Player Identities: 83
+  Shared Cross-Discipline Identities: 12
+3. Primary Partial Realization / Shortfall (<1000 Replicates):
+  Batting Candidate Records: 89, Bowling Candidate Records: 86
+  Combined Candidate Records: 175
+  Distinct Human Player Identities: 154
+  Shared Cross-Discipline Identities: 21
+4. Dynamic Entrants (Qualified in >=1 Replicate, Non-Primary):
+  Batting Candidate Records: 182, Bowling Candidate Records: 138
+  Combined Candidate Records: 320
+  Distinct Human Player Identities: 286
+  Shared Cross-Discipline Identities: 34
+5. Total Candidate Universe (Primary + Dynamic Entrants):
+  Batting Candidate Records: 311, Bowling Candidate Records: 279
+  Combined Candidate Records: 590
+  Distinct Human Player Identities: 446
+  Shared Cross-Discipline Identities: 144
+Cross-Discipline Consistency Check: 129 + 141 - 56 = 214 (Primary Distinct) -> PASS
+Combined Universe Consistency Check: 311 + 279 - 144 = 446 (Universe Distinct) -> PASS
+
+--- 4. RELIABILITY TIER CLASSIFICATION AUDIT ---
+Governing Rule: High >= 0.50, Moderate >= 0.20 or (width <= 25 & evals >= 950), else Sample Sensitive
+Naman Dhir Override: Explicitly 'Moderate Shortlist Evidence' (22 matches)
+Top 20 Official Players Evaluated: 20
+Discrepancies Between Conditional vs Unconditional Basis: 0 -> PASS (100% INVARIANT)
+
+================================================================================
+ACCEPTANCE STATUS: ALL CRITERIA SATISFIED — FULL STATISTICAL CLEARANCE
+================================================================================

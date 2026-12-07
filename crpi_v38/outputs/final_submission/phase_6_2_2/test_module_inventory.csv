@@ -1,0 +1,13 @@
+module_name,file_type,test_functions_defined,tests_executed,passed,failed,skipped,total,execution_time_seconds,execution_status,module_description
+test_bowler_refined.py,Exploratory Script,0,0,0,0,0,0,0.0,EXPLORATORY_SCRIPT_NO_PYTEST_DEFS,"Exploratory Phase 2 analysis script for bowler phase assignments (standalone script, 0 pytest defs)."
+test_bowler_rules.py,Exploratory Script,0,0,0,0,0,0,0.0,EXPLORATORY_SCRIPT_NO_PYTEST_DEFS,"Exploratory Phase 2 script for bowler classification rules and threshold checks (standalone script, 0 pytest defs)."
+test_config_paths.py,Pytest Suite,8,8,8,0,0,8,4.26,PASS,"Configuration, path resolution determinism, raw dataset discovery and environment fallbacks."
+test_cricket_arithmetic.py,Pytest Suite,4,4,4,0,0,4,2.35,PASS,"Cricket over decimal-to-ball conversions, fractional over accounting, and boundary checks."
+test_crpi_pipeline.py,Pytest Suite,5,5,5,0,0,5,2.56,PASS,"End-to-end pipeline integrity, master state structure, lookups, and qualification gates."
+test_phase2_state_roles.py,Pytest Suite,22,22,22,0,0,22,19.62,PASS,"Dynamic match-state tracking, DLS revised overs, super over isolation, and role clustering."
+test_phase3_expected_baselines.py,Pytest Suite,24,24,24,0,0,24,21.51,PASS,"Chronological expanding-window expected run/wicket baselines, no-ball/bye attribution decoupling."
+test_phase4_scoring_shrinkage.py,Pytest Suite,24,24,24,0,0,24,3.46,PASS,"Scoring weights, empirical Bayes shrinkage, role-specific Z-scores, MAD, and resilience threshold (20)."
+test_phase5_validation.py,Pytest Suite,5,5,5,0,0,5,3.91,PASS,"Four-model separation, bootstrap retention probability calculation, and score uniqueness."
+test_phase6_2_1_reconciliation.py,Pytest Suite,9,9,9,0,0,9,2.25,PASS,"Phase 6.2.1 mathematical errata, scorer identity (270/270), bootstrap invariance, and Wade exposure."
+test_phase6_2_2_exception_closure.py,Pytest Suite,9,9,9,0,0,9,2.25,PASS,"Phase 6.2.2 final exception closure: score transformation, bootstrap population, Wade match count, resilience sign, and manifest."
+test_phase6_2_statistical_challenge.py,Pytest Suite,8,8,8,0,0,8,2.57,PASS,"Model C provenance audit, bootstrap rerun verification, candidate identity, and sensitivity files."

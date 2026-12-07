@@ -1,0 +1,80 @@
+{
+  "player_id": 27964,
+  "player_name": "Anshul Kamboj",
+  "discipline": "Bowling",
+  "role": "Powerplay Specialist",
+  "rank": 10,
+  "crpi_score": 57.45861900760925,
+  "impact_rate": 45.02542394623777,
+  "resilience": 2.361998895926518,
+  "mad": 66.90435536094009,
+  "high_pressure_balls": 123,
+  "high_pressure_matches": 12,
+  "powerplay_economy_hp": 7.578947368421052,
+  "middle_economy_hp": 8.823529411764707,
+  "death_economy_hp": 8.551724137931036,
+  "bootstrap_mean_rank": 64.99,
+  "bootstrap_90_ci": [
+    2.95,
+    161.14999999999998
+  ],
+  "top10_stability_probability": 0.23,
+  "best_pressure_spells": [
+    {
+      "match_id": 50348,
+      "match_date": "2026-04-18 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 12,
+      "hp_runs": 7,
+      "hp_wkts": 3,
+      "econ": 3.5
+    },
+    {
+      "match_id": 50142,
+      "match_date": "2026-04-11 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 12,
+      "hp_runs": 14,
+      "hp_wkts": 2,
+      "econ": 7.0
+    },
+    {
+      "match_id": 50365,
+      "match_date": "2026-05-02 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 12,
+      "hp_runs": 19,
+      "hp_wkts": 2,
+      "econ": 9.5
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 50369,
+      "match_date": "2026-05-05 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 12,
+      "hp_runs": 34,
+      "hp_wkts": 0,
+      "econ": 17.0
+    },
+    {
+      "match_id": 40723,
+      "match_date": "2025-04-14 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 2,
+      "hp_runs": 5,
+      "hp_wkts": 0,
+      "econ": 15.0
+    },
+    {
+      "match_id": 31285,
+      "match_date": "2024-05-17 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 8,
+      "hp_runs": 17,
+      "hp_wkts": 0,
+      "econ": 12.75
+    }
+  ]
+}

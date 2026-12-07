@@ -1,0 +1,21 @@
+discipline,point_rank,player_name,role,top10_retention_pct,retention_ge_60_status,rank_ci_90_width,ci_width_le_50_status,independent_pressure_matches,matches_ge_25_status,published_tier,implied_tier_existing_rules,conflict_flag,notes
+Batting,1,Matthew Wade,Finisher,76.9,PASS,126.0,FAIL,16,FAIL,Sample-Sensitive,Sample-Sensitive,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,2,Tim David,Finisher,38.9,FAIL,62.0,FAIL,46,PASS,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,3,Naman Dhir,Top Order,69.4,PASS,36.05,PASS,22,FAIL,Strong Shortlist Evidence,Moderate Shortlist Evidence,CONFLICT,Violates matches >= 25 rule (has 22 matches)
+Batting,4,Namboori Tilak Varma,Middle Order,48.5,FAIL,30.0,PASS,52,PASS,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,5,Tristan Stubbs,Finisher,32.3,FAIL,56.0,FAIL,42,PASS,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,6,Shashank Singh,Finisher,38.9,FAIL,60.0,FAIL,30,PASS,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,7,Suryakumar Yadav,Middle Order,16.0,FAIL,59.05,FAIL,44,PASS,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,8,Ashutosh Sharma,Finisher,12.8,FAIL,86.05,FAIL,25,PASS,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,9,Andre Russell,Finisher,21.4,FAIL,93.0,FAIL,42,PASS,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria
+Batting,10,David Miller,Middle Order,14.7,FAIL,67.05,FAIL,55,PASS,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,1,Sai Kishore,Middle Specialist,75.9,PASS,144.0,FAIL,13,FAIL,Sample-Sensitive,Sample-Sensitive,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,2,Akeal Hosein,Multi-Phase,66.9,PASS,31.0,PASS,33,PASS,Strong Shortlist Evidence,Strong Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,3,Abrar Ahmed,Middle Specialist,85.0,PASS,16.0,PASS,26,PASS,Strong Shortlist Evidence,Strong Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,4,Sunil Narine,Middle Specialist,62.7,PASS,21.0,PASS,34,PASS,Strong Shortlist Evidence,Strong Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,5,Mohammad Nawaz,Middle Specialist,52.7,FAIL,55.0,FAIL,23,FAIL,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,6,Sufiyan Muqeem,Middle Specialist,51.4,FAIL,105.2,FAIL,16,FAIL,Sample-Sensitive,Sample-Sensitive,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,7,Mahedi Hasan,Multi-Phase,30.6,FAIL,46.0,PASS,25,PASS,Moderate Shortlist Evidence,Moderate Shortlist Evidence,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,8,Kagiso Rabada,Powerplay Specialist,4.4,FAIL,96.0,FAIL,42,PASS,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria
+Bowling,9,Jamie Overton,Middle Specialist,46.8,FAIL,53.05,FAIL,18,FAIL,Moderate Shortlist Evidence,Sample-Sensitive,CONFLICT,Violates matches >= 25 rule (has 22 matches)
+Bowling,10,Mohit Sharma,Death Specialist,19.3,FAIL,94.0,FAIL,24,FAIL,Fragile Point Estimate,Fragile Point Estimate,ALIGNED,Fully compliant with published taxonomy criteria

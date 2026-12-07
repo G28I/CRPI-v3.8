@@ -1,0 +1,80 @@
+{
+  "player_id": 781,
+  "player_name": "Sunil Narine",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 3,
+  "crpi_score": 60.12077195650718,
+  "impact_rate": 47.12178366138501,
+  "resilience": 2.1977741256817813,
+  "mad": 55.64855346505745,
+  "high_pressure_balls": 450,
+  "high_pressure_matches": 34,
+  "powerplay_economy_hp": 9.0,
+  "middle_economy_hp": 5.747747747747748,
+  "death_economy_hp": 5.891891891891891,
+  "bootstrap_mean_rank": 8.94,
+  "bootstrap_90_ci": [
+    1.0,
+    28.19999999999999
+  ],
+  "top10_stability_probability": 0.73,
+  "best_pressure_spells": [
+    {
+      "match_id": 40718,
+      "match_date": "2025-04-11 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 18,
+      "hp_runs": 7,
+      "hp_wkts": 3,
+      "econ": 2.3333333333333335
+    },
+    {
+      "match_id": 20241,
+      "match_date": "2023-05-14 00:00:00",
+      "comp_name": "IPL 2023",
+      "hp_balls": 12,
+      "hp_runs": 6,
+      "hp_wkts": 2,
+      "econ": 3.0
+    },
+    {
+      "match_id": 50366,
+      "match_date": "2026-05-03 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 6,
+      "hp_runs": 9,
+      "hp_wkts": 2,
+      "econ": 9.0
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 31254,
+      "match_date": "2024-04-21 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 4,
+      "hp_runs": 10,
+      "hp_wkts": 1,
+      "econ": 15.0
+    },
+    {
+      "match_id": 14107,
+      "match_date": "2022-04-06 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 11,
+      "hp_runs": 19,
+      "hp_wkts": 0,
+      "econ": 10.363636363636363
+    },
+    {
+      "match_id": 31289,
+      "match_date": "2024-05-21 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 23,
+      "hp_runs": 39,
+      "hp_wkts": 1,
+      "econ": 10.173913043478262
+    }
+  ]
+}

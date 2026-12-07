@@ -1,0 +1,80 @@
+{
+  "player_id": 2490,
+  "player_name": "Mohammad Nawaz",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 7,
+  "crpi_score": 58.68423460353091,
+  "impact_rate": 52.468931640054215,
+  "resilience": 1.1954169178447742,
+  "mad": 60.54725979718364,
+  "high_pressure_balls": 258,
+  "high_pressure_matches": 24,
+  "powerplay_economy_hp": 8.727272727272727,
+  "middle_economy_hp": 5.914285714285715,
+  "death_economy_hp": 5.513513513513514,
+  "bootstrap_mean_rank": 24.84,
+  "bootstrap_90_ci": [
+    2.0,
+    81.0
+  ],
+  "top10_stability_probability": 0.34,
+  "best_pressure_spells": [
+    {
+      "match_id": 48917,
+      "match_date": "2026-02-01 00:00:00",
+      "comp_name": "Australia in Pakistan T20I Series 2026",
+      "hp_balls": 12,
+      "hp_runs": 5,
+      "hp_wkts": 4,
+      "econ": 2.5
+    },
+    {
+      "match_id": 16658,
+      "match_date": "2022-09-02 00:00:00",
+      "comp_name": "Mens Twenty20 Asia Cup 2022",
+      "hp_balls": 12,
+      "hp_runs": 5,
+      "hp_wkts": 3,
+      "econ": 2.5
+    },
+    {
+      "match_id": 47978,
+      "match_date": "2025-11-22 00:00:00",
+      "comp_name": "Pakistan T20I Tri-Series 2025",
+      "hp_balls": 18,
+      "hp_runs": 11,
+      "hp_wkts": 3,
+      "econ": 3.666666666666667
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 17738,
+      "match_date": "2022-10-08 00:00:00",
+      "comp_name": "New Zealand T20I Tri Series 2022/23",
+      "hp_balls": 6,
+      "hp_runs": 22,
+      "hp_wkts": 0,
+      "econ": 22.0
+    },
+    {
+      "match_id": 16654,
+      "match_date": "2022-08-28 00:00:00",
+      "comp_name": "Mens Twenty20 Asia Cup 2022",
+      "hp_balls": 3,
+      "hp_runs": 7,
+      "hp_wkts": 0,
+      "econ": 14.0
+    },
+    {
+      "match_id": 46742,
+      "match_date": "2025-11-01 00:00:00",
+      "comp_name": "South Africa in Pakistan T20I Series 2025",
+      "hp_balls": 12,
+      "hp_runs": 23,
+      "hp_wkts": 1,
+      "econ": 11.5
+    }
+  ]
+}

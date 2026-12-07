@@ -1,0 +1,370 @@
+<USER_REQUEST>
+# CRPI v3.8 — Phase 6.2.1: Final Mathematical Reconciliation & Submission Errata
+
+**Project:** Rajasthan Royals | SupeRR Selector Season 2 (Round 1)  
+**Objective:** Resolve the remaining inconsistencies identified in the review of the Phase 6.2 Final Statistical Challenge Audit.  
+**Primary Model Lock:** Model C, \(k_p=5.0\), uniform tier multiplier \(m_{\text{tier}}=1.00\).  
+**Scope:** Final verification, correction of reporting inconsistencies, and submission-document reconciliation only.
+
+## Governing instructions
+
+Do not redesign CRPI v3.8.
+
+Do not change:
+- The primary Model C scoring weights.
+- The approved primary match population.
+- The pressure definition or qualification thresholds.
+- The locked primary rankings.
+- The primary model configuration.
+
+Do not modify original raw data or overwrite the November 17 baseline artifacts.
+
+Create a separate directory:
+
+`crpi_v38/outputs/final_submission/phase_6_2_1/`
+
+Preserve the Phase 6, 6.1 and 6.2 artifacts unchanged.
+
+The purpose of this phase is to make the existing statistical claims mathematically consistent, reproducible and suitable for scrutiny by professional cricket analysts.
+
+---
+
+## 1. Resolve the bootstrap score-transformation inconsistency
+
+Phase 6.2 explains that Phase 5 applied a uniform 0.85 multiplier to replicate CRPI scores, while Model C uses 1.00. It therefore claims that rank distributions remain identical because multiplication by a positive constant preserves ordering.
+
+The mathematical reasoning is valid only if:
+1. The same underlying CRPI values are used.
+2. The multiplier is applied uniformly to every player in every replicate.
+3. No nonlinear transformation, clipping, role-specific operation or subsequent recalibration changes the ordering.
+4. Qualification and ranking eligibility remain identical.
+
+However, the report also publishes score changes that do not obviously reconcile with the previously locked presentation formula:
+
+\[
+Score=\operatorname{clip}(50+10CRPI_{\text{final}},0,100)
+\]
+
+It reports:
+- Wade: 58.34 → 61.30.
+- Sai Kishore: 59.35 → 61.91.
+
+Do not assume these values are correct merely because they were printed in the audit.
+
+### Required work
+
+A. Trace the complete scoring transformation in:
+- `phase5_validation_engine.py`
+- `run_model_c_bootstrap_1000.py`
+- `src/crpi_scoring.py`
+- All relevant score-transformation and ranking functions.
+
+B. Identify exactly where the 0.85 multiplier was applied and whether it affected:
+- Raw CRPI.
+- Shrunk CRPI.
+- Final CRPI.
+- Displayed score.
+- Standardisation references.
+- Any other downstream operation.
+
+C. Recalculate representative player scores from the actual raw component values. Include Wade, Naman Dhir, Sai Kishore, Abrar Ahmed and Rabada.
+
+D. Demonstrate the mathematical mapping between Phase 5 scores and Model C scores. If the published figures cannot be reconciled with the stated formula, identify which values or formula descriptions are wrong.
+
+E. Explicitly verify the 0.85 multiplier's frequency across all 1,000 replicates and all eligible players. Export:
+- Minimum and maximum multiplier.
+- Frequency of each distinct multiplier.
+- Maximum and minimum pre-clipping ratio.
+- Number of replicates in which every eligible player received exactly 0.85.
+- Number of players and replicates with a different result.
+
+F. Reconcile all 270 player records in the Phase 5 versus Model C comparison.
+
+**Acceptance condition:** A reviewer must be able to reproduce the score mapping from raw values and the stated mathematical equations without relying on verbal explanation.
+
+---
+
+## 2. Demonstrate bootstrap-to-primary-scorer identity
+
+The Phase 6.2 report claims that the Model C bootstrap recalculates all scoring components using the final primary algorithm.
+
+Provide a direct no-resampling identity test.
+
+Run the scoring pipeline with every eligible primary match included exactly once, without resampling.
+
+Compare against the locked primary Model C full-ranking files.
+
+The following must match within a documented numerical tolerance:
+- Canonical player IDs.
+- Qualification status.
+- Pressure opportunities and independent match counts.
+- Impact.
+- Resilience.
+- Match-level MAD.
+- Role reference distributions.
+- Shrinkage weights.
+- Raw and adjusted CRPI.
+- Final displayed scores.
+- Final rank order.
+
+Also verify:
+- Role-specific Z-score standardisation.
+- Role-specific MAD fallback.
+- Role-population shrinkage.
+- Dynamic sample-size weights.
+- Tier multiplier fixed at 1.00.
+- No accidental shrinkage toward zero.
+
+Export a player-level identity reconciliation CSV showing expected value, bootstrap no-resampling value, absolute difference and pass/fail status for every player.
+
+If identity fails, correct the implementation and rerun the bootstrap. Do not merely relax the comparison tolerance to force a pass.
+
+Keep the existing 1,000-replicate outputs and their provenance manifest.
+
+---
+
+## 3. Correct the Wade 2022 exposure contradiction
+
+Phase 6.2 reports that:
+- Wade had 208 total pressure balls.
+- 108 pressure balls occurred in 2022.
+- 100 pressure balls occurred outside 2022.
+
+The earlier Phase 6 report stated that approximately 80% of his pressure-ball volume came from the 2022 T20 World Cup.
+
+These statements are incompatible if they refer to the same denominator and period.
+
+Do not choose one statement based on convenience.
+
+Retrieve Wade's actual eligible primary delivery-level records and reconstruct the complete distribution.
+
+Produce a reconciliation table with:
+- Competition.
+- Season.
+- Tournament or series.
+- Total pressure balls.
+- Independent pressure matches.
+- Percentage of all 208 pressure balls.
+- Percentage of his 2022 pressure-ball volume.
+
+Specifically distinguish:
+1. All 2022 competitions combined.
+2. The 2022 T20 World Cup alone.
+3. Other 2022 tournaments and series.
+4. All seasons outside 2022.
+
+Explain exactly how the earlier 80% claim originated.
+
+Correct every inconsistent number in:
+- Wade's dossier.
+- Master methodology report.
+- Executive presentation.
+- Bootstrap summary.
+- Charts.
+- Phase 6 and Phase 6.1 audit documents, where those claims are repeated in the final release.
+
+Preserve historical reports separately if necessary, but mark superseded claims clearly.
+
+**Acceptance condition:** Every released document must use the same verified tournament and season exposure figures, with denominators explicitly defined.
+
+---
+
+## 4. Resolve the reliability taxonomy contradiction
+
+Phase 6.2 defines Strong Shortlist Evidence as requiring:
+
+- Top-10 retention ≥60%.
+- 90% rank interval width ≤50.
+- At least 25 independent pressure matches.
+
+However, the report classifies Naman Dhir as Strong Shortlist Evidence despite his 22 independent pressure matches.
+
+That classification violates the published criteria.
+
+Do not ignore this discrepancy.
+
+### Required work
+
+A. Reproduce the existing classification for all Output B players from the stated criteria.
+
+B. Publish a table containing:
+- Player.
+- Top-10 retention.
+- 90% rank interval width.
+- Independent pressure matches.
+- Each criterion's pass/fail status.
+- Published tier.
+- Tier implied by the published rules.
+
+C. Identify every player whose published classification conflicts with the rules.
+
+D. Propose a deterministic and mutually exclusive classification hierarchy that covers every candidate, including borderline cases.
+
+E. Do not silently change the 25-match criterion to 20 or another threshold. Present the existing-rule outcome and any proposed alternative separately.
+
+F. Clearly distinguish:
+- Sample-sensitive point estimates.
+- Strong bootstrap retention.
+- Narrow rank uncertainty.
+- Adequate independent-match volume.
+
+These are related but not interchangeable properties.
+
+G. Correct the wording that calls a player the "most reliable" based solely on Top-10 retention.
+
+The final classification must not allow the same player to qualify for multiple tiers or fall into an undefined gap.
+
+If an alternative criterion is proposed, mark it Proposed for Project-Owner Approval until formally approved.
+
+---
+
+## 5. Properly disclose the phase-conditioned bowling sensitivity
+
+The Phase 6.2 sensitivity analysis produces material changes:
+- Jamie Overton: #9 to #4.
+- Kyle Jamieson: #14 to #5.
+- Rabada: #8 to #10.
+- Mohit Sharma: #10 to #11.
+- Narine: #4 to #8.
+
+These are not negligible ranking changes.
+
+Retain Model C as the official primary model, as already authorized.
+
+However:
+
+A. Explicitly describe the phase-conditioned ranking as a material sensitivity, not an immaterial limitation.
+
+B. Present the primary and phase-matched Top 10 side-by-side in the technical report.
+
+C. Explain why the primary model's role classification and crisis-phase distribution can diverge.
+
+D. State that the primary and phase-matched estimates answer related but not identical questions.
+
+E. Do not describe Rabada's phase-matched rank as a correction to the primary ranking unless the Project Owner approves changing the primary model.
+
+F. Include a short interpretation of the players who enter or leave the phase-matched Top 10.
+
+G. Ensure all 141 bowlers are included in the sensitivity audit and that the displayed score and rank changes are traceable to saved CSV outputs.
+
+The submission must make this sensitivity visible enough that a reader cannot reasonably mistake the primary bowling Top 10 for an entirely phase-robust ranking.
+
+---
+
+## 6. Correct the interpretation of predictive validity
+
+Phase 5.1 reported weak single-season out-of-time results:
+
+2025:
+- Batting rank correlation: +0.1457.
+- Bowling rank correlation: +0.0253.
+
+2026:
+- Batting rank correlation: -0.1639.
+- Bowling rank correlation: +0.0087.
+
+Top-10 overlap was also weak.
+
+Do not hide, remove or re-label these results to make the project appear more predictive.
+
+The final report must distinguish:
+
+**Retrospective descriptive validity:** How players performed in the historical high-pressure situations included in the dataset.
+
+**Bootstrap ranking stability:** How sensitive the historical ranking is to resampling the observed matches.
+
+**Future predictive validity:** Whether the ranking can successfully predict pressure performance in unseen future seasons.
+
+State explicitly that strong future predictive validity has not been established by these results.
+
+Do not claim that bootstrap stability proves predictive power.
+
+---
+
+## 7. Final document and artifact reconciliation
+
+After resolving the above issues, reconcile every affected item across:
+
+- Final Model C full rankings.
+- Output A point-estimate Top 10.
+- Output B reliability shortlist.
+- Bootstrap summary and replicate files.
+- Player dossiers.
+- Master methodology PDF.
+- Executive PowerPoint.
+- Markdown report and presentation.
+- Charts.
+- Decision register.
+- Phase 6.2 audit report.
+
+Correct all inconsistent:
+- Scores.
+- Ranks.
+- Bootstrap intervals.
+- Retention probabilities.
+- Reliability classifications.
+- Wade tournament exposure figures.
+- Phase-conditioned ranking descriptions.
+- Statistical interpretation and limitations.
+
+Do not create a new ranking unless a material scoring defect is discovered. If such a defect is discovered, stop, explain its effect, and request Project-Owner authorization before replacing the primary outputs.
+
+---
+
+## 8. Required deliverables
+
+Create these files under:
+
+`crpi_v38/outputs/final_submission/phase_6_2_1/`
+
+1. `PHASE_6_2_1_FINAL_ERRATA_AUDIT.md`
+2. `model_c_score_transformation_reconciliation.csv`
+3. `bootstrap_primary_scorer_identity_test.csv`
+4. `bootstrap_multiplier_frequency_audit.csv`
+5. `wade_tournament_season_exposure_reconciliation.csv`
+6. `reliability_taxonomy_criteria_audit.csv`
+7. `reliability_taxonomy_proposed_rules.md`
+8. `phase_conditioned_bowling_materiality_note.md`
+9. `predictive_validity_disclosure.md`
+10. `final_release_consistency_audit.csv`
+11. `phase_6_2_1_regression_results.txt`
+
+Update the final PDF, PPTX and Markdown release documents only after the corrections have been verified.
+
+Preserve all superseded artifacts and include a manifest identifying the authoritative final versions.
+
+---
+
+## 9. Final acceptance gate
+
+The final report must issue exactly one verdict:
+
+**PASS:** All mathematical transformations, bootstrap/scorer identity checks, Wade exposure figures, reliability classifications and release documents are reconciled. Any material model limitations are clearly disclosed.
+
+**CONDITIONAL PASS:** No material calculation defects remain, but a clearly identified governance decision or documented limitation still requires Project-Owner acceptance.
+
+**FAIL:** A material score, ranking, eligibility, bootstrap, identity or reporting defect remains unresolved.
+
+Passing 100 automated tests is not sufficient evidence for PASS.
+
+A test suite verifies only what it actually tests. The final decision must be supported by numerical reconciliation, source-code traceability, saved outputs and reproducibility evidence.
+
+Stop after Phase 6.2.1.
+
+Do not create Phase 6.3, redesign CRPI, change the primary model, or make new player-specific adjustments without explicit Project-Owner authorization.
+
+**The objective is a defensible final submission, not another claim of completion.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-18T17:13:43+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\render_report_pdf.py (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 187
+Other open documents:
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\CRPI_v3_8_Master_Methodology_Report.html (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\AppData\Local\Temp\3aee4d19-4558-464a-92f6-344467367dd2_rr_auction.zip.dd2\rr_auction\crpi_v38\outputs\final_submission\CRPI_V3_8_MASTER_FINAL_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\01_etl_state.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\generate_phase6_charts.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\player_dossiers\BAT_07_Suryakumar_Yadav.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

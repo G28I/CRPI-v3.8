@@ -1,0 +1,79 @@
+{
+  "player_id": 1596,
+  "player_name": "Moeen Ali",
+  "discipline": "Batting",
+  "role": "Finisher",
+  "rank": 5,
+  "crpi_score": 59.33077433018343,
+  "impact_rate": -7.545431627983795,
+  "resilience": 83.37871723102062,
+  "mad": 43.99807191021846,
+  "high_pressure_balls": 270,
+  "high_pressure_matches": 30,
+  "pace_strike_rate_hp": 148.78048780487805,
+  "spin_strike_rate_hp": 137.81512605042016,
+  "bootstrap_mean_rank": 41.49,
+  "bootstrap_90_ci": [
+    1.0,
+    125.1
+  ],
+  "top10_stability_probability": 0.32,
+  "best_pressure_innings": [
+    {
+      "match_id": 31277,
+      "match_date": "2024-05-10 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 36,
+      "hp_runs": 56,
+      "hp_outs": 1,
+      "sr": 155.55555555555557
+    },
+    {
+      "match_id": 17557,
+      "match_date": "2022-09-28 00:00:00",
+      "comp_name": "England in Pakistan T20I Series 2022",
+      "hp_balls": 27,
+      "hp_runs": 46,
+      "hp_outs": 0,
+      "sr": 170.37037037037038
+    },
+    {
+      "match_id": 16040,
+      "match_date": "2022-07-07 00:00:00",
+      "comp_name": "India in England T20I Series 2022",
+      "hp_balls": 19,
+      "hp_runs": 36,
+      "hp_outs": 1,
+      "sr": 189.4736842105263
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 13511,
+      "match_date": "2022-01-22 00:00:00",
+      "comp_name": "England in West Indies T20I Series 2022",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 17763,
+      "match_date": "2022-10-09 00:00:00",
+      "comp_name": "England in Australia T20I Series 2022",
+      "hp_balls": 2,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 40732,
+      "match_date": "2025-04-21 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 2,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    }
+  ]
+}

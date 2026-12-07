@@ -1,0 +1,79 @@
+{
+  "player_id": 2921,
+  "player_name": "Fakhar Zaman",
+  "discipline": "Batting",
+  "role": "Top Order",
+  "rank": 9,
+  "crpi_score": 57.32697896233578,
+  "impact_rate": 33.94172217040216,
+  "resilience": 24.655916067602348,
+  "mad": 48.6038037596912,
+  "high_pressure_balls": 156,
+  "high_pressure_matches": 13,
+  "pace_strike_rate_hp": 150.0,
+  "spin_strike_rate_hp": 147.14285714285717,
+  "bootstrap_mean_rank": 46.68,
+  "bootstrap_90_ci": [
+    4.0,
+    161.0
+  ],
+  "top10_stability_probability": 0.23,
+  "best_pressure_innings": [
+    {
+      "match_id": 45855,
+      "match_date": "2025-09-04 00:00:00",
+      "comp_name": "United Arab Emirates T20I Tri-Series 2025",
+      "hp_balls": 30,
+      "hp_runs": 54,
+      "hp_outs": 0,
+      "sr": 180.0
+    },
+    {
+      "match_id": 47979,
+      "match_date": "2025-11-23 00:00:00",
+      "comp_name": "Pakistan T20I Tri-Series 2025",
+      "hp_balls": 10,
+      "hp_runs": 27,
+      "hp_outs": 0,
+      "sr": 270.0
+    },
+    {
+      "match_id": 45504,
+      "match_date": "2025-09-17 00:00:00",
+      "comp_name": "Asia Cup 2025",
+      "hp_balls": 14,
+      "hp_runs": 26,
+      "hp_outs": 1,
+      "sr": 185.71428571428572
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 21403,
+      "match_date": "2023-04-14 00:00:00",
+      "comp_name": "New Zealand in Pakistan T20I Series 2023",
+      "hp_balls": 4,
+      "hp_runs": 5,
+      "hp_outs": 1,
+      "sr": 125.0
+    },
+    {
+      "match_id": 32290,
+      "match_date": "2024-05-10 00:00:00",
+      "comp_name": "Pakistan in Ireland T20I series 2024",
+      "hp_balls": 5,
+      "hp_runs": 6,
+      "hp_outs": 1,
+      "sr": 120.0
+    },
+    {
+      "match_id": 32611,
+      "match_date": "2024-05-25 00:00:00",
+      "comp_name": "Pakistan in England T20I Series 2024",
+      "hp_balls": 3,
+      "hp_runs": 6,
+      "hp_outs": 1,
+      "sr": 200.0
+    }
+  ]
+}

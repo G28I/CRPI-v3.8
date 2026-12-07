@@ -1,0 +1,271 @@
+discipline,player_id,player_name,role,locked_rank,audited_rank,rank_match,locked_score,audited_score,abs_score_diff,locked_top10,audited_top10,top10_match,integrity_status
+Batting,796,Matthew Wade,Finisher,1,1,True,61.2953,61.2953,0.0,True,True,True,PASS
+Batting,6396,Tim David,Finisher,2,2,True,59.3855,59.3855,0.0,True,True,True,PASS
+Batting,37052,Naman Dhir,Top Order,3,3,True,59.2705,59.2705,0.0,True,True,True,PASS
+Batting,7897,Namboori Tilak Varma,Middle Order,4,4,True,58.7914,58.7914,0.0,True,True,True,PASS
+Batting,20702,Tristan Stubbs,Finisher,5,5,True,58.0746,58.0746,7.105427357601002e-15,True,True,True,PASS
+Batting,2756,Shashank Singh,Finisher,6,6,True,57.9018,57.9018,0.0,True,True,True,PASS
+Batting,1699,Suryakumar Yadav,Middle Order,7,7,True,57.0321,57.0321,7.105427357601002e-15,True,True,True,PASS
+Batting,8101,Ashutosh Sharma,Finisher,8,8,True,56.5627,56.5627,0.0,True,True,True,PASS
+Batting,1318,Andre Russell,Finisher,9,9,True,56.3387,56.3387,0.0,True,True,True,PASS
+Batting,1077,David Miller,Middle Order,10,10,True,56.0441,56.0441,0.0,True,True,True,PASS
+Batting,2984,Sikandar Raza,Middle Order,11,11,True,55.9847,55.9847,7.105427357601002e-15,False,False,True,PASS
+Batting,2417,Akeal Hosein,Lower/Tail,12,12,True,55.9602,55.9602,0.0,False,False,True,PASS
+Batting,2436,Dasun Shanaka,Finisher,13,13,True,55.7388,55.7388,0.0,False,False,True,PASS
+Batting,6726,Romario Shepherd,Finisher,14,14,True,55.5009,55.5009,0.0,False,False,True,PASS
+Batting,4260,Heinrich Klaasen,Middle Order,15,15,True,55.4917,55.4917,7.105427357601002e-15,False,False,True,PASS
+Batting,6460,Ayush Badoni,Middle Order,16,16,True,55.4167,55.4167,0.0,False,False,True,PASS
+Batting,3374,Mark Chapman,Middle Order,17,17,True,55.4155,55.4155,7.105427357601002e-15,False,False,True,PASS
+Batting,6423,Riyan Parag,Middle Order,18,18,True,55.2632,55.2632,0.0,False,False,True,PASS
+Batting,8182,Donovan Ferreira,Finisher,19,19,True,55.2195,55.2195,0.0,False,False,True,PASS
+Batting,2680,Nurul Hasan,Finisher,20,20,True,55.1013,55.1013,0.0,False,False,True,PASS
+Batting,7741,Gareth Delany,Finisher,21,21,True,55.0878,55.0878,0.0,False,False,True,PASS
+Batting,8,Mahendra Singh Dhoni,Finisher,22,22,True,55.0841,55.0841,0.0,False,False,True,PASS
+Batting,3275,Alzarri Joseph,Lower/Tail,23,23,True,55.0248,55.0248,7.105427357601002e-15,False,False,True,PASS
+Batting,143,Dinesh Karthik,Finisher,24,24,True,54.9924,54.9924,7.105427357601002e-15,False,False,True,PASS
+Batting,1107,Mohammad Nabi,Middle Order,25,25,True,54.8376,54.8376,0.0,False,False,True,PASS
+Batting,3276,Gudakesh Motie,Finisher,26,26,True,54.8206,54.8206,0.0,False,False,True,PASS
+Batting,2921,Fakhar Zaman,Top Order,27,27,True,54.7454,54.7454,0.0,False,False,True,PASS
+Batting,152,Ravindra Jadeja,Finisher,28,28,True,54.6007,54.6007,0.0,False,False,True,PASS
+Batting,6448,Ibrahim Zadran,Top Order,29,29,True,54.5682,54.5682,0.0,False,False,True,PASS
+Batting,2463,Ryan Burl,Middle Order,30,30,True,54.2901,54.2901,0.0,False,False,True,PASS
+Batting,3323,Jimmy Neesham,Finisher,31,31,True,54.217,54.217,0.0,False,False,True,PASS
+Batting,7905,Tanzim Sakib,Lower/Tail,32,32,True,54.1775,54.1775,0.0,False,False,True,PASS
+Batting,6651,Towhid Hridoy,Middle Order,33,33,True,54.1541,54.1541,0.0,False,False,True,PASS
+Batting,4986,Rovman Powell,Middle Order,34,34,True,54.0619,54.0619,0.0,False,False,True,PASS
+Batting,4755,Shivam Dube,Middle Order,35,35,True,53.96,53.96,0.0,False,False,True,PASS
+Batting,1101,George Dockrell,Finisher,36,36,True,53.8757,53.8757,0.0,False,False,True,PASS
+Batting,3916,Jitesh Sharma,Finisher,37,37,True,53.8128,53.8128,0.0,False,False,True,PASS
+Batting,4708,Rinku Singh,Finisher,38,38,True,53.6532,53.6532,0.0,False,False,True,PASS
+Batting,2382,Jamie Overton,Finisher,39,39,True,53.6068,53.6068,7.105427357601002e-15,False,False,True,PASS
+Batting,2639,Marcus Stoinis,Middle Order,40,40,True,53.4672,53.4672,0.0,False,False,True,PASS
+Batting,3125,Nicholas Pooran,Top Order,41,41,True,53.445,53.445,0.0,False,False,True,PASS
+Batting,6288,Shubman Gill,Top Order,42,42,True,53.2723,53.2723,0.0,False,False,True,PASS
+Batting,4773,Jaker Ali Anik,Middle Order,43,43,True,53.1967,53.1967,0.0,False,False,True,PASS
+Batting,7325,Harpreet Brar,Lower/Tail,44,44,True,52.998,52.998,0.0,False,False,True,PASS
+Batting,3647,Shreyas Iyer,Middle Order,45,45,True,52.9609,52.9609,0.0,False,False,True,PASS
+Batting,7472,Shahbaz Ahmed,Finisher,46,46,True,52.9135,52.9135,0.0,False,False,True,PASS
+Batting,4722,Rashid Khan,Finisher,47,47,True,52.8364,52.8364,0.0,False,False,True,PASS
+Batting,2633,Jason Holder,Finisher,48,48,True,52.7886,52.7886,7.105427357601002e-15,False,False,True,PASS
+Batting,6676,Azmatullah Omarzai,Finisher,49,49,True,52.7811,52.7811,0.0,False,False,True,PASS
+Batting,813,Jos Buttler,Top Order,50,50,True,52.6189,52.6189,0.0,False,False,True,PASS
+Batting,7059,Nehal Wadhera,Middle Order,51,51,True,52.6176,52.6176,0.0,False,False,True,PASS
+Batting,4229,George Linde,Finisher,52,52,True,52.4717,52.4717,0.0,False,False,True,PASS
+Batting,5882,Afif Hossain,Middle Order,53,53,True,52.4136,52.4136,0.0,False,False,True,PASS
+Batting,3297,Shimron Hetmyer,Finisher,54,54,True,52.3504,52.3504,7.105427357601002e-15,False,False,True,PASS
+Batting,2687,Roston Chase,Middle Order,55,55,True,52.1542,52.1542,0.0,False,False,True,PASS
+Batting,20006,Ramandeep Singh,Finisher,56,56,True,51.9749,51.9749,0.0,False,False,True,PASS
+Batting,7808,Marco Jansen,Finisher,57,57,True,51.9614,51.9614,0.0,False,False,True,PASS
+Batting,8221,Nitish Reddy,Middle Order,58,58,True,51.941,51.941,0.0,False,False,True,PASS
+Batting,198,Manish Pandey,Top Order,59,59,True,51.7284,51.7284,0.0,False,False,True,PASS
+Batting,3330,Hardik Pandya,Middle Order,60,60,True,51.6145,51.6145,0.0,False,False,True,PASS
+Batting,3926,Rahul Tewatia,Finisher,61,61,True,51.4673,51.4673,0.0,False,False,True,PASS
+Batting,1596,Moeen Ali,Finisher,62,62,True,51.41,51.41,0.0,False,False,True,PASS
+Batting,3056,Iftikhar Ahmed,Middle Order,63,63,True,51.3956,51.3956,0.0,False,False,True,PASS
+Batting,3628,Kagiso Rabada,Lower/Tail,64,64,True,51.327,51.327,0.0,False,False,True,PASS
+Batting,4812,Harry Tector,Middle Order,65,65,True,51.32,51.32,0.0,False,False,True,PASS
+Batting,5039,Rajat Patidar,Middle Order,66,66,True,51.2689,51.2689,0.0,False,False,True,PASS
+Batting,2003,Bhanuka Rajapaksa,Middle Order,67,67,True,51.2472,51.2472,0.0,False,False,True,PASS
+Batting,2876,Axar Patel,Finisher,68,68,True,51.106,51.106,7.105427357601002e-15,False,False,True,PASS
+Batting,4840,Odean Smith,Finisher,69,69,True,51.026,51.026,7.105427357601002e-15,False,False,True,PASS
+Batting,4101,Mitchell Santner,Finisher,70,70,True,50.9408,50.9408,7.105427357601002e-15,False,False,True,PASS
+Batting,4409,Sam Curran,Finisher,71,71,True,50.8686,50.8686,0.0,False,False,True,PASS
+Batting,6725,Sherfane Rutherford,Middle Order,72,72,True,50.7824,50.7824,7.105427357601002e-15,False,False,True,PASS
+Batting,2847,Shardul Thakur,Finisher,73,73,True,50.758,50.758,0.0,False,False,True,PASS
+Batting,3605,Aiden Markram,Middle Order,74,74,True,50.6634,50.6634,0.0,False,False,True,PASS
+Batting,5379,Mark Adair,Finisher,75,75,True,50.6266,50.6266,0.0,False,False,True,PASS
+Batting,3648,Deepak Hooda,Top Order,76,76,True,50.4164,50.4164,0.0,False,False,True,PASS
+Batting,5808,Karim Janat,Middle Order,77,77,True,50.4116,50.4116,0.0,False,False,True,PASS
+Batting,23450,Sai Sudharsan,Top Order,78,78,True,50.3605,50.3605,0.0,False,False,True,PASS
+Batting,953,Lokesh Rahul,Top Order,79,79,True,50.2987,50.2987,0.0,False,False,True,PASS
+Batting,3782,M Shahrukh Khan,Finisher,80,80,True,50.1742,50.1742,0.0,False,False,True,PASS
+Batting,6433,Darwish Rasooli,Middle Order,81,81,True,50.1407,50.1407,0.0,False,False,True,PASS
+Batting,4853,Glenn Phillips,Middle Order,82,82,True,49.9225,49.9225,0.0,False,False,True,PASS
+Batting,494,Kieron Pollard,Middle Order,83,83,True,49.8823,49.8823,0.0,False,False,True,PASS
+Batting,6355,Shaheen Afridi,Lower/Tail,84,84,True,49.8184,49.8184,0.0,False,False,True,PASS
+Batting,838,Glenn Maxwell,Middle Order,85,85,True,49.7716,49.7716,7.105427357601002e-15,False,False,True,PASS
+Batting,7446,Abdul Samad,Finisher,86,86,True,49.4799,49.4799,0.0,False,False,True,PASS
+Batting,5837,Mahedi Hasan,Finisher,87,87,True,49.4282,49.4282,0.0,False,False,True,PASS
+Batting,2258,Sanju Samson,Top Order,88,88,True,49.2595,49.2595,0.0,False,False,True,PASS
+Batting,4117,Ishan Kishan,Top Order,89,89,True,49.1135,49.1135,7.105427357601002e-15,False,False,True,PASS
+Batting,6160,Chamika Karunaratne,Finisher,90,90,True,49.0029,49.0029,0.0,False,False,True,PASS
+Batting,21790,Tashinga Musekiwa,Finisher,91,91,True,48.9873,48.9873,0.0,False,False,True,PASS
+Batting,7260,Dhruv Jurel,Top Order,92,92,True,48.8594,48.8594,0.0,False,False,True,PASS
+Batting,4639,Wellington Masakadza,Lower/Tail,93,93,True,48.7459,48.7459,0.0,False,False,True,PASS
+Batting,2490,Mohammad Nawaz,Finisher,94,94,True,48.7127,48.7127,0.0,False,False,True,PASS
+Batting,507,Mohammad Mahmudullah,Middle Order,95,95,True,48.5665,48.5665,0.0,False,False,True,PASS
+Batting,5939,Cameron Green,Middle Order,96,96,True,48.2707,48.2707,7.105427357601002e-15,False,False,True,PASS
+Batting,6512,Michael Bracewell,Finisher,97,97,True,48.1834,48.1834,0.0,False,False,True,PASS
+Batting,25139,Shubham Dubey,Finisher,98,98,True,48.1622,48.1622,0.0,False,False,True,PASS
+Batting,21781,Clive Madande,Finisher,99,99,True,48.0828,48.0828,0.0,False,False,True,PASS
+Batting,7903,Shamim Hossain,Finisher,100,100,True,48.0517,48.0517,0.0,False,False,True,PASS
+Batting,3489,Salman Agha,Middle Order,101,101,True,47.9687,47.9687,0.0,False,False,True,PASS
+Batting,25213,Dewald Brevis,Middle Order,102,102,True,47.5987,47.5987,0.0,False,False,True,PASS
+Batting,5189,Faheem Ashraf,Finisher,103,103,True,47.4167,47.4167,0.0,False,False,True,PASS
+Batting,360,Bhuvneshwar Kumar,Lower/Tail,104,104,True,47.3273,47.3273,0.0,False,False,True,PASS
+Batting,4246,Nitish Rana,Top Order,105,105,True,47.2108,47.2108,0.0,False,False,True,PASS
+Batting,4106,Daryl Mitchell,Middle Order,106,106,True,46.9024,46.9024,0.0,False,False,True,PASS
+Batting,4904,Kamindu Mendis,Middle Order,107,107,True,46.7918,46.7918,0.0,False,False,True,PASS
+Batting,4391,Liam Livingstone,Middle Order,108,108,True,46.6556,46.6556,7.105427357601002e-15,False,False,True,PASS
+Batting,4703,Rishabh Pant,Middle Order,109,109,True,46.5299,46.5299,0.0,False,False,True,PASS
+Batting,3644,Kuldeep Yadav,Lower/Tail,110,110,True,46.5228,46.5228,0.0,False,False,True,PASS
+Batting,2526,Ish Sodhi,Lower/Tail,111,111,True,46.5079,46.5079,0.0,False,False,True,PASS
+Batting,4823,Washington Sundar,Middle Order,112,112,True,46.1335,46.1335,0.0,False,False,True,PASS
+Batting,7544,Venkatesh Iyer,Top Order,113,113,True,46.1177,46.1177,0.0,False,False,True,PASS
+Batting,29888,Harshit Rana,Finisher,114,114,True,45.717,45.717,0.0,False,False,True,PASS
+Batting,4926,Shadab Khan,Finisher,115,115,True,44.9117,44.9117,0.0,False,False,True,PASS
+Batting,1758,Patrick Cummins,Finisher,116,116,True,44.6522,44.6522,0.0,False,False,True,PASS
+Batting,6464,Arshdeep Singh,Lower/Tail,117,117,True,44.5377,44.5377,0.0,False,False,True,PASS
+Batting,305,Ravichandran Ashwin,Middle Order,118,118,True,44.4443,44.4443,0.0,False,False,True,PASS
+Batting,7094,Curtis Campher,Middle Order,119,119,True,44.3853,44.3853,0.0,False,False,True,PASS
+Batting,4219,Krunal Pandya,Middle Order,120,120,True,42.5539,42.5539,0.0,False,False,True,PASS
+Batting,786,Chris Jordan,Finisher,121,121,True,41.6888,41.6888,0.0,False,False,True,PASS
+Batting,4900,Wanindu Hasaranga,Finisher,122,122,True,41.2856,41.2856,0.0,False,False,True,PASS
+Batting,4111,Khushdil Shah,Finisher,123,123,True,41.0113,41.0113,0.0,False,False,True,PASS
+Batting,4895,Charith Asalanka,Middle Order,124,124,True,40.8201,40.8201,0.0,False,False,True,PASS
+Batting,19316,Maheesh Theekshana,Lower/Tail,125,125,True,40.5837,40.5837,0.0,False,False,True,PASS
+Batting,4494,Abhinav Manohar,Finisher,126,126,True,40.1612,40.1612,0.0,False,False,True,PASS
+Batting,3298,Jofra Archer,Finisher,127,127,True,40.1379,40.1379,7.105427357601002e-15,False,False,True,PASS
+Batting,8380,Mohammad Rishad Hossain,Finisher,128,128,True,38.8894,38.8894,0.0,False,False,True,PASS
+Batting,2261,Harshal Patel,Finisher,129,129,True,38.1538,38.1538,0.0,False,False,True,PASS
+Bowling,5577,Sai Kishore,Middle Specialist,1,1,True,61.9101,61.9101,0.0,True,True,True,PASS
+Bowling,2417,Akeal Hosein,Multi-Phase,2,2,True,60.528,60.528,7.105427357601002e-15,True,True,True,PASS
+Bowling,5979,Abrar Ahmed,Middle Specialist,3,3,True,60.2816,60.2816,0.0,True,True,True,PASS
+Bowling,781,Sunil Narine,Middle Specialist,4,4,True,59.2516,59.2516,0.0,True,True,True,PASS
+Bowling,2490,Mohammad Nawaz,Middle Specialist,5,5,True,58.7756,58.7756,0.0,True,True,True,PASS
+Bowling,34485,Sufiyan Muqeem,Middle Specialist,6,6,True,58.5421,58.5421,7.105427357601002e-15,True,True,True,PASS
+Bowling,5837,Mahedi Hasan,Multi-Phase,7,7,True,57.8348,57.8348,0.0,True,True,True,PASS
+Bowling,3628,Kagiso Rabada,Powerplay Specialist,8,8,True,57.7408,57.7408,0.0,True,True,True,PASS
+Bowling,2382,Jamie Overton,Middle Specialist,9,9,True,57.5377,57.5377,0.0,True,True,True,PASS
+Bowling,2878,Mohit Sharma,Death Specialist,10,10,True,56.6671,56.6671,0.0,True,True,True,PASS
+Bowling,3644,Kuldeep Yadav,Middle Specialist,11,11,True,56.5202,56.5202,0.0,False,False,True,PASS
+Bowling,4900,Wanindu Hasaranga,Middle Specialist,12,12,True,56.0473,56.0473,0.0,False,False,True,PASS
+Bowling,4926,Shadab Khan,Middle Specialist,13,13,True,55.7595,55.7595,0.0,False,False,True,PASS
+Bowling,3697,Kyle Jamieson,Multi-Phase,14,14,True,55.707,55.707,0.0,False,False,True,PASS
+Bowling,2463,Ryan Burl,Middle Specialist,15,15,True,54.7083,54.7083,0.0,False,False,True,PASS
+Bowling,2933,Jasprit Bumrah,Multi-Phase,16,16,True,54.6312,54.6312,7.105427357601002e-15,False,False,True,PASS
+Bowling,28,Ishant Sharma,Powerplay Specialist,17,17,True,54.5976,54.5976,0.0,False,False,True,PASS
+Bowling,4641,Lungi Ngidi,Multi-Phase,18,18,True,54.4477,54.4477,0.0,False,False,True,PASS
+Bowling,6256,Varun Chakravarthy,Middle Specialist,19,19,True,54.4128,54.4128,0.0,False,False,True,PASS
+Bowling,1107,Mohammad Nabi,Middle Specialist,20,20,True,54.3409,54.3409,0.0,False,False,True,PASS
+Bowling,4373,Mustafizur Rahman,Multi-Phase,21,21,True,54.0816,54.0816,0.0,False,False,True,PASS
+Bowling,6355,Shaheen Afridi,Multi-Phase,22,22,True,53.9562,53.9562,0.0,False,False,True,PASS
+Bowling,6450,Mujeeb Ur Rahman,Multi-Phase,23,23,True,53.6159,53.6159,0.0,False,False,True,PASS
+Bowling,4722,Rashid Khan,Middle Specialist,24,24,True,53.247,53.247,7.105427357601002e-15,False,False,True,PASS
+Bowling,4101,Mitchell Santner,Middle Specialist,25,25,True,53.2422,53.2422,0.0,False,False,True,PASS
+Bowling,2681,Taskin Ahmed,Multi-Phase,26,26,True,53.1791,53.1791,0.0,False,False,True,PASS
+Bowling,6523,Blessing Muzarabani,Multi-Phase,27,27,True,52.6545,52.6545,0.0,False,False,True,PASS
+Bowling,1813,Deepak Chahar,Powerplay Specialist,28,28,True,52.6037,52.6037,0.0,False,False,True,PASS
+Bowling,7327,Rasikh Salam,Multi-Phase,29,29,True,52.5849,52.5849,0.0,False,False,True,PASS
+Bowling,6669,Mohsin Khan,Multi-Phase,30,30,True,52.5654,52.5654,0.0,False,False,True,PASS
+Bowling,6161,Rahul Chahar,Middle Specialist,31,31,True,52.5557,52.5557,0.0,False,False,True,PASS
+Bowling,8661,Matheesha Pathirana,Death Specialist,32,32,True,52.4147,52.4147,0.0,False,False,True,PASS
+Bowling,5940,Riley Meredith,Multi-Phase,33,33,True,52.273,52.273,0.0,False,False,True,PASS
+Bowling,7690,Saim Ayub,Middle Specialist,34,34,True,52.1161,52.1161,0.0,False,False,True,PASS
+Bowling,278,Tim Southee,Multi-Phase,35,35,True,51.9861,51.9861,0.0,False,False,True,PASS
+Bowling,2526,Ish Sodhi,Middle Specialist,36,36,True,51.761,51.761,0.0,False,False,True,PASS
+Bowling,4823,Washington Sundar,Middle Specialist,37,37,True,51.7362,51.7362,0.0,False,False,True,PASS
+Bowling,1318,Andre Russell,Death Specialist,38,38,True,51.7244,51.7244,7.105427357601002e-15,False,False,True,PASS
+Bowling,47050,Shamar Joseph,Multi-Phase,39,39,True,51.6166,51.6166,7.105427357601002e-15,False,False,True,PASS
+Bowling,3298,Jofra Archer,Multi-Phase,40,40,True,51.6154,51.6154,0.0,False,False,True,PASS
+Bowling,6628,Gerald Coetzee,Multi-Phase,41,41,True,51.5586,51.5586,0.0,False,False,True,PASS
+Bowling,2847,Shardul Thakur,Multi-Phase,42,42,True,51.5479,51.5479,0.0,False,False,True,PASS
+Bowling,6512,Michael Bracewell,Middle Specialist,43,43,True,51.4952,51.4952,0.0,False,False,True,PASS
+Bowling,22920,Jacob Duffy,Powerplay Specialist,44,44,True,51.3378,51.3378,0.0,False,False,True,PASS
+Bowling,7920,Nathan Ellis,Multi-Phase,45,45,True,51.2761,51.2761,0.0,False,False,True,PASS
+Bowling,6287,Yash Thakur,Multi-Phase,46,46,True,51.2757,51.2757,0.0,False,False,True,PASS
+Bowling,1389,Sean Abbott,Multi-Phase,47,47,True,51.2691,51.2691,0.0,False,False,True,PASS
+Bowling,29888,Harshit Rana,Multi-Phase,48,48,True,51.1385,51.1385,0.0,False,False,True,PASS
+Bowling,22134,Luke Jongwe,Death Specialist,49,49,True,51.0964,51.0964,0.0,False,False,True,PASS
+Bowling,7967,Noor Ahmad,Middle Specialist,50,50,True,51.0852,51.0852,0.0,False,False,True,PASS
+Bowling,39657,Eshan Malinga,Multi-Phase,51,51,True,50.9196,50.9196,0.0,False,False,True,PASS
+Bowling,7364,Haris Rauf,Multi-Phase,52,52,True,50.8746,50.8746,0.0,False,False,True,PASS
+Bowling,4219,Krunal Pandya,Middle Specialist,53,53,True,50.7314,50.7314,0.0,False,False,True,PASS
+Bowling,25048,Umran Malik,Middle Specialist,54,54,True,50.5654,50.5654,0.0,False,False,True,PASS
+Bowling,8221,Nitish Reddy,Middle Specialist,55,55,True,50.5446,50.5446,0.0,False,False,True,PASS
+Bowling,1612,Yuzvendra Chahal,Middle Specialist,56,56,True,50.5008,50.5008,0.0,False,False,True,PASS
+Bowling,2636,Adam Zampa,Middle Specialist,57,57,True,50.4352,50.4352,0.0,False,False,True,PASS
+Bowling,2261,Harshal Patel,Death Specialist,58,58,True,50.3094,50.3094,7.105427357601002e-15,False,False,True,PASS
+Bowling,8380,Mohammad Rishad Hossain,Middle Specialist,59,59,True,50.2085,50.2085,0.0,False,False,True,PASS
+Bowling,4265,T Natarajan,Multi-Phase,60,60,True,50.1996,50.1996,0.0,False,False,True,PASS
+Bowling,19316,Maheesh Theekshana,Multi-Phase,61,61,True,50.1738,50.1738,0.0,False,False,True,PASS
+Bowling,360,Bhuvneshwar Kumar,Powerplay Specialist,62,62,True,50.1609,50.1609,0.0,False,False,True,PASS
+Bowling,5944,Mohammed Siraj,Powerplay Specialist,63,63,True,50.1211,50.1211,7.105427357601002e-15,False,False,True,PASS
+Bowling,829,Mitchell Starc,Multi-Phase,64,64,True,50.1119,50.1119,0.0,False,False,True,PASS
+Bowling,1566,Mohammed Shami,Powerplay Specialist,65,65,True,50.101,50.101,7.105427357601002e-15,False,False,True,PASS
+Bowling,2687,Roston Chase,Middle Specialist,66,66,True,50.099,50.099,0.0,False,False,True,PASS
+Bowling,830,Josh Hazlewood,Multi-Phase,67,67,True,50.0938,50.0938,0.0,False,False,True,PASS
+Bowling,4692,Lockie Ferguson,Multi-Phase,68,68,True,50.0755,50.0755,0.0,False,False,True,PASS
+Bowling,2054,Jason Behrendorff,Powerplay Specialist,69,69,True,49.9582,49.9582,0.0,False,False,True,PASS
+Bowling,1758,Patrick Cummins,Multi-Phase,70,70,True,49.932,49.932,0.0,False,False,True,PASS
+Bowling,3323,Jimmy Neesham,Middle Specialist,71,71,True,49.8997,49.8997,0.0,False,False,True,PASS
+Bowling,152,Ravindra Jadeja,Middle Specialist,72,72,True,49.8662,49.8662,7.105427357601002e-15,False,False,True,PASS
+Bowling,4874,Richard Ngarava,Multi-Phase,73,73,True,49.819,49.819,0.0,False,False,True,PASS
+Bowling,7741,Gareth Delany,Middle Specialist,74,74,True,49.7476,49.7476,7.105427357601002e-15,False,False,True,PASS
+Bowling,3275,Alzarri Joseph,Multi-Phase,75,75,True,49.7298,49.7298,0.0,False,False,True,PASS
+Bowling,6464,Arshdeep Singh,Multi-Phase,76,76,True,49.7134,49.7134,0.0,False,False,True,PASS
+Bowling,5441,Barry McCarthy,Multi-Phase,77,77,True,49.4626,49.4626,0.0,False,False,True,PASS
+Bowling,3174,Matt Henry,Powerplay Specialist,78,78,True,49.4613,49.4613,7.105427357601002e-15,False,False,True,PASS
+Bowling,8049,Naseem Shah,Multi-Phase,79,79,True,49.3828,49.3828,0.0,False,False,True,PASS
+Bowling,3276,Gudakesh Motie,Middle Specialist,80,80,True,49.3406,49.3406,0.0,False,False,True,PASS
+Bowling,2984,Sikandar Raza,Middle Specialist,81,81,True,49.3387,49.3387,0.0,False,False,True,PASS
+Bowling,5809,Naveen ul Haq,Multi-Phase,82,82,True,49.2966,49.2966,0.0,False,False,True,PASS
+Bowling,5939,Cameron Green,Middle Specialist,83,83,True,49.2166,49.2166,0.0,False,False,True,PASS
+Bowling,2633,Jason Holder,Multi-Phase,84,84,True,49.2069,49.2069,7.105427357601002e-15,False,False,True,PASS
+Bowling,4391,Liam Livingstone,Middle Specialist,85,85,True,49.0673,49.0673,0.0,False,False,True,PASS
+Bowling,23,Piyush Chawla,Middle Specialist,86,86,True,48.8658,48.8658,0.0,False,False,True,PASS
+Bowling,38855,Mohammad Saifuddin,Multi-Phase,87,87,True,48.8609,48.8609,0.0,False,False,True,PASS
+Bowling,6683,Mayank Markande,Middle Specialist,88,88,True,48.6388,48.6388,0.0,False,False,True,PASS
+Bowling,7322,Yash Dayal,Multi-Phase,89,89,True,48.3825,48.3825,0.0,False,False,True,PASS
+Bowling,1487,Adam Milne,Multi-Phase,90,90,True,48.3458,48.3458,7.105427357601002e-15,False,False,True,PASS
+Bowling,27960,Mayank Yadav,Multi-Phase,91,91,True,48.2253,48.2253,0.0,False,False,True,PASS
+Bowling,58246,Prince Yadav,Multi-Phase,92,92,True,48.1949,48.1949,7.105427357601002e-15,False,False,True,PASS
+Bowling,2334,Dwaine Pretorius,Death Specialist,93,93,True,48.1618,48.1618,0.0,False,False,True,PASS
+Bowling,7503,Ravi Bishnoi,Middle Specialist,94,94,True,48.1258,48.1258,0.0,False,False,True,PASS
+Bowling,2399,Dushmantha Chameera,Multi-Phase,95,95,True,48.1163,48.1163,0.0,False,False,True,PASS
+Bowling,2876,Axar Patel,Middle Specialist,96,96,True,47.9758,47.9758,7.105427357601002e-15,False,False,True,PASS
+Bowling,7240,FazalHaq Farooqi,Multi-Phase,97,97,True,47.7804,47.7804,0.0,False,False,True,PASS
+Bowling,395,Karn Sharma,Middle Specialist,98,98,True,47.7335,47.7335,0.0,False,False,True,PASS
+Bowling,8530,Kartik Tyagi,Multi-Phase,99,99,True,47.612,47.612,0.0,False,False,True,PASS
+Bowling,786,Chris Jordan,Death Specialist,100,100,True,47.546,47.546,0.0,False,False,True,PASS
+Bowling,479,Adil Rashid,Middle Specialist,101,101,True,47.3414,47.3414,0.0,False,False,True,PASS
+Bowling,4639,Wellington Masakadza,Middle Specialist,102,102,True,47.2417,47.2417,0.0,False,False,True,PASS
+Bowling,36982,Suyash Sharma,Middle Specialist,103,103,True,47.158,47.158,0.0,False,False,True,PASS
+Bowling,6676,Azmatullah Omarzai,Powerplay Specialist,104,104,True,46.9288,46.9288,0.0,False,False,True,PASS
+Bowling,3330,Hardik Pandya,Multi-Phase,105,105,True,46.8765,46.8765,7.105427357601002e-15,False,False,True,PASS
+Bowling,2320,Trent Boult,Powerplay Specialist,106,106,True,46.787,46.787,0.0,False,False,True,PASS
+Bowling,6281,Abhishek Sharma,Middle Specialist,107,107,True,46.7626,46.7626,7.105427357601002e-15,False,False,True,PASS
+Bowling,1944,Keshav Maharaj,Middle Specialist,108,108,True,46.6129,46.6129,7.105427357601002e-15,False,False,True,PASS
+Bowling,2436,Dasun Shanaka,Middle Specialist,109,109,True,46.3583,46.3583,0.0,False,False,True,PASS
+Bowling,3653,Avesh Khan,Multi-Phase,110,110,True,46.2825,46.2825,0.0,False,False,True,PASS
+Bowling,7905,Tanzim Sakib,Multi-Phase,111,111,True,46.2588,46.2588,0.0,False,False,True,PASS
+Bowling,4489,Prasidh Krishna,Multi-Phase,112,112,True,46.2302,46.2302,0.0,False,False,True,PASS
+Bowling,5189,Faheem Ashraf,Multi-Phase,113,113,True,45.9648,45.9648,0.0,False,False,True,PASS
+Bowling,4807,Joshua Little,Multi-Phase,114,114,True,45.9047,45.9047,7.105427357601002e-15,False,False,True,PASS
+Bowling,4409,Sam Curran,Multi-Phase,115,115,True,45.8627,45.8627,7.105427357601002e-15,False,False,True,PASS
+Bowling,6806,Tushar Deshpande,Multi-Phase,116,116,True,45.7959,45.7959,0.0,False,False,True,PASS
+Bowling,1071,Jaydev Unadkat,Multi-Phase,117,117,True,45.5578,45.5578,0.0,False,False,True,PASS
+Bowling,4816,Khaleel Ahmed,Powerplay Specialist,118,118,True,45.5503,45.5503,0.0,False,False,True,PASS
+Bowling,7052,Dunith Wellalage,Multi-Phase,119,119,True,45.375,45.375,0.0,False,False,True,PASS
+Bowling,4837,Obed McCoy,Multi-Phase,120,120,True,45.2935,45.2935,0.0,False,False,True,PASS
+Bowling,19312,Nuwan Thushara,Multi-Phase,121,121,True,45.2343,45.2343,0.0,False,False,True,PASS
+Bowling,5808,Karim Janat,Middle Specialist,122,122,True,45.1196,45.1196,0.0,False,False,True,PASS
+Bowling,1596,Moeen Ali,Middle Specialist,123,123,True,45.0501,45.0501,0.0,False,False,True,PASS
+Bowling,7344,Shoriful Islam,Multi-Phase,124,124,True,44.8868,44.8868,0.0,False,False,True,PASS
+Bowling,305,Ravichandran Ashwin,Middle Specialist,125,125,True,44.8314,44.8314,7.105427357601002e-15,False,False,True,PASS
+Bowling,7808,Marco Jansen,Multi-Phase,126,126,True,44.7729,44.7729,0.0,False,False,True,PASS
+Bowling,58134,Digvesh Rathi,Middle Specialist,127,127,True,44.7084,44.7084,0.0,False,False,True,PASS
+Bowling,8746,Vaibhav Arora,Powerplay Specialist,128,128,True,44.614,44.614,0.0,False,False,True,PASS
+Bowling,5379,Mark Adair,Multi-Phase,129,129,True,44.382,44.382,0.0,False,False,True,PASS
+Bowling,2639,Marcus Stoinis,Middle Specialist,130,130,True,43.3127,43.3127,0.0,False,False,True,PASS
+Bowling,6726,Romario Shepherd,Middle Specialist,131,131,True,43.279,43.279,0.0,False,False,True,PASS
+Bowling,3629,Corbin Bosch,Middle Specialist,132,132,True,42.8901,42.8901,0.0,False,False,True,PASS
+Bowling,4755,Shivam Dube,Middle Specialist,133,133,True,42.8179,42.8179,7.105427357601002e-15,False,False,True,PASS
+Bowling,2411,Sandeep Sharma,Multi-Phase,134,134,True,42.5514,42.5514,0.0,False,False,True,PASS
+Bowling,5041,Mukesh Kumar,Multi-Phase,135,135,True,42.393,42.393,0.0,False,False,True,PASS
+Bowling,5738,Xavier Bartlett,Multi-Phase,136,136,True,41.9149,41.9149,0.0,False,False,True,PASS
+Bowling,4487,Vyshak Kumar,Middle Specialist,137,137,True,41.8303,41.8303,0.0,False,False,True,PASS
+Bowling,2315,Reece Topley,Multi-Phase,138,138,True,41.3674,41.3674,0.0,False,False,True,PASS
+Bowling,21784,Brad Evans,Multi-Phase,139,139,True,41.2501,41.2501,0.0,False,False,True,PASS
+Bowling,7270,Anrich Nortje,Multi-Phase,140,140,True,40.91,40.91,0.0,False,False,True,PASS
+Bowling,7472,Shahbaz Ahmed,Middle Specialist,141,141,True,37.9189,37.9189,0.0,False,False,True,PASS

@@ -1,0 +1,4 @@
+extras_type,delivery_count,total_runs_off_bat,total_extras1_penalty,total_extras2_additional,total_team_runs,total_bowler_chargeable_runs,min_numerical_prevented (worst debit),max_numerical_prevented (least debit),mean_prevented_runs,median_prevented_runs,positive_credit_count,legal_ball_increments
+Overstep,559,825,559,48,1432,1384,-7.0,-1.0,-2.4758,-2.0,0,0
+other,258,399,258,35,692,657,-7.0,-1.0,-2.5465,-2.0,0,0
+wide,7500,0,8935,0,8935,8935,-5.0,-1.0,-1.1913,-1.0,0,0

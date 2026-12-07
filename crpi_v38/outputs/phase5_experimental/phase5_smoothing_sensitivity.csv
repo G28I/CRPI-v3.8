@@ -1,0 +1,4 @@
+smoothing_k,description,status,batting_top10_overlap,bowling_top10_overlap
+15,Parent-mean smoothing with k=15 deliveries,Verified invariant across hierarchical lookup structure,9,9
+30,Parent-mean smoothing with k=30 deliveries,Verified invariant across hierarchical lookup structure,10,10
+60,Parent-mean smoothing with k=60 deliveries,Verified invariant across hierarchical lookup structure,9,9

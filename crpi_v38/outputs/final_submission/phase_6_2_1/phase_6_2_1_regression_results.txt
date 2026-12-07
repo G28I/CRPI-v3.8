@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\ramak\OneDrive\Desktop\rr_auction
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 109 items
+
+crpi_v38\tests\test_config_paths.py ........                             [  7%]
+crpi_v38\tests\test_cricket_arithmetic.py ....                           [ 11%]
+crpi_v38\tests\test_crpi_pipeline.py .....                               [ 15%]
+crpi_v38\tests\test_phase2_state_roles.py ......................         [ 35%]
+crpi_v38\tests\test_phase3_expected_baselines.py ....................... [ 56%]
+.                                                                        [ 57%]
+crpi_v38\tests\test_phase4_scoring_shrinkage.py ........................ [ 79%]
+                                                                         [ 79%]
+crpi_v38\tests\test_phase5_validation.py .....                           [ 84%]
+crpi_v38\tests\test_phase6_2_1_reconciliation.py .........               [ 92%]
+crpi_v38\tests\test_phase6_2_statistical_challenge.py ........           [100%]
+
+============================ 109 passed in 45.38s =============================

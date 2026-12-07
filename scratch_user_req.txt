@@ -1,0 +1,102 @@
+<USER_REQUEST>
+# CRPI v3.8 — COMPLETE DASHBOARD DESIGN RESET
+## Transform the Existing Dashboard into a Premium Cricket Intelligence Product
+
+The current dashboard design is not meeting the required presentation quality.
+
+Do not respond by adding more cards, sections, tables or decorative elements.
+
+The problem is information architecture, visual hierarchy, composition and presentation quality.
+
+Your task is to redesign the existing dashboard into a genuinely polished, premium sports analytics product suitable for presentation to Rajasthan Royals management.
+
+This is a DESIGN RESET, not a statistical model redesign.
+
+## 1. FIRST: AUDIT THE CURRENT DASHBOARD
+
+Before changing code:
+
+1. Inspect every existing dashboard page.
+2. Identify visual clutter, generic layouts, unnecessary cards, weak typography, repetitive components and poor spacing.
+3. Identify which sections lack a meaningful visualisation.
+4. Identify information being repeated unnecessarily.
+5. Identify components that look like generic AI-generated admin templates.
+6. Identify which information deserves prominence and which belongs in technical drill-downs.
+
+Then create a new design plan.
+
+Do not simply patch the existing layout.
+
+## 2. DESIGN IDENTITY
+
+The dashboard must feel like a premium professional cricket intelligence platform.
+
+Use this direction:
+
+- Deep royal navy as the principal visual foundation.
+- Rajasthan Royals-inspired pink accents used selectively.
+- White and soft neutral surfaces where readability benefits.
+- Large, carefully structured typography.
+- Sophisticated data visualisation.
+- Strong editorial-style layouts.
+- Generous whitespace.
+- Fine dividers and subtle borders.
+- Consistent alignment and spacing.
+- Restrained transitions and interaction effects.
+-At the end write made by Ch Ramakrishna with Love
+
+Avoid:
+- Rainbow gradients.
+- Random bright colours.
+- Excessive rounded cards.
+- Large numbers inside every box.
+- Emoji-heavy interfaces.
+- Unnecessary icons.
+- Huge repetitive tables on landing pages.
+- Random graphs wi
+<truncated 7269 bytes>
+active components.
+
+## 9. FINAL DELIVERABLES
+
+Preserve the existing dashboard data integration wherever correct.
+
+Deliver:
+- Redesigned dashboard.
+- Reusable design system.
+- Five completed primary destinations.
+- Executive Mode and Analyst Mode.
+- Working player profiles and comparisons.
+- All required research and audit content.
+- Responsive layouts.
+- Updated README.
+- Updated dashboard validation report.
+- Screenshots of all five primary destinations.
+
+## FINAL ACCEPTANCE TEST
+
+The dashboard must pass this visual test:
+
+When someone opens it, they should immediately recognise a serious, premium cricket analytics product.
+
+When RR management explores it, they should understand the value and findings.
+
+When a technical evaluator explores it, they should be able to inspect the mathematics, assumptions, experiments and validation evidence.
+
+The result must look deliberately designed, not automatically assembled from a long checklist.
+
+**Prioritise visual excellence, analytical storytelling and usability. Do not add more features merely to make the dashboard look bigger.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-18T23:07:27+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\README.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 153
+Other open documents:
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\build_dashboard_dataset.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\scratch\build_masterpiece_dashboard.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\scratch\inspect_tabs.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\DASHBOARD_VALIDATION_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\DASHBOARD_DATA_DICTIONARY.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

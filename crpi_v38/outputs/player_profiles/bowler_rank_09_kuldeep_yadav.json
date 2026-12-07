@@ -1,0 +1,80 @@
+{
+  "player_id": 3644,
+  "player_name": "Kuldeep Yadav",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 9,
+  "crpi_score": 57.59516265122756,
+  "impact_rate": 37.13889790242448,
+  "resilience": 2.8400733685929733,
+  "mad": 86.31166432635759,
+  "high_pressure_balls": 706,
+  "high_pressure_matches": 54,
+  "powerplay_economy_hp": 0.0,
+  "middle_economy_hp": 7.211320754716981,
+  "death_economy_hp": 7.909090909090908,
+  "bootstrap_mean_rank": 25.26,
+  "bootstrap_90_ci": [
+    2.95,
+    73.1
+  ],
+  "top10_stability_probability": 0.3,
+  "best_pressure_spells": [
+    {
+      "match_id": 28047,
+      "match_date": "2023-12-14 00:00:00",
+      "comp_name": "India in South Africa T20I Series 2023",
+      "hp_balls": 17,
+      "hp_runs": 17,
+      "hp_wkts": 5,
+      "econ": 6.0
+    },
+    {
+      "match_id": 14112,
+      "match_date": "2022-04-10 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 12,
+      "hp_runs": 15,
+      "hp_wkts": 4,
+      "econ": 7.5
+    },
+    {
+      "match_id": 45500,
+      "match_date": "2025-09-14 00:00:00",
+      "comp_name": "Asia Cup 2025",
+      "hp_balls": 18,
+      "hp_runs": 16,
+      "hp_wkts": 3,
+      "econ": 5.333333333333333
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 50364,
+      "match_date": "2026-05-01 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 6,
+      "hp_runs": 20,
+      "hp_wkts": 0,
+      "econ": 20.0
+    },
+    {
+      "match_id": 50356,
+      "match_date": "2026-04-25 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 9,
+      "hp_runs": 28,
+      "hp_wkts": 0,
+      "econ": 18.666666666666668
+    },
+    {
+      "match_id": 28962,
+      "match_date": "2024-01-17 00:00:00",
+      "comp_name": "Afghanistan in India T20I Series 2024",
+      "hp_balls": 6,
+      "hp_runs": 17,
+      "hp_wkts": 0,
+      "econ": 17.0
+    }
+  ]
+}

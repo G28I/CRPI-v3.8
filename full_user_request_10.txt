@@ -1,0 +1,267 @@
+<USER_REQUEST>
+# CRPI v3.8 — Final Bootstrap Scoring Integrity Audit and Correction
+
+**Project:** Rajasthan Royals | SupeRR Selector Season 2 (Round 1)  
+**Role:** Senior Cricket Data Scientist, Quantitative Model Engineer, Independent Statistical Auditor  
+**Objective:** Correct and independently validate the bootstrap scoring pipeline against the authoritative locked Model C implementation.
+
+## 1. Governing Instructions — Strictly Binding
+
+This is a narrowly scoped statistical correction. Do not redesign the CRPI methodology.
+
+The following are locked:
+
+- Primary model: Model C.
+- Sample shrinkage: \(k_p=5.0\).
+- Competition tier multiplier: \(m_{\text{tier}}\equiv1.00\).
+- Composite weights: Impact 60%, Resilience 20%, Match MAD −20%.
+- Primary population: Policy A, 826 matches, 195,210 regular deliveries, Seasons 2022–2026.
+- Primary qualified population: 129 batters and 141 bowlers.
+- Official submission: the existing ten batters and ten bowlers.
+- Existing primary point-estimate scores, ranks, eligibility thresholds and player identities.
+
+**Do not introduce new Top 10 players. Do not replace, reorder, remove or add players to the official twenty-player submission list.**
+
+Dynamic bootstrap entrants must remain clearly separated from the locked primary qualified population.
+
+The publication and documentation corrections have already been completed. Do not repeat that work or expand this task into a document redesign.
+
+## 2. Critical Defect to Investigate
+
+The independent audit identified a discrepancy between:
+
+1. The authoritative primary scorer in `src/crpi_scoring.py`.
+2. The bootstrap implementation in `run_model_c_bootstrap_1000.py`.
+
+The reported differences include:
+
+- Primary scoring uses role-specific Z-score standardisation, while the bootstrap implementation reportedly uses pooled/global standardisation.
+- Primary scoring shrinks towards the role-population mean, while the bootstrap implementation reportedly shrinks towards zero.
+- Primary scoring uses role-specific MAD fallback values, while the bootstrap implementation reportedly uses a global median fallback.
+
+These differences mean the existing bootstrap outputs have not yet been demonstrated to represent uncertainty under the locked Model C methodology.
+
+Do not assume these findings are correct without inspecting the actual source code. Verify each one and identify its exact implementation location.
+
+## 3. Required Technical Correction
+
+Make the bootstrap scoring pipeline reproduce the authoritative Model C scoring procedure inside every bootstrap replicate.
+
+Specifically:
+
+### A. Role-specific standardisation
+
+Use the same role definitions, reference populations, standardisation logic and safeguards as the authoritative primary scorer.
+
+Do not silently pool different roles.
+
+### B. Empirical Bayes shrinkage
+
+Implement the exact primary scoring equation:
+
+\[
+w_i=\frac{n_i}{n_i+5.0}
+\]
+
+\[
+CRPI_{\text{shrunk},i}
+=
+w_iCRPI_{\text{raw},i}
++
+(1-w_i)\mu_{\text{role},i}
+\]
+
+The role mean must be calculated using the same methodology and reference population as the authoritative scorer, adapted correctly to each bootstrap replicate.
+
+Do not replace the role mean with zero.
+
+### C. Match-to-match MAD
+
+Use the same independent-match MAD calculation, role-specific fallback and insufficient-sample handling as the primary scorer.
+
+Do not substitute a global median unless the authoritative scorer itself specifies that fallback.
+
+### D. Other scoring details
+
+Preserve all relevant primary-scoring conventions, including:
+
+- Pressure-state definitions.
+- Batter and bowler role assignments.
+- Component directionality.
+- Missing-value handling.
+- Minimum eligibility thresholds.
+- Discipline-specific calculations.
+- Score transformation and clipping, if applicable.
+
+Inspect the authoritative implementation rather than reconstructing these rules from memory or report descriptions.
+
+## 4. Mandatory Validation Tests
+
+The correction is not complete merely because the code executes or the tests pass.
+
+### Test 1 — No-resampling identity
+
+Run a deterministic bootstrap identity test in which the original dataset is passed through the bootstrap scoring pathway without resampling.
+
+For all 270 primary qualified players, compare:
+
+- Raw composite score.
+- Role-standardised components.
+- MAD component and fallback.
+- Sample shrinkage weight.
+- Role mean.
+- Shrunk CRPI.
+- Final presentation score.
+
+Expected result: bootstrap pathway and authoritative primary scorer agree within a declared numerical tolerance of:
+
+\[
+atol=10^{-12},\qquad rtol=10^{-12}
+\]
+
+Report maximum absolute and relative errors separately for batting and bowling.
+
+### Test 2 — Replicate-level scoring parity
+
+For a set of fixed, reproducible bootstrap seeds, independently compare the corrected bootstrap scorer against a reference implementation that applies the authoritative Model C logic to the same resampled dataset.
+
+The two pathways must agree for every player eligible in the relevant replicate.
+
+### Test 3 — Population accounting
+
+Preserve dynamic qualification within each bootstrap replicate.
+
+Report separately:
+
+- Locked primary players.
+- Primary players who fail replicate qualification.
+- New dynamic entrants.
+- Total discipline-specific candidate records.
+- Distinct player identities across both disciplines.
+- Shared batting/bowling identities.
+
+Do not call discipline-specific candidate records distinct human players.
+
+### Test 4 — Recalculate uncertainty outputs
+
+After scoring parity is established, rerun the full 1,000-iteration bootstrap.
+
+Regenerate:
+
+- Top 10 retention probabilities.
+- Median rank.
+- Rank intervals.
+- Rank distributions.
+- Reliability classifications.
+- Any player-level uncertainty summaries derived from bootstrap results.
+
+Clearly label the corrected results as the new validated uncertainty outputs.
+
+Do not preserve old retention probabilities merely because they appear in previous reports.
+
+### Test 5 — Primary ranking integrity
+
+Compare the authoritative primary Model C outputs before and after this correction.
+
+Required result:
+
+- Exactly 129 qualified batters and 141 qualified bowlers.
+- Same 270 primary player IDs.
+- Identical point-estimate scores within numerical tolerance.
+- Identical ranks.
+- Identical official Top 10 batting and bowling selections.
+
+If any primary point estimate or ranking changes, STOP. Do not silently overwrite the locked results. Identify the cause and report it for project-owner approval.
+
+### Test 6 — Regression
+
+Run all existing automated tests and add targeted tests for the corrected bootstrap scoring logic.
+
+Report the exact number of collected, passed, failed and skipped tests. Do not report only a percentage.
+
+## 5. Required Deliverables
+
+Create a dedicated audit directory:
+
+`crpi_v38/outputs/final_submission/phase_6_2_3/`
+
+Produce:
+
+1. `PHASE_6_2_3_BOOTSTRAP_INTEGRITY_AUDIT.md`
+2. `bootstrap_primary_scorer_identity_test.csv`
+3. `bootstrap_replicate_scoring_parity.csv`
+4. `bootstrap_population_reconciliation.csv`
+5. `corrected_model_c_bootstrap_batters.csv`
+6. `corrected_model_c_bootstrap_bowlers.csv`
+7. `corrected_model_c_reliability_summary.csv`
+8. `primary_ranking_integrity_comparison.csv`
+9. `phase_6_2_3_test_results.txt`
+10. `phase_6_2_3_publication_change_manifest.csv`
+
+Update existing uncertainty summaries only after all validation gates pass. Preserve historical outputs and create backups rather than silently destroying previous audit evidence.
+
+## 6. Audit Report Requirements
+
+The final report must contain:
+
+- Exact root cause of the original bootstrap discrepancy.
+- Source-code locations and functions responsible.
+- Explanation of how the corrected implementation reproduces Model C.
+- Identity-test results and numerical errors.
+- Replicate-level parity results.
+- Dynamic population accounting.
+- Corrected 1,000-iteration uncertainty results.
+- Old-versus-corrected retention and rank comparisons.
+- Any changes to player reliability classifications.
+- Primary point-estimate ranking integrity results.
+- Test execution summary.
+- SHA-256 checksums for all deliverables.
+
+Distinguish clearly between:
+
+1. Point-estimate ranking validity.
+2. Bootstrap uncertainty validity.
+3. Future-season predictive validity.
+
+Do not claim that successful bootstrap parity proves future predictive performance.
+
+## 7. Strict Stop Conditions
+
+If the corrected bootstrap cannot reproduce the authoritative Model C scorer, do not declare PASS.
+
+If primary rankings change, do not silently accept the change.
+
+If a player appears only because of dynamic bootstrap eligibility, do not promote that player into the official Top 10.
+
+If corrected uncertainty results materially change a player's reliability classification, report the change transparently.
+
+Do not start another model redesign, auction analysis, recruitment analysis or additional development phase.
+
+## Final Acceptance Standard
+
+The task can receive PASS only when:
+
+- Bootstrap scoring is mathematically and computationally consistent with the authoritative Model C scorer.
+- All 270 primary players pass the no-resampling identity test.
+- Fixed-replicate scoring parity passes.
+- The full 1,000-iteration bootstrap has been rerun successfully.
+- Updated uncertainty statistics are traceable to the corrected implementation.
+- The original twenty point-estimate selections and rankings remain unchanged.
+- Regression tests pass.
+- All evidence and checksums are delivered.
+
+**The goal is not to make the existing results look correct. The goal is to prove that the uncertainty calculations actually measure uncertainty in the locked Model C.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-18T20:49:12+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\player_dossiers\BAT_01_Matthew_Wade.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 70
+Other open documents:
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\rankings\final_output_a_point_estimate_bowlers.csv (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\EXECUTIVE_PRESENTATION.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\CRPI_V3_8_MASTER_FINAL_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\phase_6_2_2_1\PHASE_6_2_2_1_FINAL_CLARIFICATION_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\phase_6_2_2_2\PHASE_6_2_2_2_FINAL_IDENTITY_CORRECTION.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

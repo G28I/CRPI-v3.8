@@ -1,0 +1,10 @@
+discipline,role,total_players,qualified_players,ref_players_ge50b,mean_impact,std_impact,mean_resilience,std_resilience,median_mad,std_mad,mean_crpi_raw,role_prior_mu
+Batting,Finisher,236,57,101,-2.03,35.88,4.03,29.29,66.17,28.17,-0.0,-0.0
+Batting,Lower/Tail,257,12,39,-38.26,47.17,7.84,26.0,66.32,30.85,0.0,0.0
+Batting,Middle Order,157,45,79,5.74,26.48,6.48,26.3,52.68,25.04,-0.0,-0.0
+Batting,Top Order,231,15,62,8.25,34.25,2.41,23.98,50.37,26.51,0.0,0.0
+Bowling,Death Specialist,14,7,11,-15.17,37.61,-0.14,1.15,65.52,30.05,0.0,0.0
+Bowling,Middle Specialist,177,55,104,-6.92,36.29,-0.09,2.01,63.91,30.03,0.0,0.0
+Bowling,Multi-Phase,179,66,112,-5.76,33.41,0.06,1.73,70.77,27.37,-0.0,-0.0
+Bowling,Powerplay Specialist,54,13,24,-19.8,26.25,-0.24,1.01,80.14,35.7,0.0,0.0
+Bowling,Provisional,216,0,0,,,,,,,,0.0

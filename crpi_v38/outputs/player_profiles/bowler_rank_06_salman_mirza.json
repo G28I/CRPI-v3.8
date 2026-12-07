@@ -1,0 +1,80 @@
+{
+  "player_id": 20704,
+  "player_name": "Salman Mirza",
+  "discipline": "Bowling",
+  "role": "Powerplay Specialist",
+  "rank": 6,
+  "crpi_score": 59.08572651478783,
+  "impact_rate": 55.29030640163358,
+  "resilience": 1.169074522533445,
+  "mad": 31.554025658402036,
+  "high_pressure_balls": 124,
+  "high_pressure_matches": 12,
+  "powerplay_economy_hp": 3.6923076923076925,
+  "middle_economy_hp": 5.0,
+  "death_economy_hp": 7.367088607594937,
+  "bootstrap_mean_rank": 45.74,
+  "bootstrap_90_ci": [
+    2.0,
+    160.05
+  ],
+  "top10_stability_probability": 0.45,
+  "best_pressure_spells": [
+    {
+      "match_id": 48512,
+      "match_date": "2026-01-07 00:00:00",
+      "comp_name": "Pakistan in Sri Lanka T20I Series 2026",
+      "hp_balls": 12,
+      "hp_runs": 10,
+      "hp_wkts": 2,
+      "econ": 5.0
+    },
+    {
+      "match_id": 44266,
+      "match_date": "2025-07-22 00:00:00",
+      "comp_name": "Pakistan in Bangladesh T20I Series 2025",
+      "hp_balls": 11,
+      "hp_runs": 8,
+      "hp_wkts": 1,
+      "econ": 4.363636363636363
+    },
+    {
+      "match_id": 45852,
+      "match_date": "2025-08-30 00:00:00",
+      "comp_name": "United Arab Emirates T20I Tri-Series 2025",
+      "hp_balls": 12,
+      "hp_runs": 25,
+      "hp_wkts": 1,
+      "econ": 12.5
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 45852,
+      "match_date": "2025-08-30 00:00:00",
+      "comp_name": "United Arab Emirates T20I Tri-Series 2025",
+      "hp_balls": 12,
+      "hp_runs": 25,
+      "hp_wkts": 1,
+      "econ": 12.5
+    },
+    {
+      "match_id": 55079,
+      "match_date": "2026-10-11 00:00:00",
+      "comp_name": "Sri Lanka in Pakistan T20I Series 2026",
+      "hp_balls": 6,
+      "hp_runs": 10,
+      "hp_wkts": 1,
+      "econ": 10.0
+    },
+    {
+      "match_id": 48915,
+      "match_date": "2026-01-29 00:00:00",
+      "comp_name": "Australia in Pakistan T20I Series 2026",
+      "hp_balls": 6,
+      "hp_runs": 9,
+      "hp_wkts": 0,
+      "econ": 9.0
+    }
+  ]
+}

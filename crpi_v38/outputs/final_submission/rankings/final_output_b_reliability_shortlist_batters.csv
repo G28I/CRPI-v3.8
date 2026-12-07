@@ -1,0 +1,11 @@
+point_rank,player_id,player_name,role,crpi_score,bootstrap_median_rank,rank_ci_90_low,rank_ci_90_high,top10_retention_prob,pressure_matches,pressure_balls,reliability_classification,sample_limitations_and_caveats
+1,796,Matthew Wade,Finisher,61.3,5.0,1.0,127.0,76.9,16,208,Sample-Sensitive,"High retention (76.9%) but wide [1, 127] CI; 16 matches with 108 of 208 balls (51.92%) in 2022 across 8 bilateral T20I matches (0 HP balls in IPL)."
+2,6396,Tim David,Finisher,59.39,15.0,2.0,64.0,38.9,46,520,Moderate Shortlist Evidence,"Solid median rank (15.0), retention 32-39%, proven death-over boundary threat."
+3,37052,Naman Dhir,Top Order,59.27,6.0,1.0,37.04999999999996,69.4,22,234,Moderate Shortlist Evidence (Strict) / Strong (Proposed),"69.4% retention, median rank 6.0, compact [1, 37.1] CI; 22 matches (234 balls) of proven clutch hitting."
+4,7897,Namboori Tilak Varma,Middle Order,58.79,11.0,2.0,32.0,48.5,52,873,Moderate Shortlist Evidence,"Core spine anchor (52m, 873b); median rank 11.0, [2, 32] CI, 48.5% retention."
+5,20702,Tristan Stubbs,Finisher,58.07,17.0,3.0,59.0,32.3,42,557,Moderate Shortlist Evidence,"Solid median rank (17.0), retention 32-39%, proven death-over boundary threat."
+6,2756,Shashank Singh,Finisher,57.9,15.0,1.0,61.0,38.9,30,376,Moderate Shortlist Evidence,"Solid median rank (15.0), retention 32-39%, proven death-over boundary threat."
+7,1699,Suryakumar Yadav,Middle Order,57.03,23.0,5.0,64.04999999999995,16.0,44,578,Fragile Point Estimate,"Low retention (16.0%), median rank 23.0; score clustered in dense talent shoulder."
+8,8101,Ashutosh Sharma,Finisher,56.56,34.0,5.950000000000003,92.0,12.8,25,296,Fragile Point Estimate,"Low retention (12.8%), median rank 34.0; score clustered in dense talent shoulder."
+9,1318,Andre Russell,Finisher,56.34,30.0,3.0,96.0,21.4,42,502,Fragile Point Estimate,"Low retention (21.4%), median rank 30.0; score clustered in dense talent shoulder."
+10,1077,David Miller,Middle Order,56.04,26.0,6.0,73.04999999999995,14.7,55,652,Fragile Point Estimate,"Low retention (14.7%), median rank 26.0; score clustered in dense talent shoulder."

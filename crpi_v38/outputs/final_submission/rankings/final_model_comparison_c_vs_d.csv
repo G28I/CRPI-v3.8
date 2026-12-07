@@ -1,0 +1,21 @@
+model_c_rank,player_name,role,model_c_score,model_d_rank,model_d_score,discipline,score_diff_c_minus_d,rank_displacement
+1,Matthew Wade,Finisher,61.3,1,60.73,Batting,0.57,0
+2,Tim David,Finisher,59.39,2,59.19,Batting,0.2,0
+3,Naman Dhir,Top Order,59.27,3,59.15,Batting,0.12,0
+4,Namboori Tilak Varma,Middle Order,58.79,4,58.63,Batting,0.16,0
+5,Tristan Stubbs,Finisher,58.07,5,57.94,Batting,0.13,0
+6,Shashank Singh,Finisher,57.9,6,57.9,Batting,0.0,0
+7,Suryakumar Yadav,Middle Order,57.03,7,56.95,Batting,0.08,0
+8,Ashutosh Sharma,Finisher,56.56,8,56.54,Batting,0.02,0
+9,Andre Russell,Finisher,56.34,9,56.25,Batting,0.09,0
+10,David Miller,Middle Order,56.04,10,55.94,Batting,0.1,0
+1,Sai Kishore,Middle Specialist,61.91,1,61.67,Bowling,0.24,0
+2,Akeal Hosein,Multi-Phase,60.53,2,60.08,Bowling,0.45,0
+3,Abrar Ahmed,Middle Specialist,60.28,3,59.77,Bowling,0.51,0
+4,Sunil Narine,Middle Specialist,59.25,4,59.25,Bowling,0.0,0
+5,Mohammad Nawaz,Middle Specialist,58.78,5,58.34,Bowling,0.44,0
+6,Sufiyan Muqeem,Middle Specialist,58.54,6,57.84,Bowling,0.7,0
+7,Mahedi Hasan,Multi-Phase,57.83,8,57.44,Bowling,0.39,-1
+8,Kagiso Rabada,Powerplay Specialist,57.74,7,57.65,Bowling,0.09,1
+9,Jamie Overton,Middle Specialist,57.54,9,57.3,Bowling,0.24,0
+10,Mohit Sharma,Death Specialist,56.67,10,56.67,Bowling,0.0,0

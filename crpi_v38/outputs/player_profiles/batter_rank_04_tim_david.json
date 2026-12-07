@@ -1,0 +1,79 @@
+{
+  "player_id": 6396,
+  "player_name": "Tim David",
+  "discipline": "Batting",
+  "role": "Finisher",
+  "rank": 4,
+  "crpi_score": 60.22636488022796,
+  "impact_rate": 44.04963234362221,
+  "resilience": 18.325011665478826,
+  "mad": 54.76812409763284,
+  "high_pressure_balls": 521,
+  "high_pressure_matches": 46,
+  "pace_strike_rate_hp": 176.036866359447,
+  "spin_strike_rate_hp": 120.66115702479338,
+  "bootstrap_mean_rank": 16.55,
+  "bootstrap_90_ci": [
+    1.0,
+    52.69999999999996
+  ],
+  "top10_stability_probability": 0.54,
+  "best_pressure_innings": [
+    {
+      "match_id": 41969,
+      "match_date": "2025-08-10 00:00:00",
+      "comp_name": "South Africa in Australia T20I Series 2025",
+      "hp_balls": 51,
+      "hp_runs": 82,
+      "hp_outs": 1,
+      "sr": 160.7843137254902
+    },
+    {
+      "match_id": 14159,
+      "match_date": "2022-05-17 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 18,
+      "hp_runs": 46,
+      "hp_outs": 1,
+      "sr": 255.55555555555554
+    },
+    {
+      "match_id": 30063,
+      "match_date": "2024-03-27 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 22,
+      "hp_runs": 42,
+      "hp_outs": 0,
+      "sr": 190.9090909090909
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 17763,
+      "match_date": "2022-10-09 00:00:00",
+      "comp_name": "England in Australia T20I Series 2022",
+      "hp_balls": 3,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 20215,
+      "match_date": "2023-04-25 00:00:00",
+      "comp_name": "IPL 2023",
+      "hp_balls": 2,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 27062,
+      "match_date": "2023-11-28 00:00:00",
+      "comp_name": "Australia in India T20I Series 2023",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "player_id": 2382,
+  "player_name": "Jamie Overton",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 5,
+  "crpi_score": 59.17994921142317,
+  "impact_rate": 37.63053259347279,
+  "resilience": 4.577933016776169,
+  "mad": 64.22575929156012,
+  "high_pressure_balls": 239,
+  "high_pressure_matches": 18,
+  "powerplay_economy_hp": 0.0,
+  "middle_economy_hp": 6.813559322033899,
+  "death_economy_hp": 7.764705882352942,
+  "bootstrap_mean_rank": 14.51,
+  "bootstrap_90_ci": [
+    2.0,
+    44.29999999999998
+  ],
+  "top10_stability_probability": 0.57,
+  "best_pressure_spells": [
+    {
+      "match_id": 37351,
+      "match_date": "2024-11-15 00:00:00",
+      "comp_name": "England in West Indies T20I Series 2024",
+      "hp_balls": 24,
+      "hp_runs": 20,
+      "hp_wkts": 3,
+      "econ": 5.0
+    },
+    {
+      "match_id": 40038,
+      "match_date": "2025-01-28 00:00:00",
+      "comp_name": "England in India T20I Series 2025",
+      "hp_balls": 18,
+      "hp_runs": 20,
+      "hp_wkts": 3,
+      "econ": 6.666666666666667
+    },
+    {
+      "match_id": 50142,
+      "match_date": "2026-04-11 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 18,
+      "hp_runs": 15,
+      "hp_wkts": 3,
+      "econ": 5.0
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 50348,
+      "match_date": "2026-04-18 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 7,
+      "hp_runs": 15,
+      "hp_wkts": 0,
+      "econ": 12.857142857142858
+    },
+    {
+      "match_id": 50374,
+      "match_date": "2026-05-10 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 12,
+      "hp_runs": 24,
+      "hp_wkts": 1,
+      "econ": 12.0
+    },
+    {
+      "match_id": 40037,
+      "match_date": "2025-01-25 00:00:00",
+      "comp_name": "England in India T20I Series 2025",
+      "hp_balls": 11,
+      "hp_runs": 20,
+      "hp_wkts": 0,
+      "econ": 10.909090909090908
+    }
+  ]
+}

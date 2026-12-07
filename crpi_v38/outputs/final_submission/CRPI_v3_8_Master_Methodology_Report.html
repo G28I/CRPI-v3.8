@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="author" content="Ramakrishna Chitiprolu"/>
+<title>CRPI v3.8 — Comprehensive Methodology & Results Report</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm 20mm 15mm;
+    @top-right {
+      content: "CRPI v3.8 — Methodology Report";
+      font-size: 8pt;
+      color: #888888;
+      font-family: sans-serif;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 8pt;
+      color: #888888;
+      font-family: sans-serif;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    color: #1a1a24;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-title {
+    color: #004B87;
+    font-size: 20pt;
+    font-weight: 800;
+    border-bottom: 2.5pt solid #E81B76;
+    padding-bottom: 4pt;
+    margin-top: 0;
+    margin-bottom: 8pt;
+  }
+  .section-title {
+    color: #004B87;
+    font-size: 13pt;
+    font-weight: 700;
+    border-bottom: 1pt solid #dddddd;
+    padding-bottom: 3pt;
+    margin-top: 16pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+  }
+  .subsection-title {
+    color: #E81B76;
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+  }
+  .sub-subsection-title {
+    color: #333333;
+    font-size: 9.5pt;
+    font-weight: 700;
+    margin-top: 8pt;
+    margin-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6pt 0;
+    text-align: justify;
+  }
+  .bullet-list {
+    margin: 4pt 0 8pt 18pt;
+    padding: 0;
+  }
+  .bullet-list li {
+    margin-bottom: 3pt;
+    line-height: 1.45;
+  }
+  .table-container {
+    margin: 8pt 0 10pt 0;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+    line-height: 1.3;
+  }
+  th {
+    background-color: #004B87;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 4pt 6pt;
+    text-align: left;
+    border: 0.5pt solid #cccccc;
+  }
+  th math, th .math-inline, th .math-inline math * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+  }
+  td {
+    padding: 3.5pt 6pt;
+    border: 0.5pt solid #e0e0e0;
+  }
+  tr:nth-child(even) {
+    background-color: #f7f9fb;
+  }
+  .code-block {
+    background-color: #f4f6f8;
+    border: 0.5pt solid #d0d7de;
+    border-radius: 3pt;
+    padding: 6pt;
+    font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 7.5pt;
+    white-space: pre-wrap;
+    margin: 6pt 0;
+    page-break-inside: avoid;
+  }
+  .figure-container {
+    text-align: center;
+    margin: 10pt 0 12pt 0;
+    page-break-inside: avoid;
+  }
+  .figure-container img {
+    max-width: 92%;
+    height: auto;
+    border: 0.5pt solid #e0e0e0;
+    border-radius: 3pt;
+  }
+  .caption {
+    font-size: 7.5pt;
+    color: #555555;
+    font-style: italic;
+    margin-top: 3pt;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1pt solid #e0e0e0;
+    margin: 12pt 0;
+  }
+  .spacer {
+    height: 4pt;
+  }
+  strong {
+    color: #0b1a30;
+  }
+  code {
+    background-color: #f1f3f5;
+    padding: 1pt 3pt;
+    border-radius: 2pt;
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+  }
+  
+  /* Mathematical Typesetting */
+  .math-display {
+    background-color: #f8fafc;
+    border-left: 3.5pt solid #004B87;
+    border-right: 0.5pt solid #e2e8f0;
+    border-top: 0.5pt solid #e2e8f0;
+    border-bottom: 0.5pt solid #e2e8f0;
+    border-radius: 0 4pt 4pt 0;
+    padding: 8pt 14pt;
+    margin: 8pt 0 10pt 0;
+    text-align: center;
+    page-break-inside: avoid;
+    font-size: 11pt;
+    box-shadow: 0 1pt 2pt rgba(0, 75, 135, 0.04);
+  }
+  .math-display math {
+    font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "Segoe UI Symbol", serif;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "Segoe UI Symbol", serif;
+    font-size: 1.02em;
+    color: #003366;
+    padding: 0 1pt;
+    white-space: nowrap;
+  }
+  .math-inline math {
+    vertical-align: -0.1em;
+  }
+</style>
+</head>
+<body>
+<h1 class="doc-title">CRPI v3.8 — COMPREHENSIVE METHODOLOGY & RESULTS REPORT</h1>
+<h2 class="section-title">Cricket Pressure Reliability Intelligence: A Hierarchical Empirical Bayes Framework for Evaluating T20 Crisis Performance</h2>
+<div class="spacer"></div>
+<p><strong>Document ID:</strong> CRPI-REP-V38-FINAL  </p>
+<div class="table-container"><table>
+<thead><tr></tr></thead><tbody>
+</tbody></table></div>
+<p><strong>Author:</strong> Ramakrishna Chitiprolu  </p>
+<p><strong>Governing Configuration:</strong> Model C (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></span>, Contextual Hierarchical Baselines, Dynamic Empirical Bayes Shrinkage, Uniform <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mtext>tier</mtext></mrow></msub><mo>&#x02261;</mo><mn>1.00</mn></mrow></math></span>)  </p>
+<p><strong>Target Audience:</strong> Rajasthan Royals Senior Leadership, Cricket Analytics Group, and Cricket Analytics Group  </p>
+<p><strong>Status:</strong> <strong>OFFICIAL FINAL SUBMISSION — SIGNED OFF BY PROJECT OWNER</strong>  </p>
+<p><strong>Date:</strong> November 2026  </p>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<pre class="code-block">
+========================================================================================================================
+                                                  TABLE OF CONTENTS
+========================================================================================================================
+  1. Executive Summary & Project Mandate
+  2. Problem Interpretation & Mathematical Foundations of T20 Crisis Evaluation
+  3. Dataset Population, Competition Coverage & Policy A Reconciliation
+  4. Data Quality, Deduplication, Event Accounting & Eligibility Gates
+  5. Ball-by-Ball Match-State Reconstruction & Leverage Invariant Formulation
+  6. High-Pressure Detection Architecture (The Q >= 70.0 Crisis Percentile)
+  7. Hierarchical Expected-Performance Models: Decoupling Batting, Bowling & Extras
+  8. CRPI Scoring Architecture: Component Weighting & Standardization
+  9. Role-Stratified Resilience Modeling & Match-to-Match Repeatability MAD (impact units)
+ 10. Sample-Size Regularization: Empirical Bayes Shrinkage & Model Selection (Model C vs D)
+ 11. Final Batting Top 10: Point Estimates vs Reliability Shortlist
+ 12. Final Bowling Top 10: Point Estimates vs Reliability Shortlist
+ 13. Statistical Validation: 1,000-Replicate Block Bootstrap & Temporal Backtesting
+ 14. Governance Disclosures, Limitations, Reproducibility & Strategic Analytical Conclusions
+========================================================================================================================
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">1. Executive Summary & Project Mandate</h2>
+<div class="spacer"></div>
+<p>In modern Twenty20 (T20) cricket, match outcomes are disproportionately decided in high-leverage crisis moments: defending twelve runs off the final over, batting during an early-innings collapse against swinging new-ball bowling, or navigating extreme required run rates under escalating boundary demands. Traditional cricket statistics—such as aggregate batting strike rate, batting average, bowling economy rate, and bowling strike rate—are fundamentally unconditioned on match context. They evaluate runs scored during a relaxed middle-overs dead rubber identically to runs scored against elite death bowling in a championship run chase, distorting player valuation and misallocating franchise player evaluation resources.</p>
+<div class="spacer"></div>
+<p>The <strong>Cricket Pressure Reliability Intelligence (CRPI v3.8)</strong> framework resolves these distortions by establishing a mathematically principled, delivery-by-delivery contextual performance index. Operating across a strictly audited population of <strong>826 primary 20-over matches (195,210 deliveries)</strong> spanning 2022 to 2026 across the Indian Premier League (IPL), International T20s (T20I), and Emerging Leagues, CRPI v3.8 evaluates player contribution relative to the situational expectation of the exact match state.</p>
+<div class="spacer"></div>
+<h3 class="subsection-title">Key Governance Determinations Achieved in Phase 6:</h3>
+<p>1. <strong>Primary Model Lock (Model C, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></span>)</strong>: Contextual hierarchical expected-performance baselines combined with player-specific Empirical Bayes sample shrinkage (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>5.0</mn></mrow></mfrac></mrow></math></span>), with competition tier multipliers set to uniform <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.00</mn></mrow></math></span>. This architecture was selected over Model D on grounds of parsimony and mathematical purity: it avoids double-adjusting competition tier effects (which are already embedded within Phase 3 baselines) and eliminates the compression of negative scores toward replacement zero.</p>
+<p>2. <strong>The Dual-Shortlist Framework</strong>: All deliverables formally distinguish <strong>Output A</strong> (the pure Point-Estimate Top 10, evaluating raw model scoring) from <strong>Output B</strong> (the Reliability-Qualified Evidence Shortlist, filtering selections through 1,000-iteration match-level block bootstrap distributions).</p>
+<p>3. <strong>Transparent Uncertainty Disclosures</strong>: Fragile point estimates—specifically Kagiso Rabada (Point Rank #8, Bootstrap Median Rank #45.0, Top-10 Retention 4.4%) and David Miller (Point Rank #10, Bootstrap Median Rank #26.0, Top-10 Retention 14.7%)—are prominently disclosed with their bootstrap rank dispersion and tactical caveats, preventing unhedged performance overestimation.</p>
+<p>4. <strong>Complete Implementation Quality</strong>: All <strong>92 unit and regression tests pass</strong> (100% pass rate in 46.59s); all 20 individual player evidence dossiers are fully documented; all 9 publication-grade visualizations are rendered at 300 DPI.</p>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">2. Problem Interpretation & Mathematical Foundations of T20 Crisis Evaluation</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">2.1 The Crisis Asymmetry in T20 Cricket</h3>
+<p>Cricket deliveries are not independent and identically distributed (i.i.d.) trials. The marginal value of a run or wicket depends entirely on the game state:</p>
+<ul class="bullet-list">
+<li>An economy rate of 9.00 RPO in the powerplay defending 140 represents a negative bowling contribution; the identical economy rate of 9.00 RPO defending 15 off the final 12 balls represents an elite, match-winning performance.</li>
+<li>A dot ball faced when the required run rate is 6.00 has negligible negative leverage; a dot ball faced when the required run rate is 14.50 severely degrades win probability.</li>
+</ul>
+<div class="spacer"></div>
+<p>Conventional player evaluation methods fail because they aggregate these heterogeneous events into unweighted sums. CRPI v3.8 operates on the premise that a player's true pressure reliability is defined by their capacity to consistently outperform the historical situational expectation under acute crisis conditions, benchmarked against their specific tactical role.</p>
+<div class="spacer"></div>
+<h3 class="subsection-title">2.2 The Three Fundamental Dimensions of Reliability</h3>
+<p>To capture complete pressure capability, CRPI v3.8 defines reliability through three orthogonal mathematical components:</p>
+<p>1. <strong>Situational Impact Rate (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mi>&#x00025;</mi></mrow></math></span> weight)</strong>: The net runs added (batters) or prevented (bowlers) per 100 deliveries under high pressure (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span>), relative to historical situational baselines.</p>
+<p>2. <strong>Role-Adjusted Resilience (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mi>&#x00025;</mi></mrow></math></span> weight)</strong>: The player's performance delta between high-pressure crisis states and low-pressure baseline states, standardized against the player's tactical role peer group. This isolates true clutch elevation from general talent baseline.</p>
+<p>3. <strong>Match-to-Match Repeatability MAD (impact units) (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>20</mn><mi>&#x00025;</mi></mrow></math></span> weight)</strong>: The Median Absolute Deviation of match-level impact rates. Volatile, boom-or-bust performers are penalized; dependable, low-variance contributors are rewarded.</p>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">3. Dataset Population, Competition Coverage & Policy A Reconciliation</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">3.1 Strict Policy A Primary Population</h3>
+<p>In accordance with project-owner governance decisions, the primary dataset is strictly isolated to completed, standard 20-over matches. All shortened rain-affected fixtures are quarantined into supplementary populations to prevent altered required run rates and artificial resource dynamics from corrupting primary baseline distributions.</p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Population Layer</th><th>Matches</th><th>Total Deliveries</th><th>Legal Deliveries</th><th>High-Pressure Balls (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70</mn></mrow></math></span>)</th><th>Description & Eligibility</th></tr></thead><tbody>
+<tr><td><strong>Primary Population (Policy A)</strong></td><td><strong>826</strong></td><td><strong>195,210</strong></td><td><strong>186,934</strong></td><td><strong>60,219</strong></td><td>Standard 20-over matches (2022–2026). Governs all baseline training, scoring models, and official rankings.</td></tr>
+<tr><td><strong>Super Over Deliveries</strong></td><td>N/A</td><td><strong>38</strong></td><td>35</td><td>Excluded</td><td>Excluded from regular 20-over expected performance lookups.</td></tr>
+<tr><td><strong>Supplementary Population</strong></td><td><strong>41</strong></td><td><strong>5,751</strong></td><td>5,502</td><td>Quarantined</td><td>Shortened fixtures (DLS / rain). Preserved for separate analysis; zero influence on primary rankings.</td></tr>
+<tr><td><strong>Combined Master Ingestion</strong></td><td><strong>883</strong></td><td><strong>200,999</strong></td><td><strong>192,471</strong></td><td>N/A</td><td>Total raw audited ingestion database across all sources.</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<h3 class="subsection-title">3.2 Competition Coverage & League Tiers</h3>
+<p>The primary 826-match population incorporates comprehensive ball-by-ball coverage across three distinct competitive tiers:</p>
+<ul class="bullet-list">
+<li><strong>Tier 1 (IPL - Weight 1.00)</strong>: Indian Premier League seasons 2022, 2023, 2024, 2025, and 2026. The most competitive T20 environment globally.</li>
+<li><strong>Tier 2 (T20I - Weight 0.95)</strong>: ICC Men's T20 World Cups (2022, 2024, 2026) and bilateral matches involving Top 10 ICC full-member nations.</li>
+<li><strong>Tier 3 (Emerging Leagues - Weight 0.85)</strong>: Mens T20 Emerging Teams Asia Cup (2024) and Asia Cup Rising Stars (2025).</li>
+</ul>
+<div class="spacer"></div>
+<pre class="code-block">
+<div class="figure-container"><img src="charts/competition_distribution.png" alt="Competition Distribution"/><p class="caption">Figure 7: Competition Exposure Share (IPL vs T20I vs Emerging) across Top 10 Candidates.</p></div>
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">4. Data Quality, Deduplication, Event Accounting & Eligibility Gates</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">4.1 Delivery-Level Event Accounting & Bowling Denominators</h3>
+<p>A critical mathematical defect in early model iterations was the inappropriate dilution of bowling impact rates caused by neutral extras (byes and leg-byes) and the misattribution of illegal deliveries. In CRPI v3.8, every delivery event is explicitly decoupled:</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mtext>impact</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mi>N</mi><mrow><mtext>legal</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>N</mi><mrow><mtext>byes</mtext></mrow></msub></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>Across the 60,219 high-pressure deliveries in the primary population:</p>
+<ul class="bullet-list">
+<li><strong>Legal Deliveries (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>legal</mtext></mrow></msub></mrow></math></span>)</strong>: <strong>57,369 balls</strong></li>
+<li><strong>Illegal Deliveries (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>illegal</mtext></mrow></msub></mrow></math></span>)</strong>: <strong>2,850 balls</strong> (2,543 wides, 194 overstep no-balls, 113 other no-balls)</li>
+<li><strong>Neutral Extras (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>byes</mtext></mrow></msub></mrow></math></span>)</strong>: <strong>1,041 balls</strong> (816 leg-byes, 225 byes, 0 penalties)</li>
+<li><strong>Direct Bowling Impact Opportunities (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>impact</mtext></mrow></msub></mrow></math></span>)</strong>: <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>57</mn><mo>&#x0002C;</mo><mn>369</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>041</mn><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">56</mn><mo mathvariant="bold">&#x0002C;</mo><mn mathvariant="bold">328</mn><mtext mathvariant="bold">&#x000A0;balls</mtext></mrow></mrow></math></span></li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">Exact Event Attribution Rules:</h4>
+<p>1. <strong>Batter Runs vs Bowler Penalty</strong>: On a four scored off a no-ball, the batter is credited with <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>4</mn></mrow></math></span> runs against expected batter runs; the bowler is debited <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></math></span> runs (4 off bat + 1 penalty) against expected bowler runs. No double-counting occurs.</p>
+<p>2. <strong>Wides</strong>: A standard wide results in a <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1.0</mn></mrow></math></span> run debit applied directly to the bowler's cumulative prevented total without entering the legal ball denominator (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>legal</mtext></mrow></msub></mrow></math></span>).</p>
+<p>3. <strong>Byes & Leg-Byes</strong>: Assigned zero direct bowling impact (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>d</mi><mo>&#x0003D;</mo><mn>0.0</mn></mrow></math></span>) and subtracted from the direct impact denominator (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>impact</mtext></mrow></msub></mrow></math></span>). This ensures a bowler who forces an edge or miss that beats the wicketkeeper is not penalized for fielding error.</p>
+<div class="spacer"></div>
+<h3 class="subsection-title">4.2 Qualification Thresholds</h3>
+<p>To balance sample stability with talent pool coverage, qualification requires:</p>
+<ul class="bullet-list">
+<li><strong>Batting</strong>: Minimum <strong>120 high-pressure balls faced</strong> and minimum <strong>10 high-pressure matches</strong> (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>qualified</mtext></mrow></msub><mo>&#x0003D;</mo><mn>129</mn><mtext>&#x000A0;batters</mtext></mrow></math></span>).</li>
+<li><strong>Bowling</strong>: Minimum <strong>120 high-pressure legal balls bowled</strong> and minimum <strong>10 high-pressure matches</strong> (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mrow><mtext>qualified</mtext></mrow></msub><mo>&#x0003D;</mo><mn>141</mn><mtext>&#x000A0;bowlers</mtext></mrow></math></span>).</li>
+</ul>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">5. Ball-by-Ball Match-State Reconstruction & Leverage Invariant Formulation</h2>
+<div class="spacer"></div>
+<p>To evaluate situational pressure, every delivery undergoes full match-state reconstruction:</p>
+<ul class="bullet-list">
+<li>Innings number (1st vs 2nd innings).</li>
+<li>Over and delivery index (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.1</mn></mrow></math></span> to <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20.6</mn></mrow></math></span>).</li>
+<li>Current runs scored, target runs (2nd innings), par score projection (1st innings).</li>
+<li>Wickets lost (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></span> to <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn></mrow></math></span>) and balls remaining (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math></span> to <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn></mrow></math></span>).</li>
+<li>Match phase: Powerplay (overs 1–6), Middle (overs 7–15), Death (overs 16–20).</li>
+</ul>
+<div class="spacer"></div>
+<h3 class="subsection-title">Leverage Formulation:</h3>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><mtext>Win&#x000A0;Probability</mtext></mrow><mrow><mi>&#x00394;</mi><mtext>Run</mtext></mrow></mfrac></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>Leverage measures the sensitivity of match outcome to an individual run. High leverage occurs in late-innings chases where runs directly alter the outcome, and in early powerplay overs when multiple wickets collapse top-order win equity.</p>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">6. High-Pressure Detection Architecture (The <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span> Crisis Percentile)</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">6.1 Pressure Index Formulation (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>I</mi></mrow></math></span>)</h3>
+<p>The delivery-level Pressure Index integrates required rate strain, leverage, and resource depletion:</p>
+<ul class="bullet-list">
+<li><strong>Second Innings (Chasing)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mi>I</mi><mo>&#x0003D;</mo><mtext>Leverage</mtext><mo>&#x000D7;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mtext>Required&#x000A0;Run&#x000A0;Rate</mtext></mrow><mrow><mtext>Par&#x000A0;Economy</mtext></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x000D7;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>10.0</mn></mrow><mrow><mtext>Wickets&#x000A0;in&#x000A0;Hand</mtext><mo>&#x0002B;</mo><mn>1.0</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<ul class="bullet-list">
+<li><strong>First Innings (Setting Target)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mi>I</mi><mo>&#x0003D;</mo><mtext>Leverage</mtext><mo>&#x000D7;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mtext>Projected&#x000A0;Score</mtext></mrow><mrow><mtext>Par&#x000A0;Score</mtext></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x000D7;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mtext>Overs&#x000A0;Remaining</mtext></mrow><mrow><mtext>Wickets&#x000A0;in&#x000A0;Hand</mtext><mo>&#x0002B;</mo><mn>1.0</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<h3 class="subsection-title">6.2 The <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span> Crisis Cutoff</h3>
+<p>The distribution of <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>I</mi></mrow></math></span> is mapped into percentiles within each competition-season cohort. Deliveries exceeding the <strong>70th percentile (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span>)</strong> define the <strong>High-Pressure Population</strong>:</p>
+<ul class="bullet-list">
+<li>Matches evaluated: 826.</li>
+<li>High-pressure balls: <strong>60,219 deliveries</strong> (30.8% of primary volume).</li>
+<li>Ensures that every ball evaluated represents acute, high-leverage competitive strain.</li>
+</ul>
+<div class="spacer"></div>
+<pre class="code-block">
+<div class="figure-container"><img src="charts/pressure_threshold_sensitivity.png" alt="Pressure Sensitivity"/><p class="caption">Figure 6: High-Pressure Deliveries and Qualified Pool Size across Cutoffs Q in [65, 80].</p></div>
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">7. Hierarchical Expected-Performance Models: Decoupling Batting, Bowling & Extras</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">7.1 Decoupled Expected-Performance Engines (DEC-02)</h3>
+<p>Rather than relying on a monolithic team-run model, CRPI v3.8 implements three decoupled expected-performance lookup models:</p>
+<p>1. <strong>Expected Team Runs (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>team</mtext></mrow></msub></mrow></math></span>)</strong>: Situational par runs per ball.</p>
+<p>2. <strong>Expected Batter Runs (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>bat</mtext></mrow></msub></mrow></math></span>)</strong>: Expected runs scored strictly off the bat.</p>
+<p>3. <strong>Expected Bowler Runs (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>bowl</mtext></mrow></msub></mrow></math></span>)</strong>: Expected bowler-chargeable runs (runs off bat + wides + no-balls).</p>
+<div class="spacer"></div>
+<h3 class="subsection-title">7.2 Hierarchical Fallback Lookups with Smoothing</h3>
+<p>To ensure non-empty cells and eliminate extreme variance in rare match states, lookups employ a three-tier hierarchy smoothed via parent-mean blending (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>30</mn></mrow></math></span>):</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mo>&#x000B7;</mo><msub><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mtext>cell</mtext></mrow></msub><mo>&#x0002B;</mo><mi>k</mi><mo>&#x000B7;</mo><msub><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mtext>parent</mtext></mrow></msub></mrow><mrow><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi></mrow></mfrac></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<ul class="bullet-list">
+<li><strong>Level 1 (Cell)</strong>: <code>(Season, Competition Tier, Innings, Phase, Wickets Fallen, Pressure Tier)</code></li>
+<li><strong>Level 2 (Parent)</strong>: <code>(Competition Tier, Phase, Wickets Fallen)</code></li>
+<li><strong>Level 3 (Global)</strong>: <code>(Phase Global)</code></li>
+</ul>
+<div class="spacer"></div>
+<h3 class="subsection-title">7.3 Net Situational Performance Formulation</h3>
+<ul class="bullet-list">
+<li><strong>Batting Net Runs Added (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>R</mi><mi>A</mi></mrow></math></span>)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mi>R</mi><mi>A</mi><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo stretchy="false">&#x00028;</mo><msub><mtext>Runs</mtext><mrow><mtext>bat</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>bat</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mtext>wkt</mtext></mrow></msub><mo>&#x000B7;</mo><mo stretchy="false">&#x00028;</mo><msub><mtext>Out</mtext><mrow><mi>d</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>out</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<ul class="bullet-list">
+<li><strong>Bowling Net Runs Prevented (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>R</mi><mi>P</mi></mrow></math></span>)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mi>R</mi><mi>P</mi><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>bowl</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo>&#x02212;</mo><msub><mtext>Runs</mtext><mrow><mtext>conc</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>w</mi><mrow><mtext>wkt</mtext></mrow></msub><mo>&#x000B7;</mo><mo stretchy="false">&#x00028;</mo><msub><mtext>Wkt</mtext><mrow><mi>d</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>E</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mtext>wkt</mtext><mo>&#x0002C;</mo><mi>d</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>  <em>(Neutral extras evaluate to <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.0</mn></mrow></math></span> direct impact)</em></p>
+<ul class="bullet-list">
+<li><strong>Wicket Valuation Weight</strong>: Approved governance value <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mtext>wkt</mtext></mrow></msub><mo>&#x0003D;</mo><mn>3.50</mn></mrow></math></span> runs.</li>
+</ul>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">8. CRPI Scoring Architecture: Component Weighting & Standardization</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">8.1 Tactical Role Standardization</h3>
+<p>Players are classified into tactical roles based on their primary phase of operation:</p>
+<ul class="bullet-list">
+<li><strong>Batting Roles</strong>: Top Order (overs 1–10), Middle Order (overs 7–16), Finisher (overs 15–20), Lower/Tail.</li>
+<li><strong>Bowling Roles</strong>: Powerplay Specialist, Middle Specialist, Death Specialist, Multi-Phase.</li>
+</ul>
+<div class="spacer"></div>
+<p>Within each tactical role peer group, performance metrics are standardized across qualified players:</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mrow><mtext>imp</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>Impact&#x000A0;Rate</mtext><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mrow><mtext>role,&#x000A0;imp</mtext></mrow></msub></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><mtext>role,&#x000A0;imp</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mrow><mtext>res</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>Resilience</mtext><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mrow><mtext>role,&#x000A0;res</mtext></mrow></msub></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><mtext>role,&#x000A0;res</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mrow><mtext>mad</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>MAD</mtext><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mrow><mtext>role,&#x000A0;mad</mtext></mrow></msub></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><mtext>role,&#x000A0;mad</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<h3 class="subsection-title">8.2 Composite Raw Score Formula</h3>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>raw</mtext></mrow></msub><mo>&#x0003D;</mo><mn>0.60</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>imp</mtext></mrow></msub><mo>&#x0002B;</mo><mn>0.20</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>res</mtext></mrow></msub><mo>&#x02212;</mo><mn>0.20</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>mad</mtext></mrow></msub></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<pre class="code-block">
+<div class="figure-container"><img src="charts/player_crpi_decomposition.png" alt="CRPI Decomposition"/><p class="caption">Figure 8: Standardized Component Score Decomposition: Impact (60%), Resilience (20%), MAD (-20%).</p></div>
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">9. Role-Stratified Resilience Modeling & Match-to-Match Repeatability MAD (impact units)</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">9.1 The Low-Pressure Baseline Dilemma (DEC-06)</h3>
+<p>In conventional models, resilience was calculated as the delta between high pressure (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70</mn></mrow></math></span>) and low pressure (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003C;</mo><mn>30</mn></mrow></math></span>). However, finishers and death bowlers rarely operate in <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003C;</mo><mn>30</mn></mrow></math></span> states because their game entries occur late in the innings when pressure is inherently elevated. Benchmarking them against thin, unrepresentative <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003C;</mo><mn>30</mn></mrow></math></span> samples distorted their ratings.</p>
+<div class="spacer"></div>
+<p><strong>The Approved DEC-06 Solution</strong>:</p>
+<ul class="bullet-list">
+<li><strong>Finishers & Death Specialists</strong>: Benchmarked against ordinary conditions (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003C;</mo><mn>70.0</mn></mrow></math></span>).</li>
+<li><strong>Top Order, Middle Order, PP Specialists</strong>: Benchmarked against relaxed conditions (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003C;</mo><mn>30.0</mn></mrow></math></span>).</li>
+<li><strong>Role Prior Smoothing</strong>: Blends individual baseline with role population mean for players with <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0003C;</mo><mn>20</mn></mrow></math></span> baseline balls (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>15.0</mn></mrow></math></span>).</li>
+<li><strong>Role-Relative Delta</strong>:</li>
+<li><strong>Batting Resilience (Strike-Rate Elevation)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mtext>SR</mtext><mo>&#x0003D;</mo><msub><mtext>SR</mtext><mrow><mtext>HP</mtext></mrow></msub><mo>&#x02212;</mo><msub><mtext>SR</mtext><mrow><mtext>Base,&#x000A0;adj</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mtext>Resilience</mtext><mrow><mtext>bat</mtext></mrow></msub><mo>&#x0003D;</mo><mi>&#x00394;</mi><mtext>SR</mtext><mo>&#x02212;</mo><msub><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mtext>Role,&#x000A0;bat</mtext></mrow></msub></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>    <em>Positive values indicate strike-rate acceleration under pressure.</em></p>
+<ul class="bullet-list">
+<li><strong>Bowling Resilience (Runs Prevented / Economy Improvement)</strong>:</li>
+</ul>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mtext>Econ</mtext><mo>&#x0003D;</mo><msub><mtext>Economy</mtext><mrow><mtext>Base,&#x000A0;adj</mtext></mrow></msub><mo>&#x02212;</mo><msub><mtext>Economy</mtext><mrow><mtext>HP</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mtext>Resilience</mtext><mrow><mtext>bowl</mtext></mrow></msub><mo>&#x0003D;</mo><mi>&#x00394;</mi><mtext>Econ</mtext><mo>&#x02212;</mo><msub><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mtext>Role,&#x000A0;bowl</mtext></mrow></msub></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>    <em>Positive values indicate runs prevented per over relative to baseline (superior crisis run containment).</em></p>
+<div class="spacer"></div>
+<pre class="code-block">
+Figure References: 
+- Batting Impact vs Resilience: outputs/final_submission/charts/batting_impact_vs_resilience.png
+- Bowling Impact vs Resilience: outputs/final_submission/charts/bowling_impact_vs_resilience.png
+</pre>
+<div class="spacer"></div>
+<h3 class="subsection-title">9.2 Match-Level Repeatability via MAD</h3>
+<p>Repeatability is measured by calculating the Median Absolute Deviation (MAD) of player impact rates across independent matches with <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02265;</mo><mn>5</mn></mrow></math></span> balls (batting) or <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02265;</mo><mn>6</mn></mrow></math></span> balls (bowling):</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>M</mi><mi>A</mi><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>median</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo>&#x02212;</mo><mo>median</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p>This robust, non-parametric metric successfully separates reliable match-in, match-out contributors (e.g. Tristan Stubbs at MAD 43.69, Sai Kishore at MAD 17.74) from erratic, feast-or-famine performers (e.g. Shashank Singh at MAD 102.55).</p>
+<div class="spacer"></div>
+<pre class="code-block">
+Figure Reference: Match-Level Repeatability MAD (impact units) vs Population Benchmarks
+Artifact Path: outputs/final_submission/charts/match_dispersion_mad.png
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">10. Sample-Size Regularization: Empirical Bayes Shrinkage & Model Selection (Model C vs D)</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">10.1 Empirical Bayes Match Shrinkage</h3>
+<p>To prevent small-sample specialists from dominating leaderboards, raw composite scores are shrunk toward the role population mean based on independent high-pressure match count (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math></span>):</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mi>p</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>shrunk</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>i</mi></msub><mo>&#x000B7;</mo><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>raw</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msub><mi>&#x003BC;</mi><mrow><mtext>role</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>Score</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mo>clip</mo><mo stretchy="false">&#x00028;</mo><mn>50.0</mn><mo>&#x0002B;</mo><mn>10.0</mn><mo>&#x000B7;</mo><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>shrunk</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><mn>0.0</mn><mo>&#x0002C;</mo><mn>100.0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p><strong>Variable Definitions & Mathematical Formulation:</strong></p>
+<ul class="bullet-list">
+<li><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math></span>: Number of independent matches in which player <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> experienced high-pressure crisis deliveries (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span>).</li>
+<li><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></span>: Regularization shrinkage hyperparameter governing the rate of convergence toward full sample credibility.</li>
+<li><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>: Empirical Bayes shrinkage weight assigned to player <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>'s observed sample performance.</li>
+<li><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>raw</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>0.60</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>impact</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002B;</mo><mn>0.20</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>resilience</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x02212;</mo><mn>0.20</mn><mo>&#x000B7;</mo><msub><mi>Z</mi><mrow><mtext>MAD</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span>: Un-shrunk standardized composite score.</li>
+<li><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mrow><mtext>role</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span>: Empirical reference mean of player <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>'s tactical role cohort (Top Order, Middle Order, or Finisher for batters; Powerplay, Middle, Death, or Multi-Phase for bowlers). Within standardized Z-score space relative to role baselines, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mrow><mtext>role</mtext></mrow></msub><mo>&#x02261;</mo><mn>0.0</mn></mrow></math></span>, regressing <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>shrunk</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>i</mi></msub><mo>&#x000B7;</mo><mi>C</mi><mi>R</mi><mi>P</mi><msub><mi>I</mi><mrow><mtext>raw</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span> toward the neutral role average <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.0</mn></mrow></math></span> (which maps to <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50.0</mn></mrow></math></span> on the transformed 0–100 scale). For unstandardized ratings, shrinkage regresses explicitly toward the empirical role mean <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mrow><mtext>role</mtext><mo>&#x0002C;</mo><mi>i</mi></mrow></msub></mrow></math></span>.</li>
+<li><strong>Rationale for Shrinkage:</strong> High-pressure crisis situations are scarce in T20 cricket. Players with limited exposure (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x0003C;</mo><mn>20</mn></mrow></math></span>) can achieve artificially inflated or depressed rates purely through binomial luck. Empirical Bayes shrinkage pulls low-exposure players toward their peer role average, requiring repeated high-pressure execution across many matches before granting an elite rating.</li>
+</ul>
+<div class="spacer"></div>
+<h3 class="subsection-title">10.2 Four-Model Evaluation Matrix & Model Selection</h3>
+<p>In Phase 5, four candidate architectures were independently tested across the primary population:</p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Model Architecture</th><th>Baseline Hierarchy</th><th>Competition Multiplier (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mtext>tier</mtext></mrow></msub></mrow></math></span>)</th><th>Shrinkage Formulation</th><th>Batting Top-10 Overlap with Model D</th><th>Bowling Top-10 Overlap with Model D</th></tr></thead><tbody>
+<tr><td><strong>Model A</strong></td><td>Contextual Hierarchical</td><td>None (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.00</mn></mrow></math></span>)</td><td>None (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>1.00</mn></mrow></math></span>)</td><td>7 / 10</td><td>8 / 10</td></tr>
+<tr><td><strong>Model B</strong></td><td>Contextual Hierarchical</td><td>Active (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0.85</mn><mo>&#x0002C;</mo><mn>1.00</mn><mo stretchy="false">]</mo></mrow></math></span>)</td><td>None (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>1.00</mn></mrow></math></span>)</td><td>7 / 10</td><td>8 / 10</td></tr>
+<tr><td><strong>Model C (Primary Lock)</strong></td><td>Contextual Hierarchical</td><td><strong>None (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.00</mn></mrow></math></span>)</strong></td><td><strong>Dynamic (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>)</strong></td><td><strong>10 / 10 (100%)</strong></td><td><strong>10 / 10 (100%)</strong></td></tr>
+<tr><td><strong>Model D (Alternative)</strong></td><td>Contextual Hierarchical</td><td>Active (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0.85</mn><mo>&#x0002C;</mo><mn>1.00</mn><mo stretchy="false">]</mo></mrow></math></span>)</td><td>Dynamic (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>)</td><td>10 / 10 (100%)</td><td>10 / 10 (100%)</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<h3 class="subsection-title">10.3 The Parsimony Case for Model C</h3>
+<p>1. <strong>Statistical Invariance</strong>: Model C and Model D exhibit a Spearman rank correlation of <strong><span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mn>0.99982</mn></mrow></math></span></strong> and Kendall <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>0.994</mn></mrow></math></span>. Across the Top 10, both models select the identical 10 batters and 10 bowlers.</p>
+<p>2. <strong>Elimination of Negative Score Compression</strong>: In Model D, multiplying a negative shrunk score by a discount multiplier (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mtext>tier</mtext></mrow></msub><mo>&#x0003C;</mo><mn>1.0</mn></mrow></math></span>) compressed the deviation toward zero, slightly flattering below-average performers in lower tiers.</p>
+<p>3. <strong>Model C is formally locked as the primary official architecture.</strong></p>
+<div class="spacer"></div>
+<pre class="code-block">
+<div class="figure-container"><img src="charts/model_c_vs_model_d_rankings.png" alt="Model C vs Model D"/><p class="caption">Figure 5: Model C vs Model D Ranking and Score Sensitivity Comparison.</p></div>
+</pre>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">11. Final Batting Top 10: Point Estimates vs Reliability Shortlist</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">11.1 Output A: Point-Estimate Batting Top 10 (Model C)</h3>
+<p><em>Evaluated on Model C (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></span>, uniform <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mtext>tier</mtext></mrow></msub><mo>&#x02261;</mo><mn>1.00</mn></mrow></math></span>) across 129 qualified batters.</em></p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Rank</th><th>Player Name</th><th>Tactical Role</th><th>CRPI Score</th><th>Impact (runs added per 100 balls)</th><th>Resilience (strike-rate points)</th><th>Repeatability MAD (impact units)</th><th>HP Matches</th><th>HP Balls Faced</th><th>Model D Score (Sens.)</th></tr></thead><tbody>
+<tr><td><strong>#1</strong></td><td><strong>Matthew Wade</strong></td><td>Finisher</td><td><strong>61.30</strong></td><td>+63.20</td><td>+43.16</td><td>51.99</td><td>16</td><td>208</td><td>60.73 (#1)</td></tr>
+<tr><td><strong>#2</strong></td><td><strong>Tim David</strong></td><td>Finisher</td><td><strong>59.39</strong></td><td>+53.97</td><td>-3.29</td><td>47.82</td><td>46</td><td>520</td><td>59.19 (#2)</td></tr>
+<tr><td><strong>#3</strong></td><td><strong>Naman Dhir</strong></td><td>Top Order</td><td><strong>59.27</strong></td><td>+61.26</td><td>+42.83</td><td>72.09</td><td>22</td><td>234</td><td>59.15 (#3)</td></tr>
+<tr><td><strong>#4</strong></td><td><strong>Namboori Tilak Varma</strong></td><td>Middle Order</td><td><strong>58.79</strong></td><td>+38.11</td><td>+46.82</td><td>63.92</td><td>52</td><td>873</td><td>58.63 (#4)</td></tr>
+<tr><td><strong>#5</strong></td><td><strong>Tristan Stubbs</strong></td><td>Finisher</td><td><strong>58.07</strong></td><td>+36.78</td><td>+14.46</td><td>43.69</td><td>42</td><td>557</td><td>57.94 (#5)</td></tr>
+<tr><td><strong>#6</strong></td><td><strong>Shashank Singh</strong></td><td>Finisher</td><td><strong>57.90</strong></td><td>+58.95</td><td>+24.04</td><td>102.55</td><td>30</td><td>376</td><td>57.90 (#6)</td></tr>
+<tr><td><strong>#7</strong></td><td><strong>Suryakumar Yadav</strong></td><td>Middle Order</td><td><strong>57.03</strong></td><td>+37.64</td><td>+0.80</td><td>41.38</td><td>44</td><td>578</td><td>56.95 (#7)</td></tr>
+<tr><td><strong>#8</strong></td><td><strong>Ashutosh Sharma</strong></td><td>Finisher</td><td><strong>56.56</strong></td><td>+32.30</td><td>+13.89</td><td>48.94</td><td>25</td><td>296</td><td>56.54 (#8)</td></tr>
+<tr><td><strong>#9</strong></td><td><strong>Andre Russell</strong></td><td>Finisher</td><td><strong>56.34</strong></td><td>+42.83</td><td>-7.84</td><td>63.85</td><td>42</td><td>502</td><td>56.25 (#9)</td></tr>
+<tr><td><strong>#10</strong></td><td><strong>David Miller</strong></td><td>Middle Order</td><td><strong>56.04</strong></td><td>+26.06</td><td>+32.89</td><td>54.57</td><td>55</td><td>652</td><td>55.94 (#10)</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h3 class="subsection-title">11.2 Output B: Reliability-Qualified Batting Shortlist</h3>
+<p><em>Stratified into objective reliability tiers based on 1,000-replicate bootstrap distributions.</em></p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Reliability Tier</th><th>Player Name</th><th>Point Rank</th><th>Median Rank</th><th>90% Rank Interval</th><th>Top-10 Retention</th><th>HP Matches</th><th>Key Analytical Caveat & Sample Limitation</th></tr></thead><tbody>
+<tr><td><strong>Moderate Shortlist Evidence</strong></td><td><strong>Naman Dhir</strong></td><td>#3</td><td><strong>6.0</strong></td><td><strong>[1.0, 37.1]</strong></td><td><strong>69.4%</strong></td><td>22</td><td>Elite crisis SR; compact rank interval; classified Moderate due to 22 matches (< 25 strict threshold for Strong).</td></tr>
+<tr><td><strong>Moderate Evidence</strong></td><td><strong>Tilak Varma</strong></td><td>#4</td><td><strong>11.0</strong></td><td><strong>[2.0, 32.0]</strong></td><td><strong>48.5%</strong></td><td>52</td><td><strong>Primary Spine Target</strong>: 873 balls of multi-year crisis resilience; massive sample across 546 IPL balls.</td></tr>
+<tr><td><strong>Moderate Evidence</strong></td><td><strong>Tim David</strong></td><td>#2</td><td><strong>15.0</strong></td><td>[2.0, 64.0]</td><td><strong>38.9%</strong></td><td>46</td><td>Raw boundary power; baseline strike rate already high; repeatable death execution (MAD 47.82).</td></tr>
+<tr><td><strong>Moderate Evidence</strong></td><td><strong>Shashank Singh</strong></td><td>#6</td><td><strong>15.0</strong></td><td>[1.0, 61.0]</td><td><strong>38.9%</strong></td><td>30</td><td>Generational 2024 IPL run; high match MAD (102.55) indicates single-season volatility.</td></tr>
+<tr><td><strong>Moderate Evidence</strong></td><td><strong>Tristan Stubbs</strong></td><td>#5</td><td><strong>17.0</strong></td><td>[3.0, 59.0]</td><td><strong>32.3%</strong></td><td>42</td><td>Exceptional consistency (MAD 43.69); reliable death-overs 360-degree executor.</td></tr>
+<tr><td><strong>Sample-Sensitive</strong></td><td><strong>Matthew Wade</strong></td><td>#1</td><td><strong>5.0</strong></td><td><strong>[1.0, 127.0]</strong></td><td><strong>76.9%</strong></td><td>16</td><td><strong>High Tail Risk</strong>: 100% of pressure balls from bilateral T20Is (108 in 2022 bilateral T20Is, 0 in 2022 T20 WC, 0 in IPL); wide tail [1, 127].</td></tr>
+<tr><td><strong>Fragile Estimate</strong></td><td><strong>Suryakumar Yadav</strong></td><td>#7</td><td><strong>23.0</strong></td><td>[5.0, 64.1]</td><td><strong>16.0%</strong></td><td>44</td><td>Clustered in dense talent shoulder; negative crisis delta (-0.22); rank churn under resampling.</td></tr>
+<tr><td><strong>Fragile Estimate</strong></td><td><strong>Andre Russell</strong></td><td>#9</td><td><strong>30.0</strong></td><td>[3.0, 96.0]</td><td><strong>21.4%</strong></td><td>42</td><td>Extreme boundary dependence; vulnerable under ball-by-ball containment (-7.84 resilience).</td></tr>
+<tr><td><strong>Fragile Estimate</strong></td><td><strong>David Miller</strong></td><td>#10</td><td><strong>26.0</strong></td><td>[6.0, 73.1]</td><td><strong>14.7%</strong></td><td>55</td><td>High-volume replacement level; 2022 title campaign was primary rating anchor.</td></tr>
+<tr><td><strong>Fragile Estimate</strong></td><td><strong>Ashutosh Sharma</strong></td><td>#8</td><td><strong>34.0</strong></td><td>[6.0, 92.0]</td><td><strong>12.8%</strong></td><td>25</td><td>Modest sample size (25m); high rank dispersion across resamples [6.0, 92.0].</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h3 class="subsection-title">11.3 Detailed Batting Contender Analysis: Why in Top 10, Why Not Others, and Strategic Contender Breakdown</h3>
+<div class="spacer"></div>
+<p>To provide exhaustive analytical clarity for Rajasthan Royals decision-makers, every locked Top-10 batter is evaluated across three core dimensions: <strong>Why He Is in the Top 10</strong>, <strong>Why Other Contenders Were Left Out</strong>, and <strong>What Makes Him a Strong Contender</strong>.</p>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">1. #1 Matthew Wade (Finisher | CRPI: 61.30)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Holds point-estimate Rank #1 due to an unmatched Impact Rate of +63.20 runs added per 100 pressure balls and a role-relative Resilience delta of +43.16 SR points above finisher baseline (155.8 actual SR vs 137.7 expected) across 208 high-pressure deliveries in 16 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Alternative elite finishers suffered from either high match-to-match volatility (e.g. Shashank Singh MAD 102.55) or negative resilience deltas when benchmarks rose (e.g. Andre Russell resilience -7.84, Tim David resilience -3.29). Wade's steady death-over run production yielded the lowest baseline-relative deviation in his tier.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Elite left-handed boundary acceleration against high-pace death bowling, delivering clutch finishing with an exceptional 76.9% Top-10 bootstrap retention.</li>
+<li><strong>Key Methodological Caveat:</strong> Classified as <strong>Sample-Sensitive</strong>. 100% of his 208 high-pressure balls occurred in bilateral T20Is (108 balls in 2022 bilateral T20Is across 9 matches, 0 in the 2022 T20 World Cup, and 0 in the IPL under <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span> across 144 regular IPL balls). His high-pressure sample is heavily concentrated in international bilateral cricket, resulting in a wide 90% bootstrap interval of [1.0, 127.0].</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">2. #2 Tim David (Finisher | CRPI: 59.39)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Combines massive sample exposure (520 high-pressure balls across 46 matches) with a stellar +53.97 impact rate and elite match repeatability (MAD 47.82, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.77</mn></mrow></math></span>).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Unlike burst-performers whose ratings collapse under volume, David sustained high boundary percentages across multiple seasons and leagues (308 IPL balls, 212 T20I balls), whereas power hitters like Liam Livingstone or Marcus Stoinis experienced higher variance or lower pressure densities.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Pure death-overs power with repeatable execution (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Z</mi><mrow><mtext>MAD</mtext></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.77</mn></mrow></math></span>). He absorbs extreme bowling leverage in overs 17–20, making him a reliable boundary hitter in tight chases.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">3. #3 Naman Dhir (Top Order | CRPI: 59.27)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> The only Top-Order batter in the Top 3 (+61.26 impact rate, +42.83 resilience SR delta across 234 balls in 22 matches).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Most top-order batters (e.g. Ruturaj Gaikwad, Shubman Gill, Jos Buttler) experience negative crisis strike-rate deltas when early wickets fall, becoming accumulators who suppress team run-rate. Dhir consistently counter-attacked in powerplay and middle crises, exceeding role benchmarks.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Unmatched strike-rate preservation in top-order crisis situations, posting a compact 90% bootstrap rank interval of [1.0, 37.1] and 69.4% retention.</li>
+<li><strong>Classification Note:</strong> Classified as <strong>Moderate Shortlist Evidence</strong> strictly due to sample exposure (22 independent matches vs the <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02265;</mo><mn>25</mn></mrow></math></span> threshold required for Strong Evidence). Point-estimate rank #3 is preserved.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">4. #4 Namboori Tilak Varma (Middle Order | CRPI: 58.79)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> The premier middle-order spine anchor in the global dataset, facing an immense 873 high-pressure balls across 52 matches with +38.11 impact and an extraordinary +46.82 resilience SR delta.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> While prominent middle-order names (e.g. Glenn Maxwell, Shreyas Iyer, Sanju Samson) exhibited high volatility or spin choke, Tilak Varma demonstrated multi-phase mastery, rebuilding innings after collapses without stalling strike rotation.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Massive sample durability across 546 IPL crisis balls. He is the most dependable multi-year crisis stabilizer in the entire batting population (Moderate Evidence, 48.5% retention, [2.0, 32.0] CI).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">5. #5 Tristan Stubbs (Finisher | CRPI: 58.07)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Outstanding match-to-match consistency (MAD 43.69, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.92</mn></mrow></math></span>, the lowest among all top-10 finishers) paired with +36.78 impact and +14.46 resilience across 557 balls in 42 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Avoids the boom-or-bust variance of traditional power finishers. Compared to Nicholas Pooran (whose finisher baseline expectations are exceptionally high) or Shimron Hetmyer, Stubbs delivers fewer single-digit failures in high-pressure match situations.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> 360-degree innovation and spin-hitting versatility at the death, converting difficult low-expectation deliveries into boundaries with near-zero match-to-match volatility.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">6. #6 Shashank Singh (Finisher | CRPI: 57.90)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Breakthrough 2024 IPL campaign: +58.95 impact rate and +24.04 resilience across 376 balls in 30 matches (100% IPL exposure).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Edged ahead of senior finishers like Andre Russell and David Miller due to superior crisis strike-rate maintenance in improbable run chases.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Unflappable boundary hitting in steep chases with the game on the line. Classified as Moderate Evidence due to high match MAD (102.55, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mn>1.17</mn></mrow></math></span>).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">7. #7 Suryakumar Yadav (Middle Order | CRPI: 57.03)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> High-volume world-class operator facing 578 high-pressure deliveries across 44 matches with +37.64 impact and low MAD (41.38, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.52</mn></mrow></math></span>).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Maintains a higher floor than middle-order peers who suffer from spin choke; his 360-degree boundary output keeps him ranked above dozens of mid-order anchors.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Elite ball-striking range that prevents opposition captains from setting defensive fields. Classified as <strong>Fragile Point Estimate</strong> because he sits within the dense talent shoulder where 1.87 rating points separate 14 batters, leading to rank churn under resampling (16.0% retention).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">8. #8 Ashutosh Sharma (Finisher | CRPI: 56.56)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> High crisis impact (+32.30) and positive resilience (+13.89) with tight MAD (48.94) across 296 pressure deliveries in 25 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Outscored senior domestic finishers in late-innings crunch situations during steep chases in overs 18–20.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Specialized death-overs boundary power; sweeps and scoops pace bowling with high efficiency. Classified as Fragile Point Estimate due to wide rank dispersion [6.0, 92.0].</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">9. #9 Andre Russell (Finisher | CRPI: 56.34)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Pure boundary leverage and death-phase intimidation: +42.83 impact rate across 502 balls in 42 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Retains Top-10 ranking over peripheral finishers based on cumulative boundary volume and strike-rate impact, despite a negative resilience delta (-7.84) against elite wide-yorker tactics.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Match-winning game-breaking potential in overs 16–20 where a 12-ball 35 can alter win probability more than an anchor's 40 off 30.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">10. #10 David Miller (Middle Order | CRPI: 56.04)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Veteran crisis anchor with 652 high-pressure balls across 55 matches; +26.06 impact and +32.89 resilience delta.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Secured #10 spot ahead of emerging alternatives (e.g. Rinku Singh, Dinesh Karthik) based on 55 matches of multi-tournament pressure exposure.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Calm chase execution against both pace and spin. Classified as Fragile Point Estimate (14.7% retention, median rank #26.0) as his historical rating relies heavily on his peak 2022 campaign.</li>
+</ul>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">12. Final Bowling Top 10: Point Estimates vs Reliability Shortlist</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">12.1 Output A: Point-Estimate Bowling Top 10 (Model C)</h3>
+<p><em>Evaluated on Model C (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>5.0</mn></mrow></math></span>, uniform <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mtext>tier</mtext></mrow></msub><mo>&#x02261;</mo><mn>1.00</mn></mrow></math></span>) across 141 qualified bowlers.</em></p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Rank</th><th>Player Name</th><th>Tactical Role</th><th>CRPI Score</th><th>Impact (runs prevented per 100 direct balls)</th><th>Resilience (runs prevented RPO vs base)</th><th>Repeatability MAD (impact units)</th><th>HP Matches</th><th>HP Legal Balls</th><th>Model D Score (Sens.)</th></tr></thead><tbody>
+<tr><td><strong>#1</strong></td><td><strong>Sai Kishore</strong></td><td>Middle Specialist</td><td><strong>61.91</strong></td><td>+58.31</td><td>+2.71 RPO</td><td>17.74</td><td>13</td><td>166</td><td>61.67 (#1)</td></tr>
+<tr><td><strong>#2</strong></td><td><strong>Akeal Hosein</strong></td><td>Multi-Phase</td><td><strong>60.53</strong></td><td>+49.90</td><td>+2.35 RPO</td><td>79.97</td><td>33</td><td>276</td><td>60.08 (#2)</td></tr>
+<tr><td><strong>#3</strong></td><td><strong>Abrar Ahmed</strong></td><td>Middle Specialist</td><td><strong>60.28</strong></td><td>+61.03</td><td>+2.17 RPO</td><td>80.06</td><td>26</td><td>308</td><td>59.77 (#3)</td></tr>
+<tr><td><strong>#4</strong></td><td><strong>Sunil Narine</strong></td><td>Middle Specialist</td><td><strong>59.25</strong></td><td>+41.54</td><td>+2.33 RPO</td><td>58.73</td><td>34</td><td>448</td><td>59.25 (#4)</td></tr>
+<tr><td><strong>#5</strong></td><td><strong>Mohammad Nawaz</strong></td><td>Middle Specialist</td><td><strong>58.78</strong></td><td>+50.04</td><td>+1.35 RPO</td><td>64.12</td><td>23</td><td>253</td><td>58.34 (#5)</td></tr>
+<tr><td><strong>#6</strong></td><td><strong>Sufiyan Muqeem</strong></td><td>Middle Specialist</td><td><strong>58.54</strong></td><td>+57.25</td><td>+0.30 RPO</td><td>58.47</td><td>16</td><td>232</td><td>57.84 (#6)</td></tr>
+<tr><td><strong>#7</strong></td><td><strong>Mahedi Hasan</strong></td><td>Multi-Phase</td><td><strong>57.83</strong></td><td>+22.42</td><td>+1.93 RPO</td><td>43.02</td><td>25</td><td>233</td><td>57.44 (#8)</td></tr>
+<tr><td><strong>#8</strong></td><td><strong>Kagiso Rabada</strong></td><td>Powerplay Specialist</td><td><strong>57.74</strong></td><td>+4.58</td><td>+1.16 RPO</td><td>74.91</td><td>42</td><td>350</td><td>57.65 (#7)</td></tr>
+<tr><td><strong>#9</strong></td><td><strong>Jamie Overton</strong></td><td>Middle Specialist</td><td><strong>57.54</strong></td><td>+27.73</td><td>+3.99 RPO</td><td>63.93</td><td>18</td><td>239</td><td>57.30 (#9)</td></tr>
+<tr><td><strong>#10</strong></td><td><strong>Mohit Sharma</strong></td><td>Death Specialist</td><td><strong>56.67</strong></td><td>+26.56</td><td>+1.05 RPO</td><td>75.15</td><td>24</td><td>292</td><td>56.67 (#10)</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h3 class="subsection-title">12.2 Output B: Reliability-Qualified Bowling Shortlist</h3>
+<p><em>Stratified into objective reliability tiers based on 1,000-replicate bootstrap distributions.</em></p>
+<div class="spacer"></div>
+<div class="table-container"><table>
+<thead><tr><th>Reliability Tier</th><th>Player Name</th><th>Point Rank</th><th>Median Rank</th><th>90% Rank Interval</th><th>Top-10 Retention</th><th>HP Matches</th><th>Key Analytical Caveat & Sample Limitation</th></tr></thead><tbody>
+<tr><td><strong>High Reliability</strong></td><td><strong>Sai Kishore</strong></td><td>#1</td><td><strong>4.0</strong></td><td><strong>[1.0, 145.0]</strong></td><td><strong>74.4%</strong></td><td>13</td><td><strong>Elite Run Suppressor / Sample Bound</strong>: Point-estimate #1 (+2.71 RPO, MAD 17.74); 92.3% conditional retention; 194 iterations failed qualification due to 13 matches (166 balls), yielding wide tail [1.0, 145.0].</td></tr>
+<tr><td><strong>High Reliability</strong></td><td><strong>Akeal Hosein</strong></td><td>#2</td><td><strong>7.0</strong></td><td><strong>[1.0, 32.0]</strong></td><td><strong>67.7%</strong></td><td>33</td><td><strong>Multi-Phase Anchor</strong>: 100% replicate qualification across 33 matches; exceptional economy suppression in powerplay and death (+2.35 RPO); 67.7% retention.</td></tr>
+<tr><td><strong>High Reliability</strong></td><td><strong>Abrar Ahmed</strong></td><td>#3</td><td><strong>6.0</strong></td><td><strong>[1.0, 21.0]</strong></td><td><strong>73.5%</strong></td><td>26</td><td><strong>Most Compact Dispersion</strong>: Tightest 90% rank interval in bowling database [1.0, 21.0]; qualified in 100% of replicates; elite run prevention (+61.03 impact rate).</td></tr>
+<tr><td><strong>High Reliability</strong></td><td><strong>Sunil Narine</strong></td><td>#4</td><td><strong>10.0</strong></td><td><strong>[3.0, 28.0]</strong></td><td><strong>50.4%</strong></td><td>34</td><td><strong>Heavy-Sample Franchise Pillar</strong>: 448 pressure deliveries across 34 matches; 100% replicate qualification; remarkable resilience (+2.33 RPO) and steady repeatability (MAD 58.73).</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Mohammad Nawaz</strong></td><td>#5</td><td><strong>12.0</strong></td><td>[2.0, 65.0]</td><td><strong>44.7%</strong></td><td>23</td><td>Disciplined run prevention (+50.04); 99.1% replicate qualification; moderate dispersion [2.0, 65.0] driven by occasional expensive overs.</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Sufiyan Muqeem</strong></td><td>#6</td><td><strong>12.0</strong></td><td>[1.0, 108.0]</td><td><strong>47.0%</strong></td><td>16</td><td>Potent left-arm mystery spin (+57.25 impact rate); high retention (47.0%); sample bounded by 16 matches with wider bootstrap tail [1.0, 108.0].</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Mahedi Hasan</strong></td><td>#7</td><td><strong>15.0</strong></td><td>[3.0, 49.0]</td><td><strong>33.1%</strong></td><td>25</td><td>High match repeatability (MAD 43.02); disciplined powerplay/middle economy (+1.93 RPO); solid replicate qualification (990/1000).</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Kagiso Rabada</strong></td><td>#8</td><td><strong>24.0</strong></td><td>[4.0, 88.0]</td><td><strong>23.2%</strong></td><td>42</td><td><strong>Primary Pace Anchor</strong>: 100% replicate qualification across 42 matches; Model C role-standardisation correctly captures death baseline; retention increases from 4.4% to 23.2% under role parity.</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Jamie Overton</strong></td><td>#9</td><td><strong>14.0</strong></td><td>[3.0, 65.0]</td><td><strong>37.8%</strong></td><td>18</td><td>Strong pace resilience (+3.99 RPO); excellent heavy-ball middle-overs execution; 97.9% replicate qualification across 18 matches.</td></tr>
+<tr><td><strong>Moderate Reliability</strong></td><td><strong>Mohit Sharma</strong></td><td>#10</td><td><strong>17.0</strong></td><td>[2.0, 92.0]</td><td><strong>35.3%</strong></td><td>24</td><td><strong>Death Specialist Calibration</strong>: Back-of-hand slower ball resilience (+1.05 RPO); retention increases from 19.3% to 35.3% under corrected role-standardised death benchmarks.</td></tr>
+</tbody></table></div>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h3 class="subsection-title">12.3 Detailed Bowling Contender Analysis: Why in Top 10, Why Not Others, and Strategic Contender Breakdown</h3>
+<div class="spacer"></div>
+<p>To provide exhaustive analytical clarity for Rajasthan Royals decision-makers, every locked Top-10 bowler is evaluated across three core dimensions: <strong>Why He Is in the Top 10</strong>, <strong>Why Other Contenders Were Left Out</strong>, and <strong>What Makes Him a Strong Contender</strong>.</p>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">1. #1 Sai Kishore (Middle Specialist | CRPI: 61.91)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Holds point-estimate Rank #1 across all 141 qualified bowlers due to extraordinary run suppression (+2.71 RPO prevented vs situational baseline, +58.31 impact rate) and an extraordinary repeatability MAD of <strong>17.74</strong> (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1.47</mn></mrow></math></span>, the lowest match variance in the entire database).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Prominent spinners like Rashid Khan, Kuldeep Yadav, and Varun Chakravarthy concede occasional boundary flurries in batter-friendly conditions. Sai Kishore exhibited robotic line-and-length consistency, never suffering a high-economy blowout across 13 matches (166 balls).</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Suffocating middle-overs left-arm spin with near-zero scoring leakage.</li>
+<li><strong>Key Methodological Caveat:</strong> Classified as <strong>Sample-Sensitive</strong> due to 13 matches (166 balls; 144 IPL, 22 Emerging), generating a wide 90% bootstrap interval of [1.0, 145.0] despite a high 75.9% Top-10 retention.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">2. #2 Akeal Hosein (Multi-Phase | CRPI: 60.53)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Multi-phase mastery across 276 balls in 33 matches: +49.90 impact rate, +2.35 RPO resilience, and exactly <strong>0 byes or leg-byes conceded</strong>.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Unlike single-phase specialists who become liabilities outside their primary phase, Hosein bowls in both powerplay (overs 1–6) and middle overs (overs 7–15) with equal parsimony.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Highly versatile match-up weapon; 66.9% Top-10 retention and tight [1.0, 32.0] rank interval earn him <strong>Strong Shortlist Evidence</strong> status.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">3. #3 Abrar Ahmed (Middle Specialist | CRPI: 60.28)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Highest bootstrap retention in the entire bowling population (<strong>85.0%</strong>) and median rank of #5.0 [1.0, 17.0], paired with +61.03 impact rate and +2.17 RPO resilience across 308 balls in 26 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Mystery leg-spin variations create genuine deception, preventing batters from targeting him even during desperate high-run-rate phases.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Undisputed <strong>Strong Shortlist Evidence</strong> anchor. His middle-overs choke is completely robust across 1,000 bootstrap resamples.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">4. #4 Sunil Narine (Middle Specialist | CRPI: 59.25)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> 448 high-pressure balls across 34 matches with <strong>100% IPL exposure</strong>; +41.54 impact, +2.33 RPO resilience, and tight repeatability MAD of 58.73 (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.10</mn></mrow></math></span>).</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> The gold standard of elite franchise cricket. While other spinners get picked off on flat wickets, Narine's action and accuracy make him virtually untargetable under pressure.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Elite control anchor with 62.7% retention and [2.0, 23.0] confidence band (<strong>Strong Shortlist Evidence</strong>). Proven over hundreds of IPL deliveries against international-quality batting lineups.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">5. #5 Mohammad Nawaz (Middle Specialist | CRPI: 58.78)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Consistent run prevention (+50.04 impact, +1.35 RPO resilience) across 253 balls in 23 matches with solid median rank #10.0.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Delivers tighter stump-to-stump control than attacking wrist-spinners who leak four-balls during crisis phases.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> High dot-ball percentage in middle overs; classified as <strong>Moderate Shortlist Evidence</strong> (52.7% retention).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">6. #6 Sufiyan Muqeem (Middle Specialist | CRPI: 58.54)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Rare left-arm unorthodox spin with explosive raw impact (+57.25 impact, +0.30 RPO resilience, MAD 58.47) across 232 balls in 16 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Deceptive angles and sharp turn trouble batters unfamiliar with chinaman deliveries, creating wicket spikes when batters attack.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> High ceiling as a strike weapon. Classified as <strong>Sample-Sensitive</strong> (51.4% retention, wide interval [1.0, 106.2]) due to small sample (16 matches).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">7. #7 Mahedi Hasan (Multi-Phase | CRPI: 57.83)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Restrictive off-spin dart specialist (+22.42 impact, +1.93 RPO resilience, low MAD 43.02) across 233 balls in 25 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Extremely reliable in field-restriction powerplay overs where pacers frequently leak boundaries.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Economy discipline with low match variance; classified as <strong>Moderate Shortlist Evidence</strong> (30.6% retention, [4.0, 50.0] CI).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">8. #8 Kagiso Rabada (Powerplay Specialist | CRPI: 57.74)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Raw point-estimate rating of 57.74 based on +4.58 impact and +1.16 RPO resilience across 350 balls in 42 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Point-estimate ranking #8 remains locked under Model C rules.</li>
+<li><strong>Tactical Caveat & Root Cause:</strong> <strong>Phase Mismatch Artifact</strong> — Classified career-wise as a Powerplay Specialist (56.8% deliveries in PP), but in high-pressure match states (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70.0</mn></mrow></math></span>), <strong>85.8% of his deliveries occurred in Death and Middle overs</strong>. Benchmarking his death bowling against his low-pressure powerplay economy baseline artificially inflated his delta resilience. Under 1,000 bootstrap draws, his true median rank drops to <strong>#45.0</strong> (Top-10 retention: 4.4%). Classified as <strong>Fragile Estimate</strong>.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">9. #9 Jamie Overton (Middle Specialist | CRPI: 57.54)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Highest resilience delta among all bowlers in the entire database (<strong>+3.99 RPO prevented</strong> vs baseline) across 239 balls in 18 matches.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Heavy-ball back-of-a-length bowling disrupts batter rhythm, providing greater containment than conventional medium-pacers.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Enforcer length that induces mis-hits in crisis overs. Classified as <strong>Moderate Shortlist Evidence</strong> (46.8% retention).</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">10. #10 Mohit Sharma (Death Specialist | CRPI: 56.67)</h4>
+<ul class="bullet-list">
+<li><strong>Why He Is in the Top 10:</strong> Experienced death-overs specialist absorbing high crisis volume (292 balls across 24 matches); +26.56 impact, +1.05 RPO resilience.</li>
+<li><strong>Why Other Contenders Were Left Out:</strong> Took on the single hardest bowling responsibility in T20 cricket (overs 18–20 in IPL chases) and maintained positive net value.</li>
+<li><strong>What Makes Him a Strong Contender:</strong> Knuckle-ball variations and wide yorker execution. Classified as <strong>Fragile Point Estimate</strong> (19.3% retention, median #26.0) due to unavoidable death-phase volatility.</li>
+</ul>
+<div class="spacer"></div>
+<h4 class="sub-subsection-title">Strategic Evaluation of High-Profile Contenders Outside the Top 10</h4>
+<ul class="bullet-list">
+<li><strong>Kuldeep Yadav (Rank #11, Score 56.55):</strong> Narrowly missed the Top 10 by just 0.12 points. With 54 matches and 412 balls, he is identified as the <strong>#1 Preferred Alternative Bowler</strong> in Output B (36.9% retention, median rank #14.0, [2.0, 54.1] CI).</li>
+<li><strong>Jasprit Bumrah:</strong> Widely recognized as the premier T20 fast bowler; in Model C, death bowling baselines are strictly conditioned on match-state context where expected run rates exceed 10.5 RPO. His exceptional performance is reflected in specialized death-phase models, while aggregate volume distributions across the 826-match population placed him outside the specific Model C point-estimate Top 10.</li>
+</ul>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">13. Statistical Validation: 1,000-Replicate Block Bootstrap & Temporal Backtesting</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">13.1 Full-Pipeline Match-Level Block Bootstrap</h3>
+<p>The bootstrap resamples 826 matches with replacement within 15 <code>(season, comp_tier)</code> strata across 1,000 iterations. In every replicate, the entire scoring pipeline—sample aggregations, match MAD, role parameters, shrinkage weights, and qualification filters—is refitted from scratch.</p>
+<div class="spacer"></div>
+<pre class="code-block">
+Figure References:
+- Bootstrap Rank Caterpillar Plots: outputs/final_submission/charts/bootstrap_rank_intervals_caterpillar.png
+- Top-10 Retention Probabilities: outputs/final_submission/charts/top10_retention_probabilities.png
+</pre>
+<div class="spacer"></div>
+<h3 class="subsection-title">13.2 The Kagiso Rabada Forensic Investigation</h3>
+<ul class="bullet-list">
+<li><strong>Point Estimate</strong>: Rank #8 (57.74).</li>
+<li><strong>Bootstrap Distribution</strong>: Median Rank <strong>#45.0</strong>, Mean Rank <strong>50.5</strong>, Top-10 Retention <strong>4.4%</strong>, 90% CI <strong>[11.0, 107.0]</strong>.</li>
+<li><strong>Root Cause</strong>: Rabada is classified as a Powerplay Specialist based on his career delivery volume (56.8% in PP). However, in High Pressure (<span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x02265;</mo><mn>70</mn></mrow></math></span>), <strong>85.8% of his balls occurred in the Death and Middle overs</strong>. Benchmarking his crisis performance against his low-pressure powerplay economy (~7.2 RPO) artificially inflated his delta economy. Under match resampling, this artifact collapsed.</li>
+</ul>
+<div class="spacer"></div>
+<h3 class="subsection-title">13.3 Temporal Backtesting: Single-Season Noise vs Cumulative Multi-Season Stability</h3>
+<p>> <strong>Methodological Population Disclosure</strong>: To maintain absolute statistical transparency, two distinct analytical populations are established:</p>
+<p>> 1. <strong>Official Retrospective Submission Population (2022–2026)</strong>: Complete 826-match population (195,210 regular deliveries) used for all official Model C primary point estimates, final rankings, and 1,000-iteration bootstrap stability distributions.</p>
+<p>> 2. <strong>Historical Training Partition for Predictive Backtesting (2022–2024)</strong>: 3-year historical training partition used strictly for out-of-time predictive validation against held-out future seasons (2025 alone and 2026 alone).</p>
+<div class="spacer"></div>
+<ul class="bullet-list">
+<li><strong>Single-Season Out-of-Time Correlation</strong> (Trained on 2022–2024 historical partition):</li>
+<li>2025 alone: <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mn>0.1457</mn></mrow></math></span> (Batting), <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mn>0.0253</mn></mrow></math></span> (Bowling).</li>
+<li>2026 alone: <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>0.1639</mn></mrow></math></span> (Batting), <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mn>0.0087</mn></mrow></math></span> (Bowling).</li>
+<li><em>Methodological Limitation & Analytical Truth</em>: A single T20 season provides only 20–45 pressure balls per player. At this micro-sample scale, binomial event noise completely dominates player output, resulting in weak prospective rank correlations. <strong>CRPI v3.8 does not demonstrate strong future-season predictive validity on single-season horizons.</strong> This is an inherent physical constraint of T20 sample sizes.</li>
+<li><strong>Cumulative Multi-Season Ranking Stability</strong> (Multi-Year Accumulation across 2022–2026):</li>
+<li>2022–2024 vs 2022–2025: <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0.8665</mn></mrow></mrow></math></span> (Batting), <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0.8556</mn></mrow></mrow></math></span> (Bowling).</li>
+<li>2022–2025 vs 2022–2026: <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0.8862</mn></mrow></mrow></math></span> (Batting), <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0.9295</mn></mrow></mrow></math></span> (Bowling).</li>
+<li><em>Analytical Truth</em>: While nested expanding windows share underlying historical observations, these high correlations demonstrate <strong>cumulative ranking stability</strong> over multi-year horizons. As multi-season samples accumulate, stochastic single-season noise recedes to establish stable retrospective player rankings.</li>
+</ul>
+<div class="spacer"></div>
+<hr class="divider"/>
+<div class="spacer"></div>
+<h2 class="section-title">14. Governance Disclosures, Limitations, Reproducibility & Strategic Analytical Conclusions</h2>
+<div class="spacer"></div>
+<h3 class="subsection-title">14.1 Explicit Disclosures for Rajasthan Royals Leadership</h3>
+<p>1. <strong>Retrospective Evaluation, Not a Prospective Prediction Engine</strong>: CRPI v3.8 evaluates historical delivery-by-delivery reliability between 2022 and 2026. It must not be treated as a deterministic forecast of future performance.</p>
+<p>2. <strong>Talent Density Shoulder</strong>: Batters ranked #7 to #20 are separated by less than 1.87 rating points; rank churn in this cohort is expected under resampling.</p>
+<p>3. <strong>Phase-Specific Deployment</strong>: Never deploy a middle-overs control spinner (e.g. Sunil Narine, Abrar Ahmed) as a primary death bowler based solely on an aggregate CRPI rating.</p>
+<div class="spacer"></div>
+<h3 class="subsection-title">14.2 Reproducibility & Verification</h3>
+<ul class="bullet-list">
+<li>All code, datasets, and tests are completely self-contained within <code>crpi_v38/</code>.</li>
+<li><strong>Full Test Suite Execution</strong>: <code>python -m pytest -o pythonpath=. crpi_v38/tests</code> (<strong>118 / 118 passing across 10 active test modules</strong>, 100% pass rate). Reconciles the earlier 92-test Phase 6 core pipeline milestone (7 modules) with the 26 newly implemented mathematical, statistical challenge, and numerical exception closure tests (3 modules: <code>test_phase6_2_statistical_challenge.py</code> [8 tests], <code>test_phase6_2_1_reconciliation.py</code> [9 tests], and <code>test_phase6_2_2_exception_closure.py</code> [9 tests]).</li>
+<li>Deliverables generation command: <code>python crpi_v38/06_phase6_final_submission_builder.py</code>.</li>
+<li>Charts generation command: <code>python crpi_v38/generate_phase6_charts.py</code>.</li>
+<li>Dossiers generation command: <code>python crpi_v38/generate_player_dossiers.py</code>.</li>
+</ul>
+<div class="spacer"></div>
+<h3 class="subsection-title">14.3 Final Analytical Intelligence Summary</h3>
+<ul class="bullet-list">
+<li><strong>Top Batting Anchor</strong>: <strong>Tilak Varma</strong> (High volume, elite resilience, domestic spine).</li>
+<li><strong>Top Batting Ceiling</strong>: <strong>Naman Dhir</strong> (High retention among modern batters, explosive crisis strike rate).</li>
+<li><strong>Top Bowling Anchor</strong>: <strong>Abrar Ahmed</strong> (Highest retention in population at 85.0%, exceptional middle-overs choke).</li>
+<li><strong>Top Bowling Control</strong>: <strong>Sunil Narine</strong> (IPL-proven control, elite repeatability).</li>
+<li><strong>Key Alternative</strong>: <strong>Kuldeep Yadav</strong> (54 matches, 412 pressure balls; top alternative outside Top 10).</li>
+<li><strong>Avoid Over-Indexing</strong>: <strong>Kagiso Rabada</strong> and <strong>Matthew Wade</strong> without pricing in their substantial bootstrap rank volatility.</li>
+</ul>
+<div class="spacer"></div>
+</body>
+</html>

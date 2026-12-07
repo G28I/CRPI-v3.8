@@ -1,0 +1,271 @@
+discipline,qualified_rank,player_id,player_name,role,hp_balls,ipl_hp_balls,t20i_hp_balls,emerging_hp_balls,ipl_share_pct,t20i_share_pct,emerging_share_pct,tier_multiplier,bounds_compliant
+Batting,1,796,Matthew Wade,Finisher,208,0,208,0,0.0,100.0,0.0,0.95,True
+Batting,2,6396,Tim David,Finisher,520,308,212,0,59.2,40.8,0.0,0.9796,True
+Batting,3,37052,Naman Dhir,Top Order,234,174,60,0,74.4,25.6,0.0,0.9872,True
+Batting,4,7897,Namboori Tilak Varma,Middle Order,873,546,327,0,62.5,37.5,0.0,0.9813,True
+Batting,5,20702,Tristan Stubbs,Finisher,557,376,181,0,67.5,32.5,0.0,0.9838,True
+Batting,6,2756,Shashank Singh,Finisher,376,376,0,0,100.0,0.0,0.0,1.0,True
+Batting,7,1699,Suryakumar Yadav,Middle Order,578,435,143,0,75.3,24.7,0.0,0.9876,True
+Batting,8,8101,Ashutosh Sharma,Finisher,296,290,0,6,98.0,0.0,2.0,0.997,True
+Batting,9,1318,Andre Russell,Finisher,502,365,137,0,72.7,27.3,0.0,0.9864,True
+Batting,10,1077,David Miller,Middle Order,652,433,219,0,66.4,33.6,0.0,0.9832,True
+Batting,11,2984,Sikandar Raza,Middle Order,421,70,351,0,16.6,83.4,0.0,0.9583,True
+Batting,12,2417,Akeal Hosein,Lower/Tail,214,13,201,0,6.1,93.9,0.0,0.953,True
+Batting,13,2436,Dasun Shanaka,Finisher,470,33,437,0,7.0,93.0,0.0,0.9535,True
+Batting,14,4260,Heinrich Klaasen,Middle Order,523,452,71,0,86.4,13.6,0.0,0.9932,True
+Batting,15,6460,Ayush Badoni,Middle Order,463,451,0,12,97.4,0.0,2.6,0.9961,True
+Batting,16,6726,Romario Shepherd,Finisher,581,127,454,0,21.9,78.1,0.0,0.9609,True
+Batting,17,6423,Riyan Parag,Middle Order,355,318,37,0,89.6,10.4,0.0,0.9948,True
+Batting,18,3374,Mark Chapman,Middle Order,277,0,277,0,0.0,100.0,0.0,0.95,True
+Batting,19,8182,Donovan Ferreira,Finisher,228,136,92,0,59.6,40.4,0.0,0.9798,True
+Batting,20,8,Mahendra Singh Dhoni,Finisher,388,388,0,0,100.0,0.0,0.0,1.0,True
+Batting,21,143,Dinesh Karthik,Finisher,424,309,115,0,72.9,27.1,0.0,0.9864,True
+Batting,22,2680,Nurul Hasan,Finisher,136,0,136,0,0.0,100.0,0.0,0.95,True
+Batting,23,7741,Gareth Delany,Finisher,229,0,229,0,0.0,100.0,0.0,0.95,True
+Batting,24,3275,Alzarri Joseph,Lower/Tail,129,19,110,0,14.7,85.3,0.0,0.9574,True
+Batting,25,1107,Mohammad Nabi,Middle Order,408,31,377,0,7.6,92.4,0.0,0.9538,True
+Batting,26,3276,Gudakesh Motie,Finisher,125,0,125,0,0.0,100.0,0.0,0.95,True
+Batting,27,152,Ravindra Jadeja,Finisher,581,517,64,0,89.0,11.0,0.0,0.9945,True
+Batting,28,2921,Fakhar Zaman,Top Order,152,0,152,0,0.0,100.0,0.0,0.95,True
+Batting,29,6448,Ibrahim Zadran,Top Order,175,0,175,0,0.0,100.0,0.0,0.95,True
+Batting,30,2463,Ryan Burl,Middle Order,417,0,417,0,0.0,100.0,0.0,0.95,True
+Batting,31,3323,Jimmy Neesham,Finisher,280,16,264,0,5.7,94.3,0.0,0.9529,True
+Batting,32,7905,Tanzim Sakib,Lower/Tail,161,0,161,0,0.0,100.0,0.0,0.95,True
+Batting,33,6651,Towhid Hridoy,Middle Order,221,0,219,2,0.0,99.1,0.9,0.9491,True
+Batting,34,4986,Rovman Powell,Middle Order,762,208,554,0,27.3,72.7,0.0,0.9636,True
+Batting,35,4755,Shivam Dube,Middle Order,635,461,174,0,72.6,27.4,0.0,0.9863,True
+Batting,36,3916,Jitesh Sharma,Finisher,397,355,37,5,89.4,9.3,1.3,0.9935,True
+Batting,37,1101,George Dockrell,Finisher,274,0,274,0,0.0,100.0,0.0,0.95,True
+Batting,38,4708,Rinku Singh,Finisher,613,467,146,0,76.2,23.8,0.0,0.9881,True
+Batting,39,2382,Jamie Overton,Finisher,135,93,42,0,68.9,31.1,0.0,0.9844,True
+Batting,40,2639,Marcus Stoinis,Middle Order,468,359,109,0,76.7,23.3,0.0,0.9884,True
+Batting,41,3125,Nicholas Pooran,Top Order,579,445,134,0,76.9,23.1,0.0,0.9884,True
+Batting,42,6288,Shubman Gill,Top Order,123,90,33,0,73.2,26.8,0.0,0.9866,True
+Batting,43,4773,Jaker Ali Anik,Middle Order,352,0,352,0,0.0,100.0,0.0,0.95,True
+Batting,44,7325,Harpreet Brar,Lower/Tail,131,131,0,0,100.0,0.0,0.0,1.0,True
+Batting,45,7472,Shahbaz Ahmed,Finisher,310,310,0,0,100.0,0.0,0.0,1.0,True
+Batting,46,3647,Shreyas Iyer,Middle Order,331,208,123,0,62.8,37.2,0.0,0.9814,True
+Batting,47,4722,Rashid Khan,Finisher,472,225,247,0,47.7,52.3,0.0,0.9738,True
+Batting,48,2633,Jason Holder,Finisher,332,48,284,0,14.5,85.5,0.0,0.9572,True
+Batting,49,6676,Azmatullah Omarzai,Finisher,385,63,322,0,16.4,83.6,0.0,0.9582,True
+Batting,50,7059,Nehal Wadhera,Middle Order,306,282,0,24,92.2,0.0,7.8,0.9882,True
+Batting,51,813,Jos Buttler,Top Order,154,106,48,0,68.8,31.2,0.0,0.9844,True
+Batting,52,4229,George Linde,Finisher,131,21,110,0,16.0,84.0,0.0,0.958,True
+Batting,53,3297,Shimron Hetmyer,Finisher,620,433,187,0,69.8,30.2,0.0,0.9849,True
+Batting,54,5882,Afif Hossain,Middle Order,139,0,139,0,0.0,100.0,0.0,0.95,True
+Batting,55,2687,Roston Chase,Middle Order,201,0,201,0,0.0,100.0,0.0,0.95,True
+Batting,56,7808,Marco Jansen,Finisher,246,151,95,0,61.4,38.6,0.0,0.9807,True
+Batting,57,8221,Nitish Reddy,Middle Order,274,186,88,0,67.9,32.1,0.0,0.9839,True
+Batting,58,20006,Ramandeep Singh,Finisher,220,165,6,49,75.0,2.7,22.3,0.9652,True
+Batting,59,198,Manish Pandey,Top Order,147,147,0,0,100.0,0.0,0.0,1.0,True
+Batting,60,3330,Hardik Pandya,Middle Order,704,368,336,0,52.3,47.7,0.0,0.9761,True
+Batting,61,3926,Rahul Tewatia,Finisher,386,386,0,0,100.0,0.0,0.0,1.0,True
+Batting,62,1596,Moeen Ali,Finisher,265,134,131,0,50.6,49.4,0.0,0.9753,True
+Batting,63,3056,Iftikhar Ahmed,Middle Order,212,0,212,0,0.0,100.0,0.0,0.95,True
+Batting,64,3628,Kagiso Rabada,Lower/Tail,141,105,36,0,74.5,25.5,0.0,0.9872,True
+Batting,65,5039,Rajat Patidar,Middle Order,131,131,0,0,100.0,0.0,0.0,1.0,True
+Batting,66,4812,Harry Tector,Middle Order,166,0,166,0,0.0,100.0,0.0,0.95,True
+Batting,67,2003,Bhanuka Rajapaksa,Middle Order,128,19,109,0,14.8,85.2,0.0,0.9574,True
+Batting,68,2876,Axar Patel,Finisher,876,495,381,0,56.5,43.5,0.0,0.9783,True
+Batting,69,4840,Odean Smith,Finisher,123,43,80,0,35.0,65.0,0.0,0.9675,True
+Batting,70,4101,Mitchell Santner,Finisher,390,75,315,0,19.2,80.8,0.0,0.9596,True
+Batting,71,4409,Sam Curran,Finisher,436,211,225,0,48.4,51.6,0.0,0.9742,True
+Batting,72,2847,Shardul Thakur,Finisher,179,179,0,0,100.0,0.0,0.0,1.0,True
+Batting,73,6725,Sherfane Rutherford,Middle Order,380,122,258,0,32.1,67.9,0.0,0.9661,True
+Batting,74,3605,Aiden Markram,Middle Order,332,186,146,0,56.0,44.0,0.0,0.978,True
+Batting,75,5379,Mark Adair,Finisher,246,0,246,0,0.0,100.0,0.0,0.95,True
+Batting,76,3648,Deepak Hooda,Top Order,247,185,62,0,74.9,25.1,0.0,0.9874,True
+Batting,77,5808,Karim Janat,Middle Order,155,0,141,14,0.0,91.0,9.0,0.941,True
+Batting,78,23450,Sai Sudharsan,Top Order,135,135,0,0,100.0,0.0,0.0,1.0,True
+Batting,79,953,Lokesh Rahul,Top Order,212,212,0,0,100.0,0.0,0.0,1.0,True
+Batting,80,3782,M Shahrukh Khan,Finisher,250,250,0,0,100.0,0.0,0.0,1.0,True
+Batting,81,6433,Darwish Rasooli,Middle Order,161,0,114,47,0.0,70.8,29.2,0.9208,True
+Batting,82,4853,Glenn Phillips,Middle Order,265,19,246,0,7.2,92.8,0.0,0.9536,True
+Batting,83,494,Kieron Pollard,Middle Order,143,100,43,0,69.9,30.1,0.0,0.985,True
+Batting,84,6355,Shaheen Afridi,Lower/Tail,163,0,163,0,0.0,100.0,0.0,0.95,True
+Batting,85,838,Glenn Maxwell,Middle Order,183,88,95,0,48.1,51.9,0.0,0.974,True
+Batting,86,7446,Abdul Samad,Finisher,333,333,0,0,100.0,0.0,0.0,1.0,True
+Batting,87,5837,Mahedi Hasan,Finisher,198,0,198,0,0.0,100.0,0.0,0.95,True
+Batting,88,2258,Sanju Samson,Top Order,187,144,43,0,77.0,23.0,0.0,0.9885,True
+Batting,89,4117,Ishan Kishan,Top Order,122,104,18,0,85.2,14.8,0.0,0.9926,True
+Batting,90,6160,Chamika Karunaratne,Finisher,147,0,147,0,0.0,100.0,0.0,0.95,True
+Batting,91,21790,Tashinga Musekiwa,Finisher,141,0,141,0,0.0,100.0,0.0,0.95,True
+Batting,92,7260,Dhruv Jurel,Top Order,301,297,4,0,98.7,1.3,0.0,0.9993,True
+Batting,93,4639,Wellington Masakadza,Lower/Tail,146,0,146,0,0.0,100.0,0.0,0.95,True
+Batting,94,2490,Mohammad Nawaz,Finisher,312,0,312,0,0.0,100.0,0.0,0.95,True
+Batting,95,507,Mohammad Mahmudullah,Middle Order,149,0,149,0,0.0,100.0,0.0,0.95,True
+Batting,96,5939,Cameron Green,Middle Order,230,152,78,0,66.1,33.9,0.0,0.983,True
+Batting,97,6512,Michael Bracewell,Finisher,216,16,200,0,7.4,92.6,0.0,0.9537,True
+Batting,98,21781,Clive Madande,Finisher,230,0,230,0,0.0,100.0,0.0,0.95,True
+Batting,99,25139,Shubham Dubey,Finisher,132,132,0,0,100.0,0.0,0.0,1.0,True
+Batting,100,7903,Shamim Hossain,Finisher,196,0,194,2,0.0,99.0,1.0,0.949,True
+Batting,101,3489,Salman Agha,Middle Order,260,0,260,0,0.0,100.0,0.0,0.95,True
+Batting,102,25213,Dewald Brevis,Middle Order,155,84,71,0,54.2,45.8,0.0,0.9771,True
+Batting,103,5189,Faheem Ashraf,Finisher,192,0,192,0,0.0,100.0,0.0,0.95,True
+Batting,104,360,Bhuvneshwar Kumar,Lower/Tail,156,140,16,0,89.7,10.3,0.0,0.9949,True
+Batting,105,4246,Nitish Rana,Top Order,182,182,0,0,100.0,0.0,0.0,1.0,True
+Batting,106,4106,Daryl Mitchell,Middle Order,340,53,287,0,15.6,84.4,0.0,0.9578,True
+Batting,107,4904,Kamindu Mendis,Middle Order,239,27,212,0,11.3,88.7,0.0,0.9556,True
+Batting,108,4391,Liam Livingstone,Middle Order,378,237,141,0,62.7,37.3,0.0,0.9813,True
+Batting,109,2526,Ish Sodhi,Lower/Tail,133,0,133,0,0.0,100.0,0.0,0.95,True
+Batting,110,4703,Rishabh Pant,Middle Order,254,220,34,0,86.6,13.4,0.0,0.9933,True
+Batting,111,3644,Kuldeep Yadav,Lower/Tail,200,178,22,0,89.0,11.0,0.0,0.9945,True
+Batting,112,4823,Washington Sundar,Middle Order,314,191,123,0,60.8,39.2,0.0,0.9804,True
+Batting,113,7544,Venkatesh Iyer,Top Order,159,155,4,0,97.5,2.5,0.0,0.9987,True
+Batting,114,29888,Harshit Rana,Finisher,141,50,91,0,35.5,64.5,0.0,0.9677,True
+Batting,115,4926,Shadab Khan,Finisher,146,0,146,0,0.0,100.0,0.0,0.95,True
+Batting,116,6464,Arshdeep Singh,Lower/Tail,129,41,88,0,31.8,68.2,0.0,0.9659,True
+Batting,117,1758,Patrick Cummins,Finisher,235,189,46,0,80.4,19.6,0.0,0.9902,True
+Batting,118,7094,Curtis Campher,Middle Order,214,0,214,0,0.0,100.0,0.0,0.95,True
+Batting,119,305,Ravichandran Ashwin,Middle Order,187,160,27,0,85.6,14.4,0.0,0.9928,True
+Batting,120,4219,Krunal Pandya,Middle Order,294,294,0,0,100.0,0.0,0.0,1.0,True
+Batting,121,786,Chris Jordan,Finisher,129,20,109,0,15.5,84.5,0.0,0.9578,True
+Batting,122,4900,Wanindu Hasaranga,Finisher,331,79,252,0,23.9,76.1,0.0,0.9619,True
+Batting,123,4111,Khushdil Shah,Finisher,170,0,170,0,0.0,100.0,0.0,0.95,True
+Batting,124,4895,Charith Asalanka,Middle Order,180,0,180,0,0.0,100.0,0.0,0.95,True
+Batting,125,19316,Maheesh Theekshana,Lower/Tail,199,34,165,0,17.1,82.9,0.0,0.9585,True
+Batting,126,3298,Jofra Archer,Finisher,134,97,37,0,72.4,27.6,0.0,0.9862,True
+Batting,127,4494,Abhinav Manohar,Finisher,132,132,0,0,100.0,0.0,0.0,1.0,True
+Batting,128,8380,Mohammad Rishad Hossain,Finisher,140,0,140,0,0.0,100.0,0.0,0.95,True
+Batting,129,2261,Harshal Patel,Finisher,138,92,46,0,66.7,33.3,0.0,0.9833,True
+Bowling,1,5577,Sai Kishore,Middle Specialist,166,144,0,22,86.7,0.0,13.3,0.9801,True
+Bowling,2,2417,Akeal Hosein,Multi-Phase,276,43,233,0,15.6,84.4,0.0,0.9578,True
+Bowling,3,5979,Abrar Ahmed,Middle Specialist,308,0,308,0,0.0,100.0,0.0,0.95,True
+Bowling,4,781,Sunil Narine,Middle Specialist,448,448,0,0,100.0,0.0,0.0,1.0,True
+Bowling,5,2490,Mohammad Nawaz,Middle Specialist,253,0,253,0,0.0,100.0,0.0,0.95,True
+Bowling,6,34485,Sufiyan Muqeem,Middle Specialist,232,0,156,76,0.0,67.2,32.8,0.9172,True
+Bowling,7,3628,Kagiso Rabada,Powerplay Specialist,350,267,83,0,76.3,23.7,0.0,0.9881,True
+Bowling,8,5837,Mahedi Hasan,Multi-Phase,233,0,233,0,0.0,100.0,0.0,0.95,True
+Bowling,9,2382,Jamie Overton,Middle Specialist,239,87,152,0,36.4,63.6,0.0,0.9682,True
+Bowling,10,2878,Mohit Sharma,Death Specialist,292,292,0,0,100.0,0.0,0.0,1.0,True
+Bowling,11,3644,Kuldeep Yadav,Middle Specialist,700,486,214,0,69.4,30.6,0.0,0.9847,True
+Bowling,12,4900,Wanindu Hasaranga,Middle Specialist,684,264,420,0,38.6,61.4,0.0,0.9693,True
+Bowling,13,4926,Shadab Khan,Middle Specialist,257,0,257,0,0.0,100.0,0.0,0.95,True
+Bowling,14,3697,Kyle Jamieson,Multi-Phase,153,9,144,0,5.9,94.1,0.0,0.9529,True
+Bowling,15,28,Ishant Sharma,Powerplay Specialist,125,125,0,0,100.0,0.0,0.0,1.0,True
+Bowling,16,2933,Jasprit Bumrah,Multi-Phase,549,368,181,0,67.0,33.0,0.0,0.9835,True
+Bowling,17,2463,Ryan Burl,Middle Specialist,133,0,133,0,0.0,100.0,0.0,0.95,True
+Bowling,18,6256,Varun Chakravarthy,Middle Specialist,816,479,337,0,58.7,41.3,0.0,0.9794,True
+Bowling,19,4641,Lungi Ngidi,Multi-Phase,222,79,143,0,35.6,64.4,0.0,0.9678,True
+Bowling,20,1107,Mohammad Nabi,Middle Specialist,208,0,208,0,0.0,100.0,0.0,0.95,True
+Bowling,21,4373,Mustafizur Rahman,Multi-Phase,636,199,437,0,31.3,68.7,0.0,0.9656,True
+Bowling,22,6355,Shaheen Afridi,Multi-Phase,287,0,287,0,0.0,100.0,0.0,0.95,True
+Bowling,23,6450,Mujeeb Ur Rahman,Multi-Phase,205,0,205,0,0.0,100.0,0.0,0.95,True
+Bowling,24,4722,Rashid Khan,Middle Specialist,985,571,414,0,58.0,42.0,0.0,0.979,True
+Bowling,25,4101,Mitchell Santner,Middle Specialist,494,134,360,0,27.1,72.9,0.0,0.9636,True
+Bowling,26,2681,Taskin Ahmed,Multi-Phase,284,0,284,0,0.0,100.0,0.0,0.95,True
+Bowling,27,6669,Mohsin Khan,Multi-Phase,166,166,0,0,100.0,0.0,0.0,1.0,True
+Bowling,28,1813,Deepak Chahar,Powerplay Specialist,201,137,64,0,68.2,31.8,0.0,0.9841,True
+Bowling,29,6523,Blessing Muzarabani,Multi-Phase,189,6,183,0,3.2,96.8,0.0,0.9516,True
+Bowling,30,7327,Rasikh Salam,Multi-Phase,217,184,0,33,84.8,0.0,15.2,0.9772,True
+Bowling,31,6161,Rahul Chahar,Middle Specialist,223,178,0,45,79.8,0.0,20.2,0.9697,True
+Bowling,32,8661,Matheesha Pathirana,Death Specialist,565,374,191,0,66.2,33.8,0.0,0.9831,True
+Bowling,33,5940,Riley Meredith,Multi-Phase,125,119,6,0,95.2,4.8,0.0,0.9976,True
+Bowling,34,7690,Saim Ayub,Middle Specialist,135,0,135,0,0.0,100.0,0.0,0.95,True
+Bowling,35,278,Tim Southee,Multi-Phase,231,60,171,0,26.0,74.0,0.0,0.963,True
+Bowling,36,1318,Andre Russell,Death Specialist,261,211,50,0,80.8,19.2,0.0,0.9904,True
+Bowling,37,4823,Washington Sundar,Middle Specialist,234,95,139,0,40.6,59.4,0.0,0.9703,True
+Bowling,38,2526,Ish Sodhi,Middle Specialist,342,0,342,0,0.0,100.0,0.0,0.95,True
+Bowling,39,3298,Jofra Archer,Multi-Phase,278,117,161,0,42.1,57.9,0.0,0.971,True
+Bowling,40,2847,Shardul Thakur,Multi-Phase,281,269,12,0,95.7,4.3,0.0,0.9979,True
+Bowling,41,47050,Shamar Joseph,Multi-Phase,148,0,148,0,0.0,100.0,0.0,0.95,True
+Bowling,42,6628,Gerald Coetzee,Multi-Phase,153,76,77,0,49.7,50.3,0.0,0.9748,True
+Bowling,43,6512,Michael Bracewell,Middle Specialist,224,48,176,0,21.4,78.6,0.0,0.9607,True
+Bowling,44,22920,Jacob Duffy,Powerplay Specialist,259,65,194,0,25.1,74.9,0.0,0.9625,True
+Bowling,45,6287,Yash Thakur,Multi-Phase,246,192,30,24,78.0,12.2,9.8,0.9793,True
+Bowling,46,7920,Nathan Ellis,Multi-Phase,365,109,256,0,29.9,70.1,0.0,0.9649,True
+Bowling,47,1389,Sean Abbott,Multi-Phase,159,0,159,0,0.0,100.0,0.0,0.95,True
+Bowling,48,29888,Harshit Rana,Multi-Phase,318,225,93,0,70.8,29.2,0.0,0.9854,True
+Bowling,49,7967,Noor Ahmad,Middle Specialist,536,370,166,0,69.0,31.0,0.0,0.9845,True
+Bowling,50,22134,Luke Jongwe,Death Specialist,142,0,142,0,0.0,100.0,0.0,0.95,True
+Bowling,51,39657,Eshan Malinga,Multi-Phase,275,160,75,40,58.2,27.3,14.5,0.9645,True
+Bowling,52,7364,Haris Rauf,Multi-Phase,346,0,346,0,0.0,100.0,0.0,0.95,True
+Bowling,53,4219,Krunal Pandya,Middle Specialist,316,316,0,0,100.0,0.0,0.0,1.0,True
+Bowling,54,25048,Umran Malik,Middle Specialist,240,172,68,0,71.7,28.3,0.0,0.9858,True
+Bowling,55,8221,Nitish Reddy,Middle Specialist,209,100,109,0,47.8,52.2,0.0,0.9739,True
+Bowling,56,1612,Yuzvendra Chahal,Middle Specialist,669,528,141,0,78.9,21.1,0.0,0.9895,True
+Bowling,57,2636,Adam Zampa,Middle Specialist,405,61,344,0,15.1,84.9,0.0,0.9575,True
+Bowling,58,2261,Harshal Patel,Death Specialist,754,551,203,0,73.1,26.9,0.0,0.9865,True
+Bowling,59,4265,T Natarajan,Multi-Phase,430,430,0,0,100.0,0.0,0.0,1.0,True
+Bowling,60,8380,Mohammad Rishad Hossain,Middle Specialist,424,0,424,0,0.0,100.0,0.0,0.95,True
+Bowling,61,19316,Maheesh Theekshana,Multi-Phase,640,296,344,0,46.2,53.8,0.0,0.9731,True
+Bowling,62,360,Bhuvneshwar Kumar,Powerplay Specialist,553,428,125,0,77.4,22.6,0.0,0.9887,True
+Bowling,63,5944,Mohammed Siraj,Powerplay Specialist,452,423,29,0,93.6,6.4,0.0,0.9968,True
+Bowling,64,829,Mitchell Starc,Multi-Phase,215,155,60,0,72.1,27.9,0.0,0.986,True
+Bowling,65,1566,Mohammed Shami,Powerplay Specialist,266,257,9,0,96.6,3.4,0.0,0.9983,True
+Bowling,66,2687,Roston Chase,Middle Specialist,146,0,146,0,0.0,100.0,0.0,0.95,True
+Bowling,67,830,Josh Hazlewood,Multi-Phase,498,298,200,0,59.8,40.2,0.0,0.9799,True
+Bowling,68,4692,Lockie Ferguson,Multi-Phase,333,184,149,0,55.3,44.7,0.0,0.9776,True
+Bowling,69,2054,Jason Behrendorff,Powerplay Specialist,125,61,64,0,48.8,51.2,0.0,0.9744,True
+Bowling,70,1758,Patrick Cummins,Multi-Phase,326,269,57,0,82.5,17.5,0.0,0.9913,True
+Bowling,71,3323,Jimmy Neesham,Middle Specialist,205,12,193,0,5.9,94.1,0.0,0.9529,True
+Bowling,72,152,Ravindra Jadeja,Middle Specialist,442,400,42,0,90.5,9.5,0.0,0.9952,True
+Bowling,73,4874,Richard Ngarava,Multi-Phase,193,0,193,0,0.0,100.0,0.0,0.95,True
+Bowling,74,7741,Gareth Delany,Middle Specialist,132,0,132,0,0.0,100.0,0.0,0.95,True
+Bowling,75,3275,Alzarri Joseph,Multi-Phase,303,106,197,0,35.0,65.0,0.0,0.9675,True
+Bowling,76,6464,Arshdeep Singh,Multi-Phase,965,401,564,0,41.6,58.4,0.0,0.9708,True
+Bowling,77,5441,Barry McCarthy,Multi-Phase,201,0,201,0,0.0,100.0,0.0,0.95,True
+Bowling,78,3174,Matt Henry,Powerplay Specialist,132,15,117,0,11.4,88.6,0.0,0.9557,True
+Bowling,79,8049,Naseem Shah,Multi-Phase,155,0,155,0,0.0,100.0,0.0,0.95,True
+Bowling,80,3276,Gudakesh Motie,Middle Specialist,181,0,181,0,0.0,100.0,0.0,0.95,True
+Bowling,81,2984,Sikandar Raza,Middle Specialist,326,12,314,0,3.7,96.3,0.0,0.9518,True
+Bowling,82,5809,Naveen ul Haq,Multi-Phase,327,162,165,0,49.5,50.5,0.0,0.9748,True
+Bowling,83,2633,Jason Holder,Multi-Phase,632,295,337,0,46.7,53.3,0.0,0.9733,True
+Bowling,84,5939,Cameron Green,Middle Specialist,224,162,62,0,72.3,27.7,0.0,0.9862,True
+Bowling,85,4391,Liam Livingstone,Middle Specialist,219,84,135,0,38.4,61.6,0.0,0.9692,True
+Bowling,86,38855,Mohammad Saifuddin,Multi-Phase,159,0,159,0,0.0,100.0,0.0,0.95,True
+Bowling,87,23,Piyush Chawla,Middle Specialist,132,132,0,0,100.0,0.0,0.0,1.0,True
+Bowling,88,6683,Mayank Markande,Middle Specialist,166,166,0,0,100.0,0.0,0.0,1.0,True
+Bowling,89,1487,Adam Milne,Multi-Phase,137,1,136,0,0.7,99.3,0.0,0.9504,True
+Bowling,90,7322,Yash Dayal,Multi-Phase,232,232,0,0,100.0,0.0,0.0,1.0,True
+Bowling,91,27960,Mayank Yadav,Multi-Phase,187,75,112,0,40.1,59.9,0.0,0.9701,True
+Bowling,92,58246,Prince Yadav,Multi-Phase,195,123,72,0,63.1,36.9,0.0,0.9815,True
+Bowling,93,2334,Dwaine Pretorius,Death Specialist,165,91,74,0,55.2,44.8,0.0,0.9776,True
+Bowling,94,7503,Ravi Bishnoi,Middle Specialist,905,381,524,0,42.1,57.9,0.0,0.971,True
+Bowling,95,2399,Dushmantha Chameera,Multi-Phase,299,106,193,0,35.5,64.5,0.0,0.9677,True
+Bowling,96,2876,Axar Patel,Middle Specialist,806,311,495,0,38.6,61.4,0.0,0.9693,True
+Bowling,97,7240,FazalHaq Farooqi,Multi-Phase,259,32,227,0,12.4,87.6,0.0,0.9562,True
+Bowling,98,395,Karn Sharma,Middle Specialist,176,176,0,0,100.0,0.0,0.0,1.0,True
+Bowling,99,786,Chris Jordan,Death Specialist,240,103,137,0,42.9,57.1,0.0,0.9715,True
+Bowling,100,8530,Kartik Tyagi,Multi-Phase,131,131,0,0,100.0,0.0,0.0,1.0,True
+Bowling,101,479,Adil Rashid,Middle Specialist,484,0,484,0,0.0,100.0,0.0,0.95,True
+Bowling,102,4639,Wellington Masakadza,Middle Specialist,157,0,157,0,0.0,100.0,0.0,0.95,True
+Bowling,103,36982,Suyash Sharma,Middle Specialist,312,291,0,21,93.3,0.0,6.7,0.9899,True
+Bowling,104,6676,Azmatullah Omarzai,Powerplay Specialist,288,96,192,0,33.3,66.7,0.0,0.9667,True
+Bowling,105,3330,Hardik Pandya,Multi-Phase,479,198,281,0,41.3,58.7,0.0,0.9707,True
+Bowling,106,6281,Abhishek Sharma,Middle Specialist,193,51,125,17,26.4,64.8,8.8,0.9544,True
+Bowling,107,2320,Trent Boult,Powerplay Specialist,361,291,70,0,80.6,19.4,0.0,0.9903,True
+Bowling,108,1944,Keshav Maharaj,Middle Specialist,198,24,174,0,12.1,87.9,0.0,0.9561,True
+Bowling,109,2436,Dasun Shanaka,Middle Specialist,181,15,166,0,8.3,91.7,0.0,0.9541,True
+Bowling,110,7905,Tanzim Sakib,Multi-Phase,260,0,260,0,0.0,100.0,0.0,0.95,True
+Bowling,111,3653,Avesh Khan,Multi-Phase,642,424,218,0,66.0,34.0,0.0,0.983,True
+Bowling,112,4489,Prasidh Krishna,Multi-Phase,386,324,62,0,83.9,16.1,0.0,0.992,True
+Bowling,113,5189,Faheem Ashraf,Multi-Phase,162,0,162,0,0.0,100.0,0.0,0.95,True
+Bowling,114,4807,Joshua Little,Multi-Phase,250,113,137,0,45.2,54.8,0.0,0.9726,True
+Bowling,115,4409,Sam Curran,Multi-Phase,414,119,295,0,28.7,71.3,0.0,0.9644,True
+Bowling,116,6806,Tushar Deshpande,Multi-Phase,286,275,11,0,96.2,3.8,0.0,0.9981,True
+Bowling,117,7052,Dunith Wellalage,Multi-Phase,145,0,101,44,0.0,69.7,30.3,0.9197,True
+Bowling,118,4816,Khaleel Ahmed,Powerplay Specialist,268,254,14,0,94.8,5.2,0.0,0.9974,True
+Bowling,119,1071,Jaydev Unadkat,Multi-Phase,149,149,0,0,100.0,0.0,0.0,1.0,True
+Bowling,120,5808,Karim Janat,Middle Specialist,122,0,82,40,0.0,67.2,32.8,0.9172,True
+Bowling,121,4837,Obed McCoy,Multi-Phase,225,65,160,0,28.9,71.1,0.0,0.9644,True
+Bowling,122,19312,Nuwan Thushara,Multi-Phase,202,30,172,0,14.9,85.1,0.0,0.9574,True
+Bowling,123,1596,Moeen Ali,Middle Specialist,194,111,83,0,57.2,42.8,0.0,0.9786,True
+Bowling,124,7344,Shoriful Islam,Multi-Phase,208,0,208,0,0.0,100.0,0.0,0.95,True
+Bowling,125,305,Ravichandran Ashwin,Middle Specialist,384,305,79,0,79.4,20.6,0.0,0.9897,True
+Bowling,126,7808,Marco Jansen,Multi-Phase,296,240,56,0,81.1,18.9,0.0,0.9905,True
+Bowling,127,58134,Digvesh Rathi,Middle Specialist,130,130,0,0,100.0,0.0,0.0,1.0,True
+Bowling,128,5379,Mark Adair,Multi-Phase,213,0,213,0,0.0,100.0,0.0,0.95,True
+Bowling,129,8746,Vaibhav Arora,Powerplay Specialist,215,203,0,12,94.4,0.0,5.6,0.9916,True
+Bowling,130,6726,Romario Shepherd,Middle Specialist,480,146,334,0,30.4,69.6,0.0,0.9652,True
+Bowling,131,2639,Marcus Stoinis,Middle Specialist,258,114,144,0,44.2,55.8,0.0,0.9721,True
+Bowling,132,4755,Shivam Dube,Middle Specialist,231,18,213,0,7.8,92.2,0.0,0.9539,True
+Bowling,133,3629,Corbin Bosch,Middle Specialist,128,67,61,0,52.3,47.7,0.0,0.9762,True
+Bowling,134,2411,Sandeep Sharma,Multi-Phase,330,330,0,0,100.0,0.0,0.0,1.0,True
+Bowling,135,5041,Mukesh Kumar,Multi-Phase,374,248,126,0,66.3,33.7,0.0,0.9832,True
+Bowling,136,5738,Xavier Bartlett,Multi-Phase,132,37,95,0,28.0,72.0,0.0,0.964,True
+Bowling,137,4487,Vyshak Kumar,Middle Specialist,150,132,0,18,88.0,0.0,12.0,0.982,True
+Bowling,138,2315,Reece Topley,Multi-Phase,150,14,136,0,9.3,90.7,0.0,0.9547,True
+Bowling,139,21784,Brad Evans,Multi-Phase,129,0,129,0,0.0,100.0,0.0,0.95,True
+Bowling,140,7270,Anrich Nortje,Multi-Phase,247,186,61,0,75.3,24.7,0.0,0.9877,True
+Bowling,141,7472,Shahbaz Ahmed,Middle Specialist,130,130,0,0,100.0,0.0,0.0,1.0,True

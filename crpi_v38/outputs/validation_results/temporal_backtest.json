@@ -1,0 +1,14 @@
+{
+  "batting": {
+    "n_overlapping": 344,
+    "spearman_rho": 0.15154057250311573,
+    "spearman_p": 0.004851779756897271,
+    "kendall_tau": 0.10331296455185396
+  },
+  "bowling": {
+    "n_overlapping": 231,
+    "spearman_rho": 0.08867773905255165,
+    "spearman_p": 0.1792327841006082,
+    "kendall_tau": 0.062224731789949195
+  }
+}

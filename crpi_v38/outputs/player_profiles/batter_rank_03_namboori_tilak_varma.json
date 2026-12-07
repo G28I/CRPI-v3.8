@@ -1,0 +1,79 @@
+{
+  "player_id": 7897,
+  "player_name": "Namboori Tilak Varma",
+  "discipline": "Batting",
+  "role": "Middle Order",
+  "rank": 3,
+  "crpi_score": 60.29776282658227,
+  "impact_rate": 30.40797073824709,
+  "resilience": 41.00403158111169,
+  "mad": 60.23213136147457,
+  "high_pressure_balls": 895,
+  "high_pressure_matches": 54,
+  "pace_strike_rate_hp": 148.58657243816253,
+  "spin_strike_rate_hp": 126.82291666666667,
+  "bootstrap_mean_rank": 8.71,
+  "bootstrap_90_ci": [
+    2.0,
+    25.34999999999998
+  ],
+  "top10_stability_probability": 0.77,
+  "best_pressure_innings": [
+    {
+      "match_id": 20185,
+      "match_date": "2023-04-02 00:00:00",
+      "comp_name": "IPL 2023",
+      "hp_balls": 46,
+      "hp_runs": 84,
+      "hp_outs": 0,
+      "sr": 182.6086956521739
+    },
+    {
+      "match_id": 50379,
+      "match_date": "2026-05-14 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 27,
+      "hp_runs": 64,
+      "hp_outs": 0,
+      "sr": 237.037037037037
+    },
+    {
+      "match_id": 31261,
+      "match_date": "2024-04-27 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 30,
+      "hp_runs": 61,
+      "hp_outs": 1,
+      "sr": 203.33333333333331
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 14111,
+      "match_date": "2022-04-09 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 3,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 21584,
+      "match_date": "2023-05-24 00:00:00",
+      "comp_name": "IPL 2023",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 41976,
+      "match_date": "2025-10-31 00:00:00",
+      "comp_name": "India in Australia T20I Series 2025",
+      "hp_balls": 2,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    }
+  ]
+}

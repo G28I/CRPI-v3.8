@@ -1,0 +1,79 @@
+{
+  "player_id": 1077,
+  "player_name": "David Miller",
+  "discipline": "Batting",
+  "role": "Middle Order",
+  "rank": 10,
+  "crpi_score": 57.08671003504693,
+  "impact_rate": 18.49119181158841,
+  "resilience": 26.749658754960056,
+  "mad": 57.28042305903499,
+  "high_pressure_balls": 658,
+  "high_pressure_matches": 55,
+  "pace_strike_rate_hp": 143.1554524361949,
+  "spin_strike_rate_hp": 167.19367588932806,
+  "bootstrap_mean_rank": 27.87,
+  "bootstrap_90_ci": [
+    4.0,
+    66.0
+  ],
+  "top10_stability_probability": 0.22,
+  "best_pressure_innings": [
+    {
+      "match_id": 17626,
+      "match_date": "2022-10-02 00:00:00",
+      "comp_name": "South Africa in India T20I Series 2022/23",
+      "hp_balls": 47,
+      "hp_runs": 106,
+      "hp_outs": 0,
+      "sr": 225.531914893617
+    },
+    {
+      "match_id": 14122,
+      "match_date": "2022-04-17 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 32,
+      "hp_runs": 68,
+      "hp_outs": 0,
+      "sr": 212.5
+    },
+    {
+      "match_id": 15406,
+      "match_date": "2022-06-09 00:00:00",
+      "comp_name": "South Africa in India T20I Series 2022",
+      "hp_balls": 22,
+      "hp_runs": 57,
+      "hp_outs": 0,
+      "sr": 259.09090909090907
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 17625,
+      "match_date": "2022-09-28 00:00:00",
+      "comp_name": "South Africa in India T20I Series 2022/23",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 19961,
+      "match_date": "2023-03-28 00:00:00",
+      "comp_name": "West Indies in South Africa T20I Series 2023",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 20250,
+      "match_date": "2023-05-21 00:00:00",
+      "comp_name": "IPL 2023",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    }
+  ]
+}

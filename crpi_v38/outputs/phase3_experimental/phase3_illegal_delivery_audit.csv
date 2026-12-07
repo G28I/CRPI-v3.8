@@ -1,0 +1,6 @@
+extras_type,delivery_count,total_extras_runs,total_batter_runs,total_bowler_chargeable_runs,mean_expected_bowler_runs,max_expected_bowler_runs,mean_bowling_prevented_runs,positive_bowling_credit_deliveries,positive_credit_pct
+wide,7500,8935,0,8935,0.0,0.0,-1.1913,0,0.0
+legbyes,2668,3490,1,0,1.34784,1.842203,1.3478,2668,100.0
+Overstep,559,559,825,1384,0.0,0.0,-2.4758,0,0.0
+byes,506,945,0,0,1.371198,1.842203,1.3712,506,100.0
+other,258,258,399,657,0.0,0.0,-2.5465,0,0.0

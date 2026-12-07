@@ -1,0 +1,11 @@
+point_rank,player_id,player_name,role,crpi_score,bootstrap_median_rank,rank_ci_90_low,rank_ci_90_high,top10_retention_prob,pressure_matches,pressure_legal_balls,reliability_classification,sample_limitations_and_caveats
+1,5577,Sai Kishore,Middle Specialist,61.91,4.0,1.0,145.0,75.9,13,166,Sample-Sensitive,"75.9% retention and median 4.0, but wide [1, 145] CI and only 13 matches (166 balls)."
+2,2417,Akeal Hosein,Multi-Phase,60.53,7.0,1.0,32.0,66.9,33,276,Strong Shortlist Evidence,"Elite control anchor (66.9% retention, median 7.0, [1, 32] CI)."
+3,5979,Abrar Ahmed,Middle Specialist,60.28,5.0,1.0,17.0,85.0,26,308,Strong Shortlist Evidence,"Highest bootstrap retention in population: 85.0% retention, median rank 5.0, [1, 17] CI."
+4,781,Sunil Narine,Middle Specialist,59.25,8.0,2.0,23.0,62.7,34,448,Strong Shortlist Evidence,"Elite control anchor (62.7% retention, median 8.0, [1, 23] CI)."
+5,2490,Mohammad Nawaz,Middle Specialist,58.78,10.0,1.0,56.0,52.7,23,253,Moderate Shortlist Evidence,"Proven contributor (52.7% retention, median 10.0, [2, 56] CI)."
+6,34485,Sufiyan Muqeem,Middle Specialist,58.54,10.0,1.0,106.19999999999982,51.4,16,232,Sample-Sensitive,"51.4% retention and median 10.0, but wide [1, 106.2] CI across 16 matches."
+7,5837,Mahedi Hasan,Multi-Phase,57.83,16.0,4.0,50.0,30.6,25,233,Moderate Shortlist Evidence,"Proven contributor (30.6% retention, median 16.0, [2, 50] CI)."
+8,3628,Kagiso Rabada,Powerplay Specialist,57.74,45.0,11.0,107.0,4.4,42,350,Fragile Point Estimate,"Phase mismatch artifact: 4.4% retention, median rank 45.0, [11, 107] CI."
+9,2382,Jamie Overton,Middle Specialist,57.54,11.0,2.0,55.04999999999996,46.8,18,239,Moderate Shortlist Evidence,"Proven contributor (46.8% retention, median 11.0, [2, 55] CI)."
+10,2878,Mohit Sharma,Death Specialist,56.67,26.0,4.0,98.0,19.3,24,292,Fragile Point Estimate,"Death specialist volatility: 19.3% retention, median rank 26.0, [4, 98] CI."

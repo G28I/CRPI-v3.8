@@ -1,0 +1,79 @@
+{
+  "player_id": 37052,
+  "player_name": "Naman Dhir",
+  "discipline": "Batting",
+  "role": "Top Order",
+  "rank": 1,
+  "crpi_score": 62.72159414873718,
+  "impact_rate": 56.33920350334796,
+  "resilience": 46.025570758704745,
+  "mad": 63.06673530710893,
+  "high_pressure_balls": 237,
+  "high_pressure_matches": 23,
+  "pace_strike_rate_hp": 177.6470588235294,
+  "spin_strike_rate_hp": 183.7837837837838,
+  "bootstrap_mean_rank": 6.83,
+  "bootstrap_90_ci": [
+    1.0,
+    26.099999999999994
+  ],
+  "top10_stability_probability": 0.8,
+  "best_pressure_innings": [
+    {
+      "match_id": 31285,
+      "match_date": "2024-05-17 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 28,
+      "hp_runs": 62,
+      "hp_outs": 0,
+      "sr": 221.42857142857144
+    },
+    {
+      "match_id": 54210,
+      "match_date": "2026-10-22 00:00:00",
+      "comp_name": "India in New Zealand T20I Series 2026",
+      "hp_balls": 13,
+      "hp_runs": 35,
+      "hp_outs": 0,
+      "sr": 269.2307692307692
+    },
+    {
+      "match_id": 50351,
+      "match_date": "2026-04-20 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 22,
+      "hp_runs": 31,
+      "hp_outs": 1,
+      "sr": 140.9090909090909
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 50407,
+      "match_date": "2026-10-14 00:00:00",
+      "comp_name": "West Indies in India T20I Series 2026",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 50144,
+      "match_date": "2026-04-12 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 2,
+      "hp_runs": 1,
+      "hp_outs": 1,
+      "sr": 50.0
+    },
+    {
+      "match_id": 40714,
+      "match_date": "2025-04-07 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 6,
+      "hp_runs": 11,
+      "hp_outs": 1,
+      "sr": 183.33333333333331
+    }
+  ]
+}

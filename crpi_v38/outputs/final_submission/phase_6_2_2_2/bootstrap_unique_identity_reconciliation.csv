@@ -1,0 +1,458 @@
+player_id,player_name,in_batting_candidate_set,in_bowling_candidate_set,is_shared_identity,discipline_record_count,batting_modal_order,batter_role,bowler_role,total_balls_faced_primary,total_legal_balls_bowled_primary,point_estimate_bat_hp_balls,point_estimate_bowl_hp_balls,bat_is_primary_qualified,bowl_is_primary_qualified,bat_bootstrap_replicates_qualified,bowl_bootstrap_replicates_qualified,cricket_functional_classification,classification_notes
+8,Mahendra Singh Dhoni,True,False,False,1,7.0,Finisher,N/A,496,0,388.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+23,Piyush Chawla,False,True,False,1,8.0,Finisher,Middle Specialist,35,558,,132.0,False,True,0,474,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+28,Ishant Sharma,False,True,False,1,11.0,Lower/Tail,Powerplay Specialist,9,422,,125.0,False,True,0,538,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+47,Virat Kohli,True,False,False,1,1.0,Top Order,Provisional,2534,6,,,False,False,130,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+88,Faf du Plessis,True,False,False,1,2.0,Top Order,N/A,1306,0,,,False,False,85,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+126,Rohit Sharma,True,False,False,1,2.0,Top Order,N/A,1622,0,,,False,False,119,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+142,Shikhar Dhawan,True,False,False,1,2.0,Top Order,N/A,765,0,,,False,False,6,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+143,Dinesh Karthik,True,False,False,1,7.0,Finisher,Provisional,675,6,424.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+152,Ravindra Jadeja,True,True,True,2,6.0,Finisher,Middle Specialist,982,1355,581.0,442.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+158,Amit Mishra,False,True,False,1,9.0,Lower/Tail,Middle Specialist,30,126,,,False,False,0,16,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+161,Dwayne Bravo,False,True,False,1,8.0,Finisher,Death Specialist,26,206,,,False,False,0,75,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+198,Manish Pandey,True,False,False,1,3.0,Top Order,N/A,384,0,147.0,,True,False,502,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+220,David Warner,True,False,False,1,2.0,Top Order,N/A,1161,0,,,False,False,242,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+278,Tim Southee,False,True,False,1,10.0,Lower/Tail,Multi-Phase,52,778,,231.0,False,True,0,993,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+286,Kane Richardson,False,True,False,1,10.0,Lower/Tail,Multi-Phase,1,198,,,False,False,0,145,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+295,Wayne Parnell,True,True,True,2,7.0,Finisher,Powerplay Specialist,72,391,,,False,False,20,356,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+305,Ravichandran Ashwin,True,True,True,2,5.0,Middle Order,Middle Specialist,329,1404,187.0,384.0,True,True,946,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+332,Angelo Mathews,True,False,False,1,6.0,Finisher,Powerplay Specialist,154,110,,,False,False,166,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+360,Bhuvneshwar Kumar,True,True,True,2,9.0,Lower/Tail,Powerplay Specialist,164,2161,156.0,553.0,True,True,823,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+395,Karn Sharma,False,True,False,1,9.0,Lower/Tail,Middle Specialist,21,351,,176.0,False,True,0,831,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+403,Umesh Yadav,True,True,True,2,10.0,Lower/Tail,Powerplay Specialist,99,534,,,False,False,153,18,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+479,Adil Rashid,True,True,True,2,10.0,Lower/Tail,Middle Specialist,126,1264,,484.0,False,True,445,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+494,Kieron Pollard,True,False,False,1,5.0,Middle Order,Middle Specialist,230,185,143.0,,True,False,661,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+499,Shakib Al Hasan,True,True,True,2,4.0,Middle Order,Middle Specialist,272,292,,,False,False,138,17,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+507,Mohammad Mahmudullah,True,False,False,1,5.0,Middle Order,Provisional,261,38,149.0,,True,False,503,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+535,Ambati Rayudu,True,False,False,1,4.0,Middle Order,N/A,337,0,,,False,False,239,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+722,Liam Dawson,False,True,False,1,8.0,Finisher,Middle Specialist,49,361,,,False,False,0,416,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+768,Reeza Hendricks,True,False,False,1,2.0,Top Order,Provisional,799,23,,,False,False,150,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+781,Sunil Narine,True,True,True,2,2.0,Top Order,Middle Specialist,551,1488,,448.0,False,True,23,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+786,Chris Jordan,True,True,True,2,8.0,Finisher,Death Specialist,134,550,129.0,240.0,True,True,556,989,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+796,Matthew Wade,True,False,False,1,7.0,Finisher,N/A,420,0,208.0,,True,False,921,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+813,Jos Buttler,True,False,False,1,2.0,Top Order,N/A,2797,0,154.0,,True,False,668,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+818,Mitchell Marsh,True,True,True,2,1.0,Top Order,Middle Specialist,1725,295,,,False,False,186,224,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+829,Mitchell Starc,False,True,False,1,9.0,Lower/Tail,Multi-Phase,26,749,,215.0,False,True,0,984,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+830,Josh Hazlewood,False,True,False,1,11.0,Lower/Tail,Multi-Phase,37,1368,,498.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+838,Glenn Maxwell,True,True,True,2,4.0,Middle Order,Middle Specialist,957,626,183.0,,True,False,860,160,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+914,Krishnappa Gowtham,False,True,False,1,8.0,Finisher,Middle Specialist,46,180,,,False,False,0,4,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+953,Lokesh Rahul,True,False,False,1,2.0,Top Order,N/A,2077,0,212.0,,True,False,945,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1040,Harpreet Bhatia,True,False,False,1,5.0,Middle Order,N/A,93,0,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1071,Jaydev Unadkat,True,True,True,2,8.0,Finisher,Multi-Phase,74,575,,149.0,False,True,32,749,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1077,David Miller,True,False,False,1,5.0,Middle Order,N/A,1302,0,652.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1101,George Dockrell,True,True,True,2,6.0,Finisher,Middle Specialist,474,186,274.0,,True,False,995,25,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1107,Mohammad Nabi,True,True,True,2,5.0,Middle Order,Middle Specialist,652,680,408.0,208.0,True,True,1000,954,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1159,Tendai Chatara,False,True,False,1,11.0,Lower/Tail,Multi-Phase,25,217,,,False,False,0,8,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1171,Chris Woakes,True,False,False,1,8.0,Finisher,Powerplay Specialist,49,152,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1187,Jason Roy,True,False,False,1,1.0,Top Order,N/A,401,0,,,False,False,8,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1205,Jonny Bairstow,True,False,False,1,2.0,Top Order,N/A,692,0,,,False,False,12,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1219,David Willey,True,True,True,2,9.0,Lower/Tail,Powerplay Specialist,100,375,,,False,False,61,11,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+1318,Andre Russell,True,True,True,2,7.0,Finisher,Death Specialist,752,736,502.0,261.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1389,Sean Abbott,False,True,False,1,9.0,Lower/Tail,Multi-Phase,38,436,,159.0,False,True,0,794,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1440,Rahul Tripathi,True,False,False,1,3.0,Top Order,N/A,734,0,,,False,False,260,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1487,Adam Milne,True,True,True,2,8.0,Finisher,Multi-Phase,59,513,,137.0,False,True,6,692,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1541,Sean Williams,False,True,False,1,5.0,Middle Order,Middle Specialist,159,162,,,False,False,0,35,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1566,Mohammed Shami,False,True,False,1,9.0,Lower/Tail,Powerplay Specialist,51,1233,,266.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1568,Kane Williamson,True,False,False,1,3.0,Top Order,N/A,546,0,,,False,False,5,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1596,Moeen Ali,True,True,True,2,6.0,Finisher,Middle Specialist,801,805,265.0,194.0,True,True,995,956,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1612,Yuzvendra Chahal,False,True,False,1,10.0,Lower/Tail,Middle Specialist,10,2096,,669.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1617,Rishi Dhawan,True,True,True,2,7.0,Finisher,Multi-Phase,53,168,,,False,False,19,1,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1699,Suryakumar Yadav,True,False,False,1,4.0,Middle Order,Provisional,2728,6,578.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1758,Patrick Cummins,True,True,True,2,8.0,Finisher,Multi-Phase,250,1161,235.0,326.0,True,True,995,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+1772,Sheldon Cottrell,False,True,False,1,,N/A,Powerplay Specialist,0,197,,,False,False,0,5,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+1813,Deepak Chahar,True,True,True,2,9.0,Lower/Tail,Powerplay Specialist,52,869,,201.0,False,True,12,980,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+1924,Sam Billings,True,False,False,1,5.0,Middle Order,N/A,188,0,,,False,False,116,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+1944,Keshav Maharaj,True,True,True,2,8.0,Finisher,Middle Specialist,91,580,,198.0,False,True,203,934,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2003,Bhanuka Rajapaksa,True,False,False,1,5.0,Middle Order,N/A,406,0,128.0,,True,False,421,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2054,Jason Behrendorff,False,True,False,1,10.0,Lower/Tail,Powerplay Specialist,11,438,,125.0,False,True,0,522,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2101,Quinton de Kock,True,False,False,1,1.0,Top Order,N/A,1311,0,,,False,False,150,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2213,Soumya Sarkar,True,False,False,1,2.0,Top Order,Provisional,207,42,,,False,False,2,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2214,Gulbadin Naib,True,True,True,2,3.0,Top Order,Provisional,213,54,,,False,False,91,1,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+2258,Sanju Samson,True,False,False,1,3.0,Top Order,N/A,2289,0,187.0,,True,False,853,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2261,Harshal Patel,True,True,True,2,8.0,Finisher,Death Specialist,151,1631,138.0,754.0,True,True,694,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2304,Tymal Mills,False,True,False,1,9.0,Lower/Tail,Multi-Phase,15,229,,,False,False,0,31,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2315,Reece Topley,False,True,False,1,10.0,Lower/Tail,Multi-Phase,21,609,,150.0,False,True,0,767,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2320,Trent Boult,True,True,True,2,8.0,Finisher,Powerplay Specialist,82,1501,,361.0,False,True,35,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2334,Dwaine Pretorius,False,True,False,1,3.0,Top Order,Death Specialist,86,308,,165.0,False,True,0,626,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2364,Ashton Agar,False,True,False,1,1.0,Top Order,Middle Specialist,49,144,,,False,False,0,8,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2382,Jamie Overton,True,True,True,2,8.0,Finisher,Middle Specialist,153,460,135.0,239.0,True,True,573,968,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2399,Dushmantha Chameera,True,True,True,2,9.0,Lower/Tail,Multi-Phase,99,1127,,299.0,False,True,142,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+2411,Sandeep Sharma,False,True,False,1,11.0,Lower/Tail,Multi-Phase,13,943,,330.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2417,Akeal Hosein,True,True,True,2,10.0,Lower/Tail,Multi-Phase,229,1632,214.0,276.0,True,True,979,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+2436,Dasun Shanaka,True,True,True,2,6.0,Finisher,Middle Specialist,757,487,470.0,181.0,True,True,1000,901,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2463,Ryan Burl,True,True,True,2,5.0,Middle Order,Middle Specialist,702,318,417.0,133.0,True,True,1000,510,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2485,Babar Azam,True,False,False,1,2.0,Top Order,N/A,1218,0,,,False,False,61,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2490,Mohammad Nawaz,True,True,True,2,7.0,Finisher,Middle Specialist,508,998,312.0,253.0,True,True,1000,994,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2526,Ish Sodhi,True,True,True,2,9.0,Lower/Tail,Middle Specialist,137,1111,133.0,342.0,True,True,645,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+2533,Najibullah Zadran,True,False,False,1,5.0,Middle Order,N/A,282,0,,,False,False,446,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2633,Jason Holder,True,True,True,2,7.0,Finisher,Multi-Phase,465,1916,332.0,632.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2636,Adam Zampa,False,True,False,1,10.0,Lower/Tail,Middle Specialist,47,1086,,405.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2639,Marcus Stoinis,True,True,True,2,5.0,Middle Order,Middle Specialist,1270,723,468.0,258.0,True,True,1000,998,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2671,Liton Das,True,False,False,1,3.0,Top Order,N/A,1041,0,,,False,False,12,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2680,Nurul Hasan,True,False,False,1,6.0,Finisher,N/A,228,0,136.0,,True,False,617,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2681,Taskin Ahmed,True,True,True,2,9.0,Lower/Tail,Multi-Phase,96,980,,284.0,False,True,159,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+2687,Roston Chase,True,True,True,2,4.0,Middle Order,Middle Specialist,532,810,201.0,146.0,True,True,952,746,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2756,Shashank Singh,True,False,False,1,6.0,Finisher,Middle Specialist,583,90,376.0,,True,False,999,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2847,Shardul Thakur,True,True,True,2,8.0,Finisher,Multi-Phase,216,930,179.0,281.0,True,True,926,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2852,Jagadeesha Suchith,False,True,False,1,6.0,Finisher,Middle Specialist,8,108,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2876,Axar Patel,True,True,True,2,7.0,Finisher,Middle Specialist,1347,2616,876.0,806.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2877,Vijay Shankar,True,False,False,1,4.0,Middle Order,Provisional,405,9,,,False,False,445,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2878,Mohit Sharma,False,True,False,1,9.0,Lower/Tail,Death Specialist,20,631,,292.0,False,True,0,999,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2892,Asif Ali,True,False,False,1,6.0,Finisher,N/A,84,0,,,False,False,8,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2921,Fakhar Zaman,True,False,False,1,3.0,Top Order,N/A,889,0,152.0,,True,False,710,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2930,Rassie van der Dussen,True,False,False,1,4.0,Middle Order,N/A,318,0,,,False,False,351,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+2933,Jasprit Bumrah,False,True,False,1,10.0,Lower/Tail,Multi-Phase,31,1606,,549.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2972,Yasim Murtaza,True,True,True,2,2.0,Top Order,Middle Specialist,265,306,,,False,False,251,27,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+2984,Sikandar Raza,True,True,True,2,4.0,Middle Order,Middle Specialist,1005,1073,421.0,326.0,True,True,1000,998,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+2985,Mark Wood,False,True,False,1,11.0,Lower/Tail,Multi-Phase,20,281,,,False,False,0,261,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+2997,Paul van Meekeren,False,True,False,1,10.0,Lower/Tail,Middle Specialist,18,187,,,False,False,0,160,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3024,Mohammad Rizwan,True,False,False,1,1.0,Top Order,N/A,1188,0,,,False,False,153,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3056,Iftikhar Ahmed,True,True,True,2,5.0,Middle Order,Middle Specialist,475,186,212.0,,True,False,946,7,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3091,Sahibzada Farhan,True,False,False,1,1.0,Top Order,N/A,823,0,,,False,False,11,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3125,Nicholas Pooran,True,False,False,1,3.0,Top Order,N/A,2046,0,579.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3174,Matt Henry,False,True,False,1,8.0,Finisher,Powerplay Specialist,29,616,,132.0,False,True,0,612,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3272,Fabian Allen,True,True,True,2,7.0,Finisher,Middle Specialist,50,179,,,False,False,3,49,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3275,Alzarri Joseph,True,True,True,2,10.0,Lower/Tail,Multi-Phase,135,1141,129.0,303.0,True,True,586,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+3276,Gudakesh Motie,True,True,True,2,8.0,Finisher,Middle Specialist,154,702,125.0,181.0,True,True,548,898,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3280,Nazmul Hossain Shanto,True,False,False,1,3.0,Top Order,Provisional,490,6,,,False,False,46,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3281,Mosaddek Hossain,True,False,False,1,7.0,Finisher,Middle Specialist,117,159,,,False,False,211,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3282,Mehidy Hasan Miraz,True,True,True,2,1.0,Top Order,Middle Specialist,271,228,,,False,False,259,148,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3285,Abu Haider,False,True,False,1,8.0,Finisher,Multi-Phase,28,149,,,False,False,0,9,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3297,Shimron Hetmyer,True,False,False,1,6.0,Finisher,N/A,1257,0,620.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3298,Jofra Archer,True,True,True,2,8.0,Finisher,Multi-Phase,151,1205,134.0,278.0,True,True,627,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3323,Jimmy Neesham,True,True,True,2,6.0,Finisher,Middle Specialist,416,508,280.0,205.0,True,True,996,964,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3330,Hardik Pandya,True,True,True,2,5.0,Middle Order,Multi-Phase,1937,1753,704.0,479.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3373,Aizaz Khan,True,True,True,2,5.0,Middle Order,Middle Specialist,79,183,,,False,False,19,1,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3374,Mark Chapman,True,False,False,1,5.0,Middle Order,Provisional,879,6,277.0,,True,False,992,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3377,Babar Hayat,True,False,False,1,3.0,Top Order,N/A,385,0,,,False,False,9,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3383,Kinchit Shah,True,False,False,1,4.0,Middle Order,Middle Specialist,116,60,,,False,False,12,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3489,Salman Agha,True,True,True,2,4.0,Middle Order,Middle Specialist,674,108,260.0,,True,False,965,1,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3543,Shahidullah Kamal,True,False,False,1,5.0,Middle Order,Provisional,99,30,,,False,False,17,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3550,Sharafuddin Ashraf,False,True,False,1,5.0,Middle Order,Middle Specialist,39,186,,,False,False,0,110,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3578,Imad Wasim,True,False,False,1,5.0,Middle Order,Middle Specialist,163,246,,,False,False,174,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3605,Aiden Markram,True,True,True,2,4.0,Middle Order,Middle Specialist,1657,373,332.0,,True,False,997,17,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3622,Hayden Walsh,False,True,False,1,10.0,Lower/Tail,Middle Specialist,16,168,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3623,Hasan Ali,False,True,False,1,9.0,Lower/Tail,Multi-Phase,24,158,,,False,False,0,6,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3627,Andile Phehlukwayo,True,False,False,1,7.0,Finisher,Middle Specialist,38,126,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3628,Kagiso Rabada,True,True,True,2,9.0,Lower/Tail,Powerplay Specialist,153,1521,141.0,350.0,True,True,722,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+3629,Corbin Bosch,True,True,True,2,8.0,Finisher,Middle Specialist,120,343,,128.0,False,True,447,507,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3639,Brandon King,True,False,False,1,1.0,Top Order,N/A,1156,0,,,False,False,15,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3641,Ben Dwarshuis,True,True,True,2,8.0,Finisher,Multi-Phase,74,324,,,False,False,2,193,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+3644,Kuldeep Yadav,True,True,True,2,9.0,Lower/Tail,Middle Specialist,210,1896,200.0,700.0,True,True,980,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+3645,Sarfaraz Khan,True,False,False,1,5.0,Middle Order,N/A,231,0,,,False,False,175,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3647,Shreyas Iyer,True,False,False,1,4.0,Middle Order,Provisional,1885,8,331.0,,True,False,999,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3648,Deepak Hooda,True,True,True,2,3.0,Top Order,Middle Specialist,794,131,247.0,,True,False,976,126,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+3653,Avesh Khan,False,True,False,1,10.0,Lower/Tail,Multi-Phase,60,1660,,642.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3660,Luke Wood,False,True,False,1,9.0,Lower/Tail,Powerplay Specialist,9,300,,,False,False,0,5,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3664,Binura Fernando,False,True,False,1,9.0,Lower/Tail,Powerplay Specialist,25,318,,,False,False,0,224,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3669,Sadeera Samarawickrama,True,False,False,1,4.0,Middle Order,N/A,167,0,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3672,Kusal Mendis,True,False,False,1,2.0,Top Order,N/A,1308,0,,,False,False,7,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3673,Ramesh Mendis,False,True,False,1,6.0,Finisher,Middle Specialist,58,150,,,False,False,0,28,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3689,Mark Watt,True,False,False,1,7.0,Finisher,Middle Specialist,59,125,,,False,False,18,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3697,Kyle Jamieson,True,True,True,2,9.0,Lower/Tail,Multi-Phase,69,627,,153.0,False,True,18,773,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+3720,Craig Young,False,True,False,1,10.0,Lower/Tail,Multi-Phase,27,389,,,False,False,0,128,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3727,Matthew Short,True,False,False,1,1.0,Top Order,Multi-Phase,420,139,,,False,False,186,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3772,Logan van Beek,False,True,False,1,7.0,Finisher,Multi-Phase,34,132,,,False,False,0,30,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3782,M Shahrukh Khan,True,False,False,1,6.0,Finisher,Provisional,420,18,250.0,,True,False,995,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3839,Amjad Mahboob,False,True,False,1,9.0,Lower/Tail,Provisional,19,54,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+3916,Jitesh Sharma,True,False,False,1,6.0,Finisher,N/A,901,0,397.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3926,Rahul Tewatia,True,False,False,1,6.0,Finisher,Provisional,554,49,386.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+3954,Andrew Balbirnie,True,False,False,1,1.0,Top Order,N/A,562,0,,,False,False,2,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4101,Mitchell Santner,True,True,True,2,7.0,Finisher,Middle Specialist,540,1701,390.0,494.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4106,Daryl Mitchell,True,False,False,1,5.0,Middle Order,Middle Specialist,1160,80,340.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4111,Khushdil Shah,True,False,False,1,6.0,Finisher,Provisional,217,42,170.0,,True,False,796,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4117,Ishan Kishan,True,False,False,1,3.0,Top Order,Provisional,2444,1,122.0,,True,False,484,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4201,Fareed Malik,False,True,False,1,10.0,Lower/Tail,Multi-Phase,21,286,,,False,False,0,432,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4219,Krunal Pandya,True,True,True,2,5.0,Middle Order,Middle Specialist,668,1227,294.0,316.0,True,True,1000,999,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4229,George Linde,True,True,True,2,7.0,Finisher,Middle Specialist,138,271,131.0,,True,False,550,66,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4237,Tabraiz Shamsi,False,True,False,1,11.0,Lower/Tail,Middle Specialist,8,274,,,False,False,0,74,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4246,Nitish Rana,True,False,False,1,3.0,Top Order,Middle Specialist,855,101,182.0,,True,False,836,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4260,Heinrich Klaasen,True,False,False,1,5.0,Middle Order,N/A,1472,0,523.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4265,T Natarajan,False,True,False,1,11.0,Lower/Tail,Multi-Phase,2,1052,,430.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4288,Navdeep Saini,False,True,False,1,8.0,Finisher,Middle Specialist,2,90,,,False,False,0,7,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4369,Shai Hope,True,False,False,1,3.0,Top Order,N/A,1077,0,,,False,False,378,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4373,Mustafizur Rahman,False,True,False,1,11.0,Lower/Tail,Multi-Phase,58,1510,,636.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4391,Liam Livingstone,True,True,True,2,4.0,Middle Order,Middle Specialist,1051,594,378.0,219.0,True,True,1000,976,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4409,Sam Curran,True,True,True,2,6.0,Finisher,Multi-Phase,858,1296,436.0,414.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4487,Vyshak Kumar,False,True,False,1,10.0,Lower/Tail,Middle Specialist,17,567,,150.0,False,True,0,741,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4489,Prasidh Krishna,False,True,False,1,9.0,Lower/Tail,Multi-Phase,22,1125,,386.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4494,Abhinav Manohar,True,False,False,1,6.0,Finisher,N/A,243,0,132.0,,True,False,580,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4499,Saqib Mahmood,False,True,False,1,10.0,Lower/Tail,Powerplay Specialist,35,228,,,False,False,0,158,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4505,Jhye Richardson,False,True,False,1,9.0,Lower/Tail,Multi-Phase,22,120,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4636,Bjorn Fortuin,True,False,False,1,8.0,Finisher,Multi-Phase,61,192,,,False,False,9,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4639,Wellington Masakadza,True,True,True,2,9.0,Lower/Tail,Middle Specialist,154,480,146.0,157.0,True,True,681,708,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4641,Lungi Ngidi,True,True,True,2,10.0,Lower/Tail,Multi-Phase,63,777,,222.0,False,True,1,985,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4658,Nasum Ahmed,True,True,True,2,9.0,Lower/Tail,Multi-Phase,78,552,,,False,False,23,222,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4662,Cole McConchie,True,False,False,1,7.0,Finisher,Middle Specialist,102,120,,,False,False,209,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4686,Joshua Clarkson,True,False,False,1,7.0,Finisher,Provisional,118,30,,,False,False,318,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4692,Lockie Ferguson,False,True,False,1,9.0,Lower/Tail,Multi-Phase,30,1076,,333.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4703,Rishabh Pant,True,False,False,1,4.0,Middle Order,N/A,1279,0,254.0,,True,False,988,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4708,Rinku Singh,True,False,False,1,6.0,Finisher,Provisional,1295,10,613.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4722,Rashid Khan,True,True,True,2,8.0,Finisher,Middle Specialist,521,2651,472.0,985.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4736,Josh Inglis,True,False,False,1,3.0,Top Order,N/A,894,0,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4755,Shivam Dube,True,True,True,2,4.0,Middle Order,Middle Specialist,1616,463,635.0,231.0,True,True,1000,993,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4773,Jaker Ali Anik,True,False,False,1,5.0,Middle Order,N/A,532,0,352.0,,True,False,998,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4779,Pieter Willem Mulder,True,False,False,1,6.0,Finisher,Multi-Phase,116,114,,,False,False,4,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4780,Mohammad Saif Hassan,False,True,False,1,1.0,Top Order,Middle Specialist,503,123,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4807,Joshua Little,False,True,False,1,11.0,Lower/Tail,Multi-Phase,20,670,,250.0,False,True,0,996,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4812,Harry Tector,True,True,True,2,4.0,Middle Order,Middle Specialist,763,198,166.0,,True,False,684,10,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+4814,Lorcan Tucker,True,False,False,1,3.0,Top Order,N/A,636,0,,,False,False,352,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4815,Benjamin White,False,True,False,1,11.0,Lower/Tail,Middle Specialist,11,348,,,False,False,0,186,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4816,Khaleel Ahmed,False,True,False,1,11.0,Lower/Tail,Powerplay Specialist,5,1198,,268.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4821,Mahipal Lomror,True,False,False,1,4.0,Middle Order,Provisional,235,30,,,False,False,100,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4823,Washington Sundar,True,True,True,2,4.0,Middle Order,Middle Specialist,671,756,314.0,234.0,True,True,999,987,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4837,Obed McCoy,True,True,True,2,11.0,Lower/Tail,Multi-Phase,44,623,,225.0,False,True,1,990,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4840,Odean Smith,True,True,True,2,8.0,Finisher,Multi-Phase,141,360,123.0,,True,False,495,128,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4842,Shamar Springer,True,True,True,2,10.0,Lower/Tail,Middle Specialist,70,186,,,False,False,57,15,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4853,Glenn Phillips,True,False,False,1,4.0,Middle Order,Middle Specialist,1093,113,265.0,,True,False,991,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4854,Rachin Ravindra,True,True,True,2,2.0,Top Order,Middle Specialist,595,132,,,False,False,56,1,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+4856,Benjamin Sears,False,True,False,1,10.0,Lower/Tail,Multi-Phase,37,384,,,False,False,0,431,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4857,Nathan Smith,False,True,False,1,8.0,Finisher,Multi-Phase,7,90,,,False,False,0,6,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+4867,Wesley Madhevere,True,False,False,1,1.0,Top Order,Middle Specialist,433,96,,,False,False,371,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+4874,Richard Ngarava,True,True,True,2,10.0,Lower/Tail,Multi-Phase,66,846,,193.0,False,True,2,948,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+4895,Charith Asalanka,True,True,True,2,5.0,Middle Order,Middle Specialist,688,161,180.0,,True,False,882,7,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+4900,Wanindu Hasaranga,True,True,True,2,7.0,Finisher,Middle Specialist,455,1932,331.0,684.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4904,Kamindu Mendis,True,True,True,2,5.0,Middle Order,Middle Specialist,591,150,239.0,,True,False,976,10,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+4926,Shadab Khan,True,True,True,2,6.0,Finisher,Middle Specialist,328,814,146.0,257.0,True,True,703,995,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+4986,Rovman Powell,True,False,False,1,5.0,Middle Order,Middle Specialist,1623,73,762.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5039,Rajat Patidar,True,False,False,1,4.0,Middle Order,N/A,920,0,131.0,,True,False,579,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5041,Mukesh Kumar,False,True,False,1,10.0,Lower/Tail,Multi-Phase,25,1130,,374.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5189,Faheem Ashraf,True,True,True,2,8.0,Finisher,Multi-Phase,207,436,192.0,162.0,True,True,920,830,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5379,Mark Adair,True,True,True,2,8.0,Finisher,Multi-Phase,256,759,246.0,213.0,True,True,991,986,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5441,Barry McCarthy,True,True,True,2,9.0,Lower/Tail,Multi-Phase,79,577,,201.0,False,True,70,939,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+5553,Phil Salt,True,False,False,1,1.0,Top Order,N/A,1651,0,,,False,False,97,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5562,Richard Gleeson,False,True,False,1,10.0,Lower/Tail,Multi-Phase,6,194,,,False,False,0,64,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5577,Sai Kishore,False,True,False,1,10.0,Lower/Tail,Middle Specialist,16,465,,166.0,False,True,0,786,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5738,Xavier Bartlett,True,True,True,2,8.0,Finisher,Multi-Phase,92,582,,132.0,False,True,98,628,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5750,Ehsan Khan,False,True,False,1,9.0,Lower/Tail,Multi-Phase,33,323,,,False,False,0,130,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5808,Karim Janat,True,True,True,2,4.0,Middle Order,Middle Specialist,321,263,155.0,122.0,True,True,671,526,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5809,Naveen ul Haq,True,True,True,2,10.0,Lower/Tail,Multi-Phase,70,768,,327.0,False,True,35,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+5837,Mahedi Hasan,True,True,True,2,7.0,Finisher,Multi-Phase,242,872,198.0,233.0,True,True,919,992,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5839,Yasir Ali Chowdhury,True,False,False,1,5.0,Middle Order,N/A,162,0,,,False,False,286,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5866,Patrick Kruger,True,False,False,1,7.0,Finisher,Middle Specialist,62,102,,,False,False,16,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5882,Afif Hossain,True,False,False,1,4.0,Middle Order,Provisional,336,30,139.0,,True,False,494,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+5892,Blair Tickner,False,True,False,1,10.0,Lower/Tail,Multi-Phase,5,215,,,False,False,0,3,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5939,Cameron Green,True,True,True,2,4.0,Middle Order,Middle Specialist,1110,753,230.0,224.0,True,True,980,982,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+5940,Riley Meredith,False,True,False,1,11.0,Lower/Tail,Multi-Phase,3,310,,125.0,False,True,0,564,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+5944,Mohammed Siraj,True,True,True,2,10.0,Lower/Tail,Powerplay Specialist,75,1752,,452.0,False,True,41,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+5979,Abrar Ahmed,False,True,False,1,11.0,Lower/Tail,Middle Specialist,12,752,,308.0,False,True,0,997,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6059,Ruturaj Gaikwad,True,False,False,1,2.0,Top Order,N/A,1843,0,,,False,False,231,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6097,Brydon Carse,False,True,False,1,8.0,Finisher,Multi-Phase,37,258,,,False,False,0,370,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6160,Chamika Karunaratne,True,True,True,2,8.0,Finisher,Middle Specialist,152,312,147.0,,True,False,678,248,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6161,Rahul Chahar,True,True,True,2,9.0,Lower/Tail,Middle Specialist,98,854,,223.0,False,True,220,960,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6179,Nipun Ransika,False,True,False,1,10.0,Lower/Tail,Multi-Phase,7,90,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6196,Josh Tongue,False,True,False,1,,N/A,Multi-Phase,0,120,,,False,False,0,5,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6237,Manimaran Siddharth,False,True,False,1,,N/A,Multi-Phase,0,186,,,False,False,0,3,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6256,Varun Chakravarthy,True,True,True,2,11.0,Lower/Tail,Middle Specialist,51,2080,,816.0,False,True,1,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6272,William Jacks,True,True,True,2,3.0,Top Order,Middle Specialist,678,383,,,False,False,12,23,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+6280,Harry Brook,True,False,False,1,4.0,Middle Order,N/A,902,0,,,False,False,201,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6281,Abhishek Sharma,True,True,True,2,2.0,Top Order,Middle Specialist,2416,457,,193.0,False,True,262,966,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6284,Anukul Roy,True,False,False,1,8.0,Finisher,Multi-Phase,61,311,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6286,Shivam Mavi,False,True,False,1,8.0,Finisher,Multi-Phase,26,216,,,False,False,0,174,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6287,Yash Thakur,False,True,False,1,9.0,Lower/Tail,Multi-Phase,4,569,,246.0,False,True,0,983,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6288,Shubman Gill,True,False,False,1,2.0,Top Order,N/A,2713,0,123.0,,True,False,438,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6314,Devdutt Padikkal,True,False,False,1,3.0,Top Order,N/A,1014,0,,,False,False,5,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6354,Spencer Johnson,False,True,False,1,10.0,Lower/Tail,Multi-Phase,13,414,,,False,False,0,371,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6355,Shaheen Afridi,True,True,True,2,9.0,Lower/Tail,Multi-Phase,172,958,163.0,287.0,True,True,850,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6396,Tim David,True,False,False,1,6.0,Finisher,Provisional,1230,6,520.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6398,Aaron Hardie,True,True,True,2,7.0,Finisher,Multi-Phase,149,271,,,False,False,17,255,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6423,Riyan Parag,True,True,True,2,4.0,Middle Order,Middle Specialist,1121,236,355.0,,True,False,1000,15,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+6433,Darwish Rasooli,True,False,False,1,4.0,Middle Order,N/A,441,0,161.0,,True,False,680,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6436,Qais Ahmad,False,True,False,1,8.0,Finisher,Middle Specialist,44,192,,,False,False,0,79,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6448,Ibrahim Zadran,True,False,False,1,2.0,Top Order,N/A,1124,0,175.0,,True,False,489,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6450,Mujeeb Ur Rahman,True,True,True,2,9.0,Lower/Tail,Multi-Phase,73,772,,205.0,False,True,52,957,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6460,Ayush Badoni,True,False,False,1,5.0,Middle Order,Middle Specialist,948,77,463.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6464,Arshdeep Singh,True,True,True,2,9.0,Lower/Tail,Multi-Phase,140,3112,129.0,965.0,True,True,632,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6467,Anuj Rawat,True,False,False,1,2.0,Top Order,N/A,286,0,,,False,False,369,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6503,Zahoor Khan,False,True,False,1,11.0,Lower/Tail,Death Specialist,2,120,,,False,False,0,26,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6512,Michael Bracewell,True,True,True,2,6.0,Finisher,Middle Specialist,367,672,216.0,224.0,True,True,961,978,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6515,Benjamin Lister,False,True,False,1,11.0,Lower/Tail,Multi-Phase,6,245,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6518,Daniel Sams,True,True,True,2,7.0,Finisher,Powerplay Specialist,82,342,,,False,False,24,82,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6523,Blessing Muzarabani,False,True,False,1,10.0,Lower/Tail,Multi-Phase,44,820,,189.0,False,True,0,933,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6526,Himmat Singh,True,False,False,1,7.0,Finisher,N/A,74,0,,,False,False,13,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6628,Gerald Coetzee,True,True,True,2,9.0,Lower/Tail,Multi-Phase,100,559,,153.0,False,True,212,779,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+6643,Hasan Mahmud,False,True,False,1,10.0,Lower/Tail,Multi-Phase,47,354,,,False,False,0,255,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6651,Towhid Hridoy,True,False,False,1,4.0,Middle Order,Provisional,944,2,221.0,,True,False,885,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6664,Dion Myers,True,False,False,1,3.0,Top Order,Provisional,349,12,,,False,False,90,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6669,Mohsin Khan,False,True,False,1,9.0,Lower/Tail,Multi-Phase,31,654,,166.0,False,True,0,865,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6671,Lalit Yadav,True,True,True,2,5.0,Middle Order,Multi-Phase,226,204,,,False,False,306,5,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+6674,Rahmanullah Gurbaz,True,False,False,1,1.0,Top Order,N/A,1135,0,,,False,False,86,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6676,Azmatullah Omarzai,True,True,True,2,6.0,Finisher,Powerplay Specialist,644,1037,385.0,288.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6683,Mayank Markande,False,True,False,1,10.0,Lower/Tail,Middle Specialist,14,432,,166.0,False,True,0,662,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6725,Sherfane Rutherford,True,False,False,1,5.0,Middle Order,Provisional,844,18,380.0,,True,False,999,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6726,Romario Shepherd,True,True,True,2,7.0,Finisher,Middle Specialist,701,1485,581.0,480.0,True,True,1000,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+6806,Tushar Deshpande,False,True,False,1,9.0,Lower/Tail,Multi-Phase,26,1001,,286.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+6922,Abdul Samad,True,False,False,1,7.0,Finisher,N/A,98,0,,,False,False,63,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6931,Pathum Nissanka,True,False,False,1,1.0,Top Order,N/A,1577,0,,,False,False,88,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+6985,Bas de Leede,True,True,True,2,4.0,Middle Order,Middle Specialist,169,72,,,False,False,8,1,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+7052,Dunith Wellalage,True,True,True,2,7.0,Finisher,Multi-Phase,142,314,,145.0,False,True,107,573,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7059,Nehal Wadhera,True,False,False,1,5.0,Middle Order,Provisional,688,28,306.0,,True,False,986,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7094,Curtis Campher,True,True,True,2,5.0,Middle Order,Middle Specialist,478,348,214.0,,True,False,954,351,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7155,Sahan Arachchige,True,False,False,1,5.0,Middle Order,Multi-Phase,194,78,,,False,False,108,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7216,Prabhsimran Singh,True,False,False,1,2.0,Top Order,N/A,1181,0,,,False,False,24,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7240,FazalHaq Farooqi,True,True,True,2,11.0,Lower/Tail,Multi-Phase,48,1009,,259.0,False,True,1,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7250,Mukesh Choudhary,False,True,False,1,11.0,Lower/Tail,Powerplay Specialist,8,483,,,False,False,0,107,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7260,Dhruv Jurel,True,False,False,1,3.0,Top Order,N/A,821,0,301.0,,True,False,997,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7270,Anrich Nortje,True,True,True,2,10.0,Lower/Tail,Multi-Phase,69,818,,247.0,False,True,8,996,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7312,Nandre Burger,False,True,False,1,9.0,Lower/Tail,Powerplay Specialist,30,429,,,False,False,0,380,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7322,Yash Dayal,False,True,False,1,10.0,Lower/Tail,Multi-Phase,8,858,,232.0,False,True,0,997,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7325,Harpreet Brar,True,True,True,2,9.0,Lower/Tail,Middle Specialist,142,649,131.0,,True,False,603,435,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7327,Rasikh Salam,False,True,False,1,10.0,Lower/Tail,Multi-Phase,40,518,,217.0,False,True,0,958,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7344,Shoriful Islam,True,True,True,2,10.0,Lower/Tail,Multi-Phase,72,750,,208.0,False,True,22,960,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7355,Tayyab Tahir,True,False,False,1,5.0,Middle Order,N/A,108,0,,,False,False,4,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7364,Haris Rauf,True,True,True,2,10.0,Lower/Tail,Multi-Phase,109,997,,346.0,False,True,236,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7409,Sundeep Jora,True,False,False,1,5.0,Middle Order,N/A,66,0,,,False,False,2,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7446,Abdul Samad,True,False,False,1,7.0,Finisher,Provisional,441,9,333.0,,True,False,999,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7472,Shahbaz Ahmed,True,True,True,2,6.0,Finisher,Middle Specialist,460,517,310.0,130.0,True,True,1000,602,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7473,Akash Deep,False,True,False,1,11.0,Lower/Tail,Multi-Phase,14,278,,,False,False,0,116,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7503,Ravi Bishnoi,True,True,True,2,8.0,Finisher,Middle Specialist,108,2261,,905.0,False,True,183,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7533,Simarjeet Singh,False,True,False,1,9.0,Lower/Tail,Powerplay Specialist,15,240,,,False,False,0,7,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7544,Venkatesh Iyer,True,False,False,1,3.0,Top Order,Provisional,929,49,159.0,,True,False,711,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7545,Kuldeep Sen,False,True,False,1,11.0,Lower/Tail,Middle Specialist,3,241,,,False,False,0,80,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7574,Kumar Kartikeya Singh,False,True,False,1,10.0,Lower/Tail,Middle Specialist,18,282,,,False,False,0,5,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7625,Suryansh Shedge,True,False,False,1,6.0,Finisher,Middle Specialist,115,60,,,False,False,168,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7689,Dilshan Madushanka,False,True,False,1,11.0,Lower/Tail,Multi-Phase,12,362,,,False,False,0,48,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7690,Saim Ayub,False,True,False,1,2.0,Top Order,Middle Specialist,916,510,,135.0,False,True,0,649,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7696,Mohammad Wasim,False,True,False,1,9.0,Lower/Tail,Multi-Phase,22,337,,,False,False,0,79,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7699,Abbas Afridi,True,True,True,2,8.0,Finisher,Multi-Phase,109,447,,,False,False,349,328,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7702,Chamindu Wickramasinghe,True,False,False,1,7.0,Finisher,Provisional,35,42,,,False,False,4,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7741,Gareth Delany,True,True,True,2,7.0,Finisher,Middle Specialist,266,480,229.0,132.0,True,True,962,605,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7808,Marco Jansen,True,True,True,2,8.0,Finisher,Multi-Phase,288,1269,246.0,296.0,True,True,992,999,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7894,Tony Munyonga,True,False,False,1,6.0,Finisher,N/A,118,0,,,False,False,69,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7897,Namboori Tilak Varma,True,False,False,1,5.0,Middle Order,Middle Specialist,2558,85,873.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7903,Shamim Hossain,True,True,True,2,6.0,Finisher,Middle Specialist,405,103,196.0,,True,False,894,2,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+7905,Tanzim Sakib,True,True,True,2,9.0,Lower/Tail,Multi-Phase,166,677,161.0,260.0,True,True,777,993,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7906,Rakibul Hasan,False,True,False,1,11.0,Lower/Tail,Middle Specialist,26,180,,,False,False,0,41,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7920,Nathan Ellis,True,True,True,2,9.0,Lower/Tail,Multi-Phase,58,864,,365.0,False,True,6,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7927,Janak Prakash,False,True,False,1,4.0,Middle Order,Provisional,82,54,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+7937,Wasim Ali,True,False,False,1,4.0,Middle Order,Multi-Phase,160,84,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+7967,Noor Ahmad,True,True,True,2,9.0,Lower/Tail,Middle Specialist,115,1449,,536.0,False,True,401,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+7978,Johnathan Campbell,True,False,False,1,4.0,Middle Order,N/A,101,0,,,False,False,50,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8005,Zawar Farid,True,False,False,1,7.0,Finisher,Multi-Phase,51,78,,,False,False,7,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8009,Junaid Siddique,False,True,False,1,10.0,Lower/Tail,Multi-Phase,40,330,,,False,False,0,415,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8014,Avi Dixit,True,False,False,1,6.0,Finisher,N/A,33,0,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8033,Abdul Rahmani,False,True,False,1,9.0,Lower/Tail,Multi-Phase,4,60,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8040,Ripal Patel,True,False,False,1,8.0,Finisher,N/A,47,0,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8049,Naseem Shah,True,True,True,2,9.0,Lower/Tail,Multi-Phase,49,546,,155.0,False,True,1,775,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+8085,Suyash Prabhudessai,True,False,False,1,5.0,Middle Order,N/A,113,0,,,False,False,248,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8101,Ashutosh Sharma,True,False,False,1,7.0,Finisher,N/A,368,0,296.0,,True,False,997,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8177,Akash Madhwal,False,True,False,1,11.0,Lower/Tail,Multi-Phase,14,352,,,False,False,0,288,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8182,Donovan Ferreira,True,False,False,1,6.0,Finisher,Middle Specialist,343,109,228.0,,True,False,966,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8221,Nitish Reddy,True,True,True,2,4.0,Middle Order,Middle Specialist,704,565,274.0,209.0,True,True,993,975,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+8238,Sameer Rizvi,True,False,False,1,4.0,Middle Order,N/A,304,0,,,False,False,243,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8295,Matthew Forde,True,True,True,2,7.0,Finisher,Powerplay Specialist,116,390,,,False,False,333,10,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+8298,Ramon Simmonds,False,True,False,1,11.0,Lower/Tail,Multi-Phase,2,78,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8301,Asif Khan,True,False,False,1,5.0,Middle Order,N/A,207,0,,,False,False,65,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8311,Dan Mousley,False,True,False,1,7.0,Finisher,Provisional,6,54,,,False,False,0,3,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8380,Mohammad Rishad Hossain,True,True,True,2,8.0,Finisher,Middle Specialist,155,990,140.0,424.0,True,True,678,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+8408,Shreyas Movva,True,False,False,1,5.0,Middle Order,N/A,88,0,,,False,False,5,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8424,Tanveer Sangha,False,True,False,1,11.0,Lower/Tail,Middle Specialist,4,168,,,False,False,0,4,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8530,Kartik Tyagi,False,True,False,1,9.0,Lower/Tail,Multi-Phase,16,415,,131.0,False,True,0,507,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8600,Tadiwanashe Marumani,True,False,False,1,2.0,Top Order,N/A,429,0,,,False,False,14,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8614,William ORourke,False,True,False,1,,N/A,Multi-Phase,0,182,,,False,False,0,15,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8634,Ashwani Kumar,False,True,False,1,10.0,Lower/Tail,Multi-Phase,6,159,,,False,False,0,24,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8638,Basil Hameed,True,True,True,2,6.0,Finisher,Middle Specialist,146,138,,,False,False,37,18,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+8647,Sediqullah Atal,True,False,False,1,2.0,Top Order,N/A,847,0,,,False,False,38,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8652,Mohammad Ishaq,True,False,False,1,5.0,Middle Order,N/A,137,0,,,False,False,40,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8654,Cooper Connolly,True,False,False,1,3.0,Top Order,Multi-Phase,379,114,,,False,False,5,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8661,Matheesha Pathirana,False,True,False,1,10.0,Lower/Tail,Death Specialist,30,1033,,565.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8723,Mohammed Faraazuddin,True,False,False,1,8.0,Finisher,Middle Specialist,35,78,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8729,Haider Shah,True,False,False,1,5.0,Middle Order,N/A,68,0,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8739,Muhammad Irfan,True,False,False,1,6.0,Finisher,N/A,184,0,,,False,False,107,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8741,Mohammad Haris,True,False,False,1,3.0,Top Order,N/A,408,0,,,False,False,75,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+8746,Vaibhav Arora,False,True,False,1,10.0,Lower/Tail,Powerplay Specialist,28,884,,215.0,False,True,0,989,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+8805,Ottneil Baartman,True,True,True,2,10.0,Lower/Tail,Multi-Phase,36,311,,,False,False,1,382,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+17898,Bilal Sami,False,True,False,1,11.0,Lower/Tail,Multi-Phase,3,141,,,False,False,0,6,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+17911,Nangeyalia Kharote,False,True,False,1,7.0,Finisher,Middle Specialist,38,138,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+19147,Faraz Akram,True,False,False,1,8.0,Finisher,Middle Specialist,61,99,,,False,False,19,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+19312,Nuwan Thushara,False,True,False,1,11.0,Lower/Tail,Multi-Phase,20,757,,202.0,False,True,0,966,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+19315,Vijayakanth Viyaskanth,False,True,False,1,11.0,Lower/Tail,Middle Specialist,11,156,,,False,False,0,8,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+19316,Maheesh Theekshana,True,True,True,2,9.0,Lower/Tail,Multi-Phase,201,2180,199.0,640.0,True,True,961,1000,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+19714,Abishek Porel,True,False,False,1,2.0,Top Order,N/A,548,0,,,False,False,375,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+19902,Tim Pringle,True,True,True,2,8.0,Finisher,Middle Specialist,38,132,,,False,False,2,7,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+20005,Arshad Khan,True,True,True,2,8.0,Finisher,Multi-Phase,105,358,,,False,False,270,71,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+20006,Ramandeep Singh,True,True,True,2,6.0,Finisher,Death Specialist,289,148,220.0,,True,False,983,87,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+20310,Ahmed Daniyal,False,True,False,1,9.0,Lower/Tail,Multi-Phase,23,171,,,False,False,0,233,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+20327,Usman Khan,True,False,False,1,3.0,Top Order,N/A,325,0,,,False,False,54,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+20702,Tristan Stubbs,True,False,False,1,6.0,Finisher,Provisional,1075,48,557.0,,True,False,1000,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+20704,Salman Mirza,False,True,False,1,10.0,Lower/Tail,Powerplay Specialist,5,328,,,False,False,0,463,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+20894,Aman Khan,True,False,False,1,7.0,Finisher,Provisional,109,6,,,False,False,198,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+21781,Clive Madande,True,False,False,1,7.0,Finisher,N/A,307,0,230.0,,True,False,949,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+21784,Brad Evans,True,True,True,2,8.0,Finisher,Multi-Phase,128,438,,129.0,False,True,474,560,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+21790,Tashinga Musekiwa,True,False,False,1,7.0,Finisher,N/A,189,0,141.0,,True,False,688,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+22134,Luke Jongwe,True,True,True,2,8.0,Finisher,Death Specialist,128,330,,142.0,False,True,447,645,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+22187,Ryan Klein,True,False,False,1,8.0,Finisher,Provisional,66,24,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+22188,Aryan Dutt,True,False,False,1,9.0,Lower/Tail,Powerplay Specialist,46,140,,,False,False,13,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+22471,Matthew Humphreys,False,True,False,1,9.0,Lower/Tail,Multi-Phase,11,281,,,False,False,0,27,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+22920,Jacob Duffy,False,True,False,1,11.0,Lower/Tail,Powerplay Specialist,32,853,,259.0,False,True,0,997,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+23311,Jacob Bethell,True,False,False,1,4.0,Middle Order,Middle Specialist,434,87,,,False,False,2,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+23450,Sai Sudharsan,True,False,False,1,1.0,Top Order,N/A,1707,0,135.0,,True,False,431,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+23467,Gurjapneet Singh,False,True,False,1,10.0,Lower/Tail,Multi-Phase,1,241,,,False,False,0,236,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+24017,Brian Bennett,True,False,False,1,1.0,Top Order,Middle Specialist,791,132,,,False,False,14,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+24475,Rehan Ahmed,False,True,False,1,9.0,Lower/Tail,Middle Specialist,46,210,,,False,False,0,25,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+24767,Ripon Mondol,False,True,False,1,13.0,Lower/Tail,Multi-Phase,9,216,,,False,False,0,31,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+24779,Ijaz Ahmadzai,True,False,False,1,7.0,Finisher,Provisional,114,6,,,False,False,76,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+25030,Zaman Khan,False,True,False,1,10.0,Lower/Tail,Multi-Phase,11,231,,,False,False,0,3,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25048,Umran Malik,False,True,False,1,10.0,Lower/Tail,Middle Specialist,18,554,,240.0,False,True,0,974,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25128,Nqabayomzi Peter,False,True,False,1,9.0,Lower/Tail,Middle Specialist,20,162,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25132,Praful Hinge,False,True,False,1,10.0,Lower/Tail,Multi-Phase,9,156,,,False,False,0,6,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25138,Harsh Dubey,False,True,False,1,4.0,Middle Order,Middle Specialist,74,264,,,False,False,0,72,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25139,Shubham Dubey,True,False,False,1,7.0,Finisher,N/A,148,0,132.0,,True,False,606,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+25213,Dewald Brevis,True,False,False,1,4.0,Middle Order,Provisional,638,3,155.0,,True,False,770,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+25341,Mahfuzur Rabby,False,True,False,1,7.0,Finisher,Middle Specialist,31,66,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+25679,Salil Arora,True,False,False,1,6.0,Finisher,N/A,106,0,,,False,False,9,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+26519,Janith Liyanage,True,False,False,1,5.0,Middle Order,N/A,128,0,,,False,False,7,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+26646,Rahul Chopra,True,False,False,1,4.0,Middle Order,N/A,231,0,,,False,False,204,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+26663,Kwena Maphaka,False,True,False,1,10.0,Lower/Tail,Multi-Phase,26,287,,,False,False,0,160,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+26854,SM Meherob Hasan,True,True,True,2,8.0,Finisher,Middle Specialist,56,120,,,False,False,1,1,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+26906,Angkrish Raghuvanshi,True,False,False,1,3.0,Top Order,N/A,628,0,,,False,False,48,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+27137,Hammad Mirza,True,False,False,1,3.0,Top Order,N/A,166,0,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+27464,Aayan Afzal Khan,True,True,True,2,7.0,Finisher,Multi-Phase,70,144,,,False,False,23,1,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+27466,Dhruv Parashar,True,True,True,2,7.0,Finisher,Middle Specialist,101,210,,,False,False,49,6,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+27743,DT Doram,False,True,False,1,11.0,Lower/Tail,Middle Specialist,7,192,,,False,False,0,89,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+27959,Hrithik Shokeen,True,True,True,2,6.0,Finisher,Middle Specialist,67,204,,,False,False,5,56,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+27960,Mayank Yadav,False,True,False,1,11.0,Lower/Tail,Multi-Phase,13,469,,187.0,False,True,0,894,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+27964,Anshul Kamboj,True,True,True,2,9.0,Lower/Tail,Multi-Phase,57,527,,,False,False,3,352,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+28018,Ashok Sharma,False,True,False,1,10.0,Lower/Tail,Multi-Phase,5,174,,,False,False,0,176,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+28756,Haider Ali,False,True,False,1,9.0,Lower/Tail,Multi-Phase,41,270,,,False,False,0,71,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+28915,Trevor Gwandu,False,True,False,1,11.0,Lower/Tail,Multi-Phase,27,150,,,False,False,0,8,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+29066,Zakary Foulkes,True,True,True,2,9.0,Lower/Tail,Multi-Phase,73,346,,,False,False,23,304,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+29080,Muhammad Khan,False,True,False,1,8.0,Finisher,Death Specialist,13,96,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+29558,Muhammad Arfan,True,False,False,1,7.0,Finisher,Death Specialist,73,102,,,False,False,23,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+29888,Harshit Rana,True,True,True,2,7.0,Finisher,Multi-Phase,154,883,141.0,318.0,True,True,645,1000,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+32862,Allah Ghazanfar,False,True,False,1,10.0,Lower/Tail,Multi-Phase,15,449,,,False,False,0,76,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+33114,Milan Rathnayake,True,False,False,1,8.0,Finisher,Powerplay Specialist,55,78,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+33969,Tinotenda Maposa,True,False,False,1,9.0,Lower/Tail,Multi-Phase,45,176,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+34466,Arafat Minhas,True,False,False,1,5.0,Middle Order,Middle Specialist,126,132,,,False,False,31,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+34485,Sufiyan Muqeem,False,True,False,1,11.0,Lower/Tail,Middle Specialist,33,518,,232.0,False,True,0,949,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+34880,Saad Masood,False,True,False,1,7.0,Finisher,Middle Specialist,60,90,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+35318,Sakib Hussain,False,True,False,1,11.0,Lower/Tail,Multi-Phase,7,252,,,False,False,0,279,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+35506,Quentin Sampson,True,False,False,1,6.0,Finisher,N/A,53,0,,,False,False,4,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+36982,Suyash Sharma,False,True,False,1,11.0,Lower/Tail,Middle Specialist,2,869,,312.0,False,True,0,1000,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+37052,Naman Dhir,True,True,True,2,3.0,Top Order,Middle Specialist,567,162,234.0,,True,False,980,86,Specialist Batter (Part-Time Bowler),Dual candidate presence: specialist batter bowling occasional/part-time overs
+37311,Shiv Mathur,True,False,False,1,5.0,Middle Order,N/A,54,0,,,False,False,2,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+38855,Mohammad Saifuddin,True,True,True,2,8.0,Finisher,Multi-Phase,80,436,,159.0,False,True,99,812,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+39637,Garuka Sanketh,False,True,False,1,11.0,Lower/Tail,Death Specialist,2,78,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+39657,Eshan Malinga,False,True,False,1,10.0,Lower/Tail,Multi-Phase,40,890,,275.0,False,True,0,995,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+41503,Yash Punja,False,True,False,1,,N/A,Middle Specialist,0,180,,,False,False,0,2,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+42548,Muhammad Jawadullah,False,True,False,1,11.0,Lower/Tail,Multi-Phase,26,271,,,False,False,0,279,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+42810,Noah Croes,True,False,False,1,6.0,Finisher,N/A,56,0,,,False,False,4,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+45457,Zach Lion Cachet,False,True,False,1,5.0,Middle Order,Middle Specialist,48,70,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+45749,Mukul Choudhary,True,False,False,1,7.0,Finisher,N/A,122,0,,,False,False,271,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+45966,Prashant Veer,True,False,False,1,7.0,Finisher,Provisional,72,12,,,False,False,12,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+46066,Vipraj Nigam,True,True,True,2,8.0,Finisher,Middle Specialist,92,288,,,False,False,101,83,Recognized All-Rounder,Dual candidate presence: substantial volume or dual-discipline qualification
+46137,Kartik Sharma,True,False,False,1,4.0,Middle Order,N/A,220,0,,,False,False,25,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+46378,Kyle Klein,True,False,False,1,9.0,Lower/Tail,Powerplay Specialist,39,163,,,False,False,1,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+46982,Shahid Aziz,False,True,False,1,8.0,Finisher,Multi-Phase,15,78,,,False,False,0,3,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+47050,Shamar Joseph,False,True,False,1,9.0,Lower/Tail,Multi-Phase,30,453,,148.0,False,True,0,646,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+47370,Aniket Verma,True,False,False,1,5.0,Middle Order,N/A,205,0,,,False,False,340,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+48616,Abdul Saqlain,False,True,False,1,12.0,Lower/Tail,Middle Specialist,37,182,,,False,False,0,34,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+49003,Hasan Nawaz,True,False,False,1,4.0,Middle Order,N/A,338,0,,,False,False,57,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+49027,Bevon Jacobs,True,False,False,1,5.0,Middle Order,N/A,163,0,,,False,False,6,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+50062,Nqobani Mokoena,False,True,False,1,10.0,Lower/Tail,Multi-Phase,21,63,,,False,False,0,1,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+55747,Benjamin Calitz,True,False,False,1,5.0,Middle Order,N/A,81,0,,,False,False,3,0,Specialist Batter (Batting Only),Appears exclusively in batting candidate pool
+56685,Abdullah Ahmadzai,False,True,False,1,10.0,Lower/Tail,Middle Specialist,14,223,,,False,False,0,370,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+56817,Shivang Kumar,True,True,True,2,9.0,Lower/Tail,Middle Specialist,50,234,,,False,False,9,101,Specialist Bowler (Lower-Order Batter),Dual candidate presence: specialist bowler batting in tail/lower order
+58134,Digvesh Rathi,False,True,False,1,11.0,Lower/Tail,Middle Specialist,9,522,,130.0,False,True,0,533,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+58246,Prince Yadav,False,True,False,1,10.0,Lower/Tail,Multi-Phase,41,685,,195.0,False,True,0,903,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool
+67036,Brijesh Sharma,False,True,False,1,10.0,Lower/Tail,Multi-Phase,4,273,,,False,False,0,164,Specialist Bowler (Bowling Only),Appears exclusively in bowling candidate pool

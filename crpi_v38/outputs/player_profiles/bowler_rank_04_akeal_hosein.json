@@ -1,0 +1,80 @@
+{
+  "player_id": 2417,
+  "player_name": "Akeal Hosein",
+  "discipline": "Bowling",
+  "role": "Powerplay Specialist",
+  "rank": 4,
+  "crpi_score": 59.5355258465118,
+  "impact_rate": 54.32313051566763,
+  "resilience": 2.3542643775145438,
+  "mad": 78.91818766251038,
+  "high_pressure_balls": 284,
+  "high_pressure_matches": 33,
+  "powerplay_economy_hp": 6.0,
+  "middle_economy_hp": 5.4112149532710285,
+  "death_economy_hp": 6.620689655172414,
+  "bootstrap_mean_rank": 12.11,
+  "bootstrap_90_ci": [
+    1.9500000000000002,
+    40.0
+  ],
+  "top10_stability_probability": 0.61,
+  "best_pressure_spells": [
+    {
+      "match_id": 41504,
+      "match_date": "2025-06-15 00:00:00",
+      "comp_name": "West Indies in Ireland T20I Series 2025",
+      "hp_balls": 12,
+      "hp_runs": 12,
+      "hp_wkts": 3,
+      "econ": 6.0
+    },
+    {
+      "match_id": 46941,
+      "match_date": "2025-10-30 00:00:00",
+      "comp_name": "West Indies in Bangladesh T20I Series 2025",
+      "hp_balls": 7,
+      "hp_runs": 6,
+      "hp_wkts": 2,
+      "econ": 5.142857142857142
+    },
+    {
+      "match_id": 13515,
+      "match_date": "2022-01-30 00:00:00",
+      "comp_name": "England in West Indies T20I Series 2022",
+      "hp_balls": 12,
+      "hp_runs": 8,
+      "hp_wkts": 2,
+      "econ": 4.0
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 41508,
+      "match_date": "2025-07-26 00:00:00",
+      "comp_name": "Australia in West Indies T20I Series 2025",
+      "hp_balls": 6,
+      "hp_runs": 14,
+      "hp_wkts": 0,
+      "econ": 14.0
+    },
+    {
+      "match_id": 36200,
+      "match_date": "2025-06-08 00:00:00",
+      "comp_name": "West Indies in England T20I Series 2025",
+      "hp_balls": 4,
+      "hp_runs": 8,
+      "hp_wkts": 0,
+      "econ": 12.0
+    },
+    {
+      "match_id": 38843,
+      "match_date": "2024-12-18 00:00:00",
+      "comp_name": "Bangladesh in West Indies T20I Series 2024",
+      "hp_balls": 6,
+      "hp_runs": 11,
+      "hp_wkts": 0,
+      "econ": 11.0
+    }
+  ]
+}

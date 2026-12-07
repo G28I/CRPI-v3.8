@@ -1,0 +1,12 @@
+experiment_type,parameter_name,parameter_value,batting_spearman_rho,bowling_spearman_rho,batting_top10_overlap,bowling_top10_overlap
+Weight Variation,Component Weights,Weights: 60/20/20,1.0,0.9999999999999998,10,10
+Weight Variation,Component Weights,Weights: 50/25/25,0.9878930230075269,0.9890672707574115,8,9
+Weight Variation,Component Weights,Weights: 70/15/15,0.9880158009929003,0.9899783315276272,9,10
+Weight Variation,Component Weights,Weights: 55/30/15,0.9872043986547803,0.9925801897632882,9,9
+Pressure Threshold,Percentile Cutoff,Pressure Threshold: 65.0%,0.9492873538675065,0.9392503036869234,7,9
+Pressure Threshold,Percentile Cutoff,Pressure Threshold: 75.0%,0.8820530614423744,0.8766825897107587,6,6
+Pressure Threshold,Percentile Cutoff,Pressure Threshold: 80.0%,0.8006832861794693,0.8440034144259496,6,6
+Lookup Smoothing,k Deliveries,Lookup Smoothing k=15,0.9999145892275663,0.9999261302078204,10,10
+Lookup Smoothing,k Deliveries,Lookup Smoothing k=60,0.9995676079645545,0.9998399487836107,10,10
+Tournament Scope,Emerging Included,Excluded (IPL + T20I Only),0.9776063631025463,0.9959987195902688,9,8
+Chronology,Burn-in 2022 Scope,Excluded (2023-2026 Performance Only),0.8736292998675388,0.914372599231754,6,8

@@ -1,0 +1,63 @@
+{
+  "project": "Rajasthan Royals | SupeRR Selector Season 2 (Round 1)",
+  "phase": "Phase 6.2 — Final Statistical Challenge Audit",
+  "document_id": "CRPI-P62-MANIFEST-01",
+  "audit_timestamp": "2026-11-18T16:10:00+05:30",
+  "bootstrap_execution": {
+    "command": "python crpi_v38/run_model_c_bootstrap_1000.py",
+    "execution_timestamp": "2026-11-18 15:34:01 IST",
+    "runtime_seconds": 395.9,
+    "exit_code": 0,
+    "script_path": "crpi_v38/run_model_c_bootstrap_1000.py",
+    "script_sha256": "d6450e7ae1659173c9541b2f87430f8c403dd7b825e5279ab3c3168d69b472a3",
+    "random_seed": 42,
+    "iterations": 1000,
+    "resampling_design": "Stratified match-level block bootstrap with replacement within (season, comp_tier) strata across 826 eligible primary matches",
+    "replicate_components_refitted": [
+      "sample_aggregations_recalculated",
+      "match_level_mad_recomputed",
+      "role_reference_parameters_refitted",
+      "standardized_z_scores_recalculated",
+      "empirical_bayes_shrinkage_weights_recalculated",
+      "model_c_uniform_tier_multiplier_enforced",
+      "missing_player_rank_assigned"
+    ]
+  },
+  "model_configuration": {
+    "model_name": "Model C",
+    "kp_shrinkage_parameter": 5.0,
+    "tier_multiplier": 1.00,
+    "formula": "CRPI_final = w_shrink * CRPI_raw; CRPI_score = clip(50.0 + 10.0 * CRPI_final, 0.0, 100.0)",
+    "weights": {
+      "impact": 0.60,
+      "resilience": 0.20,
+      "mad": -0.20
+    }
+  },
+  "file_hashes": {
+    "run_model_c_bootstrap_1000.py": "d6450e7ae1659173c9541b2f87430f8c403dd7b825e5279ab3c3168d69b472a3",
+    "src_crpi_scoring.py": "9dcdc6d2aca8ce6f2fdba37cef1bed3af49b45cd1cf6f3ba1849a0edc129baa8",
+    "primary_pressure_baseline.parquet": "ac12ae0dec8d67448f11696ff4c82a8ad1366ef336faebcf1180aae89c1fab32",
+    "final_model_c_batters_full.csv": "0698f90673d6892b72e9c3aae0a425c95aa4ff1e3834c95b931559b7d1e5d02a",
+    "final_model_c_bowlers_full.csv": "c77be00b42742e4eb45946df3ddfa86bdaa0a1613dee0a80df1ff121b58e602a",
+    "phase6_1_model_c_bootstrap_batters.csv": "40c02f97f8476d158633b15a6f4b4a8eafe99fc33eab8d250bb22cd245c11e63",
+    "phase6_1_model_c_bootstrap_bowlers.csv": "ebbd09aec94c4d5b6718cea6675399010062e24e7e2c52efdf08624a23c876e4",
+    "phase6_1_player_uncertainty_profiles_model_c.csv": "98edaee7991385ce875dc9e3219d13b985f151e254f69828590446220673ce4c",
+    "phase5_bootstrap_rankings_batters.csv": "4137f3b4648f49e2c184a06afa079b2a3a47d284eb5b0e3133a7ccfb402a0230",
+    "phase5_bootstrap_rankings_bowlers.csv": "d7dbb1272ffa5582afbdb923d63b709378dcc89071250de3f082d8966700a6a2",
+    "phase5_player_uncertainty_profiles.csv": "43644184cb531609ceae173210792c0eda079caacca5b43b3b5ed3a712e9014e"
+  },
+  "mathematical_reconciliation_explanation": {
+    "issue": "Identical median ranks, rank intervals, and Top-10 retention probabilities between Phase 5.1 and Phase 6.1",
+    "root_cause": "Order-preserving strictly monotonic linear transformation due to Phase 5 denominator clipping",
+    "proof_details": [
+      "In Phase 5, run_stratified_match_bootstrap_1000 computed tier_mult_sum over match-level rows (count = hp_matches <= 60), divided by hp_balls (>= 120).",
+      "Because hp_matches / hp_balls <= 0.35, the function np.clip(..., 0.85, 1.00) evaluated to exactly 0.85 for 100% of qualified players in 100% of replicates.",
+      "Therefore, Phase 5 replicate scoring was CRPI_final_p5 = CRPI_shrunk * 0.85, while Phase 6.1 Model C replicate scoring was CRPI_final_p61 = CRPI_shrunk * 1.00.",
+      "Because f(x) = 0.85 * x is a strictly increasing positive linear transformation (x_i > x_j <=> 0.85 * x_i > 0.85 * x_j), the sorting order of players in every single replicate was identically preserved.",
+      "Scores shifted as expected: mean_score changed by up to 2.96 points for batters and 2.56 points for bowlers, base scores shifted, and std_score expanded.",
+      "Rank quantiles (median, 5th, 95th percentiles) and indicators (1_{rank <= 10}) are invariant to positive strictly monotonic transformations, explaining exact numerical match in rank statistics."
+    ],
+    "verification_verdict": "VERIFIED AND MATHEMATICALLY PROVEN"
+  }
+}

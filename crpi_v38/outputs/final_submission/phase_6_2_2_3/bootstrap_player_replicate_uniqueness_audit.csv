@@ -1,0 +1,13 @@
+metric,value,benchmark,status
+Total Ledger Records,301154,301154,PASS
+Unique Keys Count,301154,301154,PASS
+Duplicate Keys Found,0,0,PASS
+Replicate Coverage,1000,1000,PASS
+Primary Batters Tracked Exactly 1000 Iterations,129,129,PASS
+Primary Bowlers Tracked Exactly 1000 Iterations,141,141,PASS
+Batting Candidates (Qualified >= 1 Rep),311,311,PASS
+Bowling Candidates (Qualified >= 1 Rep),279,279,PASS
+Shared Identities (Intersection),144,144,PASS
+Distinct Real-World Players (Union),446,446,PASS
+Total Realized Qualified Evaluations,270799,270799,PASS
+Unexplained Evaluation Residual,0,0,PASS

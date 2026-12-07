@@ -1,0 +1,79 @@
+{
+  "player_id": 2984,
+  "player_name": "Sikandar Raza",
+  "discipline": "Batting",
+  "role": "Middle Order",
+  "rank": 8,
+  "crpi_score": 57.56962222381043,
+  "impact_rate": 5.106738790803546,
+  "resilience": 43.47602910999117,
+  "mad": 39.30864019331797,
+  "high_pressure_balls": 433,
+  "high_pressure_matches": 35,
+  "pace_strike_rate_hp": 141.11498257839722,
+  "spin_strike_rate_hp": 132.3353293413174,
+  "bootstrap_mean_rank": 34.08,
+  "bootstrap_90_ci": [
+    2.9000000000000004,
+    88.29999999999998
+  ],
+  "top10_stability_probability": 0.24,
+  "best_pressure_innings": [
+    {
+      "match_id": 55560,
+      "match_date": "2026-10-29 00:00:00",
+      "comp_name": "Afghanistan v Zimbabwe T20I Series 2026",
+      "hp_balls": 43,
+      "hp_runs": 92,
+      "hp_outs": 0,
+      "sr": 213.953488372093
+    },
+    {
+      "match_id": 16425,
+      "match_date": "2022-07-31 00:00:00",
+      "comp_name": "Bangladesh in Zimbabwe T20I Series 2022",
+      "hp_balls": 52,
+      "hp_runs": 62,
+      "hp_outs": 1,
+      "sr": 119.23076923076923
+    },
+    {
+      "match_id": 15609,
+      "match_date": "2022-06-11 00:00:00",
+      "comp_name": "Afghanistan in Zimbabwe T20I Series 2022",
+      "hp_balls": 29,
+      "hp_runs": 43,
+      "hp_outs": 1,
+      "sr": 148.27586206896552
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 32132,
+      "match_date": "2024-05-03 00:00:00",
+      "comp_name": "Zimbabwe in Bangladesh T20I Series 2024",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 33807,
+      "match_date": "2024-07-14 00:00:00",
+      "comp_name": "India in Zimbabwe T20I Series 2024",
+      "hp_balls": 3,
+      "hp_runs": 1,
+      "hp_outs": 1,
+      "sr": 33.33333333333333
+    },
+    {
+      "match_id": 37926,
+      "match_date": "2024-12-01 00:00:00",
+      "comp_name": "Pakistan in Zimbabwe T20I Series 2024",
+      "hp_balls": 2,
+      "hp_runs": 1,
+      "hp_outs": 1,
+      "sr": 50.0
+    }
+  ]
+}

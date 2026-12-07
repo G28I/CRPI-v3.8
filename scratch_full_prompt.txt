@@ -1,0 +1,362 @@
+<USER_REQUEST>
+# CRPI v3.8 — COMPLETE DASHBOARD DESIGN RESET
+## Transform the Existing Dashboard into a Premium Cricket Intelligence Product
+
+The current dashboard design is not meeting the required presentation quality.
+
+Do not respond by adding more cards, sections, tables or decorative elements.
+
+The problem is information architecture, visual hierarchy, composition and presentation quality.
+
+Your task is to redesign the existing dashboard into a genuinely polished, premium sports analytics product suitable for presentation to Rajasthan Royals management.
+
+This is a DESIGN RESET, not a statistical model redesign.
+
+## 1. FIRST: AUDIT THE CURRENT DASHBOARD
+
+Before changing code:
+
+1. Inspect every existing dashboard page.
+2. Identify visual clutter, generic layouts, unnecessary cards, weak typography, repetitive components and poor spacing.
+3. Identify which sections lack a meaningful visualisation.
+4. Identify information being repeated unnecessarily.
+5. Identify components that look like generic AI-generated admin templates.
+6. Identify which information deserves prominence and which belongs in technical drill-downs.
+
+Then create a new design plan.
+
+Do not simply patch the existing layout.
+
+## 2. DESIGN IDENTITY
+
+The dashboard must feel like a premium professional cricket intelligence platform.
+
+Use this direction:
+
+- Deep royal navy as the principal visual foundation.
+- Rajasthan Royals-inspired pink accents used selectively.
+- White and soft neutral surfaces where readability benefits.
+- Large, carefully structured typography.
+- Sophisticated data visualisation.
+- Strong editorial-style layouts.
+- Generous whitespace.
+- Fine dividers and subtle borders.
+- Consistent alignment and spacing.
+- Restrained transitions and interaction effects.
+-At the end write made by Ch Ramakrishna with Love
+
+Avoid:
+- Rainbow gradients.
+- Random bright colours.
+- Excessive rounded cards.
+- Large numbers inside every box.
+- Emoji-heavy interfaces.
+- Unnecessary icons.
+- Huge repetitive tables on landing pages.
+- Random graphs without analytical meaning.
+- Generic SaaS admin-template appearances.
+- Excessively small text.
+- Decorative charts with no actual data.
+
+Use a consistent design system rather than styling every section independently.
+
+## 3. BUILD ONLY FIVE PRIMARY NAVIGATION DESTINATIONS
+
+### PAGE 1 — OVERVIEW
+
+This is the most important page.
+
+Its job is to communicate the value of CRPI immediately.
+
+**Hero section:**
+
+Title:
+CRPI v3.8
+
+Subtitle:
+Pressure Reliability Intelligence
+
+Supporting statement:
+A data-driven framework for identifying and evaluating cricket's most reliable performers under pressure.
+
+Show:
+Rajasthan Royals | SupeRR Selector Season 2 | Round 1.
+
+Use a strong editorial layout, not a giant KPI grid.
+
+Include a visually compelling cricket-data-inspired graphic representing pressure, performance and reliability.
+
+Below the hero, create a compact analytical summary with only four principal statistics:
+
+- 826 matches.
+- 195,210 deliveries.
+- 60,219 high-pressure deliveries.
+- 270 qualified discipline records.
+
+Then show:
+
+**Official Top Performers**
+
+Present the batting and bowling Top 10 as two visually distinct sections.
+
+Show the top five initially with a clear link to explore all ten.
+
+Make rank, player name and score visually dominant. Secondary details should remain secondary.
+
+**How CRPI Works**
+
+Show a beautifully composed horizontal analytical pipeline:
+
+DATA → PRESSURE → IMPACT → RESILIENCE → REPEATABILITY → CRPI RANKING.
+
+**Key Analytical Findings**
+
+Feature three or four genuinely important findings supported by project evidence.
+
+**Project at a Glance**
+
+Include links to methodology, research journey, validation and statistical robustness.
+
+The overview must feel like a professional executive presentation, not an information dump.
+
+### PAGE 2 — BATTING INTELLIGENCE
+
+Present the ten official batters with exceptional visual hierarchy.
+
+Use a refined ranking layout, not a conventional spreadsheet as the main visual.
+
+Each player should have:
+- Rank.
+- Name.
+- Model C score.
+- Role.
+- High-pressure sample.
+- Impact.
+- Resilience.
+- Repeatability.
+- Bootstrap uncertainty.
+
+Clicking a player should open a dedicated analytical profile.
+
+The profile should include:
+- Score decomposition.
+- Component interpretation.
+- Sample information.
+- Pressure-performance visualisation.
+- Bootstrap rank distribution.
+- Conditional and unconditional retention.
+- Reliability classification.
+- Supporting evidence.
+
+Keep the official ranking order unchanged.
+
+### PAGE 3 — BOWLING INTELLIGENCE
+
+Create a separate design optimised for bowling analytics.
+
+Include:
+- The ten official bowlers.
+- Pressure impact.
+- Role-adjusted resilience.
+- Match-to-match repeatability.
+- Pressure-delivery sample.
+- Bootstrap uncertainty.
+- Reliability classification.
+
+Use appropriate bowling visualisations rather than copying the batting page and changing labels.
+
+Include the bowling resilience sign explanation prominently.
+
+### PAGE 4 — PLAYER LAB
+
+Build an interactive analytical workspace for all 270 qualified discipline records.
+
+Include:
+- Search.
+- Batting and bowling selection.
+- Role filters.
+- Sorting.
+- Player comparison.
+- Component comparison.
+- Sample-size analysis.
+- Rank uncertainty.
+
+Use a beautiful, functional explorer.
+
+Avoid displaying every possible metric simultaneously. Reveal deeper details when a player is selected.
+
+### PAGE 5 — RESEARCH & EVIDENCE
+
+This is where the full project effort becomes visible.
+
+Use clearly separated sub-sections or tabs:
+
+1. Methodology and mathematical architecture.
+2. Data engineering and cricket-state reconstruction.
+3. Pressure identification and expected baselines.
+4. Model experiments and decision register.
+5. Full project phase timeline.
+6. Statistical sensitivity analyses.
+7. Bootstrap uncertainty.
+8. Validation and quality assurance.
+9. Governance and reproducibility.
+10. Limitations and responsible interpretation.
+11. Project artifact library.
+
+Preserve the documented project history and all important technical evidence.
+
+Do not place all this information on the Overview page.
+
+Make every technical section navigable and easy to understand.
+
+## 4. STRONG VISUALISATION REQUIREMENTS
+
+Replace generic charts with meaningful analytical visualisations.
+
+Examples:
+
+- Ranked horizontal score bars for the Top 10.
+- Component contribution visualisations.
+- Bootstrap rank distribution plots.
+- Rank interval plots.
+- Conditional versus unconditional retention comparisons.
+- Sample-size versus score scatter plots.
+- Pressure distribution visualisations.
+- Model comparison plots.
+- Project development timeline.
+- Data pipeline diagram.
+- Sensitivity analysis comparisons.
+
+Every chart must:
+- Use actual project data.
+- Have meaningful labels.
+- Display units.
+- Include a useful legend where necessary.
+- Explain what the viewer should understand.
+- Avoid misleading scales.
+
+Do not create fake graphs merely to fill space.
+
+## 5. VISUAL QUALITY REQUIREMENTS
+
+Work at professional product-design standards.
+
+Pay attention to:
+- Page composition.
+- Consistent grid systems.
+- Alignment.
+- Typography hierarchy.
+- Font weights.
+- Line heights.
+- Spacing.
+- Chart sizing.
+- Table density.
+- Navigation behaviour.
+- Hover and selected states.
+- Responsive behaviour.
+- Accessibility and contrast.
+
+Avoid creating a wall of cards.
+
+A section should use the layout best suited to its information: editorial blocks, charts, tables, timelines, diagrams, or player profiles.
+
+Use multiple layout patterns intentionally.
+
+## 6. TWO PRESENTATION MODES
+
+Provide two ways to explore the project.
+
+**Executive Mode**
+
+Simplified explanations, key findings, official rankings and polished visual storytelling.
+
+**Analyst Mode**
+
+Detailed formulas, statistical components, filters, data definitions, uncertainty and validation evidence.
+
+Both modes must use the same underlying authoritative data.
+
+Do not create two disconnected dashboards.
+
+## 7. DATA AND STATISTICAL RESTRICTIONS
+
+All existing CRPI governance restrictions remain active.
+
+- Preserve Model C and kp=5.0.
+- Preserve tier multiplier 1.00.
+- Preserve the official 129 batting and 141 bowling qualified records.
+- Preserve all twenty official player selections and their exact ordering.
+- Never invent statistics.
+- Never alter official scores.
+- Keep batting and bowling separate.
+- Distinguish conditional from unconditional bootstrap retention.
+- Keep unresolved metrics marked provisional.
+- Present model limitations honestly.
+
+Do not alter any scoring engine, authoritative ranking CSV or original statistical output to improve the appearance of the dashboard.
+
+## 8. IMPLEMENTATION AND VISUAL QA
+
+Do not declare success after writing the frontend code.
+
+You must:
+
+1. Implement the new design.
+2. Launch the application locally.
+3. Inspect the actual rendered pages.
+4. Test navigation.
+5. Test all filters.
+6. Test player profiles.
+7. Test comparison views.
+8. Test charts and tooltips.
+9. Test desktop and tablet layouts.
+10. Correct clipping, overflow, spacing and alignment.
+11. Verify every displayed score against source data.
+
+Generate screenshots of all five primary pages.
+
+Review those screenshots as a designer would. Identify and correct any remaining generic, cluttered or unattractive components.
+
+## 9. FINAL DELIVERABLES
+
+Preserve the existing dashboard data integration wherever correct.
+
+Deliver:
+- Redesigned dashboard.
+- Reusable design system.
+- Five completed primary destinations.
+- Executive Mode and Analyst Mode.
+- Working player profiles and comparisons.
+- All required research and audit content.
+- Responsive layouts.
+- Updated README.
+- Updated dashboard validation report.
+- Screenshots of all five primary destinations.
+
+## FINAL ACCEPTANCE TEST
+
+The dashboard must pass this visual test:
+
+When someone opens it, they should immediately recognise a serious, premium cricket analytics product.
+
+When RR management explores it, they should understand the value and findings.
+
+When a technical evaluator explores it, they should be able to inspect the mathematics, assumptions, experiments and validation evidence.
+
+The result must look deliberately designed, not automatically assembled from a long checklist.
+
+**Prioritise visual excellence, analytical storytelling and usability. Do not add more features merely to make the dashboard look bigger.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-18T23:07:27+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\README.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 153
+Other open documents:
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\build_dashboard_dataset.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\scratch\build_masterpiece_dashboard.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\scratch\inspect_tabs.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\DASHBOARD_VALIDATION_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\dashboard\DASHBOARD_DATA_DICTIONARY.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

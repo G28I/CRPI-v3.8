@@ -1,0 +1,80 @@
+{
+  "player_id": 5577,
+  "player_name": "Sai Kishore",
+  "discipline": "Bowling",
+  "role": "Middle Specialist",
+  "rank": 1,
+  "crpi_score": 62.62971283698302,
+  "impact_rate": 65.77462220800675,
+  "resilience": 2.6011995305345046,
+  "mad": 21.46109504254482,
+  "high_pressure_balls": 167,
+  "high_pressure_matches": 13,
+  "powerplay_economy_hp": 11.0,
+  "middle_economy_hp": 6.058252427184466,
+  "death_economy_hp": 8.068965517241379,
+  "bootstrap_mean_rank": 28.66,
+  "bootstrap_90_ci": [
+    1.0,
+    158.0
+  ],
+  "top10_stability_probability": 0.77,
+  "best_pressure_spells": [
+    {
+      "match_id": 31255,
+      "match_date": "2024-04-21 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 24,
+      "hp_runs": 33,
+      "hp_wkts": 4,
+      "econ": 8.25
+    },
+    {
+      "match_id": 15190,
+      "match_date": "2022-05-29 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 12,
+      "hp_runs": 20,
+      "hp_wkts": 2,
+      "econ": 10.0
+    },
+    {
+      "match_id": 40716,
+      "match_date": "2025-04-09 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 14,
+      "hp_runs": 20,
+      "hp_wkts": 2,
+      "econ": 8.571428571428571
+    }
+  ],
+  "notable_expensive_spells": [
+    {
+      "match_id": 14156,
+      "match_date": "2022-05-15 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 5,
+      "hp_runs": 12,
+      "hp_wkts": 0,
+      "econ": 14.399999999999999
+    },
+    {
+      "match_id": 15190,
+      "match_date": "2022-05-29 00:00:00",
+      "comp_name": "IPL 2022",
+      "hp_balls": 12,
+      "hp_runs": 20,
+      "hp_wkts": 2,
+      "econ": 10.0
+    },
+    {
+      "match_id": 40728,
+      "match_date": "2025-04-19 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 6,
+      "hp_runs": 9,
+      "hp_wkts": 1,
+      "econ": 9.0
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+match_id,innings,overid,over_ball_num,innings_ball_num,comp_name,season,match_date,population_cohort,extras_type,violation_category,runs_off_bat,extras1_nb_penalty,extras_2_runs,total_chargeable_runs,boundary_type,bowler_prevented_runs,batting_added_runs
+13513,1,4,2,20,England in West Indies T20I Series 2022,2022,2022-01-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+13513,1,10,1,57,England in West Indies T20I Series 2022,2022,2022-01-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3935
+13515,1,16,6,99,England in West Indies T20I Series 2022,2022,2022-01-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8208
+13515,2,19,5,119,England in West Indies T20I Series 2022,2022,2022-01-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.468
+13515,2,20,1,122,England in West Indies T20I Series 2022,2022,2022-01-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.532
+13614,1,18,5,111,Sri Lanka in Australia T20I Series 2022,2022,2022-02-15,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.5629
+13614,2,2,1,7,Sri Lanka in Australia T20I Series 2022,2022,2022-02-15,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1832
+13523,1,1,4,4,West Indies in India T20I Series 2022,2022,2022-02-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.2296
+13523,1,1,5,5,West Indies in India T20I Series 2022,2022,2022-02-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+14094,1,1,1,1,IPL 2022,2022,2022-03-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+14094,1,19,7,119,IPL 2022,2022,2022-03-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.3669
+14098,1,1,5,5,IPL 2022,2022,2022-03-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+14098,1,3,4,17,IPL 2022,2022,2022-03-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+14098,1,4,3,23,IPL 2022,2022,2022-03-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7504
+14098,1,5,1,28,IPL 2022,2022,2022-03-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2496
+14098,2,20,1,119,IPL 2022,2022,2022-03-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3507
+14099,1,6,3,33,IPL 2022,2022,2022-03-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2389
+14099,2,13,2,76,IPL 2022,2022,2022-03-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.244
+14101,1,9,3,54,IPL 2022,2022,2022-04-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1911
+14101,1,17,4,105,IPL 2022,2022,2022-04-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.35
+14101,2,12,6,74,IPL 2022,2022,2022-04-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.244
+14101,2,14,4,86,IPL 2022,2022,2022-04-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.756
+14102,2,4,3,22,IPL 2022,2022,2022-04-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7871
+14102,2,19,9,122,IPL 2022,2022,2022-04-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6871
+14103,1,2,4,10,IPL 2022,2022,2022-04-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7504
+14104,2,14,1,80,IPL 2022,2022,2022-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3164
+14104,2,14,3,82,IPL 2022,2022,2022-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6836
+14105,2,7,2,39,IPL 2022,2022,2022-04-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3124
+14106,1,20,2,120,IPL 2022,2022,2022-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7398
+14106,2,14,3,86,IPL 2022,2022,2022-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6836
+14107,2,16,5,95,IPL 2022,2022,2022-04-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.3129
+14108,2,14,1,81,IPL 2022,2022,2022-04-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6876
+14108,2,16,3,96,IPL 2022,2022,2022-04-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7314
+14109,2,19,1,111,IPL 2022,2022,2022-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7314
+14110,2,17,2,99,IPL 2022,2022,2022-04-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2686
+14111,1,19,2,111,IPL 2022,2022,2022-04-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.3669
+14112,1,11,4,65,IPL 2022,2022,2022-04-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+14112,1,11,5,66,IPL 2022,2022,2022-04-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.3888
+14112,1,17,2,102,IPL 2022,2022,2022-04-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7398
+14115,1,17,6,104,IPL 2022,2022,2022-04-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7398
+14115,2,14,5,85,IPL 2022,2022,2022-04-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3164
+14116,2,13,3,77,IPL 2022,2022,2022-04-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.244
+14117,1,6,6,36,IPL 2022,2022,2022-04-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2389
+14122,1,12,3,73,IPL 2022,2022,2022-04-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+14122,2,20,4,119,IPL 2022,2022,2022-04-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3507
+14123,1,1,5,5,IPL 2022,2022,2022-04-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2496
+14124,1,7,5,42,IPL 2022,2022,2022-04-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1911
+14127,2,9,3,52,IPL 2022,2022,2022-04-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.3124
+14128,2,13,4,80,IPL 2022,2022,2022-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3164
+14129,1,8,6,53,IPL 2022,2022,2022-04-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1911
+14131,1,16,3,103,IPL 2022,2022,2022-04-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+14131,1,18,1,114,IPL 2022,2022,2022-04-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+14134,1,17,3,101,IPL 2022,2022,2022-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3669
+14134,2,8,4,47,IPL 2022,2022,2022-04-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6876
+14135,2,9,3,53,IPL 2022,2022,2022-04-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.244
+14136,2,9,4,54,IPL 2022,2022,2022-04-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3124
+14137,1,4,3,21,IPL 2022,2022,2022-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2496
+14140,2,2,4,10,IPL 2022,2022,2022-05-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2129
+14141,1,5,5,29,IPL 2022,2022,2022-05-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+14141,1,18,6,111,IPL 2022,2022,2022-05-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.6331
+14142,1,20,5,127,IPL 2022,2022,2022-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.65
+14142,2,11,4,65,IPL 2022,2022,2022-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3124
+14144,1,6,3,35,IPL 2022,2022,2022-05-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2389
+14145,1,19,3,114,IPL 2022,2022,2022-05-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+14146,1,17,5,108,IPL 2022,2022,2022-05-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7398
+14148,1,19,1,114,IPL 2022,2022,2022-05-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7398
+14149,1,3,2,15,IPL 2022,2022,2022-05-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2496
+14154,1,6,4,35,IPL 2022,2022,2022-05-13,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2496
+14156,1,2,1,7,IPL 2022,2022,2022-05-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+14157,1,6,3,34,IPL 2022,2022,2022-05-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7504
+14158,1,5,6,30,IPL 2022,2022,2022-05-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2389
+14158,2,4,4,22,IPL 2022,2022,2022-05-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2129
+14159,2,9,1,51,IPL 2022,2022,2022-05-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.3124
+14159,2,9,3,53,IPL 2022,2022,2022-05-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.6876
+14160,1,8,3,45,IPL 2022,2022,2022-05-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+14160,2,10,3,59,IPL 2022,2022,2022-05-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.756
+14163,2,20,1,118,IPL 2022,2022,2022-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6871
+14164,1,20,6,123,IPL 2022,2022,2022-05-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.35
+15187,1,20,6,125,IPL 2022,2022,2022-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7398
+15187,2,10,5,62,IPL 2022,2022,2022-05-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.244
+15188,1,12,1,69,IPL 2022,2022,2022-05-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1911
+15406,2,14,7,86,South Africa in India T20I Series 2022,2022,2022-06-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7331
+15460,1,5,5,29,Australia in Sri Lanka T20I Series 2022,2022,2022-06-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+15609,1,19,2,117,Afghanistan in Zimbabwe T20I Series 2022,2022,2022-06-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.667
+15609,2,17,3,101,Afghanistan in Zimbabwe T20I Series 2022,2022,2022-06-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3801
+15611,1,20,6,127,Afghanistan in Zimbabwe T20I Series 2022,2022,2022-06-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.333
+15611,2,2,1,7,Afghanistan in Zimbabwe T20I Series 2022,2022,2022-06-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+15409,1,5,1,27,South Africa in India T20I Series 2022,2022,2022-06-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0594
+15795,2,3,6,19,India in Ireland T20I Series 2022,2022,2022-06-26,supplementary_prev_master,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2846
+15796,1,4,1,19,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+15796,1,14,3,85,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3935
+15796,2,5,6,31,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.8168
+15796,2,8,4,49,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2518
+15796,2,14,4,88,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2669
+15796,2,20,2,127,India in Ireland T20I Series 2022,2022,2022-06-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.532
+15546,1,5,3,27,Bangladesh in West Indies T20I Series 2022,2022,2022-07-02,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3935
+15546,1,12,5,74,Bangladesh in West Indies T20I Series 2022,2022,2022-07-02,supplementary_other,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.667
+15547,1,12,3,72,Bangladesh in West Indies T20I Series 2022,2022,2022-07-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3935
+15547,1,19,9,122,Bangladesh in West Indies T20I Series 2022,2022,2022-07-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8208
+15548,1,18,3,113,Bangladesh in West Indies T20I Series 2022,2022,2022-07-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8208
+16042,1,11,4,67,India in England T20I Series 2022,2022,2022-07-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8433
+16042,1,18,2,109,India in England T20I Series 2022,2022,2022-07-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.4371
+16042,2,13,5,80,India in England T20I Series 2022,2022,2022-07-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2669
+16258,1,20,4,122,New Zealand in Ireland T20I Series 2022,2022,2022-07-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.667
+16258,2,13,4,80,New Zealand in Ireland T20I Series 2022,2022,2022-07-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1004
+16260,1,3,5,17,New Zealand in Ireland T20I Series 2022,2022,2022-07-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+16260,1,18,6,111,New Zealand in Ireland T20I Series 2022,2022,2022-07-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5629
+16260,1,20,5,123,New Zealand in Ireland T20I Series 2022,2022,2022-07-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5629
+16315,1,16,6,101,South Africa in England T20I Series 2022,2022,2022-07-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.1792
+16315,1,18,3,113,South Africa in England T20I Series 2022,2022,2022-07-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8208
+16062,1,19,2,117,India in West Indies T20I Series 2022,2022,2022-07-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4371
+16062,2,4,3,22,India in West Indies T20I Series 2022,2022,2022-07-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2846
+16062,2,14,5,85,India in West Indies T20I Series 2022,2022,2022-07-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1004
+16424,2,6,1,33,Bangladesh in Zimbabwe T20I Series 2022,2022,2022-07-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.1832
+16424,2,17,6,108,Bangladesh in Zimbabwe T20I Series 2022,2022,2022-07-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.532
+16424,2,18,5,114,Bangladesh in Zimbabwe T20I Series 2022,2022,2022-07-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.532
+16317,2,6,5,35,South Africa in England T20I Series 2022,2022,2022-07-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2846
+16063,2,4,4,22,India in West Indies T20I Series 2022,2022,2022-08-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+16063,2,20,1,117,India in West Indies T20I Series 2022,2022,2022-08-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.532
+16064,2,14,2,85,India in West Indies T20I Series 2022,2022,2022-08-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+16646,2,16,5,97,South Africa vs Ireland T20I Series 2022,2022,2022-08-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.532
+16647,1,17,5,107,South Africa vs Ireland T20I Series 2022,2022,2022-08-05,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.1792
+16667,1,2,7,14,New Zealand in Netherlands T20I Series 2022,2022,2022-08-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+16066,1,4,3,24,India in West Indies T20I Series 2022,2022,2022-08-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+16066,1,6,2,36,India in West Indies T20I Series 2022,2022,2022-08-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7704
+16066,1,19,6,123,India in West Indies T20I Series 2022,2022,2022-08-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.5629
+16751,1,19,1,115,Afghanistan in Ireland T20I Series 2022,2022,2022-08-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.333
+16753,2,8,4,46,Afghanistan in Ireland T20I Series 2022,2022,2022-08-15,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1004
+16865,1,5,5,33,Asia Cup T20 Qualifiers 2022,2022,2022-08-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,0.041
+16653,1,19,5,117,Mens Twenty20 Asia Cup 2022,2022,2022-08-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.667
+16656,1,3,4,17,Mens Twenty20 Asia Cup 2022,2022,2022-08-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7704
+16656,1,3,5,18,Mens Twenty20 Asia Cup 2022,2022,2022-08-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2296
+16656,2,6,2,32,Mens Twenty20 Asia Cup 2022,2022,2022-08-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+16656,2,6,7,37,Mens Twenty20 Asia Cup 2022,2022,2022-08-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1832
+16657,2,7,6,43,Mens Twenty20 Asia Cup 2022,2022,2022-09-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2518
+16657,2,13,5,81,Mens Twenty20 Asia Cup 2022,2022,2022-09-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2669
+16657,2,19,3,118,Mens Twenty20 Asia Cup 2022,2022,2022-09-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6679
+16657,2,20,3,126,Mens Twenty20 Asia Cup 2022,2022,2022-09-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6679
+16658,1,4,4,22,Mens Twenty20 Asia Cup 2022,2022,2022-09-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+16659,1,18,6,113,Mens Twenty20 Asia Cup 2022,2022,2022-09-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8208
+16661,1,18,6,112,Mens Twenty20 Asia Cup 2022,2022,2022-09-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5629
+16662,1,2,4,10,Mens Twenty20 Asia Cup 2022,2022,2022-09-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2296
+16664,1,19,2,116,Mens Twenty20 Asia Cup 2022,2022,2022-09-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.333
+16664,2,14,6,84,Mens Twenty20 Asia Cup 2022,2022,2022-09-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2669
+16665,2,1,1,1,Mens Twenty20 Asia Cup 2022,2022,2022-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+16665,2,19,6,121,Mens Twenty20 Asia Cup 2022,2022,2022-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6679
+17554,1,20,2,118,England in Pakistan T20I Series 2022,2022,2022-09-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.4371
+17555,2,13,5,77,England in Pakistan T20I Series 2022,2022,2022-09-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1004
+17396,1,13,3,76,Australia in India T20I Series 2022,2022,2022-09-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1567
+17556,1,6,3,33,England in Pakistan T20I Series 2022,2022,2022-09-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+17556,2,18,2,106,England in Pakistan T20I Series 2022,2022,2022-09-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6679
+17631,2,18,2,106,Bangladesh in United Arab Emirates T20I Series 2022,2022,2022-09-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3321
+17632,1,3,2,14,Bangladesh in United Arab Emirates T20I Series 2022,2022,2022-09-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+17632,2,13,2,75,Bangladesh in United Arab Emirates T20I Series 2022,2022,2022-09-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2669
+17626,1,17,1,99,South Africa in India T20I Series 2022/23,2022/23,2022-10-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.1792
+17626,1,18,3,108,South Africa in India T20I Series 2022/23,2022/23,2022-10-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.1792
+17626,2,6,4,37,South Africa in India T20I Series 2022/23,2022/23,2022-10-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7154
+17626,2,14,4,89,South Africa in India T20I Series 2022/23,2022/23,2022-10-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2669
+17626,2,19,1,119,South Africa in India T20I Series 2022/23,2022/23,2022-10-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6199
+17627,1,17,6,106,South Africa in India T20I Series 2022/23,2022/23,2022-10-04,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.8208
+17627,1,20,5,125,South Africa in India T20I Series 2022/23,2022/23,2022-10-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.1792
+17627,2,16,1,95,South Africa in India T20I Series 2022/23,2022/23,2022-10-04,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3321
+17640,1,19,4,121,West Indies in Australia T20I Series 2022,2022,2022-10-05,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.333
+17763,1,13,5,78,England in Australia T20I Series 2022,2022,2022-10-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3935
+17764,2,14,3,87,England in Australia T20I Series 2022,2022,2022-10-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2669
+17742,2,12,2,68,New Zealand T20I Tri Series 2022/23,2022/23,2022-10-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+18532,1,17,2,102,India in New Zealand T20I Series 2022/23,2022/23,2022-11-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8208
+19556,2,19,2,112,Sri Lanka in India T20I Series 2023,2023,2023-01-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.6679
+19557,1,2,6,13,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+19557,1,2,7,14,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7704
+19557,1,2,8,15,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7704
+19557,1,4,3,25,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7704
+19557,1,18,5,115,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4371
+19557,1,19,4,121,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5629
+19557,1,19,6,123,Sri Lanka in India T20I Series 2023,2023,2023-01-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.5629
+19558,2,8,8,56,Sri Lanka in India T20I Series 2023,2023,2023-01-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2669
+19715,1,20,1,118,New Zealand in India T20I Series 2023,2023,2023-01-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4371
+20135,1,10,5,64,England in Bangladesh T20I Series 2023,2023,2023-03-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3935
+19959,1,11,6,72,West Indies in South Africa T20I Series 2023,2023,2023-03-25,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.333
+19960,2,13,2,81,West Indies in South Africa T20I Series 2023,2023,2023-03-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+20879,1,20,4,119,Afghanistan v Pakistan T20I Series 2023,2023,2023-03-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.5629
+20880,1,18,3,109,Afghanistan v Pakistan T20I Series 2023,2023,2023-03-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4371
+21070,2,8,5,49,Ireland in Bangladesh T20I Series 2023,2023,2023-03-27,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.532
+19961,1,3,5,17,West Indies in South Africa T20I Series 2023,2023,2023-03-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2296
+19961,1,11,6,68,West Indies in South Africa T20I Series 2023,2023,2023-03-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.041
+20181,1,5,4,28,IPL 2023,2023,2023-03-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2496
+20181,2,4,2,20,IPL 2023,2023,2023-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2129
+20181,2,5,3,29,IPL 2023,2023,2023-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2129
+20182,1,9,4,52,IPL 2023,2023,2023-04-01,supplementary_other,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.6112
+20182,2,14,4,83,IPL 2023,2023,2023-04-01,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3164
+20182,2,14,5,84,IPL 2023,2023,2023-04-01,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6836
+20183,2,5,6,32,IPL 2023,2023,2023-04-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2014
+20184,2,13,3,78,IPL 2023,2023,2023-04-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3164
+20184,2,13,4,79,IPL 2023,2023,2023-04-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3164
+20184,2,20,3,122,IPL 2023,2023,2023-04-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6493
+20185,1,20,5,128,IPL 2023,2023,2023-04-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.35
+21176,2,12,2,68,Sri Lanka in New Zealand T20I Series 2023,2023,2023-04-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2669
+20186,1,7,6,44,IPL 2023,2023,2023-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+20186,2,4,4,23,IPL 2023,2023,2023-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2129
+20186,2,4,6,25,IPL 2023,2023,2023-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2129
+20186,2,20,2,130,IPL 2023,2023,2023-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.6871
+20187,2,3,4,16,IPL 2023,2023,2023-04-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7871
+20187,2,5,2,27,IPL 2023,2023,2023-04-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2014
+20188,1,19,4,117,IPL 2023,2023,2023-04-05,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.7398
+20189,1,5,2,28,IPL 2023,2023,2023-04-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7611
+20189,1,13,6,82,IPL 2023,2023,2023-04-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,0.1381
+20189,1,18,6,114,IPL 2023,2023,2023-04-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.3669
+20191,1,17,1,100,IPL 2023,2023,2023-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7398
+20191,2,17,5,108,IPL 2023,2023,2023-04-08,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6871
+20193,1,19,1,115,IPL 2023,2023,2023-04-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.2602
+20196,1,8,3,46,IPL 2023,2023,2023-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+20196,1,18,5,112,IPL 2023,2023,2023-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3669
+20199,1,15,4,92,IPL 2023,2023,2023-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8089
+20199,2,10,4,59,IPL 2023,2023,2023-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.244
+20199,2,16,8,102,IPL 2023,2023,2023-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3129
+21403,1,5,5,30,New Zealand in Pakistan T20I Series 2023,2023,2023-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.9406
+20200,1,12,4,71,IPL 2023,2023,2023-04-15,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3888
+20201,1,11,5,66,IPL 2023,2023,2023-04-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.3888
+21404,2,4,2,21,New Zealand in Pakistan T20I Series 2023,2023,2023-04-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+20204,1,20,2,118,IPL 2023,2023,2023-04-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.6331
+20204,1,20,5,121,IPL 2023,2023,2023-04-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.6331
+21405,2,5,1,26,New Zealand in Pakistan T20I Series 2023,2023,2023-04-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2846
+20206,1,2,3,9,IPL 2023,2023,2023-04-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20206,2,8,2,45,IPL 2023,2023,2023-04-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6876
+20207,1,16,1,93,IPL 2023,2023,2023-04-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+20207,2,11,6,67,IPL 2023,2023,2023-04-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6836
+20208,2,3,1,13,IPL 2023,2023,2023-04-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2129
+20208,2,20,2,120,IPL 2023,2023,2023-04-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.3129
+21406,1,17,6,104,New Zealand in Pakistan T20I Series 2023,2023,2023-04-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.1792
+20211,1,15,6,96,IPL 2023,2023,2023-04-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1911
+20211,1,16,7,104,IPL 2023,2023,2023-04-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2602
+20213,1,20,5,121,IPL 2023,2023,2023-04-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+20214,2,9,5,53,IPL 2023,2023,2023-04-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3124
+21407,2,9,6,54,New Zealand in Pakistan T20I Series 2023,2023,2023-04-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.7331
+21407,2,15,6,92,New Zealand in Pakistan T20I Series 2023,2023,2023-04-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2669
+20218,1,3,3,16,IPL 2023,2023,2023-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20218,1,6,2,34,IPL 2023,2023,2023-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7504
+20218,1,8,2,48,IPL 2023,2023,2023-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3888
+20218,1,16,5,101,IPL 2023,2023,2023-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.7398
+20218,2,16,6,101,IPL 2023,2023,2023-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6871
+20218,2,17,5,107,IPL 2023,2023,2023-04-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.3129
+20220,1,11,7,70,IPL 2023,2023,2023-04-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.8089
+20222,1,2,2,9,IPL 2023,2023,2023-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7504
+20222,2,13,4,79,IPL 2023,2023,2023-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.756
+20223,2,17,7,105,IPL 2023,2023,2023-05-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3507
+20223,2,19,6,118,IPL 2023,2023,2023-05-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3507
+20224,1,2,2,8,IPL 2023,2023,2023-05-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20225,1,11,2,65,IPL 2023,2023,2023-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3888
+20225,1,13,1,77,IPL 2023,2023,2023-05-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1911
+20227,1,4,1,19,IPL 2023,2023,2023-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7611
+20227,1,5,2,27,IPL 2023,2023,2023-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2389
+20227,2,2,2,9,IPL 2023,2023,2023-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7871
+20227,2,6,1,33,IPL 2023,2023,2023-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7986
+20227,2,19,6,119,IPL 2023,2023,2023-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6493
+20228,2,6,2,32,IPL 2023,2023,2023-05-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2129
+20229,2,1,3,3,IPL 2023,2023,2023-05-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2129
+20230,2,15,4,90,IPL 2023,2023,2023-05-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6876
+20231,1,8,5,49,IPL 2023,2023,2023-05-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3888
+20232,2,20,6,124,IPL 2023,2023,2023-05-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6871
+20233,1,4,6,24,IPL 2023,2023,2023-05-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2389
+20233,1,5,4,29,IPL 2023,2023,2023-05-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7611
+20234,1,10,3,57,IPL 2023,2023,2023-05-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6112
+20234,2,13,3,80,IPL 2023,2023,2023-05-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.3124
+20234,2,16,2,98,IPL 2023,2023,2023-05-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.2686
+20238,1,2,5,12,IPL 2023,2023,2023-05-13,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2496
+20241,1,17,4,100,IPL 2023,2023,2023-05-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6331
+20241,1,20,6,123,IPL 2023,2023,2023-05-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6331
+20241,2,16,6,100,IPL 2023,2023,2023-05-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7314
+20242,1,2,6,12,IPL 2023,2023,2023-05-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20242,1,11,3,67,IPL 2023,2023,2023-05-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6112
+20243,2,18,4,112,IPL 2023,2023,2023-05-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7314
+20243,2,19,4,121,IPL 2023,2023,2023-05-16,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.6871
+20244,2,17,1,98,IPL 2023,2023,2023-05-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2686
+20244,2,20,4,121,IPL 2023,2023,2023-05-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6493
+20245,2,9,5,54,IPL 2023,2023,2023-05-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3124
+20246,1,2,1,7,IPL 2023,2023,2023-05-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20246,2,18,1,109,IPL 2023,2023,2023-05-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7314
+20247,1,18,5,111,IPL 2023,2023,2023-05-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7398
+20247,1,20,7,127,IPL 2023,2023,2023-05-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.2602
+20248,1,4,3,21,IPL 2023,2023,2023-05-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+20248,1,9,4,53,IPL 2023,2023,2023-05-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1911
+20249,1,19,4,117,IPL 2023,2023,2023-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7398
+20249,2,6,3,33,IPL 2023,2023,2023-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7871
+20249,2,9,4,53,IPL 2023,2023,2023-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6876
+20249,2,12,6,75,IPL 2023,2023,2023-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3124
+20249,2,17,6,106,IPL 2023,2023,2023-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.7314
+20250,2,20,1,121,IPL 2023,2023,2023-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7314
+21583,1,2,3,9,IPL 2023,2023,2023-05-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2496
+21583,1,20,4,119,IPL 2023,2023,2023-05-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.6331
+21585,1,17,4,104,IPL 2023,2023,2023-05-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7398
+21585,1,17,7,107,IPL 2023,2023,2023-05-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2602
+21585,2,11,6,67,IPL 2023,2023,2023-05-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.244
+24350,1,20,5,125,India in West Indies T20I Series 2023,2023,2023-08-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.4371
+24350,2,15,1,89,India in West Indies T20I Series 2023,2023,2023-08-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2669
+24352,2,2,4,10,India in West Indies T20I Series 2023,2023,2023-08-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+24352,2,7,4,41,India in West Indies T20I Series 2023,2023,2023-08-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+24353,1,16,4,94,India in West Indies T20I Series 2023,2023,2023-08-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.333
+24353,2,11,4,64,India in West Indies T20I Series 2023,2023,2023-08-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+24822,1,20,7,126,India in Ireland T20I Series 2023,2023,2023-08-18,supplementary_other,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.333
+24793,1,18,6,110,New Zealand in United Arab Emirates T20I Series 2023,2023,2023-08-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.333
+25158,2,2,7,15,New Zealand in England T20I Series 2023,2023,2023-08-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1832
+25158,2,13,3,81,New Zealand in England T20I Series 2023,2023,2023-08-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2669
+25158,2,13,4,82,New Zealand in England T20I Series 2023,2023,2023-08-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.7331
+25156,1,4,6,24,Australia in South Africa T20I Series 2023,2023,2023-09-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2296
+25159,1,16,3,94,New Zealand in England T20I Series 2023,2023,2023-09-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.1792
+25159,2,5,5,29,New Zealand in England T20I Series 2023,2023,2023-09-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2846
+25157,1,18,6,110,Australia in South Africa T20I Series 2023,2023,2023-09-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5629
+25157,2,8,6,49,Australia in South Africa T20I Series 2023,2023,2023-09-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2518
+25160,1,4,6,25,New Zealand in England T20I Series 2023,2023,2023-09-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7704
+25160,1,20,5,122,New Zealand in England T20I Series 2023,2023,2023-09-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5629
+27060,1,20,4,122,Australia in India T20I Series 2023,2023,2023-11-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8208
+27060,2,20,6,132,Australia in India T20I Series 2023,2023,2023-11-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3321
+27061,1,14,8,92,Australia in India T20I Series 2023,2023,2023-11-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3935
+27061,2,10,3,60,Australia in India T20I Series 2023,2023,2023-11-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7331
+27062,1,20,2,128,Australia in India T20I Series 2023,2023,2023-11-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.1792
+27062,2,8,4,50,Australia in India T20I Series 2023,2023,2023-11-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2669
+27062,2,19,4,119,Australia in India T20I Series 2023,2023,2023-11-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.532
+27063,2,16,4,97,Australia in India T20I Series 2023,2023,2023-12-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.468
+28058,2,6,5,36,Ireland in Zimbabwe T20I Series 2023/24,2023/24,2023-12-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2846
+28046,1,3,6,20,India in South Africa T20I Series 2023,2023,2023-12-12,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.9406
+28046,2,13,2,76,India in South Africa T20I Series 2023,2023,2023-12-12,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6199
+28063,1,6,5,37,England in West Indies T20I Series 2023,2023,2023-12-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7704
+28063,1,9,2,55,England in West Indies T20I Series 2023,2023,2023-12-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6065
+28047,1,4,3,23,India in South Africa T20I Series 2023,2023,2023-12-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.9406
+28064,2,10,6,63,England in West Indies T20I Series 2023,2023,2023-12-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7331
+28065,2,7,2,38,England in West Indies T20I Series 2023,2023,2023-12-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2518
+28065,2,17,3,102,England in West Indies T20I Series 2023,2023,2023-12-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6199
+28960,1,18,6,110,Afghanistan in India T20I Series 2024,2024,2024-01-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8285
+28963,1,4,3,21,Pakistan in New Zealand T20I series 2024,2024,2024-01-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2526
+28957,1,11,1,61,Zimbabwe in Sri Lanka T20I Series 2024,2024,2024-01-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.4193
+28958,2,15,4,92,Zimbabwe in Sri Lanka T20I Series 2024,2024,2024-01-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2703
+28958,2,20,1,121,Zimbabwe in Sri Lanka T20I Series 2024,2024,2024-01-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4725
+28962,1,16,3,96,Afghanistan in India T20I Series 2024,2024,2024-01-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.1715
+28962,1,20,2,122,Afghanistan in India T20I Series 2024,2024,2024-01-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.1715
+29815,1,13,2,76,West Indies in Australia T20I Series 2024,2024,2024-02-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5807
+29815,2,3,6,19,West Indies in Australia T20I Series 2024,2024,2024-02-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2156
+29816,1,20,1,122,West Indies in Australia T20I Series 2024,2024,2024-02-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.1715
+29817,1,11,5,67,West Indies in Australia T20I Series 2024,2024,2024-02-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),3,1,0,4,None,-4.0,1.9808
+29817,2,20,6,124,West Indies in Australia T20I Series 2024,2024,2024-02-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4725
+29926,2,6,4,35,Afghanistan in Sri Lanka T20I Series 2024,2024,2024-02-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2156
+29982,1,3,2,15,Australia in New Zealand T20I Series 2024,2024,2024-02-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7474
+29983,1,19,1,116,Australia in New Zealand T20I Series 2024,2024,2024-02-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3165
+30341,1,20,3,123,Sri Lanka in Bangladesh T20I Series 2024,2024,2024-03-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.8285
+30341,2,11,2,65,Sri Lanka in Bangladesh T20I Series 2024,2024,2024-03-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2703
+30341,2,11,3,66,Sri Lanka in Bangladesh T20I Series 2024,2024,2024-03-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7297
+30341,2,19,2,124,Sri Lanka in Bangladesh T20I Series 2024,2024,2024-03-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.4725
+30728,2,13,4,78,Afghanistan v Ireland T20I Series 2024,2024,2024-03-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.8661
+30730,1,13,5,81,Afghanistan v Ireland T20I Series 2024,2024,2024-03-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1804
+30058,1,12,1,70,IPL 2024,2024,2024-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7723
+30058,1,19,1,115,IPL 2024,2024,2024-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.3486
+30059,1,18,6,112,IPL 2024,2024,2024-03-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7613
+30060,1,18,6,110,IPL 2024,2024,2024-03-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6514
+30063,1,6,1,32,IPL 2024,2024,2024-03-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3212
+30063,1,13,3,78,IPL 2024,2024,2024-03-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2277
+30063,2,12,6,75,IPL 2024,2024,2024-03-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2777
+30068,1,6,2,32,IPL 2024,2024,2024-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.3212
+30068,1,20,4,123,IPL 2024,2024,2024-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6514
+30068,2,15,3,90,IPL 2024,2024,2024-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2922
+30071,1,18,5,117,IPL 2024,2024,2024-04-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.7613
+30071,2,15,3,91,IPL 2024,2024,2024-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.2922
+30073,2,2,5,11,IPL 2024,2024,2024-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7163
+30075,1,18,2,107,IPL 2024,2024,2024-04-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.2387
+30075,2,17,2,99,IPL 2024,2024,2024-04-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3113
+30076,2,5,4,29,IPL 2024,2024,2024-04-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7163
+30076,2,5,5,30,IPL 2024,2024,2024-04-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2837
+30076,2,5,8,33,IPL 2024,2024,2024-04-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7163
+30076,2,16,6,101,IPL 2024,2024,2024-04-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6971
+31240,1,16,3,97,IPL 2024,2024,2024-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6514
+31240,1,18,3,110,IPL 2024,2024,2024-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.3486
+31242,2,19,5,118,IPL 2024,2024,2024-04-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.3614
+31245,1,18,2,108,IPL 2024,2024,2024-04-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6514
+31246,1,2,2,8,IPL 2024,2024,2024-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3212
+31246,2,1,6,6,IPL 2024,2024,2024-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2837
+31246,2,1,9,9,IPL 2024,2024,2024-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2837
+31246,2,13,6,86,IPL 2024,2024,2024-04-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3464
+31248,1,18,2,113,IPL 2024,2024,2024-04-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7613
+31250,2,6,3,37,IPL 2024,2024,2024-04-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2726
+31249,1,4,4,24,IPL 2024,2024,2024-04-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3212
+31249,1,7,2,41,IPL 2024,2024,2024-04-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2277
+31251,2,13,5,83,IPL 2024,2024,2024-04-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2922
+31251,2,16,6,103,IPL 2024,2024,2024-04-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6971
+31252,2,19,8,123,IPL 2024,2024,2024-04-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6887
+31254,1,14,2,81,IPL 2024,2024,2024-04-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-0.9546
+31254,1,17,3,101,IPL 2024,2024,2024-04-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.6514
+31255,1,2,6,12,IPL 2024,2024,2024-04-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6788
+31709,1,8,3,46,New Zealand in Pakistan T20I Series 2024,2024,2024-04-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4193
+31709,1,12,4,73,New Zealand in Pakistan T20I Series 2024,2024,2024-04-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4193
+31709,1,12,6,75,New Zealand in Pakistan T20I Series 2024,2024,2024-04-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.5807
+31709,2,3,3,17,New Zealand in Pakistan T20I Series 2024,2024,2024-04-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7844
+31256,2,15,1,87,IPL 2024,2024,2024-04-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3464
+31257,2,8,6,48,IPL 2024,2024,2024-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3464
+31257,2,13,6,82,IPL 2024,2024,2024-04-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7223
+31257,2,20,3,122,IPL 2024,2024,2024-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.3113
+31258,2,18,5,109,IPL 2024,2024,2024-04-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3029
+31259,2,5,3,29,IPL 2024,2024,2024-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.176
+31710,1,3,3,18,New Zealand in Pakistan T20I Series 2024,2024,2024-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2526
+31260,1,10,6,66,IPL 2024,2024,2024-04-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4153
+31261,1,2,1,7,IPL 2024,2024,2024-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6788
+31261,2,1,6,6,IPL 2024,2024,2024-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2837
+31262,1,8,5,47,IPL 2024,2024,2024-04-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.5847
+31711,1,3,6,21,New Zealand in Pakistan T20I Series 2024,2024,2024-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2526
+31711,2,8,6,52,New Zealand in Pakistan T20I Series 2024,2024,2024-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2813
+31263,1,17,1,103,IPL 2024,2024,2024-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7613
+31263,2,15,3,90,IPL 2024,2024,2024-04-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6536
+31264,2,8,2,44,IPL 2024,2024,2024-04-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2777
+31265,1,2,1,8,IPL 2024,2024,2024-04-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3212
+31265,2,1,3,3,IPL 2024,2024,2024-04-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2837
+31266,1,7,3,40,IPL 2024,2024,2024-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2277
+31266,1,17,6,107,IPL 2024,2024,2024-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6514
+31267,1,17,2,101,IPL 2024,2024,2024-05-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2387
+31267,2,14,6,87,IPL 2024,2024,2024-05-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7223
+31267,2,18,1,111,IPL 2024,2024,2024-05-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6887
+31268,2,4,3,21,IPL 2024,2024,2024-05-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2726
+31268,2,4,4,22,IPL 2024,2024,2024-05-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2726
+31269,1,16,2,95,IPL 2024,2024,2024-05-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6514
+31269,2,14,4,86,IPL 2024,2024,2024-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2922
+32132,1,20,6,123,Zimbabwe in Bangladesh T20I Series 2024,2024,2024-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3165
+32133,2,17,6,106,Zimbabwe in Bangladesh T20I Series 2024,2024,2024-05-05,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.37
+31273,1,5,5,31,IPL 2024,2024,2024-05-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3212
+31273,1,5,6,32,IPL 2024,2024,2024-05-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6788
+31273,1,18,3,113,IPL 2024,2024,2024-05-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),3,1,0,4,None,-4.0,1.6021
+31274,2,12,2,72,IPL 2024,2024,2024-05-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2777
+32134,1,18,6,112,Zimbabwe in Bangladesh T20I Series 2024,2024,2024-05-07,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.8285
+31276,1,19,6,120,IPL 2024,2024,2024-05-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.2387
+31278,2,3,2,14,IPL 2024,2024,2024-05-11,supplementary_prev_master,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.2837
+32136,1,14,1,80,Zimbabwe in Bangladesh T20I Series 2024,2024,2024-05-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1804
+32136,1,17,1,99,Zimbabwe in Bangladesh T20I Series 2024,2024,2024-05-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8285
+32291,1,5,1,26,Pakistan in Ireland T20I series 2024,2024,2024-05-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1586
+32291,2,11,3,63,Pakistan in Ireland T20I series 2024,2024,2024-05-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7187
+32291,2,17,3,100,Pakistan in Ireland T20I series 2024,2024,2024-05-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.63
+31285,2,18,2,110,IPL 2024,2024,2024-05-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6386
+31286,2,12,2,70,IPL 2024,2024,2024-05-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7223
+31286,2,19,1,114,IPL 2024,2024,2024-05-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6386
+32620,1,18,4,108,Netherlands Tri-Nation T20I Series 2024,2024,2024-05-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.4504
+31287,1,12,1,67,IPL 2024,2024,2024-05-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4153
+31287,2,5,5,29,IPL 2024,2024,2024-05-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7163
+31289,1,4,3,23,IPL 2024,2024,2024-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7466
+31289,1,11,1,66,IPL 2024,2024,2024-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2277
+32623,1,3,4,16,Netherlands Tri-Nation T20I Series 2024,2024,2024-05-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2526
+32623,2,6,1,33,Netherlands Tri-Nation T20I Series 2024,2024,2024-05-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0619
+32623,2,6,7,39,Netherlands Tri-Nation T20I Series 2024,2024,2024-05-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0619
+32624,1,4,6,24,Netherlands Tri-Nation T20I Series 2024,2024,2024-05-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8414
+31291,2,13,2,76,IPL 2024,2024,2024-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2922
+32611,2,11,6,69,Pakistan in England T20I Series 2024,2024,2024-05-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7297
+32618,2,2,1,7,South Africa in West Indies T20I Series [May 2024] 2024,2024,2024-05-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2156
+32618,2,2,2,8,South Africa in West Indies T20I Series [May 2024] 2024,2024,2024-05-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7844
+32618,2,7,2,42,South Africa in West Indies T20I Series [May 2024] 2024,2024,2024-05-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2813
+32619,2,9,4,53,South Africa in West Indies T20I Series [May 2024] 2024,2024,2024-05-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2813
+33804,2,19,3,115,India in Zimbabwe T20I Series 2024,2024,2024-07-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6687
+33805,1,1,5,5,India in Zimbabwe T20I Series 2024,2024,2024-07-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7474
+33806,1,17,4,102,India in Zimbabwe T20I Series 2024,2024,2024-07-13,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.1715
+33807,1,1,1,1,India in Zimbabwe T20I Series 2024,2024,2024-07-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.7474
+33807,2,5,3,28,India in Zimbabwe T20I Series 2024,2024,2024-07-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3059
+33807,2,19,1,112,India in Zimbabwe T20I Series 2024,2024,2024-07-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3313
+35424,1,4,3,22,Netherlands Tri-Nation T20I Series [Aug 2024] 2024,2024,2024-08-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7474
+36096,1,15,2,87,South Africa in West Indies T20I Series 2024,2024,2024-08-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.0192
+36096,1,19,2,112,South Africa in West Indies T20I Series 2024,2024,2024-08-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5496
+36096,1,19,7,117,South Africa in West Indies T20I Series 2024,2024,2024-08-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.5496
+36096,1,19,8,118,South Africa in West Indies T20I Series 2024,2024,2024-08-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4504
+36096,2,5,6,32,South Africa in West Indies T20I Series 2024,2024,2024-08-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2156
+35428,1,20,1,115,Netherlands Tri-Nation T20I Series [Aug 2024] 2024,2024,2024-08-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.4504
+36098,2,3,6,18,South Africa in West Indies T20I Series 2024,2024,2024-08-28,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2156
+36560,1,5,5,31,Australia in Scotland T20I Series 2024,2024,2024-09-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1586
+36560,1,5,6,32,Australia in Scotland T20I Series 2024,2024,2024-09-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1586
+36562,2,1,1,1,Australia in England T20I Series 2024,2024,2024-09-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2156
+36562,2,13,3,78,Australia in England T20I Series 2024,2024,2024-09-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7297
+36562,2,18,6,116,Australia in England T20I Series 2024,2024,2024-09-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3313
+37014,2,12,5,74,Ireland v South Africa T20I Series 2024,2024,2024-09-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2813
+37015,1,6,4,36,Ireland v South Africa T20I Series 2024,2024,2024-09-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2526
+37015,1,17,3,104,Ireland v South Africa T20I Series 2024,2024,2024-09-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.1715
+37015,2,18,2,111,Ireland v South Africa T20I Series 2024,2024,2024-09-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.63
+37277,1,9,5,53,Bangladesh in India T20I Series 2024,2024,2024-10-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1804
+37277,2,10,2,56,Bangladesh in India T20I Series 2024,2024,2024-10-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2703
+37277,2,11,4,66,Bangladesh in India T20I Series 2024,2024,2024-10-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2703
+37278,1,12,1,69,Bangladesh in India T20I Series 2024,2024,2024-10-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.4193
+37278,1,19,2,113,Bangladesh in India T20I Series 2024,2024,2024-10-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8285
+37278,1,19,6,117,Bangladesh in India T20I Series 2024,2024,2024-10-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8285
+37278,2,3,5,18,Bangladesh in India T20I Series 2024,2024,2024-10-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2156
+37085,2,11,3,65,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2858
+37085,2,13,2,77,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2858
+37087,2,20,1,116,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5991
+37088,2,7,2,39,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2858
+37089,1,3,6,18,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2549
+37090,2,19,3,114,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5991
+37091,1,5,4,31,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7451
+37091,2,9,6,56,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2858
+37093,2,19,3,111,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.5991
+37094,1,14,1,79,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2858
+37098,1,13,3,76,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2858
+37098,1,13,4,77,Mens T20 Emerging Teams Asia Cup 2024,2024,2024-10-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7142
+37940,1,9,3,51,India in South Africa T20I Series 2024,2024,2024-11-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4193
+37940,1,9,6,54,India in South Africa T20I Series 2024,2024,2024-11-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4193
+37940,1,20,5,125,India in South Africa T20I Series 2024,2024,2024-11-08,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3165
+37894,1,17,5,106,New Zealand in Sri Lanka T20I Series 2024,2024,2024-11-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,4,1,None,-1.0,-1.3165
+37895,2,6,5,37,New Zealand in Sri Lanka T20I Series 2024,2024,2024-11-10,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2156
+37895,2,14,1,84,New Zealand in Sri Lanka T20I Series 2024,2024,2024-11-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8661
+37942,1,3,1,14,India in South Africa T20I Series 2024,2024,2024-11-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2526
+37942,1,8,9,53,India in South Africa T20I Series 2024,2024,2024-11-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.5807
+37942,1,19,6,126,India in South Africa T20I Series 2024,2024,2024-11-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5496
+37354,1,2,4,10,Pakistan in Australia T20I Series 2024,2024,2024-11-14,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2526
+37943,1,16,6,105,India in South Africa T20I Series 2024,2024,2024-11-15,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8285
+37352,1,5,3,27,England in West Indies T20I Series 2024,2024,2024-11-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2526
+37356,1,16,6,98,Pakistan in Australia T20I Series 2024,2024,2024-11-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3165
+37356,2,12,3,70,Pakistan in Australia T20I Series 2024,2024,2024-11-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2703
+37928,1,6,5,36,Pakistan in Zimbabwe T20I Series 2024,2024,2024-12-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.0094
+38626,2,15,3,87,Afghanistan in Zimbabwe T20I Series 2024,2024,2024-12-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7187
+38795,2,16,6,100,Pakistan in South Africa T20I Series 2024,2024,2024-12-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.63
+38795,2,17,6,107,Pakistan in South Africa T20I Series 2024,2024,2024-12-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.37
+38796,1,17,7,110,Pakistan in South Africa T20I Series 2024,2024,2024-12-13,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8285
+38796,2,17,6,105,Pakistan in South Africa T20I Series 2024,2024,2024-12-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.63
+38844,1,18,1,104,Bangladesh in West Indies T20I Series 2024,2024,2024-12-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.4504
+38844,1,19,1,111,Bangladesh in West Indies T20I Series 2024,2024,2024-12-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.5496
+38844,1,20,3,120,Bangladesh in West Indies T20I Series 2024,2024,2024-12-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6835
+38632,1,9,3,52,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2024-12-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1804
+38632,1,15,3,90,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2024-12-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.0192
+38632,1,19,4,118,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2024-12-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4504
+38633,2,6,2,35,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2024-12-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2156
+38633,2,6,6,39,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2024-12-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2156
+38634,1,4,1,19,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2025-01-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2757
+38634,2,5,5,29,Sri Lanka in New Zealand T20I Series 2024/25,2024/25,2025-01-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+40037,2,13,4,80,England in India T20I Series 2025,2025,2025-01-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1414
+40038,1,19,3,114,England in India T20I Series 2025,2025,2025-01-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.2865
+40039,1,9,6,55,England in India T20I Series 2025,2025,2025-01-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1955
+40039,1,18,2,109,England in India T20I Series 2025,2025,2025-01-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4397
+39985,1,17,4,103,Ireland in Zimbabwe T20I Series 2025,2025,2025-02-25,supplementary_prev_master,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5603
+39809,2,5,4,28,Pakistan in New Zealand T20I Series 2025,2025,2025-03-18,supplementary_other,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3308
+39811,1,6,1,34,Pakistan in New Zealand T20I Series 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2757
+40695,1,2,1,7,IPL 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3709
+40695,1,6,6,39,IPL 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3709
+40695,1,18,1,115,IPL 2025,2025,2025-03-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.8178
+40695,2,13,2,76,IPL 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2956
+40695,2,19,3,117,IPL 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7072
+40696,1,6,6,36,IPL 2025,2025,2025-03-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0857
+40697,1,18,4,109,IPL 2025,2025,2025-03-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.3059
+39812,2,1,2,2,Pakistan in New Zealand T20I Series 2025,2025,2025-03-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+40700,1,5,2,28,IPL 2025,2025,2025-03-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2363
+40703,1,5,2,29,IPL 2025,2025,2025-03-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.0857
+40703,1,7,3,43,IPL 2025,2025,2025-03-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2557
+40705,1,13,5,80,IPL 2025,2025,2025-03-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-0.986
+40705,2,2,6,12,IPL 2025,2025,2025-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.624
+40705,2,6,1,33,IPL 2025,2025,2025-03-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40710,2,1,2,2,IPL 2025,2025,2025-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.376
+40710,2,14,3,84,IPL 2025,2025,2025-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3187
+40715,1,1,3,3,IPL 2025,2025,2025-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3709
+40715,1,7,2,40,IPL 2025,2025,2025-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2557
+40715,2,6,1,31,IPL 2025,2025,2025-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40717,1,3,4,17,IPL 2025,2025,2025-04-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6291
+40718,2,2,2,8,IPL 2025,2025,2025-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40718,2,11,1,64,IPL 2025,2025,2025-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6121
+40720,2,4,4,22,IPL 2025,2025,2025-04-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40721,2,17,2,103,IPL 2025,2025,2025-04-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7085
+40723,1,13,6,79,IPL 2025,2025,2025-04-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2557
+40723,2,19,2,117,IPL 2025,2025,2025-04-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.2928
+40725,1,20,6,123,IPL 2025,2025,2025-04-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.6941
+40725,2,6,3,35,IPL 2025,2025,2025-04-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40725,3,1,4,4,IPL 2025,2025,2025-04-16,primary_super_over,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,
+40726,1,10,4,62,IPL 2025,2025,2025-04-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4586
+40726,2,7,5,41,IPL 2025,2025,2025-04-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3879
+40727,1,14,6,84,IPL 2025,2025,2025-04-18,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6167
+40728,2,17,1,100,IPL 2025,2025,2025-04-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7085
+40732,1,10,6,62,IPL 2025,2025,2025-04-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4586
+40736,1,1,2,2,IPL 2025,2025,2025-04-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3709
+40736,1,19,6,115,IPL 2025,2025,2025-04-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6167
+40736,2,16,2,97,IPL 2025,2025,2025-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7072
+40736,2,16,5,100,IPL 2025,2025,2025-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7072
+40737,1,11,6,68,IPL 2025,2025,2025-04-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4586
+40738,2,2,2,8,IPL 2025,2025,2025-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.376
+40739,1,5,2,26,IPL 2025,2025,2025-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6291
+40739,2,7,4,40,IPL 2025,2025,2025-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7044
+40739,2,19,2,113,IPL 2025,2025,2025-04-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2915
+40741,1,16,1,96,IPL 2025,2025,2025-04-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8178
+40741,2,12,1,68,IPL 2025,2025,2025-04-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2956
+40742,1,16,3,100,IPL 2025,2025,2025-04-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.1822
+40745,1,19,5,117,IPL 2025,2025,2025-05-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3059
+40745,2,20,4,118,IPL 2025,2025,2025-05-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.2928
+40746,2,18,2,108,IPL 2025,2025,2025-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7072
+40749,2,8,5,49,IPL 2025,2025,2025-05-06,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3879
+40749,2,8,7,51,IPL 2025,2025,2025-05-06,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3879
+40749,2,19,4,120,IPL 2025,2025,2025-05-06,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7072
+40751,1,2,6,12,IPL 2025,2025,2025-05-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3709
+42783,1,2,1,7,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2757
+42783,1,17,2,102,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+42783,1,19,2,116,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+40763,1,16,1,95,IPL 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.1822
+40763,1,19,4,117,IPL 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.1822
+42784,1,18,1,108,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7963
+42784,2,5,1,27,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2693
+42784,2,5,2,28,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.7307
+42784,2,20,6,126,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2583
+40756,1,4,5,23,IPL 2025,2025,2025-05-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2363
+40756,2,12,5,71,IPL 2025,2025,2025-05-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3879
+40759,2,5,3,27,IPL 2025,2025,2025-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2692
+43171,1,20,1,120,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.7135
+43171,1,20,7,126,Bangladesh in United Arab Emirates T20I Series 2025,2025,2025-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2865
+40758,1,17,6,107,IPL 2025,2025,2025-05-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.8178
+40757,1,3,3,15,IPL 2025,2025,2025-05-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3709
+40757,2,4,1,19,IPL 2025,2025,2025-05-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.376
+43057,1,7,1,39,IPL 2025,2025,2025-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4586
+43057,1,19,4,119,IPL 2025,2025,2025-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3833
+43057,2,14,6,85,IPL 2025,2025,2025-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2956
+40753,1,18,1,113,IPL 2025,2025,2025-05-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8178
+40752,1,6,5,35,IPL 2025,2025,2025-05-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3709
+40752,2,17,1,101,IPL 2025,2025,2025-05-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7085
+42742,1,12,2,68,Bangladesh in Pakistan T20I Series 2025,2025,2025-05-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.8045
+40764,1,5,1,25,IPL 2025,2025,2025-05-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0857
+42743,2,2,4,10,Bangladesh in Pakistan T20I Series 2025,2025,2025-05-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+42743,2,2,5,11,Bangladesh in Pakistan T20I Series 2025,2025,2025-05-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7307
+40766,1,3,4,17,IPL 2025,2025,2025-06-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.6291
+40766,1,9,4,57,IPL 2025,2025,2025-06-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.4586
+40766,2,19,2,112,IPL 2025,2025,2025-06-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7072
+42744,1,20,3,121,Bangladesh in Pakistan T20I Series 2025,2025,2025-06-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.5603
+36199,1,5,3,31,West Indies in England T20I Series 2025,2025,2025-06-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7243
+36199,2,6,3,36,West Indies in England T20I Series 2025,2025,2025-06-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.705
+36200,1,1,2,2,West Indies in England T20I Series 2025,2025,2025-06-08,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2757
+36200,1,6,6,39,West Indies in England T20I Series 2025,2025,2025-06-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2757
+36200,2,18,1,110,West Indies in England T20I Series 2025,2025,2025-06-08,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,4,1,None,-1.0,-1.5209
+36201,2,2,4,10,West Indies in England T20I Series 2025,2025,2025-06-10,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2693
+36201,2,20,1,118,West Indies in England T20I Series 2025,2025,2025-06-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2583
+36201,2,20,6,123,West Indies in England T20I Series 2025,2025,2025-06-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2583
+41504,1,4,2,21,West Indies in Ireland T20I Series 2025,2025,2025-06-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7243
+41504,1,19,5,120,West Indies in Ireland T20I Series 2025,2025,2025-06-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+44265,2,3,3,16,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.295
+44266,2,14,3,83,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.1414
+44267,1,19,6,117,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+44267,2,2,1,7,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2693
+44267,2,14,4,86,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8586
+44267,2,16,4,100,Pakistan in Bangladesh T20I Series 2025,2025,2025-07-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2583
+41507,2,11,3,67,Australia in West Indies T20I Series 2025,2025,2025-07-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2481
+41507,2,12,5,77,Australia in West Indies T20I Series 2025,2025,2025-07-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2481
+41508,1,13,5,81,Australia in West Indies T20I Series 2025,2025,2025-07-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.9454
+41508,2,15,1,99,Australia in West Indies T20I Series 2025,2025,2025-07-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.1414
+41509,1,17,3,101,Australia in West Indies T20I Series 2025,2025,2025-07-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4397
+41509,2,9,6,58,Australia in West Indies T20I Series 2025,2025,2025-07-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2481
+41511,2,17,4,103,Pakistan in West Indies T20I Series 2025,2025,2025-08-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5209
+41511,2,19,2,115,Pakistan in West Indies T20I Series 2025,2025,2025-08-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2583
+41969,1,18,6,113,South Africa in Australia T20I Series 2025,2025,2025-08-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2865
+41969,1,20,4,124,South Africa in Australia T20I Series 2025,2025,2025-08-10,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2865
+41970,1,20,6,124,South Africa in Australia T20I Series 2025,2025,2025-08-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+41970,2,15,2,93,South Africa in Australia T20I Series 2025,2025,2025-08-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.8586
+41971,2,18,1,107,South Africa in Australia T20I Series 2025,2025,2025-08-16,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5209
+45851,1,20,4,122,United Arab Emirates T20I Tri-Series 2025,2025,2025-08-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5603
+45903,2,4,1,20,Sri Lanka in Zimbabwe T20I Series 2025,2025,2025-09-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2693
+45903,2,18,2,106,Sri Lanka in Zimbabwe T20I Series 2025,2025,2025-09-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.4791
+45908,1,4,7,25,Netherlands in Bangladesh T20I Series 2025,2025,2025-09-03,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2757
+45904,1,6,2,32,Sri Lanka in Zimbabwe T20I Series 2025,2025,2025-09-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0523
+45905,1,18,7,114,Sri Lanka in Zimbabwe T20I Series 2025,2025,2025-09-07,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+45497,1,2,1,7,Asia Cup 2025,2025,2025-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2757
+45497,1,20,3,121,Asia Cup 2025,2025,2025-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2865
+45497,2,3,2,15,Asia Cup 2025,2025,2025-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+45497,2,7,6,45,Asia Cup 2025,2025,2025-09-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6692
+36209,1,13,1,76,South Africa in England T20I Series 2025,2025,2025-09-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.5797
+36209,1,13,5,80,South Africa in England T20I Series 2025,2025,2025-09-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+36209,1,14,4,89,South Africa in England T20I Series 2025,2025,2025-09-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+36209,1,20,2,126,South Africa in England T20I Series 2025,2025,2025-09-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),3,1,0,4,None,-4.0,1.2037
+36209,1,20,6,130,South Africa in England T20I Series 2025,2025,2025-09-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7963
+45500,1,19,1,111,Asia Cup 2025,2025,2025-09-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2865
+45502,1,17,5,105,Asia Cup 2025,2025,2025-09-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7963
+45502,2,18,3,105,Asia Cup 2025,2025,2025-09-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.5209
+45503,2,8,2,46,Asia Cup 2025,2025,2025-09-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3308
+45504,1,10,5,62,Asia Cup 2025,2025,2025-09-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4203
+46007,2,7,4,41,England in Ireland T20I series 2025,2025,2025-09-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3308
+45505,1,20,4,119,Asia Cup 2025,2025,2025-09-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2865
+45506,2,7,1,40,Asia Cup 2025,2025,2025-09-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6692
+45508,1,4,5,24,Asia Cup 2025,2025,2025-09-21,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7243
+45508,1,11,6,69,Asia Cup 2025,2025,2025-09-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+46009,2,8,6,50,England in Ireland T20I series 2025,2025,2025-09-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6692
+45509,1,3,4,16,Asia Cup 2025,2025,2025-09-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.8821
+45510,1,18,4,108,Asia Cup 2025,2025,2025-09-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5603
+45512,1,3,5,19,Asia Cup 2025,2025,2025-09-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7243
+45512,1,16,2,96,Asia Cup 2025,2025,2025-09-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.2037
+46249,2,18,1,107,Nepal v West Indies T20I Series 2025,2025,2025-09-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7417
+46251,1,10,4,58,Nepal v West Indies T20I Series 2025,2025,2025-09-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+46753,2,10,2,56,Afghanistan v Bangladesh T20I Series 2025,2025,2025-10-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3308
+46755,1,11,6,69,Afghanistan v Bangladesh T20I Series 2025,2025,2025-10-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.8045
+46747,1,19,2,111,England in New Zealand T20I Series 2025,2025,2025-10-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+46748,1,12,4,72,England in New Zealand T20I Series 2025,2025,2025-10-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4203
+46748,2,2,5,11,England in New Zealand T20I Series 2025,2025,2025-10-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.705
+46748,2,4,2,21,England in New Zealand T20I Series 2025,2025,2025-10-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.295
+46748,2,9,7,57,England in New Zealand T20I Series 2025,2025,2025-10-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.6692
+46749,1,2,4,10,England in New Zealand T20I Series 2025,2025,2025-10-23,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2757
+46740,1,14,6,89,South Africa in Pakistan T20I Series 2025,2025,2025-10-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1955
+46740,2,1,3,3,South Africa in Pakistan T20I Series 2025,2025,2025-10-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,1,1,None,-1.0,-1.2693
+47260,1,7,2,38,Afghanistan in Zimbabwe T20I Series 2025,2025,2025-10-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4203
+47260,1,18,6,110,Afghanistan in Zimbabwe T20I Series 2025,2025,2025-10-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4397
+46941,2,6,2,32,West Indies in Bangladesh T20I Series 2025,2025,2025-10-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+41976,2,4,3,22,India in Australia T20I Series 2025,2025,2025-10-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7307
+46741,1,14,1,80,South Africa in Pakistan T20I Series 2025,2025,2025-10-31,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0546
+46742,2,11,6,68,South Africa in Pakistan T20I Series 2025,2025,2025-11-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3308
+41977,2,1,1,1,India in Australia T20I Series 2025,2025,2025-11-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2693
+41977,2,5,5,31,India in Australia T20I Series 2025,2025,2025-11-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.7307
+47262,1,17,6,106,Afghanistan in Zimbabwe T20I Series 2025,2025,2025-11-02,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7963
+47262,2,20,4,122,Afghanistan in Zimbabwe T20I Series 2025,2025,2025-11-02,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.7417
+47966,2,20,3,121,West Indies in New Zealand T20I Series 2025,2025,2025-11-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7417
+47967,1,7,4,41,West Indies in New Zealand T20I Series 2025,2025,2025-11-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+47969,2,10,7,62,West Indies in New Zealand T20I Series 2025,2025,2025-11-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3308
+48015,1,3,3,16,Asia Cup Rising Stars 2025,2025,2025-11-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3033
+48015,2,10,1,57,Asia Cup Rising Stars 2025,2025,2025-11-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.0643
+48019,2,15,6,98,Asia Cup Rising Stars 2025,2025,2025-11-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1287
+47976,2,9,3,52,Pakistan T20I Tri-Series 2025,2025,2025-11-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2481
+47976,2,19,4,115,Pakistan T20I Tri-Series 2025,2025,2025-11-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.5209
+47977,1,11,2,62,Pakistan T20I Tri-Series 2025,2025,2025-11-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4203
+47979,1,20,6,123,Pakistan T20I Tri-Series 2025,2025,2025-11-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5603
+47979,2,15,6,91,Pakistan T20I Tri-Series 2025,2025,2025-11-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.1414
+47980,1,12,2,69,Pakistan T20I Tri-Series 2025,2025,2025-11-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.1955
+48598,1,20,6,121,Afghanistan v West Indies T20I Series 2026,2026,2026-01-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2834
+48592,2,3,1,13,New Zealand in India T20I Series 2026,2026,2026-01-23,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.751
+41849,1,15,3,89,West Indies in South Africa T20I Series 2026,2026,2026-01-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.9717
+41850,1,17,2,104,West Indies in South Africa T20I Series 2026,2026,2026-01-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.7568
+41850,2,12,3,70,West Indies in South Africa T20I Series 2026,2026,2026-01-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.6603
+48466,2,20,5,120,Ireland in United Arab Emirates T20I Series 2026,2026,2026-01-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2942
+48915,1,20,5,125,Australia in Pakistan T20I Series 2026,2026,2026-01-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.7166
+48467,1,19,3,114,Ireland in United Arab Emirates T20I Series 2026,2026,2026-01-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.7166
+48467,1,20,6,126,Ireland in United Arab Emirates T20I Series 2026,2026,2026-01-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.2834
+48595,1,13,5,78,New Zealand in India T20I Series 2026,2026,2026-01-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.4052
+48595,1,20,8,127,New Zealand in India T20I Series 2026,2026,2026-01-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.5552
+41851,2,8,5,47,West Indies in South Africa T20I Series 2026,2026,2026-02-01,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.7449
+48611,2,8,3,45,England in Sri Lanka T20I Series 2026,2026,2026-02-01,supplementary_other,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3397
+48917,1,1,4,4,Australia in Pakistan T20I Series 2026,2026,2026-02-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.6996
+48917,1,20,7,122,Australia in Pakistan T20I Series 2026,2026,2026-02-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.4448
+48917,2,6,6,37,Australia in Pakistan T20I Series 2026,2026,2026-02-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,0.014
+49736,2,17,2,101,South Africa in New Zealand T20I Series 2026,2026,2026-03-15,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.6032
+49738,2,15,6,94,South Africa in New Zealand T20I Series 2026,2026,2026-03-20,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3397
+49740,1,4,3,22,South Africa in New Zealand T20I Series 2026,2026,2026-03-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+49740,1,13,1,76,South Africa in New Zealand T20I Series 2026,2026,2026-03-25,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.4052
+50126,1,20,1,121,IPL 2026,2026,2026-03-29,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8383
+50126,2,10,1,55,IPL 2026,2026,2026-03-29,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.4329
+50127,1,19,2,116,IPL 2026,2026,2026-03-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3886
+50128,1,20,5,125,IPL 2026,2026,2026-03-31,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.7114
+50131,1,12,7,77,IPL 2026,2026,2026-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4783
+50131,2,11,4,67,IPL 2026,2026,2026-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5671
+50131,2,17,5,107,IPL 2026,2026,2026-04-03,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7363
+50133,2,11,2,64,IPL 2026,2026,2026-04-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4329
+50135,1,18,5,110,IPL 2026,2026,2026-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.8383
+50135,2,5,6,30,IPL 2026,2026,2026-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.72
+50135,2,16,4,96,IPL 2026,2026,2026-04-05,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6752
+50138,1,12,3,71,IPL 2026,2026,2026-04-08,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5217
+50139,2,9,7,57,IPL 2026,2026,2026-04-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3263
+50141,1,6,4,40,IPL 2026,2026,2026-04-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.4203
+50142,2,1,1,1,IPL 2026,2026,2026-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4207
+50142,2,1,5,5,IPL 2026,2026,2026-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4207
+50142,2,20,4,126,IPL 2026,2026,2026-04-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3248
+50144,1,18,2,115,IPL 2026,2026,2026-04-12,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8383
+50144,2,16,6,99,IPL 2026,2026,2026-04-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.6796
+50345,2,13,1,77,IPL 2026,2026,2026-04-16,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4329
+50346,1,11,2,65,IPL 2026,2026,2026-04-17,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.2635
+50347,1,15,5,94,IPL 2026,2026,2026-04-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.2635
+50347,2,13,1,75,IPL 2026,2026,2026-04-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6737
+50348,2,14,1,86,IPL 2026,2026,2026-04-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.6662
+50348,2,20,3,129,IPL 2026,2026,2026-04-18,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3248
+50350,2,17,6,107,IPL 2026,2026,2026-04-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7363
+50354,1,1,6,6,IPL 2026,2026,2026-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+50354,1,2,3,10,IPL 2026,2026,2026-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+50354,1,19,5,120,IPL 2026,2026,2026-04-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.7114
+50356,1,11,2,62,IPL 2026,2026,2026-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4783
+50356,2,4,1,21,IPL 2026,2026,2026-04-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.5793
+50359,2,20,2,119,IPL 2026,2026,2026-04-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3248
+50359,2,20,3,120,IPL 2026,2026,2026-04-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.6752
+50188,2,17,6,108,New Zealand in Bangladesh T20I Series 2026,2026,2026-04-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.3968
+50188,2,17,8,110,New Zealand in Bangladesh T20I Series 2026,2026,2026-04-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.3968
+50361,2,12,6,73,IPL 2026,2026,2026-04-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3263
+50364,2,20,2,123,IPL 2026,2026,2026-05-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7363
+50368,1,4,5,23,IPL 2026,2026,2026-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+50368,1,9,7,57,IPL 2026,2026,2026-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2635
+50368,1,14,3,86,IPL 2026,2026,2026-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0276
+50368,1,14,5,88,IPL 2026,2026,2026-05-04,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.0276
+50370,2,3,4,16,IPL 2026,2026,2026-05-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3489
+50370,2,5,7,32,IPL 2026,2026,2026-05-06,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.72
+50373,1,1,4,4,IPL 2026,2026,2026-05-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4203
+50374,1,6,4,35,IPL 2026,2026,2026-05-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+50375,2,20,2,123,IPL 2026,2026,2026-05-10,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3248
+50376,1,2,3,10,IPL 2026,2026,2026-05-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+50376,1,4,2,22,IPL 2026,2026,2026-05-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.5797
+50376,2,19,6,122,IPL 2026,2026,2026-05-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.6752
+50381,1,15,5,92,IPL 2026,2026,2026-05-16,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.4783
+50382,1,7,6,45,IPL 2026,2026,2026-05-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4783
+50384,1,1,1,1,IPL 2026,2026,2026-05-18,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.4203
+50385,1,16,7,104,IPL 2026,2026,2026-05-19,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.1617
+50386,2,8,6,51,IPL 2026,2026,2026-05-20,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3263
+50387,1,17,7,109,IPL 2026,2026,2026-05-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.8383
+50388,2,11,6,68,IPL 2026,2026,2026-05-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3263
+50390,1,18,3,108,IPL 2026,2026,2026-05-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2886
+50390,1,20,4,123,IPL 2026,2026,2026-05-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3886
+50390,2,6,4,34,IPL 2026,2026,2026-05-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.28
+50391,1,19,4,118,IPL 2026,2026,2026-05-24,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.8383
+50942,1,15,3,87,IPL 2026,2026,2026-05-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.7365
+50942,1,15,6,90,IPL 2026,2026,2026-05-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2635
+50942,2,8,3,46,IPL 2026,2026,2026-05-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3338
+50943,1,8,5,48,IPL 2026,2026,2026-05-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.5217
+50943,2,19,5,123,IPL 2026,2026,2026-05-27,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.3248
+50503,2,2,5,11,Sri Lanka in West Indies T20I Series 2026,2026,2026-06-12,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3028
+50504,1,19,3,115,Sri Lanka in West Indies T20I Series 2026,2026,2026-06-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2432
+50504,2,8,6,48,Sri Lanka in West Indies T20I Series 2026,2026,2026-06-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3397
+50505,1,17,3,101,Sri Lanka in West Indies T20I Series 2026,2026,2026-06-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.5552
+50505,2,17,4,105,Sri Lanka in West Indies T20I Series 2026,2026,2026-06-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),6,1,0,7,Six,-7.0,4.3968
+50598,1,2,1,7,Australia in Bangladesh T20I Series 2026,2026,2026-06-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+50599,1,9,3,54,Australia in Bangladesh T20I Series 2026,2026,2026-06-21,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2134
+50340,1,16,2,96,India in Ireland T20I Series 2026,2026,2026-06-26,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),6,1,0,7,Six,-7.0,4.4448
+50340,2,4,6,25,India in Ireland T20I Series 2026,2026,2026-06-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.751
+50341,1,11,5,65,India in Ireland T20I Series 2026,2026,2026-06-28,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.2134
+50341,2,20,3,119,India in Ireland T20I Series 2026,2026,2026-06-28,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),2,1,0,3,None,-3.0,0.7058
+45391,2,4,1,19,India in England T20I Series 2026,2026,2026-07-04,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.249
+45391,2,17,1,101,India in England T20I Series 2026,2026,2026-07-04,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.5055
+45391,2,17,3,103,India in England T20I Series 2026,2026,2026-07-04,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5055
+45393,2,4,3,22,India in England T20I Series 2026,2026,2026-07-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6972
+45393,2,5,5,32,India in England T20I Series 2026,2026,2026-07-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3028
+45394,1,14,6,89,India in England T20I Series 2026,2026,2026-07-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.5948
+45394,2,18,3,107,India in England T20I Series 2026,2026,2026-07-11,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5055
+51383,1,11,6,68,Bangladesh in Zimbabwe T20I Series 2026,2026,2026-07-15,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2134
+50507,1,3,2,14,India in Zimbabwe T20I Series 2026,2026,2026-07-23,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+50508,1,17,2,101,India in Zimbabwe T20I Series 2026,2026,2026-07-25,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.7568
+50509,2,1,3,3,India in Zimbabwe T20I Series 2026,2026,2026-07-26,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3028
+54408,1,13,2,78,Afghanistan vs India in India T20I Series 2026,2026,2026-09-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.0283
+54408,1,13,4,80,Afghanistan vs India in India T20I Series 2026,2026,2026-09-13,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0283
+45490,2,12,6,73,Sri Lanka in England T20I Series 2026,2026,2026-09-17,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2551
+45491,2,8,3,51,Sri Lanka in England T20I Series 2026,2026,2026-09-19,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3397
+50404,1,3,1,13,West Indies in India T20I Series 2026,2026,2026-10-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6996
+50404,2,13,4,76,West Indies in India T20I Series 2026,2026,2026-10-06,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3397
+50405,1,3,3,15,West Indies in India T20I Series 2026,2026,2026-10-09,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+50405,1,18,5,114,West Indies in India T20I Series 2026,2026,2026-10-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),1,1,0,2,None,-2.0,-0.7568
+55078,1,20,4,124,Sri Lanka in Pakistan T20I Series 2026,2026,2026-10-09,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,1,1,None,-1.0,-1.2834
+50406,2,5,3,28,West Indies in India T20I Series 2026,2026,2026-10-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3028
+55079,1,13,1,74,Sri Lanka in Pakistan T20I Series 2026,2026,2026-10-11,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.4052
+50407,1,3,2,14,West Indies in India T20I Series 2026,2026,2026-10-14,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.3004
+50407,2,2,3,9,West Indies in India T20I Series 2026,2026,2026-10-14,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3028
+50408,1,1,3,3,West Indies in India T20I Series 2026,2026,2026-10-17,supplementary_other,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+54210,1,3,1,13,India in New Zealand T20I Series 2026,2026,2026-10-22,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3004
+54210,1,16,4,98,India in New Zealand T20I Series 2026,2026,2026-10-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.7568
+54210,2,16,6,102,India in New Zealand T20I Series 2026,2026,2026-10-22,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.5055
+54211,1,16,1,95,India in New Zealand T20I Series 2026,2026,2026-10-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.2432
+54211,2,2,5,11,India in New Zealand T20I Series 2026,2026,2026-10-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3028
+54211,2,4,4,23,India in New Zealand T20I Series 2026,2026,2026-10-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6972
+54211,2,12,7,76,India in New Zealand T20I Series 2026,2026,2026-10-24,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),2,1,0,3,None,-3.0,0.8838
+54212,2,1,2,2,India in New Zealand T20I Series 2026,2026,2026-10-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.3028
+54212,2,8,2,48,India in New Zealand T20I Series 2026,2026,2026-10-27,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3397
+54213,1,1,3,3,India in New Zealand T20I Series 2026,2026,2026-10-30,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),1,1,0,2,None,-2.0,-0.3004
+54213,1,16,2,96,India in New Zealand T20I Series 2026,2026,2026-10-30,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),4,1,0,5,Four,-5.0,2.2432
+54214,1,14,2,84,India in New Zealand T20I Series 2026,2026,2026-11-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.2134
+55561,1,12,5,75,Afghanistan v Zimbabwe T20I Series 2026,2026,2026-11-01,primary_regular,other,Law 21.6/21.7 (Height/Beamer/Bouncer),0,1,0,1,None,-1.0,-1.0283
+55561,1,14,6,91,Afghanistan v Zimbabwe T20I Series 2026,2026,2026-11-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),0,1,0,1,None,-1.0,-1.0283
+55561,2,1,1,1,Afghanistan v Zimbabwe T20I Series 2026,2026,2026-11-01,primary_regular,Overstep,Law 21.5 (Crease/Front-Foot Overstep),4,1,0,5,Four,-5.0,2.6972

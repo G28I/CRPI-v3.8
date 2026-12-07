@@ -1,0 +1,79 @@
+{
+  "player_id": 2756,
+  "player_name": "Shashank Singh",
+  "discipline": "Batting",
+  "role": "Finisher",
+  "rank": 7,
+  "crpi_score": 57.842300028698055,
+  "impact_rate": 50.21980304686119,
+  "resilience": 21.39278173585026,
+  "mad": 100.9754664017485,
+  "high_pressure_balls": 379,
+  "high_pressure_matches": 30,
+  "pace_strike_rate_hp": 172.24489795918367,
+  "spin_strike_rate_hp": 145.33333333333334,
+  "bootstrap_mean_rank": 23.83,
+  "bootstrap_90_ci": [
+    2.0,
+    68.1
+  ],
+  "top10_stability_probability": 0.35,
+  "best_pressure_innings": [
+    {
+      "match_id": 30072,
+      "match_date": "2024-04-04 00:00:00",
+      "comp_name": "IPL 2024",
+      "hp_balls": 28,
+      "hp_runs": 61,
+      "hp_outs": 0,
+      "sr": 217.85714285714283
+    },
+    {
+      "match_id": 40767,
+      "match_date": "2025-06-03 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 30,
+      "hp_runs": 61,
+      "hp_outs": 0,
+      "sr": 203.33333333333331
+    },
+    {
+      "match_id": 50382,
+      "match_date": "2026-05-17 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 27,
+      "hp_runs": 56,
+      "hp_outs": 1,
+      "sr": 207.4074074074074
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 50379,
+      "match_date": "2026-05-14 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 1,
+      "hp_runs": 0,
+      "hp_outs": 1,
+      "sr": 0.0
+    },
+    {
+      "match_id": 40764,
+      "match_date": "2025-05-29 00:00:00",
+      "comp_name": "IPL 2025",
+      "hp_balls": 5,
+      "hp_runs": 3,
+      "hp_outs": 1,
+      "sr": 60.0
+    },
+    {
+      "match_id": 50370,
+      "match_date": "2026-05-06 00:00:00",
+      "comp_name": "IPL 2026",
+      "hp_balls": 3,
+      "hp_runs": 4,
+      "hp_outs": 1,
+      "sr": 133.33333333333331
+    }
+  ]
+}

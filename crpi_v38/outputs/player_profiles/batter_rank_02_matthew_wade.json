@@ -1,0 +1,79 @@
+{
+  "player_id": 796,
+  "player_name": "Matthew Wade",
+  "discipline": "Batting",
+  "role": "Finisher",
+  "rank": 2,
+  "crpi_score": 61.24240983515402,
+  "impact_rate": 53.34572254632536,
+  "resilience": 37.084455936759305,
+  "mad": 48.91388849992509,
+  "high_pressure_balls": 208,
+  "high_pressure_matches": 16,
+  "pace_strike_rate_hp": 153.80434782608697,
+  "spin_strike_rate_hp": 120.58823529411764,
+  "bootstrap_mean_rank": 15.31,
+  "bootstrap_90_ci": [
+    1.0,
+    64.1
+  ],
+  "top10_stability_probability": 0.7,
+  "best_pressure_innings": [
+    {
+      "match_id": 13616,
+      "match_date": "2022-02-20 00:00:00",
+      "comp_name": "Sri Lanka in Australia T20I Series 2022",
+      "hp_balls": 27,
+      "hp_runs": 43,
+      "hp_outs": 0,
+      "sr": 159.25925925925927
+    },
+    {
+      "match_id": 27061,
+      "match_date": "2023-11-26 00:00:00",
+      "comp_name": "Australia in India T20I Series 2023",
+      "hp_balls": 23,
+      "hp_runs": 42,
+      "hp_outs": 0,
+      "sr": 182.6086956521739
+    },
+    {
+      "match_id": 17394,
+      "match_date": "2022-09-20 00:00:00",
+      "comp_name": "Australia in India T20I Series 2022",
+      "hp_balls": 20,
+      "hp_runs": 41,
+      "hp_outs": 0,
+      "sr": 204.99999999999997
+    }
+  ],
+  "notable_pressure_failures": [
+    {
+      "match_id": 17396,
+      "match_date": "2022-09-25 00:00:00",
+      "comp_name": "Australia in India T20I Series 2022",
+      "hp_balls": 3,
+      "hp_runs": 1,
+      "hp_outs": 1,
+      "sr": 33.33333333333333
+    },
+    {
+      "match_id": 29983,
+      "match_date": "2024-02-23 00:00:00",
+      "comp_name": "Australia in New Zealand T20I Series 2024",
+      "hp_balls": 3,
+      "hp_runs": 1,
+      "hp_outs": 1,
+      "sr": 33.33333333333333
+    },
+    {
+      "match_id": 17641,
+      "match_date": "2022-10-07 00:00:00",
+      "comp_name": "West Indies in Australia T20I Series 2022",
+      "hp_balls": 14,
+      "hp_runs": 16,
+      "hp_outs": 1,
+      "sr": 114.28571428571428
+    }
+  ]
+}

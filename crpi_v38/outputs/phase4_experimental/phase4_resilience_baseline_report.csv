@@ -1,0 +1,271 @@
+discipline,qualified_rank,player_id,player_name,role,baseline_condition,hp_metric_name,hp_metric_val,base_balls,base_metric_raw,role_base_metric,base_metric_adj,smoothing_applied,delta_metric,role_mean_delta,resilience_final
+Batting,1,796,Matthew Wade,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,155.77,194,113.92,137.75,113.92,False,41.85,-1.31,43.16
+Batting,2,6396,Tim David,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,174.81,646,179.41,137.75,179.41,False,-4.6,-1.31,-3.29
+Batting,3,37052,Naman Dhir,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,183.76,54,127.78,136.73,127.78,False,55.98,13.16,42.83
+Batting,4,7897,Namboori Tilak Varma,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,148.34,287,103.48,134.97,103.48,False,44.85,-1.97,46.82
+Batting,5,20702,Tristan Stubbs,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,153.68,486,140.53,137.75,140.53,False,13.15,-1.31,14.46
+Batting,6,2756,Shashank Singh,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,170.21,179,147.49,137.75,147.49,False,22.73,-1.31,24.04
+Batting,7,1699,Suryakumar Yadav,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,169.03,406,170.2,134.97,170.2,False,-1.17,-1.97,0.8
+Batting,8,8101,Ashutosh Sharma,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,168.58,50,156.0,137.75,156.0,False,12.58,-1.31,13.89
+Batting,9,1318,Andre Russell,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,168.13,198,177.27,137.75,177.27,False,-9.15,-1.31,-7.84
+Batting,10,1077,David Miller,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,159.05,64,128.12,134.97,128.12,False,30.92,-1.97,32.89
+Batting,11,2984,Sikandar Raza,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,147.27,49,95.92,134.97,95.92,False,51.35,-1.97,53.32
+Batting,12,2417,Akeal Hosein,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,128.97,8,125.0,88.82,101.41,True,27.57,9.03,18.54
+Batting,13,2436,Dasun Shanaka,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,150.43,259,120.08,137.75,120.08,False,30.35,-1.31,31.66
+Batting,14,4260,Heinrich Klaasen,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,157.36,18,161.11,134.97,149.23,True,8.13,-1.97,10.1
+Batting,15,6460,Ayush Badoni,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,150.76,65,140.0,134.97,140.0,False,10.76,-1.97,12.72
+Batting,16,6726,Romario Shepherd,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,153.53,82,168.29,137.75,168.29,False,-14.76,-1.31,-13.45
+Batting,17,6423,Riyan Parag,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,158.31,79,132.91,134.97,132.91,False,25.4,-1.97,27.36
+Batting,18,3374,Mark Chapman,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,145.85,36,147.22,134.97,147.22,False,-1.37,-1.97,0.59
+Batting,19,8182,Donovan Ferreira,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,170.61,104,142.31,137.75,142.31,False,28.31,-1.31,29.62
+Batting,20,8,Mahendra Singh Dhoni,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,153.35,74,132.43,137.75,132.43,False,20.92,-1.31,22.23
+Batting,21,143,Dinesh Karthik,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,168.4,209,162.68,137.75,162.68,False,5.72,-1.31,7.03
+Batting,22,2680,Nurul Hasan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,136.03,86,110.47,137.75,110.47,False,25.56,-1.31,26.87
+Batting,23,7741,Gareth Delany,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,138.43,35,77.14,137.75,77.14,False,61.29,-1.31,62.6
+Batting,24,3275,Alzarri Joseph,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,95.35,1,100.0,88.82,89.52,True,5.83,9.03,-3.2
+Batting,25,1107,Mohammad Nabi,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,144.61,35,108.57,134.97,108.57,False,36.04,-1.97,38.0
+Batting,26,3276,Gudakesh Motie,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,148.8,20,75.0,137.75,75.0,False,73.8,-1.31,75.11
+Batting,27,152,Ravindra Jadeja,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,135.11,357,133.05,137.75,133.05,False,2.06,-1.31,3.37
+Batting,28,2921,Fakhar Zaman,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,152.63,142,116.9,136.73,116.9,False,35.73,13.16,22.57
+Batting,29,6448,Ibrahim Zadran,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,122.86,390,111.03,136.73,111.03,False,11.83,13.16,-1.33
+Batting,30,2463,Ryan Burl,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,126.62,23,86.96,134.97,86.96,False,39.66,-1.97,41.63
+Batting,31,3323,Jimmy Neesham,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,141.07,117,119.66,137.75,119.66,False,21.41,-1.31,22.72
+Batting,32,7905,Tanzim Sakib,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,113.66,2,0.0,88.82,78.37,True,35.29,9.03,26.26
+Batting,33,6651,Towhid Hridoy,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,137.1,171,111.7,134.97,111.7,False,25.41,-1.97,27.37
+Batting,34,4986,Rovman Powell,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,139.5,54,98.15,134.97,98.15,False,41.35,-1.97,43.32
+Batting,35,4755,Shivam Dube,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,153.39,128,161.72,134.97,161.72,False,-8.33,-1.97,-6.37
+Batting,36,3916,Jitesh Sharma,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,159.45,473,154.55,137.75,154.55,False,4.9,-1.31,6.21
+Batting,37,1101,George Dockrell,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,144.89,179,126.26,137.75,126.26,False,18.63,-1.31,19.94
+Batting,38,4708,Rinku Singh,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,150.73,616,152.92,137.75,152.92,False,-2.19,-1.31,-0.88
+Batting,39,2382,Jamie Overton,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,144.44,11,109.09,137.75,125.62,True,18.82,-1.31,20.13
+Batting,40,2639,Marcus Stoinis,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,162.82,124,154.84,134.97,154.84,False,7.98,-1.97,9.95
+Batting,41,3125,Nicholas Pooran,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,159.41,207,147.83,136.73,147.83,False,11.59,13.16,-1.57
+Batting,42,6288,Shubman Gill,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,156.1,1382,140.74,136.73,140.74,False,15.36,13.16,2.2
+Batting,43,4773,Jaker Ali Anik,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,134.94,20,125.0,134.97,125.0,False,9.94,-1.97,11.91
+Batting,44,7325,Harpreet Brar,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,123.66,5,60.0,88.82,81.62,True,42.05,9.03,33.02
+Batting,45,7472,Shahbaz Ahmed,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,132.9,125,104.8,137.75,104.8,False,28.1,-1.31,29.41
+Batting,46,3647,Shreyas Iyer,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,157.7,317,149.53,134.97,149.53,False,8.18,-1.97,10.14
+Batting,47,4722,Rashid Khan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,155.93,17,94.12,137.75,114.57,True,41.36,-1.31,42.67
+Batting,48,2633,Jason Holder,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,155.12,115,105.22,137.75,105.22,False,49.9,-1.31,51.21
+Batting,49,6676,Azmatullah Omarzai,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,145.97,238,128.99,137.75,128.99,False,16.98,-1.31,18.29
+Batting,50,7059,Nehal Wadhera,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,139.54,56,117.86,134.97,117.86,False,21.69,-1.97,23.65
+Batting,51,813,Jos Buttler,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,160.39,1060,152.08,136.73,152.08,False,8.31,13.16,-4.84
+Batting,52,4229,George Linde,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,160.31,0,0.0,137.75,137.75,True,22.56,-1.31,23.87
+Batting,53,3297,Shimron Hetmyer,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,148.55,579,152.33,137.75,152.33,False,-3.78,-1.31,-2.47
+Batting,54,5882,Afif Hossain,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,125.18,25,92.0,134.97,92.0,False,33.18,-1.97,35.15
+Batting,55,2687,Roston Chase,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,127.36,35,108.57,134.97,108.57,False,18.79,-1.97,20.76
+Batting,56,7808,Marco Jansen,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,133.74,30,83.33,137.75,83.33,False,50.41,-1.31,51.72
+Batting,57,8221,Nitish Reddy,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,145.62,23,134.78,134.97,134.78,False,10.84,-1.97,12.8
+Batting,58,20006,Ramandeep Singh,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,155.91,60,136.67,137.75,136.67,False,19.24,-1.31,20.55
+Batting,59,198,Manish Pandey,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,136.05,31,100.0,136.73,100.0,False,36.05,13.16,22.9
+Batting,60,3330,Hardik Pandya,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,148.3,90,182.22,134.97,182.22,False,-33.93,-1.97,-31.96
+Batting,61,3926,Rahul Tewatia,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,147.93,130,153.08,137.75,153.08,False,-5.15,-1.31,-3.84
+Batting,62,1596,Moeen Ali,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,152.83,490,136.33,137.75,136.33,False,16.5,-1.31,17.81
+Batting,63,3056,Iftikhar Ahmed,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,141.51,21,138.1,134.97,138.1,False,3.41,-1.97,5.38
+Batting,64,3628,Kagiso Rabada,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,119.15,0,0.0,88.82,88.82,True,30.33,9.03,21.3
+Batting,65,5039,Rajat Patidar,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,167.94,55,158.18,134.97,158.18,False,9.76,-1.97,11.72
+Batting,66,4812,Harry Tector,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,134.94,47,91.49,134.97,91.49,False,43.45,-1.97,45.42
+Batting,67,2003,Bhanuka Rajapaksa,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,133.59,58,125.86,134.97,125.86,False,7.73,-1.97,9.7
+Batting,68,2876,Axar Patel,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,135.73,403,141.94,137.75,141.94,False,-6.2,-1.31,-4.89
+Batting,69,4840,Odean Smith,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,138.21,5,40.0,137.75,113.31,True,24.9,-1.31,26.21
+Batting,70,4101,Mitchell Santner,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,125.64,130,133.08,137.75,133.08,False,-7.44,-1.31,-6.13
+Batting,71,4409,Sam Curran,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,133.03,387,125.32,137.75,125.32,False,7.7,-1.31,9.01
+Batting,72,2847,Shardul Thakur,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,145.25,27,74.07,137.75,74.07,False,71.18,-1.31,72.49
+Batting,73,6725,Sherfane Rutherford,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,165.26,20,160.0,134.97,160.0,False,5.26,-1.97,7.23
+Batting,74,3605,Aiden Markram,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,149.1,399,155.14,134.97,155.14,False,-6.04,-1.97,-4.08
+Batting,75,5379,Mark Adair,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,147.15,3,100.0,137.75,131.46,True,15.7,-1.31,17.01
+Batting,76,3648,Deepak Hooda,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,138.06,40,97.5,136.73,97.5,False,40.56,13.16,27.4
+Batting,77,5808,Karim Janat,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,109.68,24,37.5,134.97,37.5,False,72.18,-1.97,74.14
+Batting,78,23450,Sai Sudharsan,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,142.96,651,150.23,136.73,150.23,False,-7.27,13.16,-20.42
+Batting,79,953,Lokesh Rahul,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,148.58,733,125.92,136.73,125.92,False,22.66,13.16,9.51
+Batting,80,3782,M Shahrukh Khan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,147.6,147,160.54,137.75,160.54,False,-12.94,-1.31,-11.63
+Batting,81,6433,Darwish Rasooli,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,111.18,56,96.43,134.97,96.43,False,14.75,-1.97,16.72
+Batting,82,4853,Glenn Phillips,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,143.4,32,153.12,134.97,153.12,False,-9.73,-1.97,-7.76
+Batting,83,494,Kieron Pollard,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,123.08,2,0.0,134.97,119.09,True,3.99,-1.97,5.95
+Batting,84,6355,Shaheen Afridi,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,117.79,0,0.0,88.82,88.82,True,28.97,9.03,19.94
+Batting,85,838,Glenn Maxwell,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,157.38,85,150.59,134.97,150.59,False,6.79,-1.97,8.75
+Batting,86,7446,Abdul Samad,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,146.85,91,160.44,137.75,160.44,False,-13.59,-1.31,-12.28
+Batting,87,5837,Mahedi Hasan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,109.6,33,109.09,137.75,109.09,False,0.51,-1.31,1.82
+Batting,88,2258,Sanju Samson,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,150.27,610,135.74,136.73,135.74,False,14.53,13.16,1.37
+Batting,89,4117,Ishan Kishan,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,162.3,799,118.77,136.73,118.77,False,43.52,13.16,30.36
+Batting,90,6160,Chamika Karunaratne,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,101.36,3,200.0,137.75,148.12,True,-46.76,-1.31,-45.45
+Batting,91,21790,Tashinga Musekiwa,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,114.89,45,104.44,137.75,104.44,False,10.45,-1.31,11.76
+Batting,92,7260,Dhruv Jurel,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,165.45,43,176.74,136.73,176.74,False,-11.3,13.16,-24.45
+Batting,93,4639,Wellington Masakadza,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,108.22,2,100.0,88.82,90.14,True,18.08,9.03,9.05
+Batting,94,2490,Mohammad Nawaz,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,135.58,170,149.41,137.75,149.41,False,-13.83,-1.31,-12.52
+Batting,95,507,Mohammad Mahmudullah,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,124.83,4,125.0,134.97,132.87,True,-8.04,-1.97,-6.07
+Batting,96,5939,Cameron Green,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,130.0,128,140.62,134.97,140.62,False,-10.62,-1.97,-8.66
+Batting,97,6512,Michael Bracewell,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,130.09,132,140.91,137.75,140.91,False,-10.82,-1.31,-9.51
+Batting,98,21781,Clive Madande,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,101.3,68,104.41,137.75,104.41,False,-3.11,-1.31,-1.8
+Batting,99,25139,Shubham Dubey,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,154.55,11,145.45,137.75,141.01,True,13.54,-1.31,14.85
+Batting,100,7903,Shamim Hossain,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,127.04,194,134.02,137.75,134.02,False,-6.98,-1.31,-5.67
+Batting,101,3489,Salman Agha,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,108.08,63,136.51,134.97,136.51,False,-28.43,-1.97,-26.47
+Batting,102,25213,Dewald Brevis,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,127.1,5,40.0,134.97,111.23,True,15.87,-1.97,17.84
+Batting,103,5189,Faheem Ashraf,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,140.1,9,188.89,137.75,156.92,True,-16.82,-1.31,-15.51
+Batting,104,360,Bhuvneshwar Kumar,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,90.38,0,0.0,88.82,88.82,True,1.56,9.03,-7.47
+Batting,105,4246,Nitish Rana,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,146.7,64,104.69,136.73,104.69,False,42.02,13.16,28.86
+Batting,106,4106,Daryl Mitchell,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,144.41,70,171.43,134.97,171.43,False,-27.02,-1.97,-25.05
+Batting,107,4904,Kamindu Mendis,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,126.78,31,100.0,134.97,100.0,False,26.78,-1.97,28.74
+Batting,108,4391,Liam Livingstone,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,152.65,41,246.34,134.97,246.34,False,-93.7,-1.97,-91.73
+Batting,109,2526,Ish Sodhi,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,112.03,0,0.0,88.82,88.82,True,23.21,9.03,14.18
+Batting,110,4703,Rishabh Pant,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,135.04,147,112.93,134.97,112.93,False,22.11,-1.97,24.08
+Batting,111,3644,Kuldeep Yadav,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,78.5,1,0.0,88.82,83.27,True,-4.77,9.03,-13.8
+Batting,112,4823,Washington Sundar,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,127.07,42,121.43,134.97,121.43,False,5.64,-1.97,7.61
+Batting,113,7544,Venkatesh Iyer,Top Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,127.04,246,145.12,136.73,145.12,False,-18.08,13.16,-31.24
+Batting,114,29888,Harshit Rana,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,111.35,6,50.0,137.75,112.68,True,-1.33,-1.31,-0.02
+Batting,115,4926,Shadab Khan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,126.71,169,152.07,137.75,152.07,False,-25.36,-1.31,-24.05
+Batting,116,6464,Arshdeep Singh,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,95.35,2,300.0,88.82,113.67,True,-18.32,9.03,-27.35
+Batting,117,1758,Patrick Cummins,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,148.51,9,422.22,137.75,244.42,True,-95.91,-1.31,-94.6
+Batting,118,7094,Curtis Campher,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,117.29,14,121.43,134.97,128.43,True,-11.14,-1.97,-9.18
+Batting,119,305,Ravichandran Ashwin,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,137.97,18,94.44,134.97,112.87,True,25.1,-1.97,27.07
+Batting,120,4219,Krunal Pandya,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,127.21,61,126.23,134.97,126.23,False,0.98,-1.97,2.95
+Batting,121,786,Chris Jordan,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,122.48,0,0.0,137.75,137.75,True,-15.27,-1.31,-13.96
+Batting,122,4900,Wanindu Hasaranga,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,119.64,112,142.86,137.75,142.86,False,-23.22,-1.31,-21.91
+Batting,123,4111,Khushdil Shah,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,91.18,34,158.82,137.75,158.82,False,-67.65,-1.31,-66.34
+Batting,124,4895,Charith Asalanka,Middle Order,Ordinary Low Pressure (Q < 30),HP Strike Rate,116.11,21,114.29,134.97,114.29,False,1.83,-1.97,3.79
+Batting,125,19316,Maheesh Theekshana,Lower/Tail,General Non-High Pressure (Q < 70),HP Strike Rate,63.32,0,0.0,88.82,88.82,True,-25.51,9.03,-34.53
+Batting,126,3298,Jofra Archer,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,126.87,11,154.55,137.75,144.85,True,-17.99,-1.31,-16.68
+Batting,127,4494,Abhinav Manohar,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,109.09,103,143.69,137.75,143.69,False,-34.6,-1.31,-33.29
+Batting,128,8380,Mohammad Rishad Hossain,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,119.29,8,87.5,137.75,120.27,True,-0.98,-1.31,0.33
+Batting,129,2261,Harshal Patel,Finisher,General Non-High Pressure (Q < 70),HP Strike Rate,101.45,7,171.43,137.75,148.46,True,-47.01,-1.31,-45.7
+Bowling,1,5577,Sai Kishore,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.94,55,9.93,8.14,9.93,False,2.99,0.28,2.71
+Bowling,2,2417,Akeal Hosein,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,5.65,628,7.67,8.25,7.67,False,2.02,-0.33,2.35
+Bowling,3,5979,Abrar Ahmed,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,5.01,148,7.46,8.14,7.46,False,2.45,0.28,2.17
+Bowling,4,781,Sunil Narine,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,5.83,276,8.43,8.14,8.43,False,2.61,0.28,2.33
+Bowling,5,2490,Mohammad Nawaz,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,5.91,235,7.53,8.14,7.53,False,1.63,0.28,1.35
+Bowling,6,34485,Sufiyan Muqeem,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,5.64,111,6.22,8.14,6.22,False,0.58,0.28,0.3
+Bowling,7,3628,Kagiso Rabada,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.81,471,8.66,7.78,8.66,False,-0.15,-1.31,1.16
+Bowling,8,5837,Mahedi Hasan,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.05,229,7.65,8.25,7.65,False,1.6,-0.33,1.93
+Bowling,9,2382,Jamie Overton,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.23,60,11.5,8.14,11.5,False,4.27,0.28,3.99
+Bowling,10,2878,Mohit Sharma,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,8.69,339,9.96,9.26,9.96,False,1.27,0.23,1.05
+Bowling,11,3644,Kuldeep Yadav,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.31,244,10.45,8.14,10.45,False,3.14,0.28,2.86
+Bowling,12,4900,Wanindu Hasaranga,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.52,371,7.7,8.14,7.7,False,0.18,0.28,-0.1
+Bowling,13,4926,Shadab Khan,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.7,126,7.76,8.14,7.76,False,1.06,0.28,0.78
+Bowling,14,3697,Kyle Jamieson,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.06,240,9.85,8.25,9.85,False,2.79,-0.33,3.12
+Bowling,15,28,Ishant Sharma,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.03,108,9.11,7.78,9.11,False,-0.92,-1.31,0.39
+Bowling,16,2933,Jasprit Bumrah,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.92,418,6.09,8.25,6.09,False,-0.83,-0.33,-0.5
+Bowling,17,2463,Ryan Burl,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.99,56,9.32,8.14,9.32,False,2.33,0.28,2.05
+Bowling,18,6256,Varun Chakravarthy,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.04,290,7.57,8.14,7.57,False,0.53,0.28,0.25
+Bowling,19,4641,Lungi Ngidi,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.41,217,8.93,8.25,8.93,False,0.53,-0.33,0.85
+Bowling,20,1107,Mohammad Nabi,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.75,130,10.75,8.14,10.75,False,4.0,0.28,3.72
+Bowling,21,4373,Mustafizur Rahman,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.37,289,7.31,8.25,7.31,False,-0.06,-0.33,0.27
+Bowling,22,6355,Shaheen Afridi,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.53,409,7.2,8.25,7.2,False,-0.32,-0.33,0.01
+Bowling,23,6450,Mujeeb Ur Rahman,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.02,290,7.63,8.25,7.63,False,0.61,-0.33,0.94
+Bowling,24,4722,Rashid Khan,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.44,400,7.46,8.14,7.46,False,0.02,0.28,-0.26
+Bowling,25,4101,Mitchell Santner,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.78,375,7.33,8.14,7.33,False,0.55,0.28,0.27
+Bowling,26,2681,Taskin Ahmed,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.69,353,7.75,8.25,7.75,False,0.06,-0.33,0.39
+Bowling,27,6669,Mohsin Khan,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.17,162,7.63,8.25,7.63,False,-0.54,-0.33,-0.21
+Bowling,28,1813,Deepak Chahar,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.16,349,7.94,7.78,7.94,False,-1.22,-1.31,0.09
+Bowling,29,6523,Blessing Muzarabani,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.75,360,7.3,8.25,7.3,False,-0.45,-0.33,-0.12
+Bowling,30,7327,Rasikh Salam,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.1,75,8.64,8.25,8.64,False,-0.46,-0.33,-0.13
+Bowling,31,6161,Rahul Chahar,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,6.94,161,7.3,8.14,7.3,False,0.36,0.28,0.08
+Bowling,32,8661,Matheesha Pathirana,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,8.42,468,8.14,9.26,8.14,False,-0.28,0.23,-0.51
+Bowling,33,5940,Riley Meredith,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.31,38,8.37,8.25,8.37,False,-0.94,-0.33,-0.61
+Bowling,34,7690,Saim Ayub,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.16,124,8.85,8.14,8.85,False,1.7,0.28,1.42
+Bowling,35,278,Tim Southee,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.21,268,7.28,8.25,7.28,False,-0.93,-0.33,-0.6
+Bowling,36,1318,Andre Russell,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,9.91,475,10.76,9.26,10.76,False,0.85,0.23,0.63
+Bowling,37,4823,Washington Sundar,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.38,170,9.04,8.14,9.04,False,1.65,0.28,1.37
+Bowling,38,2526,Ish Sodhi,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.23,147,8.94,8.14,8.94,False,0.71,0.28,0.43
+Bowling,39,3298,Jofra Archer,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.66,445,7.69,8.25,7.69,False,0.02,-0.33,0.35
+Bowling,40,2847,Shardul Thakur,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.37,255,9.86,8.25,9.86,False,0.49,-0.33,0.81
+Bowling,41,47050,Shamar Joseph,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.24,100,11.1,8.25,11.1,False,1.86,-0.33,2.19
+Bowling,42,6628,Gerald Coetzee,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.31,163,8.91,8.25,8.91,False,0.59,-0.33,0.92
+Bowling,43,6512,Michael Bracewell,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.04,163,7.44,8.14,7.44,False,0.39,0.28,0.11
+Bowling,44,22920,Jacob Duffy,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.1,285,8.46,7.78,8.46,False,-0.64,-1.31,0.67
+Bowling,45,6287,Yash Thakur,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.61,111,11.3,8.25,11.3,False,1.69,-0.33,2.02
+Bowling,46,7920,Nathan Ellis,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.24,122,8.7,8.25,8.7,False,0.47,-0.33,0.8
+Bowling,47,1389,Sean Abbott,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.68,48,10.25,8.25,10.25,False,1.57,-0.33,1.9
+Bowling,48,29888,Harshit Rana,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.47,200,9.87,8.25,9.87,False,1.4,-0.33,1.73
+Bowling,49,7967,Noor Ahmad,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.61,254,7.89,8.14,7.89,False,0.28,0.28,-0.0
+Bowling,50,22134,Luke Jongwe,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,8.54,188,9.38,9.26,9.38,False,0.85,0.23,0.62
+Bowling,51,39657,Eshan Malinga,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.49,232,9.13,8.25,9.13,False,0.64,-0.33,0.97
+Bowling,52,7364,Haris Rauf,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.93,211,8.25,8.25,8.25,False,-0.68,-0.33,-0.36
+Bowling,53,4219,Krunal Pandya,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.8,223,8.18,8.14,8.18,False,0.38,0.28,0.1
+Bowling,54,25048,Umran Malik,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.9,76,10.26,8.14,10.26,False,1.36,0.28,1.08
+Bowling,55,8221,Nitish Reddy,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.04,66,9.82,8.14,9.82,False,0.78,0.28,0.49
+Bowling,56,1612,Yuzvendra Chahal,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.47,222,7.89,8.14,7.89,False,-0.57,0.28,-0.85
+Bowling,57,2636,Adam Zampa,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.39,87,10.07,8.14,10.07,False,1.68,0.28,1.4
+Bowling,58,2261,Harshal Patel,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,9.06,877,8.85,9.26,8.85,False,-0.2,0.23,-0.43
+Bowling,59,4265,T Natarajan,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.93,156,9.81,8.25,9.81,False,0.88,-0.33,1.21
+Bowling,60,8380,Mohammad Rishad Hossain,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.83,128,7.22,8.14,7.22,False,-0.61,0.28,-0.89
+Bowling,61,19316,Maheesh Theekshana,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.47,725,7.08,8.25,7.08,False,-0.39,-0.33,-0.06
+Bowling,62,360,Bhuvneshwar Kumar,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.33,785,6.7,7.78,6.7,False,-2.64,-1.31,-1.32
+Bowling,63,5944,Mohammed Siraj,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.05,608,7.52,7.78,7.52,False,-1.53,-1.31,-0.22
+Bowling,64,829,Mitchell Starc,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.91,256,9.56,8.25,9.56,False,-0.34,-0.33,-0.02
+Bowling,65,1566,Mohammed Shami,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.45,472,7.09,7.78,7.09,False,-2.36,-1.31,-1.04
+Bowling,66,2687,Roston Chase,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.4,187,7.44,8.14,7.44,False,0.05,0.28,-0.23
+Bowling,67,830,Josh Hazlewood,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.66,389,7.43,8.25,7.43,False,-1.23,-0.33,-0.9
+Bowling,68,4692,Lockie Ferguson,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.89,201,7.94,8.25,7.94,False,0.05,-0.33,0.38
+Bowling,69,2054,Jason Behrendorff,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.46,147,8.29,7.78,8.29,False,-2.18,-1.31,-0.86
+Bowling,70,1758,Patrick Cummins,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.98,321,9.63,8.25,9.63,False,0.64,-0.33,0.97
+Bowling,71,3323,Jimmy Neesham,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.31,78,7.54,8.14,7.54,False,-0.77,0.28,-1.05
+Bowling,72,152,Ravindra Jadeja,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.72,202,8.02,8.14,8.02,False,0.3,0.28,0.02
+Bowling,73,4874,Richard Ngarava,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.46,441,6.95,8.25,6.95,False,-1.5,-0.33,-1.17
+Bowling,74,7741,Gareth Delany,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.41,84,7.71,8.14,7.71,False,0.31,0.28,0.02
+Bowling,75,3275,Alzarri Joseph,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.25,236,9.25,8.25,9.25,False,0.01,-0.33,0.34
+Bowling,76,6464,Arshdeep Singh,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.12,833,8.33,8.25,8.33,False,-0.78,-0.33,-0.45
+Bowling,77,5441,Barry McCarthy,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.33,159,8.34,8.25,8.34,False,0.01,-0.33,0.34
+Bowling,78,3174,Matt Henry,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.18,259,8.5,7.78,8.5,False,-1.68,-1.31,-0.37
+Bowling,79,8049,Naseem Shah,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.05,201,7.94,8.25,7.94,False,-0.11,-0.33,0.22
+Bowling,80,3276,Gudakesh Motie,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.42,118,7.68,8.14,7.68,False,-0.74,0.28,-1.02
+Bowling,81,2984,Sikandar Raza,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.05,293,6.49,8.14,6.49,False,-0.56,0.28,-0.84
+Bowling,82,5809,Naveen ul Haq,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.72,218,8.34,8.25,8.34,False,-0.38,-0.33,-0.05
+Bowling,83,2633,Jason Holder,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.27,385,8.2,8.25,8.2,False,-1.07,-0.33,-0.74
+Bowling,84,5939,Cameron Green,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.41,135,8.98,8.14,8.98,False,0.57,0.28,0.29
+Bowling,85,4391,Liam Livingstone,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.66,58,7.97,8.14,7.97,False,-0.69,0.28,-0.97
+Bowling,86,38855,Mohammad Saifuddin,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.26,100,9.54,8.25,9.54,False,1.28,-0.33,1.6
+Bowling,87,23,Piyush Chawla,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.68,148,7.26,8.14,7.26,False,-1.43,0.28,-1.71
+Bowling,88,6683,Mayank Markande,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.46,37,7.78,8.14,7.78,False,-0.67,0.28,-0.95
+Bowling,89,1487,Adam Milne,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.03,151,7.83,8.25,7.83,False,-2.2,-0.33,-1.87
+Bowling,90,7322,Yash Dayal,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.84,223,9.17,8.25,9.17,False,0.33,-0.33,0.66
+Bowling,91,27960,Mayank Yadav,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.05,50,7.68,8.25,7.68,False,-0.37,-0.33,-0.04
+Bowling,92,58246,Prince Yadav,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.37,119,8.62,8.25,8.62,False,0.25,-0.33,0.58
+Bowling,93,2334,Dwaine Pretorius,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,9.53,143,8.98,9.26,8.98,False,-0.55,0.23,-0.77
+Bowling,94,7503,Ravi Bishnoi,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.67,259,7.95,8.14,7.95,False,-0.73,0.28,-1.01
+Bowling,95,2399,Dushmantha Chameera,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.01,450,8.01,8.25,8.01,False,-1.0,-0.33,-0.67
+Bowling,96,2876,Axar Patel,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.54,472,7.81,8.14,7.81,False,0.26,0.28,-0.02
+Bowling,97,7240,FazalHaq Farooqi,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.08,421,7.51,8.25,7.51,False,-0.57,-0.33,-0.25
+Bowling,98,395,Karn Sharma,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.95,29,9.72,8.14,9.72,False,-0.23,0.28,-0.51
+Bowling,99,786,Chris Jordan,Death Specialist,General Non-High Pressure (Q < 70),HP Economy Rate,9.07,310,10.03,9.26,10.03,False,0.95,0.23,0.72
+Bowling,100,8530,Kartik Tyagi,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.98,59,10.17,8.25,10.17,False,0.18,-0.33,0.51
+Bowling,101,479,Adil Rashid,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.71,188,6.77,8.14,6.77,False,-1.95,0.28,-2.23
+Bowling,102,4639,Wellington Masakadza,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.99,110,6.6,8.14,6.6,False,-1.39,0.28,-1.67
+Bowling,103,36982,Suyash Sharma,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.06,95,7.96,8.14,7.96,False,-0.1,0.28,-0.38
+Bowling,104,6676,Azmatullah Omarzai,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.73,318,8.3,7.78,8.3,False,-1.43,-1.31,-0.11
+Bowling,105,3330,Hardik Pandya,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.92,374,7.83,8.25,7.83,False,-1.09,-0.33,-0.76
+Bowling,106,6281,Abhishek Sharma,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,7.99,59,7.73,8.14,7.73,False,-0.26,0.28,-0.54
+Bowling,107,2320,Trent Boult,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.31,520,7.08,7.78,7.08,False,-2.22,-1.31,-0.91
+Bowling,108,1944,Keshav Maharaj,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.45,109,7.32,8.14,7.32,False,-1.13,0.28,-1.41
+Bowling,109,2436,Dasun Shanaka,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.02,70,8.66,8.14,8.66,False,-0.36,0.28,-0.64
+Bowling,110,7905,Tanzim Sakib,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.61,114,6.79,8.25,6.79,False,-1.82,-0.33,-1.49
+Bowling,111,3653,Avesh Khan,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.47,292,8.4,8.25,8.4,False,-1.06,-0.33,-0.73
+Bowling,112,4489,Prasidh Krishna,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.47,207,8.2,8.25,8.2,False,-1.26,-0.33,-0.93
+Bowling,113,5189,Faheem Ashraf,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.89,87,8.28,8.25,8.28,False,-0.61,-0.33,-0.28
+Bowling,114,4807,Joshua Little,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.4,144,7.62,8.25,7.62,False,-0.77,-0.33,-0.45
+Bowling,115,4409,Sam Curran,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.64,323,8.32,8.25,8.32,False,-1.32,-0.33,-0.99
+Bowling,116,6806,Tushar Deshpande,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.57,281,8.48,8.25,8.48,False,-2.1,-0.33,-1.77
+Bowling,117,7052,Dunith Wellalage,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.02,50,6.48,8.25,6.48,False,-2.54,-0.33,-2.21
+Bowling,118,4816,Khaleel Ahmed,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.41,462,8.04,7.78,8.04,False,-2.37,-1.31,-1.06
+Bowling,119,1071,Jaydev Unadkat,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.79,118,9.05,8.25,9.05,False,-0.73,-0.33,-0.41
+Bowling,120,5808,Karim Janat,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.95,29,10.34,8.14,10.34,False,1.39,0.28,1.11
+Bowling,121,4837,Obed McCoy,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.16,132,8.32,8.25,8.32,False,-1.84,-0.33,-1.51
+Bowling,122,19312,Nuwan Thushara,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.53,336,8.3,8.25,8.3,False,-1.23,-0.33,-0.9
+Bowling,123,1596,Moeen Ali,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.25,203,7.83,8.14,7.83,False,-1.41,0.28,-1.7
+Bowling,124,7344,Shoriful Islam,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.26,283,7.72,8.25,7.72,False,-1.54,-0.33,-1.21
+Bowling,125,305,Ravichandran Ashwin,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,8.11,210,6.97,8.14,6.97,False,-1.14,0.28,-1.42
+Bowling,126,7808,Marco Jansen,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.36,289,8.91,8.25,8.91,False,-0.46,-0.33,-0.13
+Bowling,127,58134,Digvesh Rathi,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.51,134,7.43,8.14,7.43,False,-2.07,0.28,-2.36
+Bowling,128,5379,Mark Adair,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.08,281,5.94,8.25,5.94,False,-4.15,-0.33,-3.82
+Bowling,129,8746,Vaibhav Arora,Powerplay Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.47,329,9.08,7.78,9.08,False,-1.38,-1.31,-0.07
+Bowling,130,6726,Romario Shepherd,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.34,322,9.6,8.14,9.6,False,-0.74,0.28,-1.02
+Bowling,131,2639,Marcus Stoinis,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.37,87,8.48,8.14,8.48,False,-1.89,0.28,-2.17
+Bowling,132,4755,Shivam Dube,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.29,39,9.38,8.14,9.38,False,-0.9,0.28,-1.18
+Bowling,133,3629,Corbin Bosch,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.47,66,6.36,8.14,6.36,False,-3.11,0.28,-3.39
+Bowling,134,2411,Sandeep Sharma,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.2,186,7.65,8.25,7.65,False,-2.55,-0.33,-2.23
+Bowling,135,5041,Mukesh Kumar,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.8,241,8.17,8.25,8.17,False,-2.63,-0.33,-2.3
+Bowling,136,5738,Xavier Bartlett,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.23,182,9.89,8.25,9.89,False,-0.34,-0.33,-0.01
+Bowling,137,4487,Vyshak Kumar,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.04,91,8.97,8.14,8.97,False,-1.07,0.28,-1.35
+Bowling,138,2315,Reece Topley,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,9.92,162,7.41,8.25,7.41,False,-2.51,-0.33,-2.18
+Bowling,139,21784,Brad Evans,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.14,158,8.16,8.25,8.16,False,-1.97,-0.33,-1.65
+Bowling,140,7270,Anrich Nortje,Multi-Phase,Ordinary Low Pressure (Q < 30),HP Economy Rate,10.42,238,9.86,8.25,9.86,False,-0.56,-0.33,-0.23
+Bowling,141,7472,Shahbaz Ahmed,Middle Specialist,Ordinary Low Pressure (Q < 30),HP Economy Rate,11.22,94,11.3,8.14,11.3,False,0.08,0.28,-0.2

@@ -1,0 +1,4 @@
+comp_tier,matches,total_deliveries,mean_team_runs_per_del,mean_expected_team_runs,mean_batter_runs_per_bf,mean_expected_batter_runs,mean_bowler_runs_per_legal,mean_expected_bowler_runs,bowler_wkt_rate_per_legal,expected_bowler_wkt_rate
+Emerging,30,6973,1.2718,1.3081,1.2508,1.2839,1.2506,1.2829,0.0539,0.0518
+IPL,361,86446,1.4819,1.4018,1.468,1.3812,1.4677,1.3808,0.0499,0.0495
+T20I,441,102483,1.3639,1.3335,1.34,1.3088,1.3394,1.3081,0.0552,0.0529

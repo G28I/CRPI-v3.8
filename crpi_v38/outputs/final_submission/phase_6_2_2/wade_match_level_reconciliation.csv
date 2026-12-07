@@ -1,0 +1,29 @@
+match_id,season,match_date,competition,comp_tier,home_team,away_team,opponent,is_hp_match,hp_balls_faced,hp_runs_scored,total_balls_faced,total_runs_scored,dismissals,is_ipl_match,reconciliation_category
+13613,2022,2022-02-13,Sri Lanka in Australia T20I Series 2022,T20I,Australia,Sri Lanka,Sri Lanka,True,4,13,4,13,0,False,HIGH_PRESSURE
+13616,2022,2022-02-20,Sri Lanka in Australia T20I Series 2022,T20I,Australia,Sri Lanka,Sri Lanka,True,27,43,27,43,0,False,HIGH_PRESSURE
+14097,2022,2022-03-28,IPL 2022,IPL,Gujarat Titans,Lucknow Super Giants,Lucknow Super Giants,False,0,0,29,30,1,True,IPL_REGULAR
+14103,2022,2022-04-02,IPL 2022,IPL,Gujarat Titans,Delhi Capitals,Delhi Capitals,False,0,0,2,1,1,True,IPL_REGULAR
+14109,2022,2022-04-08,IPL 2022,IPL,Punjab Kings,Gujarat Titans,Punjab Kings,False,0,0,7,6,1,True,IPL_REGULAR
+14114,2022,2022-04-11,IPL 2022,IPL,Sunrisers Hyderabad,Gujarat Titans,Sunrisers Hyderabad,False,0,0,19,19,1,True,IPL_REGULAR
+14117,2022,2022-04-14,IPL 2022,IPL,Rajasthan Royals,Gujarat Titans,Rajasthan Royals,False,0,0,6,12,0,True,IPL_REGULAR
+14151,2022,2022-05-10,IPL 2022,IPL,Lucknow Super Giants,Gujarat Titans,Lucknow Super Giants,False,0,0,7,10,1,True,IPL_REGULAR
+14156,2022,2022-05-15,IPL 2022,IPL,Chennai Super Kings,Gujarat Titans,Chennai Super Kings,False,0,0,15,20,1,True,IPL_REGULAR
+14161,2022,2022-05-19,IPL 2022,IPL,Royal Challengers Bengaluru,Gujarat Titans,Royal Challengers Bengaluru,False,0,0,13,16,1,True,IPL_REGULAR
+15187,2022,2022-05-24,IPL 2022,IPL,Gujarat Titans,Rajasthan Royals,Rajasthan Royals,False,0,0,30,35,1,True,IPL_REGULAR
+15190,2022,2022-05-29,IPL 2022,IPL,Gujarat Titans,Rajasthan Royals,Rajasthan Royals,False,0,0,10,8,1,True,IPL_REGULAR
+15459,2022,2022-06-08,Australia in Sri Lanka T20I Series 2022,T20I,Sri Lanka,Australia,Sri Lanka,False,0,0,26,26,0,False,T20I_REGULAR
+15460,2022,2022-06-11,Australia in Sri Lanka T20I Series 2022,T20I,Sri Lanka,Australia,Sri Lanka,True,8,13,8,13,0,False,HIGH_PRESSURE
+17394,2022,2022-09-20,Australia in India T20I Series 2022,T20I,India,Australia,India,True,20,41,21,45,0,False,HIGH_PRESSURE
+17396,2022,2022-09-25,Australia in India T20I Series 2022,T20I,India,Australia,India,True,3,1,3,1,1,False,HIGH_PRESSURE
+17640,2022,2022-10-05,West Indies in Australia T20I Series 2022,T20I,Australia,West Indies,West Indies,True,7,10,29,39,0,False,HIGH_PRESSURE
+17641,2022,2022-10-07,West Indies in Australia T20I Series 2022,T20I,Australia,West Indies,West Indies,True,14,16,14,16,1,False,HIGH_PRESSURE
+17763,2022,2022-10-09,England in Australia T20I Series 2022,T20I,Australia,England,England,True,15,21,15,21,1,False,HIGH_PRESSURE
+17764,2022,2022-10-12,England in Australia T20I Series 2022,T20I,Australia,England,England,True,10,10,10,10,0,False,HIGH_PRESSURE
+27061,2023,2023-11-26,Australia in India T20I Series 2023,T20I,India,Australia,India,True,23,42,23,42,0,False,HIGH_PRESSURE
+27062,2023,2023-11-28,Australia in India T20I Series 2023,T20I,India,Australia,India,True,16,28,16,28,0,False,HIGH_PRESSURE
+27063,2023,2023-12-01,Australia in India T20I Series 2023,T20I,India,Australia,India,True,23,36,23,36,0,False,HIGH_PRESSURE
+27064,2023,2023-12-03,Australia in India T20I Series 2023,T20I,India,Australia,India,True,14,21,15,22,1,False,HIGH_PRESSURE
+29815,2024,2024-02-09,West Indies in Australia T20I Series 2024,T20I,Australia,West Indies,West Indies,True,14,21,14,21,1,False,HIGH_PRESSURE
+29817,2024,2024-02-13,West Indies in Australia T20I Series 2024,T20I,Australia,West Indies,West Indies,True,7,7,7,7,0,False,HIGH_PRESSURE
+29983,2024,2024-02-23,Australia in New Zealand T20I Series 2024,T20I,New Zealand,Australia,New Zealand,True,3,1,3,1,1,False,HIGH_PRESSURE
+31242,2024,2024-04-10,IPL 2024,IPL,Rajasthan Royals,Gujarat Titans,Rajasthan Royals,False,0,0,6,4,1,True,IPL_REGULAR

@@ -1,0 +1,73 @@
+<USER_REQUEST>
+# CRPI v3.8 — Final Bootstrap Scoring Integrity Audit and Correction
+
+**Project:** Rajasthan Royals | SupeRR Selector Season 2 (Round 1)  
+**Role:** Senior Cricket Data Scientist, Quantitative Model Engineer, Independent Statistical Auditor  
+**Objective:** Correct and independently validate the bootstrap scoring pipeline against the authoritative locked Model C implementation.
+
+## 1. Governing Instructions — Strictly Binding
+
+This is a narrowly scoped statistical correction. Do not redesign the CRPI methodology.
+
+The following are locked:
+
+- Primary model: Model C.
+- Sample shrinkage: \(k_p=5.0\).
+- Competition tier multiplier: \(m_{\text{tier}}\equiv1.00\).
+- Composite weights: Impact 60%, Resilience 20%, Match MAD −20%.
+- Primary population: Policy A, 826 matches, 195,210 regular deliveries, Seasons 2022–2026.
+- Primary qualified population: 129 batters and 141 bowlers.
+- Official submission: the existing ten batters and ten bowlers.
+- Existing primary point-estimate scores, ranks, eligibility thresholds and player identities.
+
+**Do not introduce new Top 10 players. Do not replace, reorder, remove or add players to the official twenty-player submission list.**
+
+Dynamic bootstrap entrants must remain clearly separated from the locked primary qualified population.
+
+The publication and documentation corrections have already been completed. Do not repeat that work or expand this task into a document redesign.
+
+## 2. Critical Defect to Investigate
+
+The independent audit identified a discrepancy between:
+
+1. The authoritative primary scorer in `src/crpi_scoring.py`.
+2. The bootstrap implementation in `run_model_c_bootstrap_1000.py`.
+
+The reported differences include:
+
+- Primary scoring uses role-specific Z-score standardisation, while the bootstrap implementation reportedly uses pooled/global standardisation.
+- Primary scoring shrinks towards the role-population mean, while the bootstrap implementation reportedly shrinks towards zero.
+- Primary scoring uses role-specific MAD fallback values, w
+<truncated 6643 bytes>
+ty results materially change a player's reliability classification, report the change transparently.
+
+Do not start another model redesign, auction analysis, recruitment analysis or additional development phase.
+
+## Final Acceptance Standard
+
+The task can receive PASS only when:
+
+- Bootstrap scoring is mathematically and computationally consistent with the authoritative Model C scorer.
+- All 270 primary players pass the no-resampling identity test.
+- Fixed-replicate scoring parity passes.
+- The full 1,000-iteration bootstrap has been rerun successfully.
+- Updated uncertainty statistics are traceable to the corrected implementation.
+- The original twenty point-estimate selections and rankings remain unchanged.
+- Regression tests pass.
+- All evidence and checksums are delivered.
+
+**The goal is not to make the existing results look correct. The goal is to prove that the uncertainty calculations actually measure uncertainty in the locked Model C.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-18T20:49:12+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\player_dossiers\BAT_01_Matthew_Wade.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 70
+Other open documents:
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\rankings\final_output_a_point_estimate_bowlers.csv (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\EXECUTIVE_PRESENTATION.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\CRPI_V3_8_MASTER_FINAL_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\phase_6_2_2_1\PHASE_6_2_2_1_FINAL_CLARIFICATION_REPORT.md (LANGUAGE_UNSPECIFIED)
+- c:\Users\ramak\OneDrive\Desktop\rr_auction\crpi_v38\outputs\final_submission\phase_6_2_2_2\PHASE_6_2_2_2_FINAL_IDENTITY_CORRECTION.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

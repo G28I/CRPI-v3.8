@@ -1,0 +1,58 @@
+match_id,match_date,comp_name,season,category,is_supplementary,reason
+13612,2022-02-11,Sri Lanka in Australia T20I Series 2022,2022,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=114b) with DLS revised target"
+15410,2022-06-19,South Africa in India T20I Series 2022,2022,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=114b, inn2=114b)"
+15546,2022-07-02,Bangladesh in West Indies T20I Series 2022,2022,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=84b, inn2=84b)"
+15795,2022-06-26,India in Ireland T20I Series 2022,2022,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=72b, inn2=72b)"
+16753,2022-08-15,Afghanistan in Ireland T20I Series 2022,2022,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=66b, inn2=66b)"
+16754,2022-08-17,Afghanistan in Ireland T20I Series 2022,2022,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=90b, inn2=42b) with DLS revised target"
+17395,2022-09-23,Australia in India T20I Series 2022,2022,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=48b, inn2=48b) with DLS revised target"
+17765,2022-10-14,England in Australia T20I Series 2022,2022,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=72b, inn2=72b) with DLS revised target"
+20182,2023-04-01,IPL 2023,2023,supplementary_dls,True,Revised target / DLS adjustment
+21586,2023-05-29,IPL 2023,2023,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=90b) with DLS revised target"
+19959,2023-03-25,West Indies in South Africa T20I Series 2023,2023,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=66b, inn2=66b)"
+21070,2023-03-27,Ireland in Bangladesh T20I Series 2023,2023,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=48b) with DLS revised target"
+21071,2023-03-29,Ireland in Bangladesh T20I Series 2023,2023,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=102b, inn2=102b) with DLS revised target"
+23674,2023-07-16,Afghanistan in Bangladesh T20I Series 2023,2023,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=102b, inn2=102b) with DLS revised target"
+24822,2023-08-18,India in Ireland T20I Series 2023,2023,supplementary_dls,True,Revised target / DLS adjustment
+28046,2023-12-12,India in South Africa T20I Series 2023,2023,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=90b) with DLS revised target"
+28334,2023-12-31,Bangladesh in New Zealand T20I Series 2023,2023,supplementary_dls,True,Revised target / DLS adjustment
+29984,2024-02-25,Australia in New Zealand T20I Series 2024,2024,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=60b) with DLS revised target"
+31278,2024-05-11,IPL 2024,2024,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=96b, inn2=96b)"
+31281,2024-05-13,IPL 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+31284,2024-05-16,IPL 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+31288,2024-05-19,IPL 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+31707,2024-04-18,New Zealand in Pakistan T20I Series 2024,2024,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=30b, inn2=30b)"
+32610,2024-05-22,Pakistan in England T20I Series 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+32612,2024-05-28,Pakistan in England T20I Series 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+37354,2024-11-14,Pakistan in Australia T20I Series 2024,2024,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=42b, inn2=42b) with DLS revised target"
+32622,2024-05-20,Netherlands Tri-Nation T20I Series 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+38797,2024-12-14,Pakistan in South Africa T20I Series 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+36098,2024-08-28,South Africa in West Indies T20I Series 2024,2024,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=78b, inn2=78b) with DLS revised target"
+34428,2024-07-28,India in Sri Lanka T20I Series 2024,2024,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=48b) with DLS revised target"
+36564,2024-09-15,Australia in England T20I Series 2024,2024,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+36208,2025-09-10,South Africa in England T20I Series 2025,2025,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=54b, inn2=30b) with DLS revised target"
+36210,2025-09-14,South Africa in England T20I Series 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+40727,2025-04-18,IPL 2025,2025,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=84b, inn2=84b) with DLS revised target"
+40749,2025-05-06,IPL 2025,2025,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=114b) with DLS revised target"
+40761,2025-05-17,IPL 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+39809,2025-03-18,Pakistan in New Zealand T20I Series 2025,2025,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=90b, inn2=90b) with DLS revised target"
+39983,2025-02-22,Ireland in Zimbabwe T20I Series 2025,2025,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=54b, inn2=54b)"
+39985,2025-02-25,Ireland in Zimbabwe T20I Series 2025,2025,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=108b, inn2=108b)"
+41502,2025-06-12,West Indies in Ireland T20I Series 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+41503,2025-06-14,West Indies in Ireland T20I Series 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+41851,2026-02-01,West Indies in South Africa T20I Series 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=60b, inn2=60b) with DLS revised target"
+41975,2025-10-29,India in Australia T20I Series 2025,2025,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=108b, inn2=108b)"
+42030,2025-12-17,South Africa in India T20I Series 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+46008,2025-09-19,England in Ireland T20I series 2025,2025,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+46311,2025-10-03,Australia in New Zealand T20I Series 2025,2025,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=54b, inn2=54b)"
+46749,2025-10-23,England in New Zealand T20I Series 2025,2025,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=84b, inn2=84b)"
+50137,2026-04-07,IPL 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=66b, inn2=66b) with DLS revised target"
+50371,2026-05-07,IPL 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=114b, inn2=114b) with DLS revised target"
+48513,2026-01-10,Pakistan in Sri Lanka T20I Series 2026,2026,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+48514,2026-01-12,Pakistan in Sri Lanka T20I Series 2026,2026,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=72b, inn2=72b)"
+48610,2026-01-30,England in Sri Lanka T20I Series 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=102b, inn2=90b) with DLS revised target"
+48611,2026-02-01,England in Sri Lanka T20I Series 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=120b, inn2=102b) with DLS revised target"
+50189,2026-04-29,New Zealand in Bangladesh T20I Series 2026,2026,pre_toss_abandoned,False,No delivery records in ball_by_ball (Abandoned / No Result)
+50190,2026-05-02,New Zealand in Bangladesh T20I Series 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=90b, inn2=90b) with DLS revised target"
+50408,2026-10-17,West Indies in India T20I Series 2026,2026,supplementary_shortened,True,"Shortened match (< 20 scheduled overs: inn1=54b, inn2=54b)"
+54711,2026-09-22,India in Japan T20I Match 2026,2026,supplementary_dls_shortened,True,"Shortened match (< 20 scheduled overs: inn1=30b, inn2=30b) with DLS revised target"
