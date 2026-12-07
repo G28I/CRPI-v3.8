@@ -1,0 +1,2 @@
+experiment_id,phase,title,configuration,baseline_reference,status,key_finding
+EXP-P7-00,Init,Baseline Checksum & Environment Capture,"Python 3.14.7, Main SHA 585ea00a, 219 tracked checksums",main@585ea00a,COMPLETED,Baseline inventory and SHA-256 hashes established prior to Phase 7 edits.

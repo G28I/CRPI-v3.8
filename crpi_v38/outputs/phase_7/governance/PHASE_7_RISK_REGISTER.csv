@@ -1,0 +1,10 @@
+risk_id,preliminary_finding,initial_severity,target_phase,investigation_status,classification,summary
+CRPI-01,Competition dataset exposure and unresolved redistribution rights,Critical,Phase 7.0,OPEN,Engineering / Legal Governance Risk,Remote repository G28I/CRPI-v3.8 confirmed PUBLIC with raw proprietary CSVs and derived files tracked in 585ea00.
+CRPI-02,Weak reported future predictive validity,High,Phase 7.6,OPEN,Investigation Target,Reported 2025 (+0.1457/+0.0253) and 2026 (-0.1639/+0.0087) Spearman correlations under review across Track A and Track B.
+CRPI-03,Potential temporal feature leakage,High,Phase 7.2,OPEN,Investigation Target,Initial inspection notes determine_player_roles() fits over all years 2022-2026 and Model C selected post-hoc.
+CRPI-04,Bootstrap conditional on precomputed pressure baselines,High,Phase 7.3,OPEN,Investigation Target,Phase 6.2.3 bootstrap resamples match summaries using fixed expected runs and pressure percentiles.
+CRPI-05,"Fixed model weights, thresholds and shrinkage assumptions",Medium,Phase 7.4,OPEN,Investigation Target,Evaluate interactions across weights/Q/kp and test data-estimated Empirical Bayes variance ratios.
+CRPI-06,Fixed-tier par implementation versus venue-adjusted methodology,Medium,Phase 7.4,OPEN,Investigation Target,Initial inspection confirms venue_tier_par/match_totals dead code in pressure_engine.py with hardcoded tier_par_map 172/165/155.
+CRPI-07,Cross-competition performance comparability,Medium,Phase 7.5,OPEN,Investigation Target,Inspect IPL/T20I/Emerging residual calibration and crossover sample limits.
+CRPI-08,Historical documentation and test-count inconsistencies,Medium,Phase 7.8/7.9,OPEN,Investigation Target,Historical docs cite 92/118/126/136/146 tests and inconsistent overlap/delivery counts; pycache .pyc tracked.
+CRPI-09,Repository organization and reproducibility deficiencies,Medium,Phase 7.8/7.9,OPEN,Investigation Target,Root script clutter, missing .gitignore/CI, eager RAW_DATA_PATHS import in config.py, and non-pytest scripts named test_*.py.
