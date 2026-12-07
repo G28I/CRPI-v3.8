@@ -1,0 +1,128 @@
+{
+  "synthetic_checks": [
+    [
+      "normal_four",
+      true,
+      "(True, True, 4, 4, False, True, False, False)",
+      "(True, True, 4, 4, False, True, False, False)"
+    ],
+    [
+      "wide_plus_1",
+      true,
+      "(False, False, 2, 2, False, False, False, False)",
+      "(False, False, 2, 2, False, False, False, False)"
+    ],
+    [
+      "overstep_nb_4_plus_1",
+      true,
+      "(False, True, 5, 5, False, False, False, False)",
+      "(False, True, 5, 5, False, False, False, False)"
+    ],
+    [
+      "overstep_nb_plus_4_byes",
+      true,
+      "(False, True, 5, 1, False, False, False, False)",
+      "(False, True, 5, 1, False, False, False, False)"
+    ],
+    [
+      "other_nb_6_plus_1",
+      true,
+      "(False, True, 7, 7, False, False, False, False)",
+      "(False, True, 7, 7, False, False, False, False)"
+    ],
+    [
+      "legbyes_4_neutral",
+      true,
+      "(True, True, 4, 0, True, False, False, False)",
+      "(True, True, 4, 0, True, False, False, False)"
+    ],
+    [
+      "runout_non_striker",
+      true,
+      "(True, True, 1, 1, False, True, False, False)",
+      "(True, True, 1, 1, False, True, False, False)"
+    ],
+    [
+      "bowled_striker",
+      true,
+      "(True, True, 0, 0, False, True, True, True)",
+      "(True, True, 0, 0, False, True, True, True)"
+    ],
+    [
+      "hier_l0_mean",
+      true,
+      "1.300000",
+      "1.300000"
+    ],
+    [
+      "hier_l1_smoothing",
+      true,
+      "1.260000",
+      "1.260000"
+    ],
+    [
+      "raw_mad_even",
+      true,
+      "15.0",
+      "15.0"
+    ]
+  ],
+  "real_data_parity": {
+    "n_deliveries_checked": 195210,
+    "delivery_max_bowler_run_diff": 0,
+    "delivery_wkt_mismatches": 0,
+    "delivery_legal_mismatches": 0,
+    "bat_total_players": 881,
+    "bat_qualified_players": 129,
+    "bat_max_score_diff": 3.552713678800501e-14,
+    "bat_max_imp_diff": 2.913225216616411e-13,
+    "bat_max_res_diff": 0.0,
+    "bat_max_mad_diff": 7.105427357601002e-14,
+    "bat_rank_diffs": 0,
+    "bat_locked_csv_max_diff": 7.105427357601002e-15,
+    "bat_ties": 0,
+    "bowl_total_players": 640,
+    "bowl_qualified_players": 141,
+    "bowl_max_score_diff": 2.1316282072803006e-14,
+    "bowl_max_imp_diff": 1.2789769243681803e-13,
+    "bowl_max_res_diff": 0.0,
+    "bowl_max_mad_diff": 8.526512829121202e-14,
+    "bowl_rank_diffs": 0,
+    "bowl_locked_csv_max_diff": 7.105427357601002e-15,
+    "bowl_ties": 0,
+    "zero_direct_impact_with_ge6_legal_matches": 0
+  },
+  "edge_case_probes": [
+    [
+      "crpi_scoring_synthetic_wide_fallback",
+      true,
+      "Counts 2 instead of 1 when 'is_batter_ball_faced' absent due to 'wides' typo",
+      "hp_balls=2"
+    ],
+    [
+      "normalize_pressure_empty_ref_nan",
+      true,
+      "Produces NaN percentiles with divide RuntimeWarning when prior-year reference slice is empty",
+      "all_nan=True"
+    ],
+    [
+      "lookups_probability_1_3_fallback",
+      true,
+      "Assigns 1.3 wicket probability (>1.0) for unseen phase in prior years",
+      "expected_bowler_wkt=1.3"
+    ],
+    [
+      "empty_df_safe",
+      true,
+      "Returns empty DataFrame cleanly",
+      "bat_empty=True, bowl_empty=True"
+    ],
+    [
+      "clipping_and_sparse_std",
+      true,
+      "Scores remain finite and clipped [0, 100]",
+      "scores=[54.11, 47.95, 47.95]"
+    ]
+  ],
+  "elapsed_sec": 28.74
+}

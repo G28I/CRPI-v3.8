@@ -4,7 +4,7 @@
 **Repository:** `https://github.com/G28I/CRPI-v3.8`  
 **Baseline SHA Verified:** `585ea00a46012ca14b13c56f336af3ee034103eb`  
 **Observed Remote Visibility (`gh repo view`):** `PUBLIC` (`isPrivate: false`)  
-**Total Tracked Files on `main`:** `447`  
+**Total Tracked Files on Baseline `main`:** `447`  
 **Audit Verdict:** `FAIL / BLOCKED FOR PUBLIC PUSH` (**CRPI-01 Critical**)
 
 ---
@@ -24,9 +24,9 @@ Because initial commit `585ea00a` was pushed to a `PUBLIC` GitHub repository wit
 - **Embedded JSON/JS (`dashboard_data.json` / `.js` = 639 KB each)** and `20` player dossiers are tracked on `main`.
 
 ### 1.3 Engineering Hygiene Exposure (`CRPI-09`)
-- **Compiled Python Bytecode Tracked:** `35` `.pyc` files under `crpi_v38/__pycache__/` and `crpi_v38/tests/__pycache__/` (including orphaned `test_dashboard_integrity.cpython-314-pytest-9.1.1.pyc`) are tracked in `585ea00a`.
+- **Compiled Python Bytecode Tracked:** `45` `.pyc` files under `crpi_v38/__pycache__/` and `crpi_v38/tests/__pycache__/` (including orphaned `test_dashboard_integrity.cpython-314-pytest-9.1.1.pyc`) are tracked in `585ea00a`.
 - **Missing `.gitignore`:** No root `.gitignore` exists on `main`.
-- **Root Session Clutter:** Temporary session scratch files (`scratch/`, `scratch_full_prompt.txt`, `scratch_user_req.txt`, `full_user_request_10.txt`, `latest_user_request.txt`) and ad-hoc root scripts (`audit_*.py`, `inspect_*.py`, `check_*.py`) were committed directly to `main`.
+- **Root Session Clutter:** `12` temporary session scratch and prompt dump files (`scratch/*`, `scratch_*.txt`, `full_user_request_10.txt`, `latest_user_request.txt`) and ad-hoc root scripts (`audit_*.py`, `inspect_*.py`, `check_*.py`) were committed directly to `main`.
 
 ---
 
