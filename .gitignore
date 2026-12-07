@@ -1,0 +1,25 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Scratch / local temporary artifacts
+scratch/
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Proprietary competition datasets (excluded by default under CRPI-01 until explicit redistribution license is granted)
+# Note: Previously committed Data/*.csv files remain tracked on main pending owner governance decision.
+crpi_v38/data/raw/*.csv

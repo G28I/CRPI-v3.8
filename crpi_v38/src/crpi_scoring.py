@@ -72,13 +72,15 @@ def calculate_batting_crpi(
         b_df['batter_role'] = 'Middle Order'
     if 'is_batter_ball_faced' not in b_df.columns:
         if 'extras_type' in b_df.columns:
-            b_df['is_batter_ball_faced'] = (b_df['extras_type'] != 'wides')
+            b_df['is_batter_ball_faced'] = ~b_df['extras_type'].isin(['wide', 'wides'])
         else:
             b_df['is_batter_ball_faced'] = True
     if 'batter_balls_faced' not in b_df.columns:
         b_df['batter_balls_faced'] = b_df['is_batter_ball_faced'].astype(int)
+    if 'batter_runs' not in b_df.columns:
+        b_df['batter_runs'] = b_df['runs'] if 'runs' in b_df.columns else 0
     if 'is_batter_out_int' not in b_df.columns:
-        b_df['is_batter_out_int'] = b_df.get('is_wicket', 0).astype(int)
+        b_df['is_batter_out_int'] = b_df['is_wicket'].astype(int) if 'is_wicket' in b_df.columns else 0
     if 'expected_batter_out' not in b_df.columns:
         b_df['expected_batter_out'] = 0.05
     if 'expected_runs' not in b_df.columns:
@@ -388,7 +390,7 @@ def calculate_bowling_crpi(
     2. Role-Relative Resilience (20%): Delta of economy rate under high vs role-stratified baseline vs role peers.
        - Death Specialists benchmarked against General Non-High Pressure (Q < 70).
        - Powerplay, Middle, Multi-Phase Specialists benchmarked against Ordinary Low Pressure (Q < 30).
-       - Sparse baseline smoothing with k_res = 15 when n_base < 24 balls.
+       - Sparse baseline smoothing with k_res = 15 when n_base < 20 balls.
     3. Match Repeatability (20%): Median Absolute Deviation (MAD) across independent matches (inverted).
        - Matches with >= 6 legal balls bowled under pressure.
        - Directional inversion: -0.20 * Z_MAD. Fallback to role-population median MAD for < 3 matches.
@@ -409,15 +411,15 @@ def calculate_bowling_crpi(
         b_df['bowler_role'] = 'Middle Specialist'
     if 'is_legal' not in b_df.columns:
         if 'extras_type' in b_df.columns:
-            b_df['is_legal'] = ~b_df['extras_type'].isin(['wides', 'noballs'])
+            b_df['is_legal'] = ~b_df['extras_type'].isin(['wide', 'Overstep', 'other', 'wides', 'noballs'])
         else:
             b_df['is_legal'] = True
     if 'is_legal_int' not in b_df.columns:
         b_df['is_legal_int'] = b_df['is_legal'].astype(int)
     if 'bowler_runs_conceded' not in b_df.columns:
-        b_df['bowler_runs_conceded'] = b_df.get('total_delivery_runs', 0)
+        b_df['bowler_runs_conceded'] = b_df['total_delivery_runs'] if 'total_delivery_runs' in b_df.columns else 0
     if 'is_bowler_wkt_int' not in b_df.columns:
-        b_df['is_bowler_wkt_int'] = b_df.get('is_wicket', 0).astype(int)
+        b_df['is_bowler_wkt_int'] = b_df['is_wicket'].astype(int) if 'is_wicket' in b_df.columns else 0
     if 'expected_bowler_wkt' not in b_df.columns:
         b_df['expected_bowler_wkt'] = 0.05
     if 'expected_runs' not in b_df.columns:

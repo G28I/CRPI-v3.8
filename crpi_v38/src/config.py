@@ -79,13 +79,21 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
         f"Please verify raw datasets exist in '{PROJECT_ROOT / 'Data'}' or set the 'CRPI_DATA_DIR' environment variable."
     )
 
+def find_data_file_or_default(filename: str, alternative_names: Optional[List[str]] = None) -> Path:
+    """Lazy-safe variant for module-level RAW_DATA_PATHS so CI imports work without proprietary Data/*.csv."""
+    try:
+        return find_data_file(filename, alternative_names)
+    except FileNotFoundError:
+        return PROJECT_ROOT / "Data" / filename
+
+
 RAW_DATA_PATHS: Dict[str, Path] = {
-    "ball_by_ball": find_data_file("ball_by_ball.csv", ["6af855c0e8386_ball_by_ball.csv"]),
-    "matches": find_data_file("matches.csv"),
-    "competitions": find_data_file("competitions.csv"),
-    "teams": find_data_file("teams.csv"),
-    "competition_team_player_mapping": find_data_file("competition_team_player_mapping.csv"),
-    "playing_eleven": find_data_file("playing_eleven.csv"),
+    "ball_by_ball": find_data_file_or_default("ball_by_ball.csv", ["6af855c0e8386_ball_by_ball.csv"]),
+    "matches": find_data_file_or_default("matches.csv"),
+    "competitions": find_data_file_or_default("competitions.csv"),
+    "teams": find_data_file_or_default("teams.csv"),
+    "competition_team_player_mapping": find_data_file_or_default("competition_team_player_mapping.csv"),
+    "playing_eleven": find_data_file_or_default("playing_eleven.csv"),
 }
 
 PROCESSED_DATA_DIR = BASE_DIR / "data" / "processed"
