@@ -1,0 +1,5 @@
+pipeline,discipline,players_compared,roles_changed_by_future_corruption,max_historical_score_delta,invariance_pass
+Original Design (Full-Dataset Role Fit 2022-2026),Batting (<=2024),707,191,10.871169298218916,False
+Original Design (Full-Dataset Role Fit 2022-2026),Bowling (<=2024),508,203,34.936881047976414,False
+Leakage-Safe Chronological Pipeline (<=2024 Isolated),Batting (<=2024),707,0,0.0,True
+Leakage-Safe Chronological Pipeline (<=2024 Isolated),Bowling (<=2024),508,0,0.0,True
