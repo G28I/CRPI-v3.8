@@ -1,0 +1,136 @@
+module,test_name,line_number,ci_tier,summary
+test_config_paths.py,test_dependencies_available_and_compatible,21,requires_data (local/private fixtures),Verify all runtime and test dependencies in requirements.txt are installed and importable.
+test_config_paths.py,test_project_root_and_base_dir_determinism,41,requires_data (local/private fixtures),"Verify that PROJECT_ROOT and BASE_DIR are valid, existing, and structurally consistent."
+test_config_paths.py,test_capitalized_data_dir_resolution,51,requires_data (local/private fixtures),Verify that find_data_file correctly discovers files in the capitalised 'Data/' directory.
+test_config_paths.py,test_all_configured_raw_paths_exist,64,requires_data (local/private fixtures),Verify that all 6 required datasets in RAW_DATA_PATHS resolve to existing files.
+test_config_paths.py,test_execution_from_arbitrary_working_directory,86,requires_data (local/private fixtures),Verify that path resolution works seamlessly regardless of the current working directory.
+test_config_paths.py,test_missing_raw_data_raises_descriptive_filenotfound,105,requires_data (local/private fixtures),"Verify that searching for a non-existent file raises a clear, descriptive FileNotFoundError."
+test_config_paths.py,test_environment_variable_override,119,requires_data (local/private fixtures),Verify that setting CRPI_DATA_DIR overrides the default search order.
+test_config_paths.py,test_alternative_filename_fallback,135,requires_data (local/private fixtures),Verify that alternative_names fallback works if primary filename is absent.
+test_cricket_arithmetic.py,test_fractional_cricket_overs,11,synthetic_ci (zero proprietary data),Verify exact cricket notation base-6 arithmetic: O.B = (O * 6) + B.
+test_cricket_arithmetic.py,test_standard_completed_overs,26,synthetic_ci (zero proprietary data),"Verify standard completed overs (18 overs, 19 overs, 20 overs)."
+test_cricket_arithmetic.py,test_revised_innings_allocations_in_balls,40,synthetic_ci (zero proprietary data),Verify matches.csv revised overs stored directly in total legal balls (> 20).
+test_cricket_arithmetic.py,test_invalid_cricket_notation,49,synthetic_ci (zero proprietary data),Verify that remaining balls component B >= 6 raises ValueError.
+test_crpi_pipeline.py,test_config_weights_and_constants,23,requires_data (local/private fixtures),Verify weights and constants definition.
+test_crpi_pipeline.py,test_exclusion_ledger,36,requires_data (local/private fixtures),Verify exclusion ledger was created and contains valid entries.
+test_crpi_pipeline.py,test_master_state_integrity,47,requires_data (local/private fixtures),Verify master delivery state has valid legal deliveries and non-null states.
+test_crpi_pipeline.py,test_pressure_and_baseline_lookups,67,requires_data (local/private fixtures),Verify pressure percentiles and hierarchical expected lookups.
+test_crpi_pipeline.py,test_crpi_rankings_and_qualifications,89,requires_data (local/private fixtures),"Verify batter and bowler rankings, qualification rules, and no NaN scores."
+test_phase2_state_roles.py,test_dynamic_innings_length_standard_20_overs,135,requires_data (local/private fixtures),Test 1: Standard 20-over uninterrupted match (120 scheduled balls).
+test_phase2_state_roles.py,test_dynamic_innings_length_shortened_18_overs,159,requires_data (local/private fixtures),Test 2: Rain-shortened 18-over innings (108 scheduled balls). DEF-04 core.
+test_phase2_state_roles.py,test_dynamic_innings_length_shortened_19_overs,188,requires_data (local/private fixtures),Test 3: Shortened 19-over innings (114 scheduled balls).
+test_phase2_state_roles.py,test_dynamic_innings_length_shortened_10_overs,212,requires_data (local/private fixtures),Test 4: Severely shortened 10-over match (60 scheduled balls).
+test_phase2_state_roles.py,test_dls_revised_target_innings_2,236,requires_data (local/private fixtures),Test 7: Innings 2 with DLS revised target and reduced overs.
+test_phase2_state_roles.py,test_illegal_deliveries_do_not_decrement_balls_remaining,279,requires_data (local/private fixtures),Tests 13 & 14: Wides and no-balls must NOT decrement balls_remaining.
+test_phase2_state_roles.py,test_chase_ending_early_and_all_out_innings,307,requires_data (local/private fixtures),Tests 8 & 9: Successful chase ending at 16 overs and all out at 15 overs.
+test_phase2_state_roles.py,test_super_over_strictly_6_legal_balls,348,requires_data (local/private fixtures),Test 11: Super Over (innings 3 & 4) must have scheduled_balls == 6 and segregate.
+test_phase2_state_roles.py,test_bowler_role_jasprit_bumrah_profile,377,requires_data (local/private fixtures),Test 20: Jasprit Bumrah profile must be classified as Multi-Phase. Core DEF-14.
+test_phase2_state_roles.py,test_bowler_role_patrick_cummins_profile,403,requires_data (local/private fixtures),Test 21: Patrick Cummins profile must be classified as Multi-Phase.
+test_phase2_state_roles.py,test_bowler_role_sam_curran_profile,422,requires_data (local/private fixtures),Test 22: Sam Curran profile (evenly balanced across 3 phases) must be Multi-Phase.
+test_phase2_state_roles.py,test_bowler_role_maheesh_theekshana_profile,440,requires_data (local/private fixtures),"Test 23: Maheesh Theekshana profile (40.8% PP, 40.8% Mid) must be Multi-Phase."
+test_phase2_state_roles.py,test_bowler_role_pure_powerplay_specialist,458,requires_data (local/private fixtures),Test 17: Pure Powerplay Specialist (e.g. Shami/Boult >60% PP).
+test_phase2_state_roles.py,test_bowler_role_pure_middle_specialist,476,requires_data (local/private fixtures),Test 18: Pure Middle Specialist (e.g. Kuldeep/Chahal >70% Middle).
+test_phase2_state_roles.py,test_bowler_role_pure_death_specialist,494,requires_data (local/private fixtures),"Test 19: Pure Death Specialist (e.g. Harshal/Pathirana >40% Death, low PP)."
+test_phase2_state_roles.py,test_bowler_role_low_sample_provisional,512,requires_data (local/private fixtures),Test 24: Bowler with < 60 legal balls must be classified as Provisional.
+test_phase2_state_roles.py,test_real_data_bumrah_classification,531,requires_data (local/private fixtures),Test 25: Verify Jasprit Bumrah (ID 2933) is Multi-Phase in real dataset.
+test_phase2_state_roles.py,test_real_data_shortened_ipl_final_2023,547,requires_data (local/private fixtures),Test 27: Verify Match 21586 (IPL 2023 Final) has scheduled_balls=90 and target=171.
+test_phase2_state_roles.py,test_priority_3_uncertainty_flagging,568,requires_data (local/private fixtures),Test 28: Priority 3 empirical trajectory matches must be marked is_uncertain == True.
+test_phase2_state_roles.py,test_proportional_phase_boundaries_shortened_matches,601,requires_data (local/private fixtures),Test 29: Dynamic phase allocation in shortened matches following ICC T20 rules.
+test_phase2_state_roles.py,test_exhaustive_bowler_population_reconciliation,628,requires_data (local/private fixtures),Test 30: Reconcile all 647 unique bowlers in ball_by_ball.csv with zero missing.
+test_phase2_state_roles.py,test_ipl_final_2023_ball_by_ball_forensic_fidelity,655,requires_data (local/private fixtures),Test 31: Forensic validation of IPL 2023 Final (Match 21586) chase dynamics.
+test_phase3_expected_baselines.py,test_normalized_fields_presence,41,requires_data (local/private fixtures),Verify that all normalized output fields exist with correct data types.
+test_phase3_expected_baselines.py,test_wide_deliveries_zero_positive_credit,64,requires_data (local/private fixtures),Verify Condition A: Wides must NEVER generate positive prevented-runs credit.
+test_phase3_expected_baselines.py,test_no_ball_attribution_mechanics,90,requires_data (local/private fixtures),"Verify Condition A: For a four hit off a no-ball, preserve four runs for batter"
+test_phase3_expected_baselines.py,test_byes_and_legbyes_uncharged_to_bowler,121,requires_data (local/private fixtures),Verify that byes and leg-byes are not charged against the bowler and yield
+test_phase3_expected_baselines.py,test_decoupled_models_mean_divergence,140,requires_data (local/private fixtures),Verify DEF-01 resolution: expected_team_runs must be strictly higher than
+test_phase3_expected_baselines.py,test_chronological_expanding_window_purity,165,requires_data (local/private fixtures),Verify that lookups do not leak future information across calendar years.
+test_phase3_expected_baselines.py,test_synthetic_delivery_attribution_cases,178,requires_data (local/private fixtures),Synthetic edge-case unit test verifying exact run attribution across all combinations.
+test_phase3_expected_baselines.py,test_req01_batter_run_attribution_hand_calculated,225,requires_data (local/private fixtures),REQ 1: Batter runs strictly reflect bat runs; wides return NaN.
+test_phase3_expected_baselines.py,test_req02_team_run_attribution_hand_calculated,248,requires_data (local/private fixtures),REQ 2: Team runs sum runs + extras1 + extras2 across all deliveries.
+test_phase3_expected_baselines.py,test_req03_bowler_chargeable_runs_hand_calculated,264,requires_data (local/private fixtures),"REQ 3: Bowler chargeable runs include wide/noball extras, exclude byes/legbyes."
+test_phase3_expected_baselines.py,test_req04_wides_zero_expected_and_exact_debit,290,requires_data (local/private fixtures),REQ 4: Conceding a wide provides 0 expected credit and yields negative prevented runs.
+test_phase3_expected_baselines.py,test_req05_noballs_exact_accounting,302,requires_data (local/private fixtures),REQ 5: No-balls provide 0 expected credit and debit bowler bat_runs + penalty.
+test_phase3_expected_baselines.py,test_req06_byes_uncharged_with_positive_prevention,313,requires_data (local/private fixtures),REQ 6: Byes do not debit bowler; bowler retains positive expected prevented runs.
+test_phase3_expected_baselines.py,test_req07_legbyes_uncharged_with_positive_prevention,323,requires_data (local/private fixtures),REQ 7: Leg-byes do not debit bowler; bowler retains positive expected prevented runs.
+test_phase3_expected_baselines.py,test_req08_mixed_extras_hand_calculated,331,requires_data (local/private fixtures),REQ 8: Mixed extras (No-ball + byes) charge penalty to bowler while byes are uncharged.
+test_phase3_expected_baselines.py,test_req09_noball_boundaries_preservation,347,requires_data (local/private fixtures),REQ 9: Four hit off a no-ball gives batter +4 runs and charges bowler 5 runs.
+test_phase3_expected_baselines.py,test_req10_hierarchical_parent_mean_smoothing_hand_calculated,362,requires_data (local/private fixtures),REQ 10: Verify exact mathematical hand-calculation of hierarchical parent-mean smoothing (k=30).
+test_phase3_expected_baselines.py,test_req11_insufficient_sample_fallback_hand_calculated,439,requires_data (local/private fixtures),REQ 11: Unseen combinations fall back gracefully up the hierarchy to default 1.3.
+test_phase3_expected_baselines.py,test_req12_chronological_expanding_window_hand_calculated,458,requires_data (local/private fixtures),"REQ 12: Verify that 2023 uses strictly 2022, 2024 uses 2022+2023, and no future data leaks."
+test_phase3_expected_baselines.py,test_req13_same_match_future_delivery_leakage,486,requires_data (local/private fixtures),REQ 13: Verify that altering future deliveries in a match does NOT alter earlier deliveries.
+test_phase3_expected_baselines.py,test_req14_illegal_delivery_denominator_handling,507,requires_data (local/private fixtures),REQ 14: Verify that illegal deliveries are excluded from legal ball counts and denominators.
+test_phase3_expected_baselines.py,test_phase3_3_primary_population_isolation,539,requires_data (local/private fixtures),Phase 3.3 Census Verification:
+test_phase3_expected_baselines.py,test_phase3_3_noball_census_reconciliation,585,requires_data (local/private fixtures),Phase 3.3 No-Ball Census Verification:
+test_phase3_expected_baselines.py,test_phase3_3_model_b_bowling_neutral_attribution,626,requires_data (local/private fixtures),Phase 3.3 Model B Verification:
+test_phase4_scoring_shrinkage.py,test_tier_multiplier_exposure_denominator,96,requires_data (local/private fixtures),Verify tier multiplier denominator is normalized strictly by faced balls for batters and legal balls for bowlers.
+test_phase4_scoring_shrinkage.py,test_mixed_competition_player_weighting,113,requires_data (local/private fixtures),"Verify exact weighted linear combination across IPL, T20I, and Emerging."
+test_phase4_scoring_shrinkage.py,test_illegal_delivery_tier_weighting_invariance,131,requires_data (local/private fixtures),"Verify adding non-faced deliveries (wides for batters, noballs for bowlers) does not alter tier multiplier."
+test_phase4_scoring_shrinkage.py,test_role_population_shrinkage_toward_mu_role,165,requires_data (local/private fixtures),"Verify empirical Bayes shrinks toward role-population mean mu_role, not toward zero."
+test_phase4_scoring_shrinkage.py,test_negative_raw_score_shrinkage_upward_toward_role_mean,189,requires_data (local/private fixtures),Verify player with negative raw score is shrunk upward toward positive role mean.
+test_phase4_scoring_shrinkage.py,test_zero_sample_shrinkage,209,requires_data (local/private fixtures),Verify that a player with 0 pressure matches receives weight 0 and exactly mu_role.
+test_phase4_scoring_shrinkage.py,test_small_role_population_fallback_to_discipline_mean,228,requires_data (local/private fixtures),Verify fallback to discipline mean if role reference population has < 5 players.
+test_phase4_scoring_shrinkage.py,test_role_specific_z_scores,252,requires_data (local/private fixtures),Verify Z-scores are computed within role cohorts.
+test_phase4_scoring_shrinkage.py,test_zero_variance_role_fallback,273,requires_data (local/private fixtures),Verify zero-variance metrics fall back safely without NaN or division by zero.
+test_phase4_scoring_shrinkage.py,test_match_level_mad_across_matches,288,requires_data (local/private fixtures),Verify match-level MAD calculation across qualifying matches.
+test_phase4_scoring_shrinkage.py,test_mad_direction_inversion,311,requires_data (local/private fixtures),Verify lower MAD (higher repeatability) increases CRPI raw score.
+test_phase4_scoring_shrinkage.py,test_one_match_mad_uncertainty_fallback,335,requires_data (local/private fixtures),Verify player with < 3 qualifying matches falls back to role median MAD.
+test_phase4_scoring_shrinkage.py,test_ordinary_pressure_resilience_baseline,356,requires_data (local/private fixtures),Verify Top/Middle Order uses Q < 30 as resilience baseline.
+test_phase4_scoring_shrinkage.py,test_finisher_general_non_high_pressure_baseline,374,requires_data (local/private fixtures),Verify Finisher uses Q < 70 as resilience baseline.
+test_phase4_scoring_shrinkage.py,test_baseline_smoothing_sparse_samples,391,requires_data (local/private fixtures),Verify Empirical Bayes baseline smoothing when baseline sample < 20 balls.
+test_phase4_scoring_shrinkage.py,test_role_fallback_zero_individual_baseline,419,requires_data (local/private fixtures),"Verify that when a player has 0 baseline balls, baseline metric defaults to role baseline."
+test_phase4_scoring_shrinkage.py,test_bowling_resilience_direction,438,requires_data (local/private fixtures),Verify that lower economy rate under pressure increases bowling resilience.
+test_phase4_scoring_shrinkage.py,test_mixed_competition_emerging_crossover_metrics,463,requires_data (local/private fixtures),Verify analyze_emerging_crossover computes cross-tournament metrics.
+test_phase4_scoring_shrinkage.py,test_allrounder_intelligence_supplementary_calculations,501,requires_data (local/private fixtures),Verify compute_allrounder_intelligence calculates composite scores and archetypes.
+test_phase4_scoring_shrinkage.py,test_primary_vs_supplementary_output_isolation,533,requires_data (local/private fixtures),Verify Phase 4 outputs are written to phase4_experimental and Nov 17 rankings are untouched.
+test_phase4_scoring_shrinkage.py,test_bowling_denominator_byes_exclusion,566,requires_data (local/private fixtures),Verify that byes and leg-byes are excluded from N_impact and do not dilute impact rate.
+test_phase4_scoring_shrinkage.py,test_crpi_score_monotonicity,624,requires_data (local/private fixtures),Verify displayed score transformation is strictly order-preserving and strictly monotonic.
+test_phase4_scoring_shrinkage.py,test_expected_model_decoupling,639,requires_data (local/private fixtures),Verify scoring engine prefers decoupled expected_batter_runs and expected_bowler_runs.
+test_phase4_scoring_shrinkage.py,test_bowling_resilience_threshold_governance_20,670,requires_data (local/private fixtures),Verify that bowlers with exactly 20 baseline balls are not smoothed (governance n_base < 20).
+test_phase5_validation.py,test_four_model_separation,81,requires_data (local/private fixtures),"Verify that Models A, B, C, D generate distinct outputs reflecting their mathematical specifications."
+test_phase5_validation.py,test_dynamic_shrinkage_formula,105,requires_data (local/private fixtures),Verify shrinkage weight adheres strictly to w = n / (n + kp).
+test_phase5_validation.py,test_score_transformation_no_ties,115,requires_data (local/private fixtures),Verify display score does not collapse distinct raw scores into boundary ties.
+test_phase5_validation.py,test_bootstrap_retention_prob_calculation,124,requires_data (local/private fixtures),Verify retention probability is correctly calculated as the fraction of replicates in Top 10.
+test_phase5_validation.py,test_phase5_deliverables_existence,132,requires_data (local/private fixtures),Verify all required Phase 5 experimental CSV files exist and are non-empty.
+test_phase6_2_1_reconciliation.py,test_scorer_identity_all_270_players,12,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_score_transformation_reconciliation_exact,22,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_multiplier_frequency_invariance,45,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_wade_exposure_distribution,57,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_taxonomy_criteria_audit,71,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_phase_conditioned_bowling_sensitivity_materiality,82,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_predictive_validity_disclosure_content,105,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_final_release_consistency_audit,119,requires_data (local/private fixtures),
+test_phase6_2_1_reconciliation.py,test_prohibited_auction_terminology_scan,127,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_score_transformation_all_270_players,16,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_score_transformation_named_candidates,24,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_bootstrap_replicate_population_reconciliation,63,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_wade_match_exposure_reconciliation,74,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_bowling_resilience_sign_convention,100,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_test_inventory_integrity,116,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_primary_population_season_reconciliation,127,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_publication_manifest_completeness,138,requires_data (local/private fixtures),
+test_phase6_2_2_exception_closure.py,test_prohibited_auction_terminology_scan,147,requires_data (local/private fixtures),
+test_phase6_2_3_bootstrap_parity.py,test_test1_no_resampling_identity_batting,47,requires_data (local/private fixtures),Test 1: Verify exact agreement between authoritative scorer and locked batting outputs (atol <= 1e-12).
+test_phase6_2_3_bootstrap_parity.py,test_test1_no_resampling_identity_bowling,65,requires_data (local/private fixtures),Test 1: Verify exact agreement between authoritative scorer and locked bowling outputs (atol <= 1e-12).
+test_phase6_2_3_bootstrap_parity.py,test_test5_primary_top10_integrity,83,requires_data (local/private fixtures),Test 5: Verify official Top 10 batting and bowling lists are strictly preserved.
+test_phase6_2_3_bootstrap_parity.py,test_test1_identity_deliverable_artifact,103,requires_data (local/private fixtures),Verify bootstrap_primary_scorer_identity_test.csv exists and contains 270 passed rows.
+test_phase6_2_3_bootstrap_parity.py,test_test2_replicate_parity_deliverable_artifact,113,requires_data (local/private fixtures),Verify bootstrap_replicate_scoring_parity.csv exists and contains 100% passed rows.
+test_phase6_2_3_bootstrap_parity.py,test_test3_population_reconciliation_deliverable_artifact,123,requires_data (local/private fixtures),Verify bootstrap_population_reconciliation.csv exists and has 5 cohort categories.
+test_phase6_2_3_bootstrap_parity.py,test_test4_uncertainty_tables_deliverables_artifacts,138,requires_data (local/private fixtures),Verify corrected_model_c_bootstrap_batters.csv and bowlers.csv exist and have exact row counts.
+test_phase6_2_3_bootstrap_parity.py,test_test5_primary_ranking_integrity_artifact,156,requires_data (local/private fixtures),Verify primary_ranking_integrity_comparison.csv exists and all 270 players pass.
+test_phase6_2_statistical_challenge.py,test_bootstrap_provenance_manifest_integrity,27,requires_data (local/private fixtures),"Verify provenance manifest exists, is valid JSON, and confirms Model C parameters."
+test_phase6_2_statistical_challenge.py,test_model_c_configuration_enforcement,43,requires_data (local/private fixtures),Verify that Model C rosters strictly enforce tier multiplier 1.00 and dynamic shrinkage.
+test_phase6_2_statistical_challenge.py,test_candidate_player_identity_reconciliation,58,requires_data (local/private fixtures),Verify questioned players have unique canonical IDs and no split records.
+test_phase6_2_statistical_challenge.py,test_eligibility_and_exclusion_reasons,89,requires_data (local/private fixtures),Verify qualification thresholds and specific exclusion of Virat Kohli.
+test_phase6_2_statistical_challenge.py,test_wade_temporal_concentration_sensitivity_outputs,110,requires_data (local/private fixtures),Verify Wade stress test outputs exist and reflect expected scenarios.
+test_phase6_2_statistical_challenge.py,test_phase_matched_sensitivity_output_completeness,124,requires_data (local/private fixtures),Verify phase conditioned bowling sensitivity files contain all 141 bowlers and valid data.
+test_phase6_2_statistical_challenge.py,test_ranking_and_dossier_consistency,147,requires_data (local/private fixtures),Verify point estimate outputs match Model C full outputs exactly.
+test_phase6_2_statistical_challenge.py,test_bootstrap_comparison_rank_invariance_proof,164,requires_data (local/private fixtures),Verify that delta_median_rank and delta_retention_pct are 0.0 for all 270 players.
+test_phase7_research_verification.py,test_model_c_exact_parity_with_locked_historical_csvs,36,requires_data (local/private fixtures),Verify code edits (DEF-P7-03..07) preserve 0.0 / machine-precision identity on locked Model C rankings.
+test_phase7_research_verification.py,test_historical_submission_immutability_checksums,56,requires_data (local/private fixtures),"Verify raw data, processed parquets, pipeline scripts, and non-dashboard final_submission files remain unaltered."
+test_phase7_research_verification.py,test_phase7_1_and_7_2_audit_deliverables,77,requires_data (local/private fixtures),Verify clean-room audit & temporal future-perturbation invariance logs.
+test_phase7_research_verification.py,test_phase7_3_bootstrap_parity_and_convergence,95,requires_data (local/private fixtures),"Verify 1,000 baseline-aware + role-aware replicates, parity <= 1e-12, and convergence."
+test_phase7_research_verification.py,test_phase7_4_to_7_7_artifacts_integrity,114,requires_data (local/private fixtures),"Verify sensitivity interaction grid, calibration, walk-forward forecasting, and tactical matrices."
+test_phase7_synthetic_ci.py,test_clean_import_without_proprietary_data,132,synthetic_ci (zero proprietary data),DEF-P7-07 regression: config module imports cleanly even when Data/*.csv do not exist.
+test_phase7_synthetic_ci.py,test_edge_guards_empty_pressure_ref_and_unseen_phase_prob,144,synthetic_ci (zero proprietary data),"DEF-P7-03 & DEF-P7-04 regression: sparse inputs avoid >1.0 probabilities, NaNs, and divide warnings."
+test_phase7_synthetic_ci.py,test_canonical_extras_fallback_without_stage01_booleans,163,synthetic_ci (zero proprietary data),"DEF-P7-05 regression: direct scoring on raw canonical extras ('wide', 'Overstep', 'other')."
+test_phase7_synthetic_ci.py,test_cleanroom_parity_and_future_perturbation_invariance,194,synthetic_ci (zero proprietary data),Verify full synthetic pipeline matches clean-room scalar reference AND obeys strict causal leakage invariance.
