@@ -1,4 +1,4 @@
-﻿# Pinned exact package versions verified on Windows/Python 3.14 for CRPI v3.8 + Phase 7 validation suite
+# Pinned exact package versions verified on Windows/Python 3.14 for CRPI v3.8 + Phase 7 validation suite
 matplotlib==3.11.2
 numpy==2.5.3
 pandas==3.0.6

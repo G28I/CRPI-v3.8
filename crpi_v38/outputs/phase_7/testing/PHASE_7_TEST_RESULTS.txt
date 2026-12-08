@@ -4,7 +4,7 @@ rootdir: C:\Users\ramak\OneDrive\Desktop\rr_auction
 configfile: pyproject.toml
 plugins: anyio-4.15.1, asyncio-1.4.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 135 items
+collected 136 items
 
 crpi_v38\tests\test_config_paths.py ........                             [  5%]
 crpi_v38\tests\test_cricket_arithmetic.py ....                           [  8%]
@@ -12,14 +12,14 @@ crpi_v38\tests\test_crpi_pipeline.py .....                               [ 12%]
 crpi_v38\tests\test_phase2_state_roles.py ......................         [ 28%]
 crpi_v38\tests\test_phase3_expected_baselines.py ....................... [ 45%]
 .                                                                        [ 46%]
-crpi_v38\tests\test_phase4_scoring_shrinkage.py ........................ [ 64%]
-                                                                         [ 64%]
-crpi_v38\tests\test_phase5_validation.py .....                           [ 68%]
+crpi_v38\tests\test_phase4_scoring_shrinkage.py ........................ [ 63%]
+                                                                         [ 63%]
+crpi_v38\tests\test_phase5_validation.py .....                           [ 67%]
 crpi_v38\tests\test_phase6_2_1_reconciliation.py .........               [ 74%]
-crpi_v38\tests\test_phase6_2_2_exception_closure.py .........            [ 81%]
-crpi_v38\tests\test_phase6_2_3_bootstrap_parity.py ........              [ 87%]
-crpi_v38\tests\test_phase6_2_statistical_challenge.py ........           [ 93%]
-crpi_v38\tests\test_phase7_research_verification.py .....                [ 97%]
+crpi_v38\tests\test_phase6_2_2_exception_closure.py .........            [ 80%]
+crpi_v38\tests\test_phase6_2_3_bootstrap_parity.py ........              [ 86%]
+crpi_v38\tests\test_phase6_2_statistical_challenge.py ........           [ 92%]
+crpi_v38\tests\test_phase7_research_verification.py ......               [ 97%]
 crpi_v38\tests\test_phase7_synthetic_ci.py ....                          [100%]
 
-======================= 135 passed in 107.99s (0:01:47) =======================
+======================= 136 passed in 81.54s (0:01:21) ========================

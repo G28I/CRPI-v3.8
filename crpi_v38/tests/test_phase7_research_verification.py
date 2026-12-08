@@ -127,3 +127,36 @@ def test_phase7_4_to_7_7_artifacts_integrity():
     assert len(wf_base) == 32
     mat = pd.read_csv(PHASE7_OUT / "tactical_intelligence" / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv")
     assert len(mat) == 270
+
+
+def test_phase7_9_upgraded_dashboard_integrity():
+    """Verify synchronized upgraded dashboards retain locked Top-10 rankings and clean Phase 7 integration."""
+    fin_dir = ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard"
+    rel_dir = PHASE7_OUT / "professional_release" / "dashboard"
+
+    fin_data = json.loads((fin_dir / "dashboard_data.json").read_text(encoding="utf-8"))
+    rel_data = json.loads((rel_dir / "dashboard_data.json").read_text(encoding="utf-8"))
+    assert "phase7" in rel_data and "phase7" not in fin_data
+
+    for disc in ("batters", "bowlers"):
+        assert len(fin_data[disc]) == len(rel_data[disc])
+        for a, b in zip(fin_data[disc][:10], rel_data[disc][:10]):
+            assert a["player_id"] == b["player_id"]
+            assert a["player_name"] == b["player_name"]
+            assert a["qualified_rank"] == b["qualified_rank"]
+            assert a["crpi_score"] == b["crpi_score"]
+
+    for html_path in (rel_dir / "index.html", fin_dir / "index.html"):
+        html_txt = html_path.read_text(encoding="utf-8")
+        assert "made by Ch Ramakrishna with" in html_txt and "Love" in html_txt
+        assert html_txt.count("window.CRPI_P7 =") == 1
+        assert html_txt.count("function openPlayerProfile(") == 1
+        assert html_txt.count("function renderResearchData(") == 1
+        for chart_name in (
+            "p7_bootstrap_conditional_vs_baseline_aware.png",
+            "p7_parameter_sensitivity_and_eb.png",
+            "p7_competition_bias_and_crossover.png",
+            "p7_track_b_walkforward_forecasting.png",
+            "p7_tactical_matchup_quadrant.png",
+        ):
+            assert (html_path.parent / "charts" / chart_name).exists()

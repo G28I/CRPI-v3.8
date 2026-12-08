@@ -1,3 +1,4 @@
+
 # INTELLECTUAL_PROPERTY_REGISTER.md — CRPI v3.8 IP & Branding Register
 
 **Stage:** Phase 7.0 — Dataset Governance & Intellectual Property Protection
