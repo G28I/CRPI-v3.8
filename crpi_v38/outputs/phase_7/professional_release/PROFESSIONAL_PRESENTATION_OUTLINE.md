@@ -1,0 +1,8 @@
+# PROFESSIONAL_PRESENTATION_OUTLINE.md — Executive Briefing Deck Outline (Phase 7)
+
+1. **Slide 1 — Mandate & Validation Architecture:** Transforming CRPI v3.8 from a competition entry into an independently audited, leakage-free franchise analytics platform while preserving Model C locks.
+2. **Slide 2 — Historical Baseline Audit (`Phase 7.1` & `7.2`):** Machine-precision scalar verification (`<= 3.55e-14`) on 195,210 deliveries; discovery & elimination of future-role lookahead leakage (`191/203` players altered under perturbation -> `0.0` chronological delta).
+3. **Slide 3 — True Uncertainty Under Baseline & Role Refitting (`Phase 7.3`):** Why fixed-baseline CIs understate dispersion (`p7_bootstrap_conditional_vs_baseline_aware.png`); anchored leaders (**Abrar Ahmed 68.9%**, **Akeal Hosein 66.6%**) vs role-boundary exposure (**Rabada 23.2% -> 5.5%**).
+4. **Slide 4 — Pressure Construct, Dynamic Par & Empirical Bayes (`Phase 7.4`):** Execution adversity (`6.86%` wicket rate, `18.75 RRR`) vs win-probability leverage (`-0.27/-0.38`); `trailing_tier` (`-1.23` MAE); why short-sample stars diverge under Empirical Bayes (`kp_EB = 15.8 / 53.3`).
+5. **Slide 5 — Competition Context & Matchup Intelligence (`Phases 7.5 & 7.7`):** Systematic IPL (`+6.08`) vs Emerging (`-10.37`) HP residual bias, weak IPL-to-T20I transfer ($\rho = 0.13\text{–}0.16$), and actionable tactical matchup quadrants (`p7_tactical_matchup_quadrant.png`).
+6. **Slide 6 — Honest Forecasting & Engineering Readiness (`Phases 7.6, 7.8 & Governance`):** Separating Track A evaluation from Track B all-delivery forecasting (`EB k=300` / `Ridge` / `Lasso`, rejecting GBR), `136/136` tests + `8/8` zero-data synthetic CI, and `CRPI-01` private-repo governance checklist.

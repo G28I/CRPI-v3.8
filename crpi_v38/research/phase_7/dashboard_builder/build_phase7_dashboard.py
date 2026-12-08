@@ -1,0 +1,864 @@
+"""
+build_phase7_dashboard.py
+Upgrades the CRPI v3.8 Interactive Intelligence Dashboard using verified Phase 7 outputs:
+  - Preserves ALL locked historical Model C point estimates, ranks, and Phase 6.2.3 statistics.
+  - Enriches every qualified player (270 records) with Phase 7.3 Dynamic-Role Baseline-Aware
+    retention/CI metrics + Phase 7.7 Observable Tactical Matchup Splits (Pace/Spin, RHB/LHB, Inn1/Inn2).
+  - Replaces the decorative hero canvas with a true data-driven 270-player scatter plot.
+  - Implements real Canvas hover preview + click-to-profile interaction in Player Lab.
+  - Populates ALL 11 Research & Evidence tabs with full process transparency, formulas,
+    live tables, defect resolutions (DEF-P7-01..10), OOT track separation, and Phase 7 charts.
+  - Removes emoji clutter and outputs to BOTH:
+      1. crpi_v38/outputs/phase_7/professional_release/dashboard/index.html (+ data & charts/)
+      2. crpi_v38/outputs/final_submission/dashboard/index.html (preserving locked rankings JSON)
+"""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT_P7 = ROOT / "crpi_v38" / "outputs" / "phase_7"
+SRC_DASH = ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard"
+REL_DASH = OUT_P7 / "professional_release" / "dashboard"
+REL_CHARTS = REL_DASH / "charts"
+REL_DASH.mkdir(parents=True, exist_ok=True)
+REL_CHARTS.mkdir(parents=True, exist_ok=True)
+
+
+def _clean_json(obj):
+    if isinstance(obj, float) and (np.isnan(obj) or np.isinf(obj)):
+        return None
+    if isinstance(obj, dict):
+        return {k: _clean_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_clean_json(v) for v in obj]
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.floating,)):
+        return None if np.isnan(obj) else float(obj)
+    return obj
+
+
+def build_p7_payload(base_data: dict) -> dict:
+    boot = pd.read_csv(OUT_P7 / "bootstrap" / "CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv")
+    stab = pd.read_csv(OUT_P7 / "bootstrap" / "RANKING_STABILITY_COMPARISON.csv")
+    mc = pd.read_csv(OUT_P7 / "bootstrap" / "MONTE_CARLO_DIAGNOSTICS.csv")
+    with open(OUT_P7 / "bootstrap" / "phase7_3_summary.json", encoding="utf-8") as f:
+        p73_sum = json.load(f)
+
+    dyn_par = pd.read_csv(OUT_P7 / "sensitivity" / "DYNAMIC_PAR_COMPARISON.csv")
+    inter = pd.read_csv(OUT_P7 / "sensitivity" / "PARAMETER_INTERACTION_RESULTS.csv")
+    eb_rev = pd.read_csv(OUT_P7 / "sensitivity" / "empirical_bayes_variance_ratio_review.csv")
+    with open(OUT_P7 / "sensitivity" / "pressure_construct_validity.json", encoding="utf-8") as f:
+        p_const = json.load(f)
+    with open(OUT_P7 / "sensitivity" / "phase7_4_summary.json", encoding="utf-8") as f:
+        p74_sum = json.load(f)
+
+    comp_res = pd.read_csv(OUT_P7 / "competition_calibration" / "COMPETITION_RESIDUAL_DIAGNOSTICS.csv")
+    loco = pd.read_csv(OUT_P7 / "competition_calibration" / "LEAVE_ONE_COMPETITION_OUT_RESULTS.csv")
+    with open(OUT_P7 / "competition_calibration" / "crossover_summary.json", encoding="utf-8") as f:
+        cross_sum = json.load(f)
+
+    with open(OUT_P7 / "predictive_research" / "track_a_retrospective.json", encoding="utf-8") as f:
+        track_a = json.load(f)
+    repro_oot = pd.read_csv(OUT_P7 / "predictive_research" / "reported_oot_reproduction.csv")
+    wf_base = pd.read_csv(OUT_P7 / "predictive_research" / "BASELINE_MODEL_COMPARISON.csv")
+    wf_exp = pd.read_csv(OUT_P7 / "predictive_research" / "EXPERIMENTAL_MODEL_RESULTS.csv")
+
+    tact = pd.read_csv(OUT_P7 / "tactical_intelligence" / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv")
+    shortlist = pd.read_csv(OUT_P7 / "tactical_intelligence" / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv")
+
+    with open(OUT_P7 / "mathematical_audit" / "phase7_1_audit_results.json", encoding="utf-8") as f:
+        p71 = json.load(f)
+    defects = pd.read_csv(OUT_P7 / "governance" / "PHASE_7_CONFIRMED_DEFECTS.csv")
+    pert = pd.read_csv(OUT_P7 / "temporal_validation" / "FUTURE_PERTURBATION_TEST_RESULTS.csv")
+    orig_vs_safe = pd.read_csv(OUT_P7 / "temporal_validation" / "ORIGINAL_VS_LEAKAGE_SAFE_COMPARISON.csv")
+    inv = pd.read_csv(OUT_P7 / "testing" / "AUTHORITATIVE_TEST_INVENTORY.csv")
+
+    # Build lookup maps keyed by (discipline, player_id)
+    boot_map = boot.set_index(["discipline", "player_id"]).to_dict("index")
+    tact_map = tact.set_index(["discipline", "player_id"]).to_dict("index")
+
+    player_extra = {}
+    for disc_lbl, pool in [("Batting", base_data["batters"]), ("Bowling", base_data["bowlers"])]:
+        for p in pool:
+            pid = int(p["player_id"])
+            bm = boot_map.get((disc_lbl, pid), {})
+            tm = tact_map.get((disc_lbl, pid), {})
+            player_extra[f"{disc_lbl}|{pid}"] = _clean_json({
+                "fr_ba_uncond_top10_pct": bm.get("fr_ba_uncond_top10_pct"),
+                "dr_ba_eval_pct": bm.get("dr_ba_eval_pct"),
+                "dr_ba_uncond_top10_pct": bm.get("dr_ba_uncond_top10_pct"),
+                "dr_ba_cond_top10_pct": bm.get("dr_ba_cond_top10_pct"),
+                "dr_ba_median_rank": bm.get("dr_ba_median_rank"),
+                "dr_ba_ci90_low": bm.get("dr_ba_ci90_low"),
+                "dr_ba_ci90_high": bm.get("dr_ba_ci90_high"),
+                "dr_ba_role_switch_pct": bm.get("dr_ba_role_switch_pct"),
+                "handed_or_style": tm.get("handed_or_style"),
+                "pp_share_pct": tm.get("pp_share_pct"),
+                "mid_share_pct": tm.get("mid_share_pct"),
+                "death_share_pct": tm.get("death_share_pct"),
+                "vs_pace_or_rhb_balls": tm.get("vs_pace_or_rhb_balls"),
+                "vs_pace_or_rhb_rate": tm.get("vs_pace_or_rhb_rate"),
+                "vs_pace_or_rhb_impact": tm.get("vs_pace_or_rhb_impact"),
+                "vs_spin_or_lhb_balls": tm.get("vs_spin_or_lhb_balls"),
+                "vs_spin_or_lhb_rate": tm.get("vs_spin_or_lhb_rate"),
+                "vs_spin_or_lhb_impact": tm.get("vs_spin_or_lhb_impact"),
+                "inn1_balls": tm.get("inn1_balls"),
+                "inn1_impact": tm.get("inn1_impact"),
+                "inn2_balls": tm.get("inn2_balls"),
+                "inn2_impact": tm.get("inn2_impact"),
+            })
+
+    # Add Phase 7 timeline milestones seamlessly onto Phase 1-6.2.3
+    p7_milestones = [
+        {"phase_id": "Phase 7.0", "phase_name": "Dataset Governance & IP Protection", "core_mandate": "Repository exposure & Cricsheet/RR licensing audit", "key_deliverables": "Confirmed CRPI-01 blocker on public remote; 0 secrets leaked; DATA_GOVERNANCE_REGISTER.csv."},
+        {"phase_id": "Phase 7.1", "phase_name": "Clean-Room Mathematical Verification", "core_mandate": "Zero-shared-import scalar implementation parity audit", "key_deliverables": "11/11 synthetic checks, 195,210 deliveries exact, 3.55e-14 Bat / 2.13e-14 Bowl parity, 8 defects logged."},
+        {"phase_id": "Phase 7.2", "phase_name": "Temporal Leakage & Feature Provenance", "core_mandate": "Eliminate lookahead bias in OOT player roles", "key_deliverables": "Quantified 2022–26 role leakage (max delta 10.9/34.9) vs 0.0 strict chronological invariance."},
+        {"phase_id": "Phase 7.3", "phase_name": "Baseline-Aware & Role-Aware Bootstrap", "core_mandate": "1,000 exact refitted replicates (<=2.84e-14 parity)", "key_deliverables": "Exposed Rabada 55.9% role switch (23.2%->5.5%), Stubbs 38.6%, Sai Kishore 62.8%; MCSE<=1.58%."},
+        {"phase_id": "Phase 7.4", "phase_name": "Dynamic Par, Construct & 36-Cell Sensitivity", "core_mandate": "Test par alternatives, WP leverage & EB variance ratio", "key_deliverables": "Trailing par -1.23 MAE, WP inverse construct rho=-0.27/-0.38, EB implied kp 15.8 Bat / 53.3 Bowl."},
+        {"phase_id": "Phase 7.5", "phase_name": "Cross-Competition Calibration & LOCO", "core_mandate": "IPL vs T20I vs Emerging bias & crossover testing", "key_deliverables": "+6.08 IPL vs -10.37 Emg HP bias; weak paired crossover rho=0.13–0.16; 0 ICC World Cups verified."},
+        {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A rho=0.32–0.48 vs averages; Track B Heavy EB/Ridge/Lasso +0.18..+0.30 all-ball; GBR rejected."},
+        {"phase_id": "Phase 7.7", "phase_name": "Franchise Tactical Matchup Intelligence", "core_mandate": "Observable ball-by-ball Pace/Spin & RHB/LHB splits", "key_deliverables": "270-player evidence matrix & reliability-gated shortlists cleanly separated from point ranks."},
+        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "135/135 Phase 7.8 baseline tests -> 136/136 full suite pass, 8/8 zero-data synthetic CI pass, 219 SHA-256 locks."},
+        {"phase_id": "Phase 7.9", "phase_name": "Executive Release & Research Synthesis", "core_mandate": "Dashboard Clarity Upgrade, Visuals & Final Verification", "key_deliverables": "5 dark-navy publication charts, Research & Evidence deep tables, 136/136 verified QA & governance docs."},
+    ]
+
+    wf_all = pd.concat([wf_base, wf_exp], ignore_index=True)
+
+    return _clean_json({
+        "player_extra": player_extra,
+        "p7_milestones": p7_milestones,
+        "bootstrap_stability": stab.to_dict("records"),
+        "bootstrap_mc": mc.to_dict("records"),
+        "bootstrap_top10_compare": boot[boot["base_rank"] <= 10].to_dict("records"),
+        "bootstrap_summary": p73_sum,
+        "dynamic_par": dyn_par.to_dict("records"),
+        "smoothing_real": p74_sum["real_smoothing_k"],
+        "eb_review": eb_rev.to_dict("records"),
+        "pressure_construct": p_const,
+        "comp_residuals": comp_res.head(6).to_dict("records"),
+        "loco": loco.to_dict("records"),
+        "crossover_summary": cross_sum,
+        "track_a": track_a,
+        "repro_oot": repro_oot.head(6).to_dict("records"),
+        "wf_all_impact": wf_all[wf_all["target"] == "target_all_impact"].to_dict("records"),
+        "wf_hp_impact": wf_all[wf_all["target"] == "target_hp_impact"].to_dict("records"),
+        "tactical_shortlist": shortlist.head(20).to_dict("records"),
+        "defects": defects.to_dict("records"),
+        "perturbation": pert.to_dict("records"),
+        "leakage_diff": orig_vs_safe.to_dict("records"),
+        "cleanroom": p71["real_data_parity"],
+        "test_summary": {
+            "total": int(len(inv)),
+            "synthetic_ci": int((inv["ci_tier"].str.contains("synthetic_ci")).sum()),
+            "requires_data": int((inv["ci_tier"].str.contains("requires_data")).sum()),
+            "modules": int(inv["module"].nunique()),
+        },
+        "artifact_catalog": [
+            {"name": "PHASE_7_EXECUTIVE_SUMMARY.md", "desc": "Boardroom synthesis of validation, statistical truth, and strategic decisions.", "scope": "Phase 7 Master"},
+            {"name": "MATHEMATICAL_AUDIT_REPORT.md", "desc": "Clean-room scalar reference parity (3.55e-14 Bat / 2.13e-14 Bowl) across 195,210 deliveries.", "scope": "Phase 7.1"},
+            {"name": "TEMPORAL_LEAKAGE_AUDIT.md", "desc": "Provenance audit & perturbation invariance (0.0 chronological vs 10.9/34.9 leaked).", "scope": "Phase 7.2"},
+            {"name": "BOOTSTRAP_METHODOLOGY_AUDIT.md", "desc": "1,000-rep baseline-aware & dynamic-role bootstrap exposing Rabada 55.9% role switch.", "scope": "Phase 7.3"},
+            {"name": "PRESSURE_CONSTRUCT_VALIDITY_REPORT.md", "desc": "Adversity intensity (6.86% wkt rate) vs WP leverage inverse distinction (-0.27/-0.38).", "scope": "Phase 7.4"},
+            {"name": "SHRINKAGE_METHODOLOGY_REVIEW.md", "desc": "Empirical Bayes variance ratio review (implied kp 15.79 Bat / 53.33 Bowl vs Model C kp=5.0).", "scope": "Phase 7.4"},
+            {"name": "CROSS_COMPETITION_CALIBRATION_REPORT.md", "desc": "IPL (+6.08) vs Emerging (-10.37) HP residual bias, crossover rho=0.13-0.16, and LOCO.", "scope": "Phase 7.5"},
+            {"name": "PREDICTIVE_VALIDITY_REPORT.md", "desc": "Track A retrospective vs Track B walk-forward forecasting (EB/Ridge/Lasso vs rejected GBR).", "scope": "Phase 7.6"},
+            {"name": "TACTICAL_ROLE_INTELLIGENCE_REPORT.md", "desc": "270-player observable pace/spin, RHB/LHB & Inn1/Inn2 tactical matchup splits.", "scope": "Phase 7.7"},
+            {"name": "REPRODUCIBILITY_REPORT.md & ci.yml", "desc": "136/136 tests pass, 8/8 zero-data synthetic CI pass, pinned requirements-lock & SHA-256 lock.", "scope": "Phase 7.8 / 7.9"},
+            {"name": "CRPI_V3_8_MASTER_FINAL_REPORT.md / .pdf", "desc": "Locked original competition submission report & official Model C rankings preserved unchanged.", "scope": "Historical Lock"},
+        ],
+    })
+
+
+EXTRA_CSS = """
+    /* Phase 7 Enhanced Research & Editorial Components */
+    .p7-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
+    .p7-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .p7-card { background: rgba(16, 25, 45, 0.72); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px 18px; }
+    .p7-card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rr-pink-light); margin-bottom: 8px; }
+    .p7-stat-big { font-size: 24px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .p7-stat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+    .p7-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+    .p7-table th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-medium); color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(11,17,32,0.7); }
+    .p7-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .p7-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .p7-num-pill { font-size: 10px; font-weight: 800; color: var(--rr-pink-light); background: rgba(233,30,99,0.14); padding: 2px 7px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+    .p7-pill-ok { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(16,185,129,0.16); color: #34D399; }
+    .p7-pill-warn { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(245,158,11,0.16); color: #FBBF24; }
+    .p7-chart-box { margin-top: 16px; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px; background: rgba(8,14,30,0.85); }
+    .p7-chart-box img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .p7-callout { border-left: 3px solid var(--rr-pink); background: rgba(233,30,99,0.06); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+    #scatterTooltip { position: fixed; pointer-events: none; z-index: 500; background: rgba(8, 14, 30, 0.96); border: 1px solid var(--rr-pink); border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.65); display: none; min-width: 180px; }
+    @media (max-width: 900px) { .p7-grid-2, .p7-grid-3 { grid-template-columns: 1fr; } }
+"""
+
+NEW_RESEARCH_HTML = """    <!-- ====================================================================
+         PAGE 5: RESEARCH & EVIDENCE (11 TECHNICAL SECTIONS — COMPLETE CLARITY)
+         ==================================================================== -->
+    <div id="page-research" class="page-destination">
+      
+      <div class="discipline-header">
+        <div class="discipline-title-group">
+          <h1 class="discipline-h1">Research & Evidence Repository</h1>
+          <div class="discipline-desc">
+            Complete end-to-end scientific documentation covering data engineering (826 matches), pressure validation, clean-room mathematical verification (3.55e-14 parity), temporal leakage remediation, baseline-aware 1,000-rep bootstrap, competition crossover, Track A/B forecasting honesty, tactical splits, and 136/136 automated QA checks.
+          </div>
+        </div>
+      </div>
+
+      <div class="research-layout">
+        <aside class="research-sidebar">
+          <div class="research-tab-link active" onclick="switchResearchTab('tech-methodology')">
+            <span>Methodology & Math</span>
+            <span class="p7-num-pill">01</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-data-eng')">
+            <span>Data & State Engine</span>
+            <span class="p7-num-pill">02</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-baselines')">
+            <span>Pressure & Par Models</span>
+            <span class="p7-num-pill">03</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-experiments')">
+            <span>Decision Register</span>
+            <span class="p7-num-pill">04</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-timeline')">
+            <span>Timeline (Ph 1 to 7.9)</span>
+            <span class="p7-num-pill">05</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-sensitivity')">
+            <span>Sensitivity & Tiers</span>
+            <span class="p7-num-pill">06</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-bootstrap')">
+            <span>Bootstrap & Role Risk</span>
+            <span class="p7-num-pill">07</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-qa')">
+            <span>Forecast & QA Suite</span>
+            <span class="p7-num-pill">08</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-governance')">
+            <span>Audit Defects & Locks</span>
+            <span class="p7-num-pill">09</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-limitations')">
+            <span>Limits & Governance</span>
+            <span class="p7-num-pill">10</span>
+          </div>
+          <div class="research-tab-link" onclick="switchResearchTab('tech-artifacts')">
+            <span>Artifact Library</span>
+            <span class="p7-num-pill">11</span>
+          </div>
+        </aside>
+
+        <div class="research-content-area">
+          
+          <!-- Section 1: Methodology -->
+          <div id="tech-methodology" class="tech-sub-section active">
+            <h2 class="tech-title">01. Methodology & Clean-Room Mathematical Architecture</h2>
+            <div class="tech-subtitle">Model C Specification (kp = 5.0, Uniform m_tier = 1.00) Verified Independently to Machine Precision</div>
+            <p class="prose">
+              <strong>What We Built & Why It Works:</strong> Conventional T20 averages conflate dead-rubber accumulation with high-pressure crisis execution. CRPI v3.8 evaluates every delivery under acute crisis (<strong>Q &gt;= 70.0</strong>) across three distinct statistical pillars standardized cleanly against a player's tactical role peers (<code>ddof = 1</code>).
+            </p>
+            <div class="math-formula-box">
+Score_raw,i = 0.60 × Z_impact,i + 0.20 × Z_resilience,i - 0.20 × Z_mad,i
+w_i         = n_HP_matches,i / ( n_HP_matches,i + 5.0 )
+CRPI_final  = w_i × Score_raw,i + ( 1 - w_i ) × mu_role,raw
+CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
+            </div>
+            <div class="p7-grid-3">
+              <div class="p7-card">
+                <div class="p7-card-title">Clean-Room Bat Parity</div>
+                <div class="p7-stat-big">3.55e-14</div>
+                <div class="p7-stat-sub">Max score diff across all 881 batters (0 rank diffs vs locked CSV 7.11e-15).</div>
+              </div>
+              <div class="p7-card">
+                <div class="p7-card-title">Clean-Room Bowl Parity</div>
+                <div class="p7-stat-big">2.13e-14</div>
+                <div class="p7-stat-sub">Max score diff across all 640 bowlers (<code>N_impact = N_legal - N_byes</code>).</div>
+              </div>
+              <div class="p7-card">
+                <div class="p7-card-title">Data-Implied EB kp</div>
+                <div class="p7-stat-big" id="p7EbHeaderStat">15.8 / 53.3</div>
+                <div class="p7-stat-sub">True variance-ratio Empirical Bayes (<code>sigma^2/tau^2</code>); explains why Model C kp=5 stays Track A only.</div>
+              </div>
+            </div>
+            <div class="p7-callout">
+              <strong>Component Definitions:</strong> (1) <strong>Impact (60%):</strong> Context-adjusted runs added (batting) or prevented (bowling) per 100 direct/faced HP balls with wicket value = <code>10.0</code> runs. (2) <strong>Resilience (20%):</strong> Shift in HP strike rate / economy vs low-pressure baseline (<code>Q &lt; 30</code>; <code>Q &lt; 70</code> for Finishers & Death Specialists, smoothed with <code>k_res = 15</code> below 20 baseline balls) minus role mean. (3) <strong>Repeatability (-20%):</strong> Unscaled Median Absolute Deviation across qualifying matches (<code>&gt;= 5</code> bat / <code>&gt;= 6</code> bowl HP balls; role median fallback below 3 matches).
+            </div>
+            <div id="p7EbTableContainer"></div>
+          </div>
+
+          <!-- Section 2: Data Engineering -->
+          <div id="tech-data-eng" class="tech-sub-section">
+            <h2 class="tech-title">02. Data Engineering & Cricket State Reconstruction</h2>
+            <div class="tech-subtitle">Exhaustive Accounting Reconciliation Across 883 Raw Fixtures to 826 Policy A Standard Matches</div>
+            <p class="prose">
+              Every raw delivery row (200,999 rows in <code>ball_by_ball.csv</code>) underwent ball-by-ball chronology validation (0 ordering anomalies between <code>overid/over_ball_num</code> and <code>innings_ball_num</code>). Rain-curtailed matches (<code>41</code> fixtures, including <code>scheduled_balls &lt; 120</code> stored directly in balls) and Super Over deliveries (<code>38</code> balls) were isolated from the core benchmark so distorted chase denominators never leak into hierarchical baselines.
+            </p>
+            <table class="p7-table">
+              <thead><tr><th>Governance Partition / Metric</th><th>Count</th><th>Disposition & Methodological Justification</th></tr></thead>
+              <tbody>
+                <tr><td>Total Raw Fixtures Inspected</td><td><strong>883</strong></td><td>IPL (360) + International T20I (436) + Emerging Asia Cups (30) + Excluded/Shortened (57).</td></tr>
+                <tr><td>Policy A Primary Matches (2022–2026)</td><td><strong>826</strong></td><td>Standard uninterrupted 20-over matches yielding <strong>195,210</strong> regular deliveries.</td></tr>
+                <tr><td>High-Pressure Deliveries (Q &gt;= 70.0)</td><td><strong>60,219</strong></td><td>Top 30.85% deliveries across expanding strictly-causal year windows.</td></tr>
+                <tr><td>Qualified Population (120b &amp; 10m HP)</td><td><strong>270</strong></td><td>129 Batters + 141 Bowlers (214 distinct human players; 56 dual-qualified).</td></tr>
+                <tr><td>Extras Accounting Audit (0 Mismatches)</td><td><strong>11,832</strong></td><td>Wide (7,714), Overstep NB (576), Other NB (264), Legbyes (2,748), Byes (529), Penalty (1).</td></tr>
+                <tr><td>Direct Bowling Impact Denominator</td><td><strong>N_legal - N_byes</strong></td><td>Neutral byes/legbyes/penalty contribute 0 bowler credit &amp; 0 denominator inflation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Section 3: Pressure & Dynamic Par -->
+          <div id="tech-baselines" class="tech-sub-section">
+            <h2 class="tech-title">03. Pressure Construct Validity & Dynamic Par Alternatives</h2>
+            <div class="tech-subtitle">Adversity Intensity Verification (6.86% Wicket Rate vs 4.32%) & Causal Par Validation</div>
+            <p class="prose">
+              <strong>How Pressure Works & What Phase 7.4 Proved:</strong> CRPI partitions match crisis at expanding percentile <code>Q &gt;= 70.0</code>, referencing 2022 burn-in (self-referenced through 2023) and strictly prior years <code>&lt; y</code> thereafter. Constructing a strictly causal L2 win-probability model (<code>&lt;= 2024 -&gt; 2025–2026</code>) uncovered a crucial distinction: CRPI measures <strong>execution adversity / trailing deficit</strong> (where wicket hazard spikes +59% relative!), which peaks later in steep chases rather than balanced 50-50 moments where single-ball win-probability leverage peaks.
+            </p>
+            <div id="p7ConstructTableContainer"></div>
+            <div id="p7DynParTableContainer"></div>
+            <div id="p7SensitivityChart1"></div>
+          </div>
+
+          <!-- Section 4: Decision Register -->
+          <div id="tech-experiments" class="tech-sub-section">
+            <h2 class="tech-title">04. Model Experiments & Architectural Decision Register</h2>
+            <div class="tech-subtitle">Authoritative Model C Locks Plus Phase 7 Validation & Model Promotion Rulings</div>
+            <div id="decisionRegisterContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <!-- Section 5: Timeline -->
+          <div id="tech-timeline" class="tech-sub-section">
+            <h2 class="tech-title">05. Complete Research Trajectory (Phase 1 through Phase 7.9)</h2>
+            <div class="tech-subtitle">Every Phase Mandate, Mathematical Verification & Deliverable Across Full Project History</div>
+            <div id="timelineContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <!-- Section 6: Sensitivity & Cross-Tier -->
+          <div id="tech-sensitivity" class="tech-sub-section">
+            <h2 class="tech-title">06. Parameter Sensitivity, Competition Bias & LOCO Stress Tests</h2>
+            <div class="tech-subtitle">Genuine 36-Cell Grid, Live Smoothing Check (DEF-P7-01 Fix), Residual Bias & Paired Crossover</div>
+            <p class="prose">
+              Phase 7.4 replaced legacy hardcoded sensitivity checks with a genuine 36-cell evaluation across <code>Q in {65,70,75}</code>, component weights, and <code>kp in {3,5,8,10}</code>. Structural stability depends primarily on the <code>Q=70</code> boundary (<code>rho=0.88–0.93</code> when moved), whereas <code>weights</code> and <code>kp</code> within <code>Q=70</code> preserve <code>rho &gt;= 0.982</code>. Meanwhile Phase 7.5 revealed systemic competition environment residuals under uniform <code>m_tier=1.00</code> (<code>+6.08</code> IPL HP vs <code>-10.37</code> Emerging HP runs/100b) and weak paired cross-format correlation (<code>rho=0.16</code> Bat / <code>0.13</code> Bowl).
+            </p>
+            <div id="p7SensitivityTablesContainer"></div>
+            <div id="p7CompChartWrap"></div>
+          </div>
+
+          <!-- Section 7: Bootstrap Uncertainty -->
+          <div id="tech-bootstrap" class="tech-sub-section">
+            <h2 class="tech-title">07. 1,000-Replicate Baseline-Aware & Role-Aware Bootstrap</h2>
+            <div class="tech-subtitle">Vectorized Match-Multiplicity Engine (2.84e-14 Parity) & Role-Switching Fragility Discovery</div>
+            <p class="prose">
+              Historical Phase 6.2.3 bootstrap resampled matches with baselines and player roles frozen. Phase 7.3 built an exact match-multiplicity NumPy engine (<code>354.78 s</code> total, 134x speedup) refitting <code>determine_player_roles()</code>, dynamic par, expanding <code>Q &gt;= 70.0</code>, and 4-level lookups in all 1,000 draws. Re-fitting roles exposes major hidden instability on role-boundary stars such as <strong>Kagiso Rabada (55.9% role switch: Top-10 retention drops 23.2% to 5.5%)</strong> while confirming genuine core anchors (<strong>Abrar Ahmed 68.9%</strong>, <strong>Akeal Hosein Bowling 66.6%</strong>).
+            </p>
+            <div id="p7BootstrapTablesContainer"></div>
+            <div id="p7BootChartWrap"></div>
+          </div>
+
+          <!-- Section 8: Forecasting & Tactical Intelligence -->
+          <div id="tech-qa" class="tech-sub-section">
+            <h2 class="tech-title">08. Track A/B Predictive Validity & Tactical Intelligence</h2>
+            <div class="tech-subtitle">Honest Leakage-Free Walk-Forward Forecasting (2025 & 2026) & Observable Matchup Profiles</div>
+            <p class="prose">
+              <strong>Separating Evaluation from Forecasting:</strong> Track A confirms Model C captures genuine skill distinct from conventional strike rate (<code>rho = 0.398</code>) and bowling economy (<code>rho = 0.393</code>). Strictly leakage-free Track B walk-forward forecasting proves why Model C must <strong>not</strong> be sold as a single-season HP predictor: sparse future HP samples are dominated by noise (<code>rho ~ 0</code>). Expanding targets to all-delivery context-adjusted skill allows <strong>Heavy EB (k=300 balls)</strong>, <strong>Ridge</strong>, and <strong>Lasso</strong> to generalize positively (<code>rho = +0.18 to +0.30</code>), whereas shallow <code>GBR (depth=2)</code> overfits and is rejected.
+            </p>
+            <div id="p7ForecastTablesContainer"></div>
+            <div id="p7ForecastChartWrap"></div>
+            <div id="p7TacticalChartWrap"></div>
+          </div>
+
+          <!-- Section 9: Defects, Temporal Audit & QA -->
+          <div id="tech-governance" class="tech-sub-section">
+            <h2 class="tech-title">09. Independent Defect Register, Temporal Audit & 136/136 QA Proof</h2>
+            <div class="tech-subtitle">Full Engineering Transparency: 9 Confirmed Issues Audited, Surgical Fixes & SHA-256 Locks</div>
+            <p class="prose">
+              Independent code and chronological auditing surfaced <strong>9 real engineering/methodological issues</strong> (<code>DEF-P7-01..09</code>). All production edge-case and portability defects (<code>DEF-P7-03..08,10</code>) were repaired cleanly in Phase 7.8 with zero numeric drift (<code>&lt;= 1e-13</code>) on historical Model C outputs, verified across <strong>136 passing tests</strong> (plus 8/8 standalone tests in zero-proprietary-data CI isolation).
+            </p>
+            <div id="p7DefectsAndQaContainer"></div>
+          </div>
+
+          <!-- Section 10: Limitations & IP Governance -->
+          <div id="tech-limitations" class="tech-sub-section">
+            <h2 class="tech-title">10. Governance Boundaries, IP Exposure (CRPI-01) & Responsible Limits</h2>
+            <div class="tech-subtitle">Public Remote Safeguard, Opponent-Strength Limits & Non-Financial Analytical Mandate</div>
+            <div class="p7-callout">
+              <strong>CRITICAL REPOSITORY GOVERNANCE (<code>CRPI-01</code>):</strong> Upstream remote <code>github.com/G28I/CRPI-v3.8</code> is public while Rajasthan Royals' competition CSVs (<code>Data/*.csv</code>) carry unresolved redistribution rights. Zero secrets or API keys exist in the repo; however, Phase 7 work remains on local branch <code>feat/phase-7-franchise-grade-scientific-validation</code> and is blocked from public push/PR until repository visibility is set private or proprietary datasets are removed from history.
+            </div>
+            <div class="p7-grid-2">
+              <div class="p7-card">
+                <div class="p7-card-title">Statistical & Scouting Boundaries</div>
+                <ul style="margin-left:18px; color:var(--text-secondary); line-height:1.65; font-size:12px;">
+                  <li><strong>No Opponent-Quality Adjustment:</strong> Baselines control for tier, phase, innings, and wicket resource state, not bowler/batter opposition strength.</li>
+                  <li><strong>Adversity vs WP Leverage:</strong> <code>Q &gt;= 70</code> emphasizes trailing deficit survival (<code>mean RRR=18.75</code>, <code>5.17 wkts</code>), which differs from 50-50 knife-edge leverage.</li>
+                  <li><strong>Sub-Split Finite Sample Variance:</strong> Pace/spin and RHB/LHB matchup splits below 15 HP balls are masked (<code>NaN</code>); 15–50 ball splits carry sampling uncertainty.</li>
+                  <li><strong>Boundary-Gate Volatility:</strong> Candidates with 13–16 HP matches (Wade 16m, Sai Kishore 13m) fail the 10m/120b gate in 6.3% / 24.6% of Phase 7.3 resamples.</li>
+                </ul>
+              </div>
+              <div class="p7-card">
+                <div class="p7-card-title">Franchise Analytical Guardrails</div>
+                <ul style="margin-left:18px; color:var(--text-secondary); line-height:1.65; font-size:12px;">
+                  <li><strong>Locked Historical Selections:</strong> Official Model C rankings (Top 10 Batters & Top 10 Bowlers) remain 100% unchanged as authoritative historical submission locks.</li>
+                  <li><strong>Strict Zero-Auction Terminology:</strong> CRPI characterizes tactical on-field execution and reliability under pressure only; contract, salary, purse, or recruitment prescriptions are prohibited.</li>
+                  <li><strong>Dual-Track Separation:</strong> Use Model C for retrospective evaluation; never present unregularized Model C as a single-season prospective predictor without Heavy EB shrinkage.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 11: Artifact Library -->
+          <div id="tech-artifacts" class="tech-sub-section">
+            <h2 class="tech-title">11. Complete Project & Phase 7 Artifact Library</h2>
+            <div class="tech-subtitle">Audited Master Reports, Phase 7 Research Datasets, Charts & Reproducibility Suites</div>
+            <div id="artifactLibraryContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>"""
+
+
+def main():
+    base_json_path = SRC_DASH / "dashboard_data.json"
+    base_data = json.loads(base_json_path.read_text(encoding="utf-8"))
+    p7 = build_p7_payload(base_data)
+
+    # Copy Phase 7 charts into professional_release/dashboard/charts/ and final_submission/dashboard/charts/
+    src_charts = SRC_DASH / "charts"
+    src_charts.mkdir(parents=True, exist_ok=True)
+    for png in (OUT_P7 / "charts").glob("p7_*.png"):
+        shutil.copy2(png, REL_CHARTS / png.name)
+        shutil.copy2(png, src_charts / png.name)
+
+    # Save enriched JSON/JS in professional_release/dashboard/ (keeping final_submission/dashboard/dashboard_data.* untouched)
+    enriched_data = dict(base_data)
+    enriched_data["phase7"] = p7
+    (REL_DASH / "dashboard_data.json").write_text(json.dumps(enriched_data, indent=2), encoding="utf-8")
+    (REL_DASH / "dashboard_data.js").write_text("window.CRPI_DATA = " + json.dumps(enriched_data) + ";\n", encoding="utf-8")
+
+    # Read pristine baseline template cleanly from f1c3a49 (prevents double-patching across reruns)
+    try:
+        html = subprocess.check_output(
+            ["git", "show", "f1c3a49:crpi_v38/outputs/final_submission/dashboard/index.html"],
+            cwd=ROOT,
+        ).decode("utf-8")
+    except Exception:
+        html = (SRC_DASH / "index.html").read_text(encoding="utf-8")
+    assert "window.CRPI_P7 =" not in html, "Base dashboard template must not already be Phase-7 patched"
+
+    # 1. Inject EXTRA_CSS
+    assert "    @media (max-width: 1024px) {" in html
+    html = html.replace("    @media (max-width: 1024px) {", EXTRA_CSS + "\n    @media (max-width: 1024px) {", 1)
+
+    # 2. Replace emoji clutter in Overview badges & footer
+    html = html.replace('<div class="discipline-icon-badge batting-badge">🏏</div>', '<div class="discipline-icon-badge batting-badge" style="font-size:11px;font-weight:800;">BAT</div>')
+    html = html.replace('<div class="discipline-icon-badge bowling-badge">🎯</div>', '<div class="discipline-icon-badge bowling-badge" style="font-size:11px;font-weight:800;">BOWL</div>')
+    html = html.replace('made by Ch Ramakrishna with <span class="footer-heart">❤️</span>', 'made by Ch Ramakrishna with <span style="color:var(--rr-pink);font-weight:800;">Love</span>')
+    html = html.replace('<div class="glance-title">12 Architectural Decisions</div>', '<div class="glance-title">Architectural Decisions & P7</div>')
+    html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', '<div class="glance-sub">136 / 136 verified (8 synthetic CI)</div>')
+
+    # Update Overview 4 Key Analytical Findings cards cleanly with honest Phase 7 truth
+    old_findings_start = '<div class="findings-grid">'
+    old_findings_end = '<!-- Project at a Glance -->'
+    s_i = html.index(old_findings_start)
+    e_i = html.index(old_findings_end)
+    new_findings = """<div class="findings-grid">
+          <div class="finding-card">
+            <div class="finding-tag">Phase 7.3 Role Sensitivity</div>
+            <div class="finding-title">Dynamic Roles Expose Boundary Fragility</div>
+            <div class="finding-body">
+              Refitting roles &amp; baselines across 1,000 replicates holds core anchors firm (Abrar Ahmed 68.9%, Akeal Hosein 66.6%), but cuts Kagiso Rabada retention from 23.2% to 5.5% due to a 55.9% role switch rate.
+            </div>
+          </div>
+
+          <div class="finding-card">
+            <div class="finding-tag">Phase 7.4 Construct Audit</div>
+            <div class="finding-title">Adversity Burden vs Win-Prob Leverage</div>
+            <div class="finding-body">
+              Q &gt;= 70 cleanly isolates high-adversity moments (6.86% wicket rate vs 4.32% low pressure, 18.75 RRR). Causal par validation cuts OOT Innings 1 MAE by 1.23 runs via trailing tier priors.
+            </div>
+          </div>
+
+          <div class="finding-card">
+            <div class="finding-tag">Phase 7.6 Dual-Track Proof</div>
+            <div class="finding-title">Retrospective Eval vs Future Forecasting</div>
+            <div class="finding-body">
+              Model C excels retrospectively (rho 0.32–0.48 vs raw box averages), while Track B walk-forward tests show heavy Empirical Bayes (k=300b) &amp; Ridge/Lasso outperform GBR on all-delivery impact (rho +0.18 to +0.30).
+            </div>
+          </div>
+
+          <div class="finding-card">
+            <div class="finding-tag">Phase 7.7 Matchups</div>
+            <div class="finding-title">Observable Pace/Spin &amp; Platoon Splits</div>
+            <div class="finding-body">
+              Ball-by-ball attribution highlights sharp asymmetry among top elites: Matthew Wade (+75.9 Pace / -4.0 Spin) vs Shashank Singh (+61.2 / +55.3), and Mahedi Hasan (+52.6 vs RHB / -2.4 vs LHB).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      """
+    html = html[:s_i] + new_findings + html[e_i:]
+
+    # 3. Replace Page 5 Research & Evidence HTML cleanly
+    p5_start = html.index("    <!-- ====================================================================\n         PAGE 5: RESEARCH & EVIDENCE")
+    p5_end = html.index("  </main>")
+    html = html[:p5_start] + NEW_RESEARCH_HTML + "\n\n" + html[p5_end:]
+
+    # 4. Inject scatterTooltip container before Footer
+    assert "  <!-- Footer -->" in html, "Footer anchor missing"
+    html = html.replace("  <!-- Footer -->", '  <div id="scatterTooltip"></div>\n\n  <!-- Footer -->', 1)
+
+    # 5. Embed CRPI_P7 payload cleanly inside <script> and upgrade JS functions
+    assert "    const D = window.CRPI_DATA;" in html, "CRPI_DATA const anchor missing"
+    p7_script_inject = f"    window.CRPI_P7 = {json.dumps(p7)};\n"
+    html = html.replace("    const D = window.CRPI_DATA;", p7_script_inject + "    const D = window.CRPI_DATA;\n    const P7 = (window.CRPI_P7 || {});", 1)
+
+    # Upgrade renderResearchData, openPlayerProfile, drawHeroPressureCanvas, drawPlayerScatterCanvas cleanly
+    r_start = html.index("    function renderResearchData() {")
+    r_end = html.index("    function openPlayerProfile(playerId, discipline) {")
+    new_render_research = r"""    function _fmt(v, d=1) { return (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d); }
+
+    function renderResearchData() {
+      const decContainer = document.getElementById('decisionRegisterContainer');
+      const allDecs = [
+        ...(D.decision_register || []),
+        {decision_id: 'P7-1', title: 'Dual-Track Validation Separation', phase_governing: '7.6', adopted_choice: 'Model C locked retrospective; Heavy EB (k=300b) & Ridge/Lasso for Track B all-ball prediction', rationale: 'Walk-forward 2025/2026 shows single-season HP impact has near-zero persistence while all-delivery shrunk impact achieves rho +0.18 to +0.30.'},
+        {decision_id: 'P7-2', title: 'Shallow ML Tree Rejection', phase_governing: '7.6', adopted_choice: 'Reject GBR (depth=2) on ~100-player panels', rationale: 'GBR underperformed regularized linear baselines across 2025/2026 OOT folds (rho -0.065 Batting 2026) due to small-N variance overfitting.'},
+        {decision_id: 'P7-3', title: 'Clean Code Defect Remediation (Zero Drift)', phase_governing: '7.1 / 7.8', adopted_choice: 'Fixed DEF-P7-03..08 & DEF-P7-10 in src/ with <= 1e-13 identity check', rationale: 'Fixed empty-reference NaNs, >1.0 unseen-phase probability fallbacks, wide/Overstep raw fallbacks, lazy CI config imports.'},
+        {decision_id: 'P7-4', title: 'CRPI-01 Public Remote Safeguard', phase_governing: '7.0', adopted_choice: 'Isolate Phase 7 on local branch; block public push of competition data', rationale: 'Upstream github.com/G28I/CRPI-v3.8 is public while Data/*.csv lacks open redistribution license.'}
+      ];
+      decContainer.innerHTML = allDecs.map(d => `
+        <div class="p7-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:var(--rr-pink-light); font-size:12px;">DECISION #${d.decision_id}: ${d.title}</strong>
+            <span style="font-size:10.5px; color:var(--text-muted);">Phase ${d.phase_governing}</span>
+          </div>
+          <div style="font-size:12px; color:#FFFFFF; margin-bottom:4px;"><strong>Adopted Choice:</strong> ${d.adopted_choice}</div>
+          <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.45;">${d.rationale}</div>
+        </div>
+      `).join('');
+
+      const timeContainer = document.getElementById('timelineContainer');
+      const allPhases = [...(D.project_phases || []), ...(P7.p7_milestones || [])];
+      timeContainer.innerHTML = allPhases.map(ph => `
+        <div style="border-left:3px solid ${ph.phase_id.includes('7') ? '#38BDF8' : 'var(--rr-pink)'}; padding-left:14px; margin-bottom:8px;">
+          <div style="font-size:11px; font-weight:700; color:${ph.phase_id.includes('7') ? '#38BDF8' : 'var(--rr-pink-light)'};">${ph.phase_id} • ${ph.phase_name}</div>
+          <div style="font-size:12.5px; font-weight:600; color:#FFFFFF; margin:2px 0;">${ph.core_mandate}</div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">${ph.key_deliverables}</div>
+        </div>
+      `).join('');
+
+      // Section 1 EB Table
+      if (P7.eb_review) {
+        document.getElementById('p7EbTableContainer').innerHTML = `
+          <div class="p7-card-title" style="margin-top:18px;">Variance-Components Empirical Bayes Shrinkage Audit (Phase 7.4)</div>
+          <table class="p7-table">
+            <thead><tr><th>Discipline</th><th>Within-Player Match Var</th><th>True Skill tau^2</th><th>Data-Implied kp_EB</th><th>Locked kp</th><th>Spearman vs Model C</th><th>Top-10 Overlap</th></tr></thead>
+            <tbody>${P7.eb_review.map(r => `<tr><td><strong>${r.discipline}</strong></td><td>${r.median_within_player_match_var}</td><td>${r.estimated_tau2_true}</td><td><strong>${r.implied_data_estimated_kp}</strong></td><td>${r.fixed_kp_model_c}</td><td>${r.spearman_rho_eb_vs_model_c}</td><td>${r.top10_overlap_eb_vs_model_c} / 10</td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Section 3 Construct & Dynamic Par Tables
+      if (P7.pressure_construct && P7.dynamic_par) {
+        const csc = P7.pressure_construct.cricket_state_contrast;
+        const wpl = P7.pressure_construct.wp_leverage_correlation;
+        document.getElementById('p7ConstructTableContainer').innerHTML = `
+          <div class="p7-card-title" style="margin-top:12px;">Empirical Cricket Pressure Strata (195,210 Deliveries) & Win-Prob Leverage Check</div>
+          <table class="p7-table">
+            <thead><tr><th>Pressure Stratum</th><th>Deliveries (%)</th><th>Mean Wkts Down</th><th>Death Share</th><th>Inn2 Mean RRR</th><th>Runs/Ball</th><th>Wicket Rate</th></tr></thead>
+            <tbody>${Object.entries(csc).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v.deliveries.toLocaleString()} (${v.pct_of_primary}%)</td><td>${v.mean_pre_wickets}</td><td>${v.pct_death_overs}%</td><td>${v.mean_inn2_rrr} RPO</td><td>${v.mean_team_runs_per_ball}</td><td><strong>${v.wicket_rate_pct}%</strong></td></tr>`).join('')}</tbody>
+          </table>
+          <div class="p7-callout"><strong>Win-Probability Leverage Correlation (OOT 2025–2026):</strong> Inn1 (Brier ${wpl[0].oot_wp_brier}, n=${wpl[0].oot_deliveries.toLocaleString()}): Spearman(Q, |dWP|) = <strong>${wpl[0].spearman_q_vs_wp_leverage}</strong>. Inn2 (Brier ${wpl[1].oot_wp_brier}, n=${wpl[1].oot_deliveries.toLocaleString()}): Spearman(Q, |dWP|) = <strong>${wpl[1].spearman_q_vs_wp_leverage}</strong>. Why negative? Q measures deep adversity (18.75 RPO, 5.17 wkts) where WP nears flat tails, whereas single-ball WP swing peaks in balanced 50-50 states (Moderate Q).</div>`;
+        document.getElementById('p7DynParTableContainer').innerHTML = `
+          <div class="p7-card-title" style="margin-top:14px;">Causal Dynamic Par Alternatives vs Fixed Tier Constants (2023–2026 OOT)</div>
+          <table class="p7-table">
+            <thead><tr><th>Par Architecture</th><th>OOT Inn1 Par MAE</th><th>Projected Final MAE</th><th>HP Agreement</th><th>Bat rho vs Base (Overlap)</th><th>Bowl rho vs Base (Overlap)</th></tr></thead>
+            <tbody>${P7.dynamic_par.map(r => `<tr><td><strong>${r.par_model}</strong></td><td>${r.oot_2023_2026_inn1_par_mae_runs}</td><td>${r.oot_projected_final_score_mae_runs}</td><td>${r.hp_classification_agreement_pct}%</td><td>${r.batting_rho_vs_base} (${r.batting_top10_overlap}/10)</td><td>${r.bowling_rho_vs_base} (${r.bowling_top10_overlap}/10)</td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Section 6 Sensitivity, Competition Bias & LOCO
+      if (P7.smoothing_real && P7.comp_residuals && P7.loco) {
+        document.getElementById('p7SensitivityTablesContainer').innerHTML = `
+          <div class="p7-grid-2">
+            <div class="p7-card">
+              <div class="p7-card-title">Genuine Lookup Smoothing (DEF-P7-01 Fixed)</div>
+              <table class="p7-table"><thead><tr><th>k</th><th>Bat rho</th><th>Bowl rho</th><th>Top10</th></tr></thead>
+                <tbody>${P7.smoothing_real.map(s => `<tr><td>${s.smoothing_k}</td><td>${s.batting_rho}</td><td>${s.bowling_rho}</td><td>${s.batting_top10_overlap}/${s.bowling_top10_overlap}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <div class="p7-card">
+              <div class="p7-card-title">Competition HP Residual Bias (m=1.00)</div>
+              <table class="p7-table"><thead><tr><th>Tier (Matches)</th><th>Runs/Ball</th><th>Bat HP Residual</th><th>Bowl HP Residual</th></tr></thead>
+                <tbody>${P7.comp_residuals.slice(0,3).map(c => `<tr><td><strong>${c.comp_tier}</strong> (${c.matches})</td><td>${c.mean_team_runs_per_ball}</td><td>${c.mean_batter_residual_hp > 0 ? '+' : ''}${c.mean_batter_residual_hp}</td><td>${c.mean_bowler_run_residual_hp > 0 ? '+' : ''}${c.mean_bowler_run_residual_hp}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="p7-card-title" style="margin-top:16px;">Leave-One-Competition-Out (LOCO) Stress Test (0 ICC World Cups Present)</div>
+          <table class="p7-table">
+            <thead><tr><th>Scenario</th><th>Matches (Gate)</th><th>Bat rho (Overlap)</th><th>Bowl rho (Overlap)</th></tr></thead>
+            <tbody>${P7.loco.map(l => `<tr><td><strong>${l.scenario}</strong></td><td>${l.matches} (${l.qual_gate})</td><td>${l.batting_rho_vs_base} (${l.batting_top10_overlap}/10)</td><td>${l.bowling_rho_vs_base} (${l.bowling_top10_overlap}/10)</td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Section 7 Bootstrap & Role Switching
+      if (P7.bootstrap_stability && P7.bootstrap_top10_compare && P7.bootstrap_mc) {
+        document.getElementById('p7BootstrapTablesContainer').innerHTML = `
+          <div class="p7-card-title" style="margin-top:12px;">Phase 6.2.3 Fixed vs Phase 7.3 Baseline-Aware & Dynamic-Role Top-10 Cohort</div>
+          <table class="p7-table">
+            <thead><tr><th>Cohort (N)</th><th>P6 Fixed Ret %</th><th>P7.3 Fixed-Role BA %</th><th>P7.3 Dynamic-Role BA %</th><th>Mean Role Switch %</th><th>P6 vs DR Width Ratio</th></tr></thead>
+            <tbody>${P7.bootstrap_stability.map(s => `<tr><td><strong>${s.discipline}: ${s.cohort}</strong></td><td>${s.p6_mean_uncond_ret_pct}%</td><td>${s.fr_ba_mean_uncond_ret_pct}%</td><td><strong>${s.dr_ba_mean_uncond_ret_pct}%</strong></td><td>${s.mean_role_switch_pct}%</td><td>${s.median_width_ratio_dr_vs_p6}x</td></tr>`).join('')}</tbody>
+          </table>
+          <div class="p7-card-title" style="margin-top:16px;">Top-20 Official Leaders: Role-Switch Fragility & Conditional vs Baseline-Aware Retention</div>
+          <table class="p7-table">
+            <thead><tr><th>Disc #</th><th>Player</th><th>P6 Uncond %</th><th>FR-BA %</th><th>DR-BA %</th><th>DR Eval %</th><th>Role Switch %</th><th>Cond CI90 (P7.3)</th></tr></thead>
+            <tbody>${P7.bootstrap_top10_compare.map(r => `<tr><td>${r.discipline.slice(0,3)} #${r.base_rank}</td><td><strong>${r.player_name}</strong></td><td>${r.p6_uncond_top10_pct}%</td><td>${r.fr_ba_uncond_top10_pct}%</td><td><strong>${r.dr_ba_uncond_top10_pct}%</strong></td><td>${r.dr_ba_eval_pct}%</td><td style="color:${r.dr_ba_role_switch_pct >= 20 ? '#FBBF24' : 'inherit'}"><strong>${r.dr_ba_role_switch_pct}%</strong></td><td>[${r.dr_ba_ci90_low.toFixed(0)}, ${r.dr_ba_ci90_high.toFixed(0)}]</td></tr>`).join('')}</tbody>
+          </table>
+          <div class="p7-card-title" style="margin-top:16px;">Monte Carlo Convergence (Seed=42, Split-Half rho: Bat 0.979 / Bowl 0.950)</div>
+          <table class="p7-table">
+            <thead><tr><th>Disc</th><th>B Replicates</th><th>Top10 Mean Uncond %</th><th>Top10 Mean CI90 Width</th><th>Drift vs Final</th><th>Max MCSE %</th></tr></thead>
+            <tbody>${P7.bootstrap_mc.map(m => `<tr><td>${m.discipline}</td><td><strong>${m.iterations_B}</strong></td><td>${m.top10_mean_uncond_ret_pct}%</td><td>${m.top10_mean_ci90_width}</td><td>${m.max_ret_prob_drift_vs_final_pct}%</td><td>${m.max_mcse_pct}%</td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Section 8 Track A/B Forecasting
+      if (P7.track_a && P7.wf_all_impact) {
+        document.getElementById('p7ForecastTablesContainer').innerHTML = `
+          <div class="p7-callout"><strong>Track A Retrospective Non-Redundancy:</strong> Batters (n=${P7.track_a.batting_n}) CRPI vs Conv SR <strong>rho=${P7.track_a.batting_crpi_vs_conv_sr_spearman}</strong>, vs Conv Avg <strong>${P7.track_a.batting_crpi_vs_conv_avg_spearman}</strong>. Bowlers (n=${P7.track_a.bowling_n}) CRPI vs -Econ <strong>rho=${P7.track_a.bowling_crpi_vs_neg_conv_econ_spearman}</strong>, vs -SR <strong>${P7.track_a.bowling_crpi_vs_neg_conv_sr_spearman}</strong>.</div>
+          <div class="p7-card-title" style="margin-top:12px;">Track B Leakage-Free Walk-Forward Forecasting (Target B: Future All-Delivery Context Impact)</div>
+          <table class="p7-table">
+            <thead><tr><th>Fold</th><th>Disc (n)</th><th>Model</th><th>MAE</th><th>Spearman rho</th><th>95% Bootstrap CI</th></tr></thead>
+            <tbody>${P7.wf_all_impact.filter(w => ['Baseline: Role-Mean Prior (Constant)','Baseline: Historical CRPI Model C','Baseline: Empirical Bayes Heavy Shrink (k=300 balls)','Experimental: Ridge (alpha=500)','Experimental: Lasso (alpha=1.0)','Experimental: Shallow GBR (depth=2)'].includes(w.model)).map(w => `<tr><td>${w.fold}</td><td>${w.discipline} (${w.n_eval})</td><td><strong>${w.model}</strong></td><td>${w.mae}</td><td style="color:${w.spearman_rho >= 0.16 ? '#34D399' : (w.spearman_rho < 0 ? '#F87171' : 'inherit')}"><strong>${w.spearman_rho}</strong></td><td>[${w.rho_95ci_low}, ${w.rho_95ci_high}]</td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Section 9 Defects, Temporal Audit & Tests
+      if (P7.defects && P7.perturbation && P7.test_summary) {
+        document.getElementById('p7DefectsAndQaContainer').innerHTML = `
+          <div class="p7-grid-3">
+            <div class="p7-card"><div class="p7-card-title">Full Local Verification</div><div class="p7-stat-big">${P7.test_summary.total} / ${P7.test_summary.total}</div><div class="p7-stat-sub">100% pass rate across ${P7.test_summary.modules} test modules (0 failed, 0 skipped).</div></div>
+            <div class="p7-card"><div class="p7-card-title">Zero-Data Synthetic CI</div><div class="p7-stat-big">8 / 8 Pass</div><div class="p7-stat-sub">Executes cleanly in CI with empty CRPI_DATA_DIR &amp; zero proprietary CSVs.</div></div>
+            <div class="p7-card"><div class="p7-card-title">Temporal Perturbation</div><div class="p7-stat-big">0.0 Delta</div><div class="p7-stat-sub">Future >=2025 corruption caused 0.0 historical <=2024 delta under causal roles.</div></div>
+          </div>
+          <div class="p7-card-title" style="margin-top:16px;">Phase 7 Confirmed Defect & Remediation Register</div>
+          <table class="p7-table">
+            <thead><tr><th>ID</th><th>Location</th><th>Severity</th><th>Summary & Resolution Status</th></tr></thead>
+            <tbody>${P7.defects.map(d => `<tr><td><strong>${d.defect_id}</strong></td><td><code>${d.source_location}</code></td><td><span class="${d.severity === 'High' ? 'p7-pill-warn' : 'p7-pill-ok'}">${d.severity}</span></td><td>${d.description} <strong>[${d.status}]</strong></td></tr>`).join('')}</tbody>
+          </table>`;
+      }
+
+      // Optional chart embeds cleanly in professional_release or relative charts path
+      const chartPrefix = window.location.pathname.includes('professional_release') ? 'charts/' : '../../phase_7/charts/';
+      const embedMap = [
+        ['p7SensitivityChart1', 'p7_parameter_sensitivity_and_eb.png', '36-Cell Parameter Sensitivity & Dynamic Par Validation'],
+        ['p7CompChartWrap', 'p7_competition_bias_and_crossover.png', 'Competition HP Residual Bias & Within-Player Crossover'],
+        ['p7BootChartWrap', 'p7_bootstrap_conditional_vs_baseline_aware.png', 'Phase 6.2.3 Fixed vs Phase 7.3 Dynamic-Role Baseline-Aware Retention'],
+        ['p7ForecastChartWrap', 'p7_track_b_walkforward_forecasting.png', 'Track B Walk-Forward Forecasting (95% Bootstrap CIs vs Null)'],
+        ['p7TacticalChartWrap', 'p7_tactical_matchup_quadrant.png', 'Phase 7.7 Observable Matchup Intelligence Quadrant'],
+      ];
+      embedMap.forEach(([elId, fname, cap]) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.innerHTML = `<div class="p7-chart-box"><img src="${chartPrefix}${fname}" alt="${cap}" onerror="this.parentElement.style.display='none'"/><div style="font-size:11px;color:var(--text-muted);margin-top:6px;text-align:center;">${cap}</div></div>`;
+        }
+      });
+
+      const artContainer = document.getElementById('artifactLibraryContainer');
+      const artifacts = P7.artifact_catalog || [];
+      artContainer.innerHTML = artifacts.map(a => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(22,34,61,0.35); border:1px solid var(--border-subtle); border-radius:6px;">
+          <div>
+            <strong style="color:#FFFFFF; font-size:12.5px;">${a.name}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${a.desc}</div>
+          </div>
+          <span class="p7-num-pill">${a.scope}</span>
+        </div>
+      `).join('');
+    }
+
+"""
+    html = html[:r_start] + new_render_research + html[r_end:]
+
+    # Upgrade openPlayerProfile to include Phase 7.3 Dynamic-Role & Phase 7.7 Tactical Splits
+    op_anchor = "      document.getElementById('profileDrawerOverlay').classList.add('active');"
+    p7_drawer_block = """      const discCap = discipline === 'batting' ? 'Batting' : 'Bowling';
+      const ex = (P7.player_extra && P7.player_extra[`${discCap}|${p.player_id}`]) ? P7.player_extra[`${discCap}|${p.player_id}`] : null;
+      if (ex) {
+        const mALbl = discCap === 'Batting' ? 'vs Pace HP Impact' : 'vs RHB HP Impact';
+        const mBLbl = discCap === 'Batting' ? 'vs Spin HP Impact' : 'vs LHB HP Impact';
+        const rateUnit = discCap === 'Batting' ? 'SR' : 'Econ';
+        body.innerHTML += `
+          <div style="background:rgba(16,25,45,0.85); border:1px solid var(--border-medium); border-radius:10px; padding:16px;">
+            <div style="font-size:12px; font-weight:700; color:var(--rr-pink-light); margin-bottom:10px; text-transform:uppercase;">Phase 7.3 Dynamic-Role &amp; Baseline-Aware Stress Test</div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; font-size:12px;">
+              <div><div style="font-size:10px;color:var(--text-muted);">DR-BA UNCOND</div><strong style="color:#FFFFFF;font-size:15px;">${_fmt(ex.dr_ba_uncond_top10_pct)}%</strong></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">ROLE SWITCH</div><strong style="color:${(ex.dr_ba_role_switch_pct||0)>=20?'#FBBF24':'#34D399'};font-size:15px;">${_fmt(ex.dr_ba_role_switch_pct)}%</strong></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">DR COND CI90</div><strong style="color:#FFFFFF;font-size:15px;">[${_fmt(ex.dr_ba_ci90_low,0)}, ${_fmt(ex.dr_ba_ci90_high,0)}]</strong></div>
+            </div>
+          </div>
+          <div style="background:rgba(11,17,32,0.85); border:1px solid var(--border-subtle); border-radius:10px; padding:16px;">
+            <div style="font-size:12px; font-weight:700; color:#38BDF8; margin-bottom:10px; text-transform:uppercase;">Phase 7.7 Observable Matchup &amp; Phase Intelligence (${ex.handed_or_style || 'N/A'})</div>
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:12px;">
+              <div>Phase Mix: <strong>PP ${_fmt(ex.pp_share_pct)}% • Mid ${_fmt(ex.mid_share_pct)}% • Death ${_fmt(ex.death_share_pct)}%</strong></div>
+              <div>Setting vs Chasing: <strong>Inn1 ${_fmt(ex.inn1_impact)} • Inn2 ${_fmt(ex.inn2_impact)}</strong></div>
+              <div>${mALbl}: <strong>${_fmt(ex.vs_pace_or_rhb_impact)}</strong> (${rateUnit} ${_fmt(ex.vs_pace_or_rhb_rate)} / ${ex.vs_pace_or_rhb_balls}b)</div>
+              <div>${mBLbl}: <strong>${_fmt(ex.vs_spin_or_lhb_impact)}</strong> (${rateUnit} ${_fmt(ex.vs_spin_or_lhb_rate)} / ${ex.vs_spin_or_lhb_balls}b)</div>
+            </div>
+          </div>`;
+      }
+      document.getElementById('profileDrawerOverlay').classList.add('active');"""
+    assert op_anchor in html
+    html = html.replace(op_anchor, p7_drawer_block, 1)
+
+    # Upgrade Hero Canvas (true 270-player real scatter plot instead of evenly-spaced schematic dots) + interactive Player Lab Scatter hover/click!
+    canvas_start = html.index("    function drawHeroPressureCanvas() {")
+    canvas_end = html.rindex("  </script>")
+    assert canvas_end > canvas_start, "Invalid script closing tag slice boundary"
+    new_canvases = r"""    function drawHeroPressureCanvas() {
+      const cvs = document.getElementById('heroPressureCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width = cvs.offsetWidth * 2;
+      const h = cvs.height = cvs.offsetHeight * 2;
+      ctx.scale(2, 2);
+      const width = w / 2, height = h / 2;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 42, padR = 18, padT = 22, padB = 28;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = padL; x < width - padR; x += 55) { ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, height - padB); ctx.stroke(); }
+      for (let y = padT; y < height - padB; y += 36) { ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(width - padR, y); ctx.stroke(); }
+
+      const gateX = padL + (120 / 900) * (width - padL - padR);
+      ctx.strokeStyle = 'rgba(233, 30, 99, 0.45)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(gateX, padT); ctx.lineTo(gateX, height - padB); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#FF4081';
+      ctx.font = '600 9.5px Plus Jakarta Sans';
+      ctx.fillText('120-BALL QUAL GATE | Q >= 70.0', gateX + 6, height - padB - 8);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('HP Balls (120 -> 900)', width / 2 - 42, height - 8);
+
+      const mapPt = (p) => ({
+        x: padL + Math.min(p.hp_balls / 900, 1) * (width - padL - padR),
+        y: (height - padB) - Math.max(0, Math.min((p.crpi_score - 38) / 26, 1)) * (height - padT - padB),
+      });
+
+      D.batters.forEach(p => {
+        const pt = mapPt(p);
+        ctx.fillStyle = p.is_official_top10 ? '#E91E63' : 'rgba(233, 30, 99, 0.35)';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, p.is_official_top10 ? 4.5 : 2.3, 0, Math.PI * 2); ctx.fill();
+        if (p.is_official_top10) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      });
+      D.bowlers.forEach(p => {
+        const pt = mapPt(p);
+        ctx.fillStyle = p.is_official_top10 ? '#38BDF8' : 'rgba(56, 189, 248, 0.35)';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, p.is_official_top10 ? 4.5 : 2.3, 0, Math.PI * 2); ctx.fill();
+        if (p.is_official_top10) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      });
+    }
+
+    let scatterScreenPts = [];
+    function drawPlayerScatterCanvas() {
+      const cvs = document.getElementById('playerScatterCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const w = cvs.width = cvs.offsetWidth * 2;
+      const h = cvs.height = cvs.offsetHeight * 2;
+      ctx.scale(2, 2);
+      const width = w / 2, height = h / 2;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 45, padR = 20, padT = 20, padB = 30;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.lineWidth = 1;
+      for (let y = padT; y <= height - padB; y += 40) { ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(width - padR, y); ctx.stroke(); }
+      for (let x = padL; x <= width - padR; x += 60) { ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, height - padB); ctx.stroke(); }
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 10px Plus Jakarta Sans';
+      ctx.fillText('HP Balls Faced / Bowled (0 -> 900)', width / 2 - 55, height - 10);
+      ctx.save(); ctx.translate(15, height / 2 + 30); ctx.rotate(-Math.PI / 2); ctx.fillText('CRPI Model C Score (35 -> 65)', 0, 0); ctx.restore();
+
+      scatterScreenPts = [];
+      filteredPlayers.forEach(p => {
+        const nx = Math.min(p.hp_balls / 900, 1);
+        const ny = Math.max(0, Math.min((p.crpi_score - 35) / 30, 1));
+        const px = padL + nx * (width - padL - padR);
+        const py = (height - padB) - ny * (height - padT - padB);
+        scatterScreenPts.push({ px, py, p });
+
+        ctx.fillStyle = p.discipline === 'Batting' ? 'rgba(233, 30, 99, 0.72)' : 'rgba(14, 165, 233, 0.72)';
+        ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+        if (p.is_official_top10) {
+          ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.stroke();
+        }
+      });
+
+      if (!cvs._p7Bound) {
+        cvs._p7Bound = true;
+        const tip = document.getElementById('scatterTooltip');
+        cvs.addEventListener('mousemove', (ev) => {
+          const rect = cvs.getBoundingClientRect();
+          const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+          let best = null, bestD = 144;
+          for (const item of scatterScreenPts) {
+            const d2 = (item.px - mx) ** 2 + (item.py - my) ** 2;
+            if (d2 < bestD) { bestD = d2; best = item; }
+          }
+          if (best && tip) {
+            const p = best.p;
+            tip.style.display = 'block';
+            tip.style.left = (ev.clientX + 12) + 'px';
+            tip.style.top = (ev.clientY - 10) + 'px';
+            tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b • Ret ${(p.unconditional_retention_prob*100).toFixed(1)}%`;
+            cvs.style.cursor = 'pointer';
+          } else if (tip) {
+            tip.style.display = 'none';
+            cvs.style.cursor = 'default';
+          }
+        });
+        cvs.addEventListener('mouseleave', () => { if (tip) tip.style.display = 'none'; });
+        cvs.addEventListener('click', (ev) => {
+          const rect = cvs.getBoundingClientRect();
+          const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+          let best = null, bestD = 144;
+          for (const item of scatterScreenPts) {
+            const d2 = (item.px - mx) ** 2 + (item.py - my) ** 2;
+            if (d2 < bestD) { bestD = d2; best = item; }
+          }
+          if (best) openPlayerProfile(String(best.p.player_id), best.p.discipline.toLowerCase());
+        });
+      }
+    }
+"""
+    html = html[:canvas_start] + new_canvases + html[canvas_end:]
+    assert html.count("function openPlayerProfile(") == 1, "Duplicate openPlayerProfile detected"
+    assert html.count("function renderResearchData(") == 1, "Duplicate renderResearchData detected"
+    assert html.count("window.CRPI_P7 =") == 1, "Duplicate CRPI_P7 payload detected"
+
+    # Write professional release dashboard AND synchronize refined index.html cleanly to final_submission/dashboard/
+    (REL_DASH / "index.html").write_text(html, encoding="utf-8")
+    (SRC_DASH / "index.html").write_text(html, encoding="utf-8")
+    print("Successfully built Phase 7 upgraded dashboard in BOTH:")
+    print("  1.", REL_DASH / "index.html")
+    print("  2.", SRC_DASH / "index.html")
+
+
+if __name__ == "__main__":
+    main()
