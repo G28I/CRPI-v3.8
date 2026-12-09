@@ -111,3 +111,24 @@ a97552f60c54b45f40da2e4236f4e56d31958ea3,fix: remove future-dependent player eli
 6bb084f2877d61379f7ece04fc555b1a3b176e5d,docs: reconcile scientific findings and release governance,M,crpi_v38/outputs/phase_7/testing/PHASE_7_TEST_RESULTS.txt
 6bb084f2877d61379f7ece04fc555b1a3b176e5d,docs: reconcile scientific findings and release governance,M,crpi_v38/outputs/phase_7/testing/REPRODUCIBILITY_REPORT.md
 6bb084f2877d61379f7ece04fc555b1a3b176e5d,docs: reconcile scientific findings and release governance,M,crpi_v38/research/phase_7/testing/verify_phase7_8_reproducibility.py
+06b915cc6c2496abde3d186829c661e0438d223c,docs: publish Phase 7.10 independent verification evidence,A,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_ARTIFACT_MANIFEST.csv
+06b915cc6c2496abde3d186829c661e0438d223c,docs: publish Phase 7.10 independent verification evidence,A,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_CHANGE_MANIFEST.csv
+06b915cc6c2496abde3d186829c661e0438d223c,docs: publish Phase 7.10 independent verification evidence,A,crpi_v38/research/phase_7/corrections/build_phase7_10_manifests.py
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,README.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/docs/governance/GOVERNANCE_STANDARDS.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_DEFECT_CLOSURE_REGISTER.csv
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_EXECUTIVE_SUMMARY.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_FINAL_VERIFICATION.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_FINDINGS_AND_CORRECTIONS.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_MERGE_READINESS_REPORT.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PHASE_7_10_STATE.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PUBLICATION_EXPOSURE_RECONCILIATION.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/DATASET_LICENSE_AND_PERMISSIONS.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/PHASE_7_EXECUTIVE_SUMMARY.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/PHASE_7_FINAL_VERIFICATION.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/PHASE_7_FINDINGS.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/PHASE_7_MERGE_READINESS_REPORT.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/governance/PHASE_7_STATE.md
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/professional_release/dashboard/index.html
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/outputs/phase_7/professional_release/dashboard/screenshots/p7_research_tablet.png
+3090247e57849611c963c93091dce9216fcab33c,docs: record owner push authorization for Draft PR #1,M,crpi_v38/research/phase_7/dashboard_builder/build_phase7_dashboard.py
