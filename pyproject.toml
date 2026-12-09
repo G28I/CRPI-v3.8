@@ -31,4 +31,9 @@ addopts = "-ra -q"
 markers = [
     "requires_data: tests requiring proprietary raw Data/*.csv or prebuilt crpi_v38/data/processed/*.parquet fixtures",
     "synthetic_ci: zero-proprietary-data tests eligible to execute in clean GitHub Actions CI",
+    "tier1_unit: Tier 1 pure mathematical and arithmetic unit tests (no proprietary data)",
+    "tier2_synthetic_integration: Tier 2 clean-room synthetic pipeline, perturbation invariance, and parity integration tests (no proprietary data)",
+    "tier3_computational_research: Tier 3 live full-data computational research regression tests",
+    "tier4_artifact_integrity: Tier 4 schema, checksum, immutability, and rendered dashboard verification tests",
+    "tier5_full_reproduction: Tier 5 full-scale bootstrap and sweep reproduction checks",
 ]

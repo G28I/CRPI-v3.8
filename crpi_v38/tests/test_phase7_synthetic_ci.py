@@ -233,3 +233,150 @@ def test_cleanroom_parity_and_future_perturbation_invariance():
     bowl_p = calculate_bowling_crpi(hist_p, min_balls_qualify=20, min_matches_qualify=3, use_tier_multiplier=False)
     assert np.max(np.abs(bat_p.sort_values("player_id")["crpi_score"].values - prod_bat.sort_values("player_id")["crpi_score"].values)) == 0.0
     assert np.max(np.abs(bowl_p.sort_values("player_id")["crpi_score"].values - prod_bowl.sort_values("player_id")["crpi_score"].values)) == 0.0
+
+
+@pytest.mark.synthetic_ci
+@pytest.mark.tier2_synthetic_integration
+def test_tier2_chronological_forecasting_tests_a_through_e_synthetic():
+    """
+    Tier 2: Execute complete nested chronological forecasting invariance suite (Tests A–E)
+    on a clean 5-year (2022–2026) synthetic corpus without touching proprietary datasets.
+    """
+    from crpi_v38.research.phase_7.forecasting.chronological_forecasting import validate_temporal_boundaries
+
+    base = _make_synthetic_corpus()
+    fut_2026 = base[base["year"] == 2025].copy()
+    fut_2026["year"] = 2026
+    fut_2026["season"] = "2026"
+    fut_2026["match_id"] = fut_2026["match_id"] + 1000
+    df5 = pd.concat([base, fut_2026], ignore_index=True)
+
+    res = validate_temporal_boundaries(df5)
+    assert len(res) == 5
+    assert res["invariance_pass"].all(), f"Synthetic chronological perturbation failure:\n{res}"
+    assert float(res["max_abs_diff"].max()) == 0.0
+
+
+@pytest.mark.synthetic_ci
+@pytest.mark.tier2_synthetic_integration
+def test_tier2_live_phase5_validation_perturbation_synthetic():
+    """
+    Tier 2: Verify Phase 5 validation engine computes genuine live smoothing/resilience metrics
+    that respond to underlying data perturbation rather than hardcoded static literals.
+    """
+    from crpi_v38.src.etl_utils import determine_player_roles
+    from crpi_v38.src.pressure_engine import (
+        compute_dynamic_par_and_chase,
+        normalize_pressure_expanding,
+        build_hierarchical_lookups,
+    )
+    from crpi_v38.src.crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+    from crpi_v38.src.phase5_validation_engine import (
+        run_pressure_and_baseline_sensitivities,
+        run_competition_calibration_and_burnin,
+    )
+
+    base_small = _make_synthetic_corpus()
+    # 2x match blocks (80 matches -> 160 HP balls/player > 120b gate) so every synthetic player qualifies under Model C/D defaults
+    raw = pd.concat([base_small.assign(match_id=base_small["match_id"] + 500 * k) for k in range(2)], ignore_index=True)
+    raw["is_batter_out_int"] = raw["is_batter_out"].astype(int)
+    raw["is_bowler_wkt_int"] = raw["is_bowler_wicket"].astype(int)
+    raw["bowler_chargeable_runs"] = raw["bowler_runs_conceded"]
+    raw["is_batter_ball_faced"] = ~raw["extras_type"].isin(["wide"])
+
+    br, wr = determine_player_roles(raw)
+    raw["batter_role"] = raw["striker_id"].map(br).fillna("Finisher")
+    raw["bowler_role"] = raw["bowler_id"].map(wr).fillna("Death Specialist")
+
+    dp0 = build_hierarchical_lookups(normalize_pressure_expanding(compute_dynamic_par_and_chase(raw), 70.0), smoothing_k=30.0)
+    cb0 = calculate_batting_crpi(dp0, use_tier_multiplier=True)
+    cw0 = calculate_bowling_crpi(dp0, use_tier_multiplier=True)
+    assert int(cb0["is_qualified"].sum()) == 6 and int(cw0["is_qualified"].sum()) >= 5
+    _, sm0, res0, _ = run_pressure_and_baseline_sensitivities(dp0, cb0, cw0)
+    comp0, _ = run_competition_calibration_and_burnin(dp0, cb0, cw0)
+
+    # Perturb tiers (IPL/T20I -> Emerging) & verify competition counts update dynamically (not hardcoded literals)
+    dp1 = dp0.copy()
+    dp1["comp_tier"] = "Emerging"
+    cb1 = calculate_batting_crpi(dp1, use_tier_multiplier=True)
+    cw1 = calculate_bowling_crpi(dp1, use_tier_multiplier=True)
+    comp1, _ = run_competition_calibration_and_burnin(dp1, cb1, cw1)
+    assert int(comp0.set_index("competition_tier").loc["Emerging", "batters_in_top20"]) == 0
+    assert int(comp1.set_index("competition_tier").loc["Emerging", "batters_in_top20"]) == 6
+
+    # Perturb lower-ranked batter outcomes on their actual high-pressure deliveries so scores & rankings move cleanly
+    dp2 = dp0.copy()
+    mask_hp_hit = dp2["is_high_pressure"] & (dp2["striker_id"] == 106)
+    assert int(mask_hp_hit.sum()) > 0
+    dp2.loc[mask_hp_hit, "batter_runs"] = dp2.loc[mask_hp_hit, "batter_runs"] + 6
+    cb2 = calculate_batting_crpi(dp2, use_tier_multiplier=True)
+    assert not cb0["crpi_score"].equals(cb2["crpi_score"])
+    assert len(sm0) == 3 and len(res0) == 4
+
+
+@pytest.mark.synthetic_ci
+@pytest.mark.tier2_synthetic_integration
+def test_tier2_synthetic_mini_bootstrap_parity():
+    """
+    Tier 2: Verify baseline-aware + dynamic-role bootstrap replicate parity (identity,
+    qualification, ordinal rank, and <=1e-12 CRPI score) on a clean synthetic corpus across
+    duplicate match draws and dynamic role reassignment vs independent scalar reference.
+    """
+    from crpi_v38.research.phase_7.uncertainty.benchmark_phase7_3_bootstrap import (
+        run_single_baseline_aware_replicate,
+    )
+    from crpi_v38.research.phase_7.mathematical_audit.independent_reference import (
+        ref_score_crpi_from_deliveries,
+    )
+    from crpi_v38.src.etl_utils import determine_player_roles
+    from crpi_v38.src.pressure_engine import (
+        compute_dynamic_par_and_chase,
+        normalize_pressure_expanding,
+        build_hierarchical_lookups,
+    )
+
+    raw = _make_synthetic_corpus()
+    raw["is_batter_out_int"] = raw["is_batter_out"].astype(int)
+    raw["is_bowler_wkt_int"] = raw["is_bowler_wicket"].astype(int)
+    raw["bowler_chargeable_runs"] = raw["bowler_runs_conceded"]
+    raw["is_batter_ball_faced"] = ~raw["extras_type"].isin(["wide"])
+
+    match_ids = sorted(raw["match_id"].unique().tolist())
+    match_dict = {mid: g for mid, g in raw.groupby("match_id")}
+
+    # Construct 3 stress draws including duplicate matches and sparse subsets
+    draws = [
+        match_ids,
+        [match_ids[0], match_ids[0]] + match_ids[1:-1],
+        [match_ids[i] for i in range(0, len(match_ids), 2)] * 2,
+    ]
+
+    for s_mids in draws:
+        prod_bat, prod_bowl = run_single_baseline_aware_replicate(match_dict, s_mids, reassign_roles=True)
+
+        frames = []
+        for r_mid, o_mid in enumerate(s_mids):
+            sub = match_dict[o_mid].copy()
+            sub["orig_match_id"] = o_mid
+            sub["match_id"] = r_mid
+            frames.append(sub)
+        bdf = pd.concat(frames, ignore_index=True)
+        br, wr = determine_player_roles(bdf)
+        bdf["batter_role"] = bdf["striker_id"].map(br).fillna("Middle Order")
+        bdf["bowler_role"] = bdf["bowler_id"].map(wr).fillna("Provisional")
+        bdf = build_hierarchical_lookups(normalize_pressure_expanding(compute_dynamic_par_and_chase(bdf), 70.0), 30.0)
+        recs = bdf.to_dict("records")
+
+        ref_bat = ref_score_crpi_from_deliveries(recs, "batting", kp=5.0, use_tier_multiplier=False)
+        ref_bowl = ref_score_crpi_from_deliveries(recs, "bowling", kp=5.0, use_tier_multiplier=False)
+
+        assert set(prod_bat["player_id"]) == set(ref_bat.keys())
+        assert set(prod_bowl["player_id"]) == set(ref_bowl.keys())
+        for _, r in prod_bat.iterrows():
+            rf = ref_bat[r["player_id"]]
+            assert bool(r["is_qualified"]) == bool(rf["is_qualified"])
+            assert abs(float(r["crpi_score"]) - float(rf["crpi_score"])) <= 1e-12
+        for _, r in prod_bowl.iterrows():
+            rf = ref_bowl[r["player_id"]]
+            assert bool(r["is_qualified"]) == bool(rf["is_qualified"])
+            assert abs(float(r["crpi_score"]) - float(rf["crpi_score"])) <= 1e-12

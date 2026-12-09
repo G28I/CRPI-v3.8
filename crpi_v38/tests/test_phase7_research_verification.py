@@ -128,7 +128,7 @@ def test_phase7_4_to_7_7_artifacts_integrity():
     loco = pd.read_csv(PHASE7_OUT / "competition_calibration" / "LEAVE_ONE_COMPETITION_OUT_RESULTS.csv")
     assert len(loco) == 5
     wf_base = pd.read_csv(PHASE7_OUT / "predictive_research" / "BASELINE_MODEL_COMPARISON.csv")
-    assert len(wf_base) == 32
+    assert len(wf_base) == 56
     mat = pd.read_csv(PHASE7_OUT / "tactical_intelligence" / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv")
     assert len(mat) == 270
 
@@ -164,3 +164,96 @@ def test_phase7_9_upgraded_dashboard_integrity():
         "p7_tactical_matchup_quadrant.png",
     ):
         assert (rel_dir / "charts" / chart_name).exists()
+
+
+@pytest.mark.requires_data
+@pytest.mark.tier3_computational_research
+@pytest.mark.tier4_artifact_integrity
+def test_phase7_10_hardcoded_audit_and_live_sensitivity_recomputation():
+    """Verify P7-R03 live Phase 5 sensitivity computations & Phase 7.10.3 errata records."""
+    corr_dir = ROOT / "crpi_v38" / "outputs" / "phase_7" / "corrections" / "phase_7_10"
+    audit_path = corr_dir / "HARDCODED_RESULTS_AUDIT.csv"
+    assert audit_path.exists(), "HARDCODED_RESULTS_AUDIT.csv missing"
+    df = pd.read_csv(audit_path)
+    assert len(df) == 28
+    assert (df["correction_status"] == "REPLACED_WITH_LIVE_COMPUTATION").all()
+
+    # Verify live smoothing k in {15,30,60} gives 10/10 overlap (disproving legacy hardcoded 9)
+    sm = df[df["experiment"].str.startswith("Lookup smoothing", na=False)]
+    assert len(sm) == 6
+    assert (sm["recomputed_model_d_value"] == 10.0).all()
+    assert (sm["recomputed_model_c_value"] == 10.0).all()
+
+    # Verify Model C Top-20 Bowlers Tier primary share matches live 8 IPL / 12 T20I
+    tc_ipl = df[df["experiment"] == "Primary-HP-Tier Top-20 Count [IPL] :: bowlers_in_top20"]
+    tc_t20 = df[df["experiment"] == "Primary-HP-Tier Top-20 Count [T20I] :: bowlers_in_top20"]
+    assert float(tc_ipl.iloc[0]["recomputed_model_c_value"]) == 8.0
+    assert float(tc_t20.iloc[0]["recomputed_model_c_value"]) == 12.0
+    assert (corr_dir / "HISTORICAL_RESEARCH_ERRATA.md").exists()
+
+
+@pytest.mark.requires_data
+@pytest.mark.tier3_computational_research
+def test_phase7_10_temporal_and_paired_forecasting_verification():
+    """Verify P7-R04..R07 perturbation invariance (0.0), OOT exact reproduction, and paired diffs."""
+    corr_dir = ROOT / "crpi_v38" / "outputs" / "phase_7" / "corrections" / "phase_7_10"
+
+    pert = pd.read_csv(corr_dir / "FUTURE_PERTURBATION_TEST_RESULTS.csv")
+    assert len(pert) == 5
+    assert bool(pert["invariance_pass"].all())
+    assert float(pert["max_abs_diff"].max()) == 0.0
+
+    prior = pd.read_csv(corr_dir / "HISTORICAL_PRIOR_INVARIANCE_RESULTS.csv")
+    assert len(prior) == 5
+    assert bool(prior["invariance_pass"].all())
+
+    repro = pd.read_csv(corr_dir / "HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv")
+    repro_d = repro[repro["model_tested"].str.contains("Model D", na=False)]
+    assert len(repro_d) == 4
+    assert (repro_d["abs_rho_diff"] == 0.0).all()
+
+    paired = pd.read_csv(corr_dir / "PAIRED_BASELINE_COMPARISON_RESULTS.csv")
+    all_tgt = paired[paired["target"] == "target_all_impact"]
+    assert len(all_tgt) == 36
+    assert int(all_tgt["statistically_distinct_from_conv_at_95pct"].sum()) == 0
+
+
+@pytest.mark.requires_data
+@pytest.mark.tier3_computational_research
+@pytest.mark.tier4_artifact_integrity
+def test_phase7_10_extended_bootstrap_10_replicate_parity():
+    """Verify P7-R08 10-replicate extended naive-vs-vectorized parity across edge regimes."""
+    corr_dir = ROOT / "crpi_v38" / "outputs" / "phase_7" / "corrections" / "phase_7_10"
+    b_df = pd.read_csv(corr_dir / "BOOTSTRAP_EXTENDED_PARITY_RESULTS.csv")
+    assert len(b_df) >= 10
+    assert bool(b_df["parity_pass"].all())
+    assert int(b_df["bat_identity_mismatches"].sum()) == 0
+    assert int(b_df["bowl_identity_mismatches"].sum()) == 0
+    assert int(b_df["bat_qual_mismatches"].sum()) == 0
+    assert int(b_df["bowl_qual_mismatches"].sum()) == 0
+    assert int(b_df["bat_rank_diffs"].sum()) == 0
+    assert int(b_df["bowl_rank_diffs"].sum()) == 0
+    assert float(b_df["bat_max_score_diff"].max()) <= 1e-12
+    assert float(b_df["bowl_max_score_diff"].max()) <= 1e-12
+
+
+@pytest.mark.requires_data
+@pytest.mark.tier4_artifact_integrity
+def test_phase7_10_dashboard_builder_historical_read_only():
+    """Verify P7-R01 executing build_phase7_dashboard.main() leaves final_submission untouched."""
+    import hashlib
+    from crpi_v38.research.phase_7.dashboard_builder import build_phase7_dashboard
+
+    hist_dir = ROOT / "crpi_v38" / "outputs" / "final_submission"
+    before = {
+        str(p.relative_to(hist_dir)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(hist_dir.rglob("*"))
+        if p.is_file()
+    }
+    build_phase7_dashboard.main()
+    after = {
+        str(p.relative_to(hist_dir)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(hist_dir.rglob("*"))
+        if p.is_file()
+    }
+    assert before == after, "build_phase7_dashboard.main() mutated crpi_v38/outputs/final_submission/!"
