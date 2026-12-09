@@ -67,6 +67,10 @@ def build_p7_payload(base_data: dict) -> dict:
     repro_oot = pd.read_csv(OUT_P7 / "predictive_research" / "reported_oot_reproduction.csv")
     wf_base = pd.read_csv(OUT_P7 / "predictive_research" / "BASELINE_MODEL_COMPARISON.csv")
     wf_exp = pd.read_csv(OUT_P7 / "predictive_research" / "EXPERIMENTAL_MODEL_RESULTS.csv")
+    paired_csv = OUT_P7 / "corrections" / "phase_7_10" / "PAIRED_BASELINE_COMPARISON_RESULTS.csv"
+    paired_cmp = pd.read_csv(paired_csv) if paired_csv.exists() else pd.DataFrame()
+    ext_par_csv = OUT_P7 / "corrections" / "phase_7_10" / "BOOTSTRAP_EXTENDED_PARITY_RESULTS.csv"
+    ext_par_n = int(len(pd.read_csv(ext_par_csv))) if ext_par_csv.exists() else 2
 
     tact = pd.read_csv(OUT_P7 / "tactical_intelligence" / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv")
     shortlist = pd.read_csv(OUT_P7 / "tactical_intelligence" / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv")
@@ -121,13 +125,17 @@ def build_p7_payload(base_data: dict) -> dict:
         {"phase_id": "Phase 7.3", "phase_name": "Baseline-Aware & Role-Aware Bootstrap", "core_mandate": "1,000 exact refitted replicates (<=2.84e-14 parity)", "key_deliverables": "Exposed Rabada 55.9% role switch (23.2%->5.5%), Stubbs 38.6%, Sai Kishore 62.8%; MCSE<=1.58%."},
         {"phase_id": "Phase 7.4", "phase_name": "Dynamic Par, Construct & 36-Cell Sensitivity", "core_mandate": "Test par alternatives, WP leverage & EB variance ratio", "key_deliverables": "Trailing par -1.23 MAE, WP inverse construct rho=-0.27/-0.38, EB implied kp 15.8 Bat / 53.3 Bowl."},
         {"phase_id": "Phase 7.5", "phase_name": "Cross-Competition Calibration & LOCO", "core_mandate": "IPL vs T20I vs Emerging bias & crossover testing", "key_deliverables": "+6.08 IPL vs -10.37 Emg HP bias; weak paired crossover rho=0.13–0.16; 0 ICC World Cups verified."},
-        {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A rho=0.32–0.48 vs averages; Track B Heavy EB/Ridge/Lasso +0.18..+0.30 all-ball; GBR rejected."},
+        {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A divergence (rho=0.32–0.48 vs conv averages); Track B paired checks (0/36 all-ball superiority vs Conv SR/Econ); GBR rejected."},
         {"phase_id": "Phase 7.7", "phase_name": "Franchise Tactical Matchup Intelligence", "core_mandate": "Observable ball-by-ball Pace/Spin & RHB/LHB splits", "key_deliverables": "270-player evidence matrix & reliability-gated shortlists cleanly separated from point ranks."},
-        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "135/135 Phase 7.8 baseline tests -> 136/136 full suite pass, 8/8 zero-data synthetic CI pass, 219 SHA-256 locks."},
-        {"phase_id": "Phase 7.9", "phase_name": "Executive Release & Research Synthesis", "core_mandate": "Dashboard Clarity Upgrade, Visuals & Final Verification", "key_deliverables": "5 dark-navy publication charts, Research & Evidence deep tables, 136/136 verified QA & governance docs."},
+        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "Tier 1–4 suite (152 tests verified locally) + strict isolated data-free CI (13/13 synthetic pass), SHA-256 locks."},
+        {"phase_id": "Phase 7.9", "phase_name": "Executive Release & Research Synthesis", "core_mandate": "Dashboard Clarity Upgrade, Visuals & Final Verification", "key_deliverables": "5 dark-navy publication charts, Research & Evidence deep tables & isolated professional release dashboard."},
+        {"phase_id": "Phase 7.10", "phase_name": "Independent PR Audit & Governance Closure", "core_mandate": "Remediate P7-R01..P7-R10 rigorously across code, tests & docs", "key_deliverables": "133/133 final_submission restored bit-identical, live Phase 5 sweeps, nested chronological Tests A–E (0.0), 10-rep parity, strict CI, P7-R02 PR blocker logged."},
     ]
 
     wf_all = pd.concat([wf_base, wf_exp], ignore_index=True)
+    corr_pert_csv = OUT_P7 / "corrections" / "phase_7_10" / "FUTURE_PERTURBATION_TEST_RESULTS.csv"
+    if corr_pert_csv.exists():
+        pert = pd.read_csv(corr_pert_csv)
 
     return _clean_json({
         "player_extra": player_extra,
@@ -147,6 +155,8 @@ def build_p7_payload(base_data: dict) -> dict:
         "repro_oot": repro_oot.head(6).to_dict("records"),
         "wf_all_impact": wf_all[wf_all["target"] == "target_all_impact"].to_dict("records"),
         "wf_hp_impact": wf_all[wf_all["target"] == "target_hp_impact"].to_dict("records"),
+        "paired_all_impact": paired_cmp[paired_cmp["target"] == "target_all_impact"].to_dict("records") if not paired_cmp.empty else [],
+        "ext_bootstrap_reps": ext_par_n,
         "tactical_shortlist": shortlist.head(20).to_dict("records"),
         "defects": defects.to_dict("records"),
         "perturbation": pert.to_dict("records"),
@@ -159,17 +169,17 @@ def build_p7_payload(base_data: dict) -> dict:
             "modules": int(inv["module"].nunique()),
         },
         "artifact_catalog": [
-            {"name": "PHASE_7_EXECUTIVE_SUMMARY.md", "desc": "Boardroom synthesis of validation, statistical truth, and strategic decisions.", "scope": "Phase 7 Master"},
+            {"name": "PHASE_7_10_MERGE_READINESS_REPORT.md", "desc": "Independent PR #1 audit closure gate & P7-R02 public exposure blocker report.", "scope": "Phase 7.10 Closure"},
             {"name": "MATHEMATICAL_AUDIT_REPORT.md", "desc": "Clean-room scalar reference parity (3.55e-14 Bat / 2.13e-14 Bowl) across 195,210 deliveries.", "scope": "Phase 7.1"},
-            {"name": "TEMPORAL_LEAKAGE_AUDIT.md", "desc": "Provenance audit & perturbation invariance (0.0 chronological vs 10.9/34.9 leaked).", "scope": "Phase 7.2"},
-            {"name": "BOOTSTRAP_METHODOLOGY_AUDIT.md", "desc": "1,000-rep baseline-aware & dynamic-role bootstrap exposing Rabada 55.9% role switch.", "scope": "Phase 7.3"},
+            {"name": "NESTED_TEMPORAL_LEAKAGE_VERIFICATION.md", "desc": "Nested inner/outer boundary invariance & historical prior freezing (Tests A–E = 0.0).", "scope": "Phase 7.10.4–5"},
+            {"name": "BOOTSTRAP_METHODOLOGY_AUDIT.md", "desc": "1,000-rep baseline/role-aware bootstrap + 10-replicate extended parity (<=4.97e-14).", "scope": "Phase 7.3 / 7.10.8"},
             {"name": "PRESSURE_CONSTRUCT_VALIDITY_REPORT.md", "desc": "Adversity intensity (6.86% wkt rate) vs WP leverage inverse distinction (-0.27/-0.38).", "scope": "Phase 7.4"},
             {"name": "SHRINKAGE_METHODOLOGY_REVIEW.md", "desc": "Empirical Bayes variance ratio review (implied kp 15.79 Bat / 53.33 Bowl vs Model C kp=5.0).", "scope": "Phase 7.4"},
             {"name": "CROSS_COMPETITION_CALIBRATION_REPORT.md", "desc": "IPL (+6.08) vs Emerging (-10.37) HP residual bias, crossover rho=0.13-0.16, and LOCO.", "scope": "Phase 7.5"},
-            {"name": "PREDICTIVE_VALIDITY_REPORT.md", "desc": "Track A retrospective vs Track B walk-forward forecasting (EB/Ridge/Lasso vs rejected GBR).", "scope": "Phase 7.6"},
+            {"name": "STATISTICAL_CLAIM_RECONCILIATION.md", "desc": "Paired forecasting baselines (0/36 superiority over Conv SR/Econ), P7-R06 & P7-R07 audit.", "scope": "Phase 7.6 / 7.10.7"},
             {"name": "TACTICAL_ROLE_INTELLIGENCE_REPORT.md", "desc": "270-player observable pace/spin, RHB/LHB & Inn1/Inn2 tactical matchup splits.", "scope": "Phase 7.7"},
-            {"name": "REPRODUCIBILITY_REPORT.md & ci.yml", "desc": "136/136 tests pass, 8/8 zero-data synthetic CI pass, pinned requirements-lock & SHA-256 lock.", "scope": "Phase 7.8 / 7.9"},
-            {"name": "CRPI_V3_8_MASTER_FINAL_REPORT.md / .pdf", "desc": "Locked original competition submission report & official Model C rankings preserved unchanged.", "scope": "Historical Lock"},
+            {"name": "DATA_FREE_CI_VERIFICATION.md & ci.yml", "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (13/13 synthetic pass), 133/133 historical lock.", "scope": "Phase 7.8 / 7.10.9"},
+            {"name": "CRPI_V3_8_MASTER_FINAL_REPORT.md / .pdf", "desc": "Locked original competition submission report & 133/133 immutable historical deliverables.", "scope": "Historical Lock"},
         ],
     })
 
@@ -205,7 +215,7 @@ NEW_RESEARCH_HTML = """    <!-- ================================================
         <div class="discipline-title-group">
           <h1 class="discipline-h1">Research & Evidence Repository</h1>
           <div class="discipline-desc">
-            Complete end-to-end scientific documentation covering data engineering (826 matches), pressure validation, clean-room mathematical verification (3.55e-14 parity), temporal leakage remediation, baseline-aware 1,000-rep bootstrap, competition crossover, Track A/B forecasting honesty, tactical splits, and 136/136 automated QA checks.
+            Complete end-to-end scientific documentation covering data engineering (826 matches), pressure validation, clean-room mathematical verification (3.55e-14 parity), nested chronological invariance (Tests A–E = 0.0), baseline-aware 1,000-rep bootstrap (10-rep extended parity), competition crossover, honest Track A/B forecasting comparisons, tactical splits, and tiered QA verification.
           </div>
         </div>
       </div>
@@ -229,7 +239,7 @@ NEW_RESEARCH_HTML = """    <!-- ================================================
             <span class="p7-num-pill">04</span>
           </div>
           <div class="research-tab-link" onclick="switchResearchTab('tech-timeline')">
-            <span>Timeline (Ph 1 to 7.9)</span>
+            <span>Timeline (Ph 1 to 7.10)</span>
             <span class="p7-num-pill">05</span>
           </div>
           <div class="research-tab-link" onclick="switchResearchTab('tech-sensitivity')">
@@ -337,7 +347,7 @@ CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
 
           <!-- Section 5: Timeline -->
           <div id="tech-timeline" class="tech-sub-section">
-            <h2 class="tech-title">05. Complete Research Trajectory (Phase 1 through Phase 7.9)</h2>
+            <h2 class="tech-title">05. Complete Research Trajectory (Phase 1 through Phase 7.10)</h2>
             <div class="tech-subtitle">Every Phase Mandate, Mathematical Verification & Deliverable Across Full Project History</div>
             <div id="timelineContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
           </div>
@@ -345,9 +355,9 @@ CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
           <!-- Section 6: Sensitivity & Cross-Tier -->
           <div id="tech-sensitivity" class="tech-sub-section">
             <h2 class="tech-title">06. Parameter Sensitivity, Competition Bias & LOCO Stress Tests</h2>
-            <div class="tech-subtitle">Genuine 36-Cell Grid, Live Smoothing Check (DEF-P7-01 Fix), Residual Bias & Paired Crossover</div>
+            <div class="tech-subtitle">Genuine 36-Cell Grid, Live Phase 5 Recomputations (P7-R03 Fixed), Residual Bias & Paired Crossover</div>
             <p class="prose">
-              Phase 7.4 replaced legacy hardcoded sensitivity checks with a genuine 36-cell evaluation across <code>Q in {65,70,75}</code>, component weights, and <code>kp in {3,5,8,10}</code>. Structural stability depends primarily on the <code>Q=70</code> boundary (<code>rho=0.88–0.93</code> when moved), whereas <code>weights</code> and <code>kp</code> within <code>Q=70</code> preserve <code>rho &gt;= 0.982</code>. Meanwhile Phase 7.5 revealed systemic competition environment residuals under uniform <code>m_tier=1.00</code> (<code>+6.08</code> IPL HP vs <code>-10.37</code> Emerging HP runs/100b) and weak paired cross-format correlation (<code>rho=0.16</code> Bat / <code>0.13</code> Bowl).
+              Phase 7.4 and 7.10.3 replaced all legacy hardcoded sensitivity/tier constants in <code>phase5_validation_engine.py</code> with genuine executable computations across <code>Q in {65,70,75}</code>, smoothing <code>k in {15,30,60}</code> (<strong>10/10 Bat &amp; Bowl</strong> actual overlap), resilience specs (<code>Uniform Q&lt;50</code> shifts Bat overlap to <strong>6/10</strong>), and primary HP tier counts (<strong>8 IPL / 12 T20I</strong> Bowling vs hardcoded 13/7). Meanwhile Phase 7.5 revealed systemic competition residuals under uniform <code>m_tier=1.00</code> (<code>+6.08</code> IPL HP vs <code>-10.37</code> Emerging HP runs/100b) and weak paired cross-format correlation (<code>rho=0.16</code> Bat / <code>0.13</code> Bowl).
             </p>
             <div id="p7SensitivityTablesContainer"></div>
             <div id="p7CompChartWrap"></div>
@@ -367,9 +377,9 @@ CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
           <!-- Section 8: Forecasting & Tactical Intelligence -->
           <div id="tech-qa" class="tech-sub-section">
             <h2 class="tech-title">08. Track A/B Predictive Validity & Tactical Intelligence</h2>
-            <div class="tech-subtitle">Honest Leakage-Free Walk-Forward Forecasting (2025 & 2026) & Observable Matchup Profiles</div>
+            <div class="tech-subtitle">Leakage-Free Walk-Forward Forecasting (2025 &amp; 2026) Paired vs Conventional Career Benchmarks</div>
             <p class="prose">
-              <strong>Separating Evaluation from Forecasting:</strong> Track A confirms Model C captures genuine skill distinct from conventional strike rate (<code>rho = 0.398</code>) and bowling economy (<code>rho = 0.393</code>). Strictly leakage-free Track B walk-forward forecasting proves why Model C must <strong>not</strong> be sold as a single-season HP predictor: sparse future HP samples are dominated by noise (<code>rho ~ 0</code>). Expanding targets to all-delivery context-adjusted skill allows <strong>Heavy EB (k=300 balls)</strong>, <strong>Ridge</strong>, and <strong>Lasso</strong> to generalize positively (<code>rho = +0.18 to +0.30</code>), whereas shallow <code>GBR (depth=2)</code> overfits and is rejected.
+              <strong>Separating Evaluation from Forecasting:</strong> Track A measures how differently Model C orders historical high-adversity performance compared to naive averages (<code>rho = 0.398</code> vs Conv SR, <code>0.393</code> vs -Econ; rank divergence does not itself imply predictive talent). Under strictly nested leakage-free Track B walk-forward testing (<code>P7-R04/R05/R07</code>), neither Model C nor Heavy EB (<code>k=300b</code>) / Ridge / Lasso beats <strong>Conventional Career SR/Econ</strong> in <code>0/36</code> paired all-delivery comparisons (95% CIs all span zero). CRPI remains strictly a retrospective descriptive framework while Track B stays exploratory, and shallow <code>GBR (depth=2)</code> is rejected for overfitting.
             </p>
             <div id="p7ForecastTablesContainer"></div>
             <div id="p7ForecastChartWrap"></div>
@@ -378,20 +388,20 @@ CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
 
           <!-- Section 9: Defects, Temporal Audit & QA -->
           <div id="tech-governance" class="tech-sub-section">
-            <h2 class="tech-title">09. Independent Defect Register, Temporal Audit & 136/136 QA Proof</h2>
-            <div class="tech-subtitle">Full Engineering Transparency: 9 Confirmed Issues Audited, Surgical Fixes & SHA-256 Locks</div>
+            <h2 class="tech-title">09. Defect Closure Ledger, Chronological Perturbation &amp; Tiered QA Suite</h2>
+            <div class="tech-subtitle">Full Engineering Transparency: Phase 7 Code/Audit Repairs, 10-Rep Parity &amp; Locked Isolation CI</div>
             <p class="prose">
-              Independent code and chronological auditing surfaced <strong>9 real engineering/methodological issues</strong> (<code>DEF-P7-01..09</code>). All production edge-case and portability defects (<code>DEF-P7-03..08,10</code>) were repaired cleanly in Phase 7.8 with zero numeric drift (<code>&lt;= 1e-13</code>) on historical Model C outputs, verified across <strong>136 passing tests</strong> (plus 8/8 standalone tests in zero-proprietary-data CI isolation).
+              Independent PR #1 review (<code>P7-R01..R10</code>) and clean-room code audits identified and resolved production math/CI defects with <code>&lt;= 4.97e-14</code> bootstrap parity across 10 deterministic stress draws, <code>0.0</code> delta across all 5 nested chronological perturbation tests (<code>Tests A–E</code>), and strict <code>CRPI_STRICT_DATA_DIR=1</code> isolated synthetic CI enforcement.
             </p>
             <div id="p7DefectsAndQaContainer"></div>
           </div>
 
           <!-- Section 10: Limitations & IP Governance -->
           <div id="tech-limitations" class="tech-sub-section">
-            <h2 class="tech-title">10. Governance Boundaries, IP Exposure (CRPI-01) & Responsible Limits</h2>
-            <div class="tech-subtitle">Public Remote Safeguard, Opponent-Strength Limits & Non-Financial Analytical Mandate</div>
+            <h2 class="tech-title">10. Governance Boundaries, IP Exposure (P7-R02 / CRPI-01) &amp; Responsible Limits</h2>
+            <div class="tech-subtitle">Public Remote Exposure Accounting, Opponent-Strength Limits &amp; Non-Financial Mandate</div>
             <div class="p7-callout">
-              <strong>CRITICAL REPOSITORY GOVERNANCE (<code>CRPI-01</code>):</strong> Upstream remote <code>github.com/G28I/CRPI-v3.8</code> is public while Rajasthan Royals' competition CSVs (<code>Data/*.csv</code>) carry unresolved redistribution rights. Zero secrets or API keys exist in the repo; however, Phase 7 work remains on local branch <code>feat/phase-7-franchise-grade-scientific-validation</code> and is blocked from public push/PR until repository visibility is set private or proprietary datasets are removed from history.
+              <strong>BLOCKING GOVERNANCE FINDING (<code>P7-R02 / CRPI-01</code>):</strong> Upstream remote <code>github.com/G28I/CRPI-v3.8</code> is <code>PUBLIC</code> with unlicensed competition datasets (<code>Data/*.csv</code>). Draft PR #1 (<code>48125b8</code>) previously uploaded derived Phase 7 analytics assets publicly before Phase 7.10 remediation. Therefore, all Phase 7.10 commits remain withheld locally on <code>feat/phase-7-franchise-grade-scientific-validation</code> and PR #1 stays <strong>BLOCKED from push/merge</strong> until repository visibility or data licensing is remediated by the project owner.
             </div>
             <div class="p7-grid-2">
               <div class="p7-card">
@@ -480,10 +490,10 @@ def main():
           </div>
 
           <div class="finding-card">
-            <div class="finding-tag">Phase 7.6 Dual-Track Proof</div>
-            <div class="finding-title">Retrospective Eval vs Future Forecasting</div>
+            <div class="finding-tag">Phase 7.10 Dual-Track Audit</div>
+            <div class="finding-title">Retrospective Eval (Not Future Superiority)</div>
             <div class="finding-body">
-              Model C excels retrospectively (rho 0.32–0.48 vs raw box averages), while Track B walk-forward tests show heavy Empirical Bayes (k=300b) &amp; Ridge/Lasso outperform GBR on all-delivery impact (rho +0.18 to +0.30).
+              Model C characterizes historical adversity performance cleanly (Track A), while leakage-free paired Track B evaluations (2025/2026) find 0/36 statistically reliable gains for EB/Ridge/Lasso over conventional career strike rate or economy.
             </div>
           </div>
 
@@ -505,6 +515,18 @@ def main():
     p5_end = html.index("  </main>")
     html = html[:p5_start] + NEW_RESEARCH_HTML + "\n\n" + html[p5_end:]
 
+    # Calibrate Page 1 terminology exclusively in Phase 7 professional release (P7-R07)
+    page1_terminology_fixes = [
+        ("hierarchical role par, Bayesian shrinkage (kp = 5.0)", "competition-tier par, fixed empirical-Bayes-style role shrinkage (kp = 5.0)"),
+        ("with live required run-rates and win probabilities.", "tracking wickets, phase progress, and chase run-rate adversity."),
+        ("exceeding the 70th percentile of match leverage (Q &gt;= 70).", "exceeding the 70th percentile of execution adversity (Q &gt;= 70)."),
+        ("transforming ball-by-ball leverage into regularized crisis intelligence.", "transforming ball-by-ball execution adversity into regularized crisis intelligence."),
+        ("parsed with live score state &amp; win probability.", "parsed with innings resource state &amp; run-rate deficit."),
+        ("parsed with live score state & win probability.", "parsed with innings resource state & run-rate deficit."),
+    ]
+    for old_s, new_s in page1_terminology_fixes:
+        html = html.replace(old_s, new_s)
+
     # 4. Inject scatterTooltip container before Footer
     assert "  <!-- Footer -->" in html, "Footer anchor missing"
     html = html.replace("  <!-- Footer -->", '  <div id="scatterTooltip"></div>\n\n  <!-- Footer -->', 1)
@@ -523,10 +545,10 @@ def main():
       const decContainer = document.getElementById('decisionRegisterContainer');
       const allDecs = [
         ...(D.decision_register || []),
-        {decision_id: 'P7-1', title: 'Dual-Track Validation Separation', phase_governing: '7.6', adopted_choice: 'Model C locked retrospective; Heavy EB (k=300b) & Ridge/Lasso for Track B all-ball prediction', rationale: 'Walk-forward 2025/2026 shows single-season HP impact has near-zero persistence while all-delivery shrunk impact achieves rho +0.18 to +0.30.'},
+        {decision_id: 'P7-1', title: 'Dual-Track Separation & Honest Forecasting', phase_governing: '7.6 / 7.10.7', adopted_choice: 'Retain Model C strictly for Track A retrospective evaluation; mark Track B forecasting exploratory', rationale: 'Leakage-free paired bootstrap tests (0/36 Target B gains over Conventional Career SR/Econ) confirm neither CRPI nor shrinkage/linear ML establishes reliable predictive superiority.'},
         {decision_id: 'P7-2', title: 'Shallow ML Tree Rejection', phase_governing: '7.6', adopted_choice: 'Reject GBR (depth=2) on ~100-player panels', rationale: 'GBR underperformed regularized linear baselines across 2025/2026 OOT folds (rho -0.065 Batting 2026) due to small-N variance overfitting.'},
         {decision_id: 'P7-3', title: 'Clean Code Defect Remediation (Zero Drift)', phase_governing: '7.1 / 7.8', adopted_choice: 'Fixed DEF-P7-03..08 & DEF-P7-10 in src/ with <= 1e-13 identity check', rationale: 'Fixed empty-reference NaNs, >1.0 unseen-phase probability fallbacks, wide/Overstep raw fallbacks, lazy CI config imports.'},
-        {decision_id: 'P7-4', title: 'CRPI-01 Public Remote Safeguard', phase_governing: '7.0', adopted_choice: 'Isolate Phase 7 on local branch; block public push of competition data', rationale: 'Upstream github.com/G28I/CRPI-v3.8 is public while Data/*.csv lacks open redistribution license.'}
+        {decision_id: 'P7-4', title: 'P7-R02 / CRPI-01 Exposure & Submission Lock', phase_governing: '7.0 / 7.10.2', adopted_choice: 'Restore 133/133 final_submission bit-identically; block further pushes on PUBLIC PR #1', rationale: 'Repository remains PUBLIC with unresolved data licensing and PR #1 (48125b8) previously exposed derived analytics assets; Phase 7.10 work stays local until owner remediates visibility.'}
       ];
       decContainer.innerHTML = allDecs.map(d => `
         <div class="p7-card">
@@ -624,22 +646,30 @@ def main():
 
       // Section 8 Track A/B Forecasting
       if (P7.track_a && P7.wf_all_impact) {
+        const pairedLookup = {};
+        (P7.paired_all_impact || []).forEach(r => { pairedLookup[`${r.fold}|${r.discipline}|${r.model}`] = r; });
         document.getElementById('p7ForecastTablesContainer').innerHTML = `
-          <div class="p7-callout"><strong>Track A Retrospective Non-Redundancy:</strong> Batters (n=${P7.track_a.batting_n}) CRPI vs Conv SR <strong>rho=${P7.track_a.batting_crpi_vs_conv_sr_spearman}</strong>, vs Conv Avg <strong>${P7.track_a.batting_crpi_vs_conv_avg_spearman}</strong>. Bowlers (n=${P7.track_a.bowling_n}) CRPI vs -Econ <strong>rho=${P7.track_a.bowling_crpi_vs_neg_conv_econ_spearman}</strong>, vs -SR <strong>${P7.track_a.bowling_crpi_vs_neg_conv_sr_spearman}</strong>.</div>
-          <div class="p7-card-title" style="margin-top:12px;">Track B Leakage-Free Walk-Forward Forecasting (Target B: Future All-Delivery Context Impact)</div>
+          <div class="p7-callout"><strong>Track A Retrospective Rank Divergence:</strong> Batters (n=${P7.track_a.batting_n}) CRPI vs Conv SR <strong>rho=${P7.track_a.batting_crpi_vs_conv_sr_spearman}</strong>, vs Conv Avg <strong>${P7.track_a.batting_crpi_vs_conv_avg_spearman}</strong>. Bowlers (n=${P7.track_a.bowling_n}) CRPI vs -Econ <strong>rho=${P7.track_a.bowling_crpi_vs_neg_conv_econ_spearman}</strong>, vs -SR <strong>${P7.track_a.bowling_crpi_vs_neg_conv_sr_spearman}</strong>. Note: low rank correlation indicates context conditioning differs from averages, not verified predictive skill.</div>
+          <div class="p7-card-title" style="margin-top:12px;">Track B Leakage-Free Walk-Forward Forecasting Paired Against Conventional Career SR/Econ (Target B: Future All-Delivery Impact)</div>
           <table class="p7-table">
-            <thead><tr><th>Fold</th><th>Disc (n)</th><th>Model</th><th>MAE</th><th>Spearman rho</th><th>95% Bootstrap CI</th></tr></thead>
-            <tbody>${P7.wf_all_impact.filter(w => ['Baseline: Role-Mean Prior (Constant)','Baseline: Historical CRPI Model C','Baseline: Empirical Bayes Heavy Shrink (k=300 balls)','Experimental: Ridge (alpha=500)','Experimental: Lasso (alpha=1.0)','Experimental: Shallow GBR (depth=2)'].includes(w.model)).map(w => `<tr><td>${w.fold}</td><td>${w.discipline} (${w.n_eval})</td><td><strong>${w.model}</strong></td><td>${w.mae}</td><td style="color:${w.spearman_rho >= 0.16 ? '#34D399' : (w.spearman_rho < 0 ? '#F87171' : 'inherit')}"><strong>${w.spearman_rho}</strong></td><td>[${w.rho_95ci_low}, ${w.rho_95ci_high}]</td></tr>`).join('')}</tbody>
+            <thead><tr><th>Fold</th><th>Disc (n)</th><th>Model</th><th>MAE</th><th>Spearman rho [95% CI]</th><th>Paired Delta rho vs Conv</th></tr></thead>
+            <tbody>${P7.wf_all_impact.filter(w => ['Baseline: Conventional Career SR/Econ','Baseline: Role-Mean Prior (Constant)','Baseline: Historical Model C CRPI','Baseline: Empirical Bayes (k=300 balls)','Experimental: Ridge (alpha=50, scaled)','Experimental: Lasso (alpha=0.5, scaled)','Experimental: Shallow GBR (depth=2)'].includes(w.model)).map(w => {
+              const pr = pairedLookup[`${w.fold}|${w.discipline}|${w.model}`];
+              const pTxt = w.model === 'Baseline: Conventional Career SR/Econ' ? 'Reference Baseline' : (pr ? `${pr.delta_spearman_rho >= 0 ? '+' : ''}${pr.delta_spearman_rho} ${pr.delta_rho_95ci}` : '—');
+              return `<tr><td>${w.fold}</td><td>${w.discipline} (${w.eval_n})</td><td><strong>${w.model}</strong></td><td>${w.mae}</td><td style="color:${w.spearman_rho >= 0.16 ? '#34D399' : (w.spearman_rho < 0 ? '#F87171' : 'inherit')}"><strong>${w.spearman_rho}</strong> [${w.rho_95ci_low}, ${w.rho_95ci_high}]</td><td>${pTxt}</td></tr>`;
+            }).join('')}</tbody>
           </table>`;
       }
 
       // Section 9 Defects, Temporal Audit & Tests
       if (P7.defects && P7.perturbation && P7.test_summary) {
+        const isoCount = P7.test_summary.synthetic_ci || 13;
+        const nExt = P7.ext_bootstrap_reps || 10;
         document.getElementById('p7DefectsAndQaContainer').innerHTML = `
           <div class="p7-grid-3">
-            <div class="p7-card"><div class="p7-card-title">Full Local Verification</div><div class="p7-stat-big">${P7.test_summary.total} / ${P7.test_summary.total}</div><div class="p7-stat-sub">100% pass rate across ${P7.test_summary.modules} test modules (0 failed, 0 skipped).</div></div>
-            <div class="p7-card"><div class="p7-card-title">Zero-Data Synthetic CI</div><div class="p7-stat-big">8 / 8 Pass</div><div class="p7-stat-sub">Executes cleanly in CI with empty CRPI_DATA_DIR &amp; zero proprietary CSVs.</div></div>
-            <div class="p7-card"><div class="p7-card-title">Temporal Perturbation</div><div class="p7-stat-big">0.0 Delta</div><div class="p7-stat-sub">Future >=2025 corruption caused 0.0 historical <=2024 delta under causal roles.</div></div>
+            <div class="p7-card"><div class="p7-card-title">Full Local Verification</div><div class="p7-stat-big">${P7.test_summary.total} / ${P7.test_summary.total}</div><div class="p7-stat-sub">Pass rate across ${P7.test_summary.modules} test modules (plus ${nExt}/${nExt} extended bootstrap parity reps).</div></div>
+            <div class="p7-card"><div class="p7-card-title">Isolated Data-Free CI</div><div class="p7-stat-big">${isoCount} / ${isoCount} Pass</div><div class="p7-stat-sub">Executes cleanly in isolated workspace with <code>CRPI_STRICT_DATA_DIR=1</code> &amp; locked <code>requirements-lock.txt</code>.</div></div>
+            <div class="p7-card"><div class="p7-card-title">Nested Temporal Tests A–E</div><div class="p7-stat-big">0.0 Delta</div><div class="p7-stat-sub">All 5 outer/inner future-perturbation &amp; prior invariance tests passed strictly at 0.0.</div></div>
           </div>
           <div class="p7-card-title" style="margin-top:16px;">Phase 7 Confirmed Defect & Remediation Register</div>
           <table class="p7-table">

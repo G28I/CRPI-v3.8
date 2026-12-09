@@ -7,10 +7,12 @@ test_config_paths.py,test_execution_from_arbitrary_working_directory,86,requires
 test_config_paths.py,test_missing_raw_data_raises_descriptive_filenotfound,105,requires_data (local/private fixtures),"Verify that searching for a non-existent file raises a clear, descriptive FileNotFoundError."
 test_config_paths.py,test_environment_variable_override,119,requires_data (local/private fixtures),Verify that setting CRPI_DATA_DIR overrides the default search order.
 test_config_paths.py,test_alternative_filename_fallback,135,requires_data (local/private fixtures),Verify that alternative_names fallback works if primary filename is absent.
-test_cricket_arithmetic.py,test_fractional_cricket_overs,11,synthetic_ci (zero proprietary data),Verify exact cricket notation base-6 arithmetic: O.B = (O * 6) + B.
-test_cricket_arithmetic.py,test_standard_completed_overs,26,synthetic_ci (zero proprietary data),"Verify standard completed overs (18 overs, 19 overs, 20 overs)."
-test_cricket_arithmetic.py,test_revised_innings_allocations_in_balls,40,synthetic_ci (zero proprietary data),Verify matches.csv revised overs stored directly in total legal balls (> 20).
-test_cricket_arithmetic.py,test_invalid_cricket_notation,49,synthetic_ci (zero proprietary data),Verify that remaining balls component B >= 6 raises ValueError.
+test_cricket_arithmetic.py,test_fractional_cricket_overs,17,synthetic_ci (zero proprietary data),Verify exact cricket notation base-6 arithmetic: O.B = (O * 6) + B.
+test_cricket_arithmetic.py,test_standard_completed_overs,32,synthetic_ci (zero proprietary data),"Verify standard completed overs (18 overs, 19 overs, 20 overs)."
+test_cricket_arithmetic.py,test_revised_innings_allocations_in_balls,46,synthetic_ci (zero proprietary data),Verify matches.csv revised overs stored directly in total legal balls (> 20).
+test_cricket_arithmetic.py,test_invalid_cricket_notation,55,synthetic_ci (zero proprietary data),Verify that remaining balls component B >= 6 raises ValueError.
+test_cricket_arithmetic.py,test_tier1_zero_variance_and_wickets_crpi,67,synthetic_ci (zero proprietary data),Tier 1: Verify zero-std role standardization produces exact 50.0 score without NaN/Inf.
+test_cricket_arithmetic.py,test_tier1_strict_data_dir_isolation,116,synthetic_ci (zero proprietary data),Tier 1: Verify CRPI_STRICT_DATA_DIR=1 blocks silent fallback to workspace Data/.
 test_crpi_pipeline.py,test_config_weights_and_constants,23,requires_data (local/private fixtures),Verify weights and constants definition.
 test_crpi_pipeline.py,test_exclusion_ledger,36,requires_data (local/private fixtures),Verify exclusion ledger was created and contains valid entries.
 test_crpi_pipeline.py,test_master_state_integrity,47,requires_data (local/private fixtures),Verify master delivery state has valid legal deliveries and non-null states.
@@ -126,12 +128,19 @@ test_phase6_2_statistical_challenge.py,test_phase_matched_sensitivity_output_com
 test_phase6_2_statistical_challenge.py,test_ranking_and_dossier_consistency,147,requires_data (local/private fixtures),Verify point estimate outputs match Model C full outputs exactly.
 test_phase6_2_statistical_challenge.py,test_bootstrap_comparison_rank_invariance_proof,164,requires_data (local/private fixtures),Verify that delta_median_rank and delta_retention_pct are 0.0 for all 270 players.
 test_phase7_research_verification.py,test_model_c_exact_parity_with_locked_historical_csvs,36,requires_data (local/private fixtures),Verify code edits (DEF-P7-03..07) preserve 0.0 / machine-precision identity on locked Model C rankings.
-test_phase7_research_verification.py,test_historical_submission_immutability_checksums,56,requires_data (local/private fixtures),"Verify raw data, processed parquets, pipeline scripts, and non-dashboard final_submission files remain unaltered."
-test_phase7_research_verification.py,test_phase7_1_and_7_2_audit_deliverables,77,requires_data (local/private fixtures),Verify clean-room audit & temporal future-perturbation invariance logs.
-test_phase7_research_verification.py,test_phase7_3_bootstrap_parity_and_convergence,95,requires_data (local/private fixtures),"Verify 1,000 baseline-aware + role-aware replicates, parity <= 1e-12, and convergence."
-test_phase7_research_verification.py,test_phase7_4_to_7_7_artifacts_integrity,114,requires_data (local/private fixtures),"Verify sensitivity interaction grid, calibration, walk-forward forecasting, and tactical matrices."
-test_phase7_research_verification.py,test_phase7_9_upgraded_dashboard_integrity,132,requires_data (local/private fixtures),Verify synchronized upgraded dashboards retain locked Top-10 rankings and clean Phase 7 integration.
+test_phase7_research_verification.py,test_historical_submission_immutability_checksums,56,requires_data (local/private fixtures),"Verify raw data, processed parquets, pipeline scripts, and ALL 133 final_submission files remain unaltered."
+test_phase7_research_verification.py,test_phase7_1_and_7_2_audit_deliverables,81,requires_data (local/private fixtures),Verify clean-room audit & temporal future-perturbation invariance logs.
+test_phase7_research_verification.py,test_phase7_3_bootstrap_parity_and_convergence,99,requires_data (local/private fixtures),"Verify 1,000 baseline-aware + role-aware replicates, parity <= 1e-12, and convergence."
+test_phase7_research_verification.py,test_phase7_4_to_7_7_artifacts_integrity,118,requires_data (local/private fixtures),"Verify sensitivity interaction grid, calibration, walk-forward forecasting, and tactical matrices."
+test_phase7_research_verification.py,test_phase7_9_upgraded_dashboard_integrity,136,requires_data (local/private fixtures),Verify separate professional release dashboard preserves locked Top-10 rankings without touching historical files.
+test_phase7_research_verification.py,test_phase7_10_hardcoded_audit_and_live_sensitivity_recomputation,172,requires_data (local/private fixtures),Verify P7-R03 live Phase 5 sensitivity computations & Phase 7.10.3 errata records.
+test_phase7_research_verification.py,test_phase7_10_temporal_and_paired_forecasting_verification,197,requires_data (local/private fixtures),"Verify P7-R04..R07 perturbation invariance (0.0), OOT exact reproduction, and paired diffs."
+test_phase7_research_verification.py,test_phase7_10_extended_bootstrap_10_replicate_parity,224,requires_data (local/private fixtures),Verify P7-R08 10-replicate extended naive-vs-vectorized parity across edge regimes.
+test_phase7_research_verification.py,test_phase7_10_dashboard_builder_historical_read_only,242,requires_data (local/private fixtures),Verify P7-R01 executing build_phase7_dashboard.main() leaves final_submission untouched.
 test_phase7_synthetic_ci.py,test_clean_import_without_proprietary_data,132,synthetic_ci (zero proprietary data),DEF-P7-07 regression: config module imports cleanly even when Data/*.csv do not exist.
 test_phase7_synthetic_ci.py,test_edge_guards_empty_pressure_ref_and_unseen_phase_prob,144,synthetic_ci (zero proprietary data),"DEF-P7-03 & DEF-P7-04 regression: sparse inputs avoid >1.0 probabilities, NaNs, and divide warnings."
 test_phase7_synthetic_ci.py,test_canonical_extras_fallback_without_stage01_booleans,163,synthetic_ci (zero proprietary data),"DEF-P7-05 regression: direct scoring on raw canonical extras ('wide', 'Overstep', 'other')."
 test_phase7_synthetic_ci.py,test_cleanroom_parity_and_future_perturbation_invariance,194,synthetic_ci (zero proprietary data),Verify full synthetic pipeline matches clean-room scalar reference AND obeys strict causal leakage invariance.
+test_phase7_synthetic_ci.py,test_tier2_chronological_forecasting_tests_a_through_e_synthetic,240,synthetic_ci (zero proprietary data),Tier 2: Execute complete nested chronological forecasting invariance suite (Tests A–E)
+test_phase7_synthetic_ci.py,test_tier2_live_phase5_validation_perturbation_synthetic,262,synthetic_ci (zero proprietary data),Tier 2: Verify Phase 5 validation engine computes genuine live smoothing/resilience metrics
+test_phase7_synthetic_ci.py,test_tier2_synthetic_mini_bootstrap_parity,319,synthetic_ci (zero proprietary data),"Tier 2: Verify baseline-aware + dynamic-role bootstrap replicate parity (identity,"

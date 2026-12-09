@@ -172,21 +172,23 @@ def chart_track_b_walkforward():
     exp = pd.read_csv(OUT_P7 / "predictive_research" / "EXPERIMENTAL_MODEL_RESULTS.csv")
     df = pd.concat([base, exp], ignore_index=True)
 
-    # Plot Target B (all-delivery future impact) vs Target A (HP impact) across key models
+    # Plot Target B (all-delivery future impact) across Conventional Baseline vs Shrinkage/CRPI/ML
     sel_models = [
+        "Baseline: Conventional Career SR/Econ",
         "Baseline: Role-Mean Prior (Constant)",
-        "Baseline: Historical CRPI Model C",
-        "Baseline: Empirical Bayes Heavy Shrink (k=300 balls)",
-        "Experimental: Ridge (alpha=500)",
-        "Experimental: Lasso (alpha=1.0)",
+        "Baseline: Historical Model C CRPI",
+        "Baseline: Empirical Bayes (k=300 balls)",
+        "Experimental: Ridge (alpha=50, scaled)",
+        "Experimental: Lasso (alpha=0.5, scaled)",
         "Experimental: Shallow GBR (depth=2)",
     ]
     short_names = {
+        "Baseline: Conventional Career SR/Econ": "Conv Career SR/Econ",
         "Baseline: Role-Mean Prior (Constant)": "Role-Mean Null",
-        "Baseline: Historical CRPI Model C": "Historical CRPI C",
-        "Baseline: Empirical Bayes Heavy Shrink (k=300 balls)": "Heavy EB (k=300b)",
-        "Experimental: Ridge (alpha=500)": "Ridge (alpha=500)",
-        "Experimental: Lasso (alpha=1.0)": "Lasso (alpha=1.0)",
+        "Baseline: Historical Model C CRPI": "Historical CRPI C",
+        "Baseline: Empirical Bayes (k=300 balls)": "Heavy EB (k=300b)",
+        "Experimental: Ridge (alpha=50, scaled)": "Ridge (alpha=50)",
+        "Experimental: Lasso (alpha=0.5, scaled)": "Lasso (alpha=0.5)",
         "Experimental: Shallow GBR (depth=2)": "Shallow GBR (d=2)",
     }
     sub = df[df["model"].isin(sel_models) & (df["target"] == "target_all_impact")].copy()
@@ -205,7 +207,7 @@ def chart_track_b_walkforward():
         y = np.arange(len(order_labels))[::-1]
         for yi, lbl in zip(y, order_labels):
             r = p.loc[lbl]
-            col = EMERALD if ("EB" in lbl or "Ridge" in lbl or "Lasso" in lbl) else (RR_PINK if "CRPI" in lbl else (GOLD if "GBR" in lbl else SLATE))
+            col = CYAN if "Conv" in lbl else (EMERALD if ("EB" in lbl or "Ridge" in lbl or "Lasso" in lbl) else (RR_PINK if "CRPI" in lbl else (GOLD if "GBR" in lbl else SLATE)))
             ax.plot([r["rho_95ci_low"], r["rho_95ci_high"]], [yi, yi], color=col, lw=2.4, alpha=0.85)
             ax.scatter(r["spearman_rho"], yi, color=col, s=75, zorder=4)
         ax.axvline(0.0, color=TEXT_MAIN, ls="--", lw=1.1, alpha=0.7)
@@ -213,11 +215,11 @@ def chart_track_b_walkforward():
         ax.set_yticklabels(order_labels, fontsize=9)
         ax.set_xlim(-0.48, 0.55)
         ax.grid(True, alpha=0.4)
-        n_ev = int(p["n_eval"].dropna().iloc[0])
+        n_ev = int(p["eval_n"].dropna().iloc[0])
         ax.set_title(f"{fld} | {disc} All-Impact (n={n_ev})", fontweight="bold", fontsize=10.5)
     axes[1, 0].set_xlabel("Out-of-Time Spearman rho (with 95% Bootstrap CI)")
     axes[1, 1].set_xlabel("Out-of-Time Spearman rho (with 95% Bootstrap CI)")
-    fig.suptitle("CRPI v3.8 Phase 7.6 Track B — Walk-Forward OOT Forecasting (Leakage-Free)", fontsize=13.5, fontweight="bold", y=0.97)
+    fig.suptitle("CRPI v3.8 Phase 7.10 Track B — Leakage-Free Walk-Forward Comparisons (No Superiority Over Conv Stats)", fontsize=13.0, fontweight="bold", y=0.97)
     fig.savefig(CHARTS / "p7_track_b_walkforward_forecasting.png", dpi=180, bbox_inches="tight", facecolor=NAVY_BG)
     plt.close(fig)
 
