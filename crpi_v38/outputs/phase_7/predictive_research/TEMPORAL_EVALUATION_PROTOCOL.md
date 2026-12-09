@@ -1,14 +1,13 @@
-# TEMPORAL_EVALUATION_PROTOCOL.md — Leakage-Free Walk-Forward Forecasting Protocol
+# TEMPORAL_EVALUATION_PROTOCOL.md — Strictly Nested Leakage-Free Forecasting Protocol
 
-**Stage:** Phase 7.6 — Chronological Evaluation Protocol  
-**Mandate Alignment:** Phase 7.2 Leakage Remediation (`DEF-P7-09` / `CRPI-03`)
+**Stage:** Phase 7.6 / Updated per Phase 7.10.4 & 7.10.5 (`P7-R04`, `P7-R05`)  
+**Reference Implementation:** [chronological_forecasting.py](../../../research/phase_7/forecasting/chronological_forecasting.py)
 
 ---
 
-## 1. Strictly Causal Walk-Forward Splits
+## 1. Strictly Isolated Inner & Outer Chronological Folds
 
-Every Track B forecasting experiment obeys zero-future-knowledge rules:
-1. **Role Assignment (`determine_player_roles`):** Fitted **strictly** inside the training window `year <= tr_end` (`<= 2024` for Fold 1; `<= 2025` for Fold 2) and mapped forward onto unseen test-year deliveries (`2025` and `2026`), falling back to `Middle Order` / `Provisional` for unseen rookies.
-2. **Dynamic Par, Expanding Percentiles, & Hierarchical Lookups:** Recomputed strictly chronologically over `[hist_raw, fut_raw]` using expanding strictly-prior year windows (`2022 -> 2022`; `2023 -> 2022`; `y >= 2024 -> <= y - 1`) via `pressure_engine`.
-3. **Internal Hyperparameter / Linear Calibration Split:** Supervised baselines (`Historical CRPI linear map`, `Conventional SR/Econ linear map`, `Ridge`, `Lasso`, `GBR`) fit coefficients exclusively on an internal sub-split inside `<= tr_end` (`train <= tr_end - 1 -> val = tr_end`), never peeking at test-season labels `te_yr` before generating predictions.
-4. **Uncertainty Estimation:** Out-of-time Spearman $\rho$ is accompanied by a `500`-replicate player-level bootstrap 95% confidence interval (`[rho_95ci_low, rho_95ci_high]`) rather than single point estimates.
+1. **Independent Nested Fitting (`P7-R04` Closed):** `build_inner_fold(raw_df, tr_end)` and `build_outer_fold(raw_df, tr_end, te_yr)` each invoke `fit_historical_state(raw_df, cutoff_year)` independently from raw match-state records. Inner splits (`<= 2023 -> 2024` for Fold 1; `<= 2024 -> 2025` for Fold 2) never read outer-cutoff roles, lookups, or percentiles.
+2. **Causal Pressure & Baseline Mapping:** `compute_dynamic_par_and_chase`, `normalize_pressure_expanding`, and expanding year-prior hierarchical lookups are frozen at each `cutoff_year` before transforming target deliveries (`transform_target_deliveries`), assigning `"Middle Order"` / `"Provisional"` fallbacks to unseen future rookies.
+3. **Historically Frozen Priors & Predictions (`P7-R05` Closed):** `fit_and_freeze_predictions()` computes outer role-mean priors (`out_role_means`), `StandardScaler`, medians, and linear/GBR model weights exclusively on the historically eligible cohort (`hist_all_balls >= 100`) and freezes predictions prior to reading any future participation or target column.
+4. **Paired Uncertainty & Coverage Accounting:** `evaluate_with_paired_bootstrap()` applies future qualification gates afterward, reports complete prediction-to-evaluation attrition (`FORECASTING_COVERAGE_REPORT.csv`), and runs `1,000` paired player-level bootstrap draws against `Baseline: Conventional Career SR/Econ`.
