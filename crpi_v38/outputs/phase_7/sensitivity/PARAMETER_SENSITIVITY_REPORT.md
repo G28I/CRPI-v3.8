@@ -2,7 +2,7 @@
 
 **Stage:** Phase 7.4 — Multi-Parameter Sensitivity Grid & Smoothing Audit  
 **Resolution of Confirmed Defect:** `DEF-P7-01` (Replaces hardcoded outputs in `crpi_v38/src/phase5_validation_engine.py:709-761`)  
-**Backing Data:** [PARAMETER_INTERACTION_RESULTS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/sensitivity/PARAMETER_INTERACTION_RESULTS.csv), [phase7_4_summary.json](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/sensitivity/phase7_4_summary.json)
+**Backing Data:** [PARAMETER_INTERACTION_RESULTS.csv](PARAMETER_INTERACTION_RESULTS.csv), [phase7_4_summary.json](phase7_4_summary.json)
 
 ---
 

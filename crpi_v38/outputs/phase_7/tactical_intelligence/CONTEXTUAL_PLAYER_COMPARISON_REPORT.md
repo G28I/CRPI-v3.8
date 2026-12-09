@@ -1,7 +1,7 @@
 # CONTEXTUAL_PLAYER_COMPARISON_REPORT.md — Multi-Axis Comparison Case Studies
 
 **Stage:** Phase 7.7 — Contextual Player Evaluation Beyond Raw Rank  
-**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/tactical_intelligence/PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv), [PLAYER_CROSSOVER_ANALYSIS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/competition_calibration/PLAYER_CROSSOVER_ANALYSIS.csv)
+**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv), [PLAYER_CROSSOVER_ANALYSIS.csv](../competition_calibration/PLAYER_CROSSOVER_ANALYSIS.csv)
 
 ---
 

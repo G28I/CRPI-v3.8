@@ -1,17 +1,16 @@
-# PROFESSIONAL_RELEASE_REPORT.md — Phase 7 Release Audit & Dashboard Summary
+# PROFESSIONAL_RELEASE_REPORT.md — Phase 7.10 Release Audit & Dashboard Summary
 
-**Release Candidate:** CRPI v3.8 (Phase 7 Validated Franchise Intelligence Package)  
-**Dashboard Entry Point:** [index.html](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/professional_release/dashboard/index.html)  
+**Release Candidate:** CRPI v3.8 (Phase 7.10 Validated Franchise Intelligence Package)  
+**Dashboard Entry Point:** [index.html](dashboard/index.html)  
 **Author:** Ramakrishna Chitiprolu  
 
 ---
 
-## 1. Release Scope & Historical Separation
+## Release Scope & Strict Historical Separation (`P7-R01` Closed)
 
-- **Frozen Competition Artifacts:** All `122` non-dashboard competition submission artifacts (`rankings/`, `CRPI_*`, `phase_6_*`, `player_dossiers/`, original static `charts/`, `CRPI_v3_8_Executive_Presentation.pptx`) + `Data/` + `crpi_v38/data/processed/` remain **100% SHA-256 unchanged** relative to `main@585ea00`.
-- **Upgraded Franchise Intelligence Product:** The Phase 7 interactive HTML platform (`professional_release/dashboard/` + synchronized `final_submission/dashboard/index.html`) enriches all 270 locked Model C players cleanly with:
-  1. Complete **11-tab Research & Evidence Repository** containing verbatim formulas, dataset accounting reconciliation, dynamic par comparison tables, genuine 36-cell sensitivity results, competition bias & LOCO results, 1,000-rep baseline-aware & dynamic-role bootstrap comparisons, Track A/B walk-forward truth, defect register (`DEF-P7-01..10`), and 136/136 QA proof.
-  2. Real **270-player Overview scatter canvas** replacing decorative dots.
-  3. **Player Lab Canvas Hover Tooltip** + click-to-drawer navigation.
-  4. **Enriched Player Slide-Over Drawer** presenting Phase 7.3 Dynamic-Role Robustness & Phase 7.7 Observable Matchup Splits (`vs Pace/Spin`, `vs RHB/LHB`, `Inn1/Inn2`, `PP/Mid/Death %`).
-  5. **Clean Visual Typography** with emoji clutter removed and exact attribution `"made by Ch Ramakrishna with Love"`.
+- **100% Immutable Competition Artifacts:** All **`133 / 133`** files under `crpi_v38/outputs/final_submission/` (official Model C rankings, competition PDFs/reports, dossiers, PPTX, `phase_6_*` outputs, static charts, and the original historical dashboard HTML) + `Data/` + `crpi_v38/data/processed/` match commit `main@585ea00a` bit-for-bit (`0` diffs, `0` added chart files).
+- **Separate Upgraded Platform (`crpi_v38/outputs/phase_7/professional_release/dashboard/`):** Enriches the locked 270-player dataset strictly in read-only separation with:
+  1. Complete **11-tab Research & Evidence Repository** reflecting live Phase 7.10.3 sensitivity calculations, nested chronological leakage verification (`Tests A–E = 0.0`), paired Track B negative forecasting results (`0/36` vs Conventional Career SR/Econ), 10-replicate extended bootstrap parity, and `P7-R02` public exposure governance status.
+  2. Real **270-player Overview scatter canvas** with calibrated execution-adversity Page 1 copy.
+  3. **Player Lab Canvas Hover Tooltip** + slide-over profile drawer (Phase 7.3 role-switch fragility + Phase 7.7 matchup splits).
+  4. **Headless Chromium Verification (`DASHBOARD_VALIDATION_REPORT.md`):** `0` uncaught page errors, `0` console errors, `5/5` embedded Phase 7 charts loaded (`naturalWidth > 100`), Desktop & Tablet verified, signature `"made by Ch Ramakrishna with Love"`.

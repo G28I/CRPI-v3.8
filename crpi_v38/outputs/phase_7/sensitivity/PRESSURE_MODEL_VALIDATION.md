@@ -2,7 +2,7 @@
 
 **Stage:** Phase 7.4 — Pressure Construct, Dynamic Par Alternatives & Parameter Sensitivity  
 **Script:** `crpi_v38/research/phase_7/pressure_models/run_phase7_4_pressure_and_sensitivity.py`  
-**Backing Data:** [DYNAMIC_PAR_COMPARISON.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/sensitivity/DYNAMIC_PAR_COMPARISON.csv)
+**Backing Data:** [DYNAMIC_PAR_COMPARISON.csv](DYNAMIC_PAR_COMPARISON.csv)
 
 ---
 

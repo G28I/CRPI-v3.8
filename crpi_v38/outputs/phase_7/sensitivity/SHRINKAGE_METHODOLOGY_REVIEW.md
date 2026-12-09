@@ -1,7 +1,7 @@
 # SHRINKAGE_METHODOLOGY_REVIEW.md — Variance-Ratio Empirical Bayes vs Fixed `kp = 5.0`
 
 **Stage:** Phase 7.4 — Shrinkage Methodology Audit  
-**Backing Data:** [empirical_bayes_variance_ratio_review.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/sensitivity/empirical_bayes_variance_ratio_review.csv)
+**Backing Data:** [empirical_bayes_variance_ratio_review.csv](empirical_bayes_variance_ratio_review.csv)
 
 ---
 

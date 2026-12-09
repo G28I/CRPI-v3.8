@@ -1,15 +1,13 @@
-# PHASE_7_EXECUTIVE_SUMMARY.md — Franchise & Engineering Leadership Overview
+# PHASE_7_EXECUTIVE_SUMMARY.md — Franchise & Engineering Leadership Overview (Updated Phase 7.10)
 
-**Project:** CRPI v3.8 Independent Scientific Validation (Phase 7)  
+**Project:** CRPI v3.8 Independent Scientific Validation (Phases 7.0–7.10)  
 **Branch:** `feat/phase-7-franchise-grade-scientific-validation`  
 **Author:** Ramakrishna Chitiprolu  
 
----
-
 ## Key Decisions & Practical Outcomes
 
-1. **Historical Competition Integrity Confirmed (`7.11e-15` Parity, `122/122` Deliverables Intact):** All official Round 1 rankings, Model C weights (`60/20/-20, kp=5.0, m_tier=1.00`), competition CSVs, dossiers, and PDF methodology deliverables remain **100% unchanged** and verified by SHA-256 checksums.
-2. **Use Model C Strictly as a Track A Retrospective Evaluator:** CRPI separates pressure execution from naive box scores ($\rho = 0.32\text{–}0.48$), but lights-shrinkage single-season HP scores cannot be extrapolated naively to future seasons ($\rho \approx 0$ OOT HP). Use Heavy Empirical Bayes (`k=300` balls) or regularized all-delivery models ($\rho = +0.18\text{ to }+0.30$) when prospective ranking is needed.
-3. **Require Role-Switch & Gate Stress Checks Before Final Selection:** Re-fitting roles inside 1,000 replicates preserves core elites (**Abrar Ahmed 68.9%**, **Akeal Hosein Bowl 66.6%**) while exposing brittle boundary profiles (**Kagiso Rabada 23.2% -> 5.5%** under `55.9%` role switching; **Sai Kishore 74.4% -> 62.8%** with `24.6%` gate failures).
-4. **Integrate Observable Tactical Matchup Splits:** Franchise analysts now have full pace/spin (`Wade +75.9/-4.0`, `Naman Dhir +58.8/+66.8`, `David Miller +8.9/+55.2`), RHB/LHB (`Abrar +61.7/+63.9`, `Mahedi Hasan +52.6/-2.4`), and setting/chasing (`Andre Russell +66.6/+6.1` vs `Ashutosh +1.9/+50.0`) splits directly in CSV and dashboard drawers.
-5. **Resolve `CRPI-01` Before Merging Upstream:** Upstream `github.com/G28I/CRPI-v3.8` must become private or purge proprietary `Data/*.csv` before merging `feat/phase-7-franchise-grade-scientific-validation` remotely.
+1. **Historical Submission Integrity Restored Bit-Identically (`133/133` Files):** All official Round 1 competition selections, Model C parameters (`kp=5.0, m_tier=1.00, 60/20/-20`), dossiers, reports, PDFs, and historical dashboard files under `crpi_v38/outputs/final_submission/` are **100% SHA-256 bit-identical** to baseline `main@585ea00a`. Phase 7 UI upgrades exist solely in `crpi_v38/outputs/phase_7/professional_release/dashboard/`.
+2. **Use Model C Strictly as a Track A Retrospective Framework (Not a Forecaster):** Model C mathematically audits high-adversity historical execution (`<= 3.55e-14` clean-room parity). Under corrected nested leakage-free forecasting (`P7-R04/R05/R07`), **no tested shrinkage or ML model (`0/36` all-delivery paired tests) beats conventional career strike rate or economy**, while Historical Model C trails in single-season forecasting (`Delta rho = -0.295 / -0.385` in `2026`). Prospective analysis remains **exploratory**.
+3. **Require Dynamic-Role & Gate Stress Checks Before Operational Shortlisting:** Refitting roles and lookups across 1,000 replicates (`10/10` stress parity `<= 4.97e-14`) confirms stable anchors (**Abrar Ahmed 68.9%**, **Akeal Hosein Bowl 66.6%**) while exposing boundary-sensitive volatility (**Kagiso Rabada `23.2% -> 5.5%`** at `55.9%` role switching; **Sai Kishore `74.4% -> 62.8%`**).
+4. **Separate Execution Adversity (`Q >= 70`) From Match Leverage & Cross-Tier Context:** `Q >= 70` isolates trailing deficits/collapse adversity (not balanced 50/50 win-probability leverage), uniform `m_tier=1.00` retains `+6.08` IPL vs `-10.37` Emerging HP residuals, and paired IPL-to-T20I crossover rank agreement is weak (`rho = 0.13–0.16`). Scouts should corroborate matchup splits (`vs Pace/Spin`, `RHB/LHB`, `Inn1/Inn2`) with video review.
+5. **Merge / Push Blocked Pending Owner Action (`P7-R02` / `CRPI-01`):** `github.com/G28I/CRPI-v3.8` remains `PUBLIC` with unlicensed competition datasets (`Data/*.csv`) and draft PR #1 (`48125b8`) previously uploaded derived analytics publicly. Phase 7.10 commits are retained locally only (`NOT READY — BLOCKING ISSUES REMAIN`) until repository visibility and data redistribution rights are remediated by the owner.

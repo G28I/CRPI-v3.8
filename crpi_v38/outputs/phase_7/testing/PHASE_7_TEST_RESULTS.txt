@@ -4,22 +4,33 @@ rootdir: C:\Users\ramak\OneDrive\Desktop\rr_auction
 configfile: pyproject.toml
 plugins: anyio-4.15.1, asyncio-1.4.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 136 items
+collected 145 items
 
 crpi_v38\tests\test_config_paths.py ........                             [  5%]
-crpi_v38\tests\test_cricket_arithmetic.py ....                           [  8%]
-crpi_v38\tests\test_crpi_pipeline.py .....                               [ 12%]
+crpi_v38\tests\test_cricket_arithmetic.py ......                         [  9%]
+crpi_v38\tests\test_crpi_pipeline.py .....                               [ 13%]
 crpi_v38\tests\test_phase2_state_roles.py ......................         [ 28%]
-crpi_v38\tests\test_phase3_expected_baselines.py ....................... [ 45%]
-.                                                                        [ 46%]
-crpi_v38\tests\test_phase4_scoring_shrinkage.py ........................ [ 63%]
-                                                                         [ 63%]
-crpi_v38\tests\test_phase5_validation.py .....                           [ 67%]
-crpi_v38\tests\test_phase6_2_1_reconciliation.py .........               [ 74%]
-crpi_v38\tests\test_phase6_2_2_exception_closure.py .........            [ 80%]
-crpi_v38\tests\test_phase6_2_3_bootstrap_parity.py ........              [ 86%]
-crpi_v38\tests\test_phase6_2_statistical_challenge.py ........           [ 92%]
-crpi_v38\tests\test_phase7_research_verification.py ......               [ 97%]
-crpi_v38\tests\test_phase7_synthetic_ci.py ....                          [100%]
+crpi_v38\tests\test_phase3_expected_baselines.py ....................... [ 44%]
+.                                                                        [ 44%]
+crpi_v38\tests\test_phase4_scoring_shrinkage.py ........................ [ 61%]
+                                                                         [ 61%]
+crpi_v38\tests\test_phase5_validation.py .....                           [ 64%]
+crpi_v38\tests\test_phase6_2_1_reconciliation.py .........               [ 71%]
+crpi_v38\tests\test_phase6_2_2_exception_closure.py .........            [ 77%]
+crpi_v38\tests\test_phase6_2_3_bootstrap_parity.py ........              [ 82%]
+crpi_v38\tests\test_phase6_2_statistical_challenge.py ........           [ 88%]
+crpi_v38\tests\test_phase7_research_verification.py ..........           [ 95%]
+crpi_v38\tests\test_phase7_synthetic_ci.py .......                       [100%]
 
-======================= 136 passed in 81.54s (0:01:21) ========================
+============================ slowest 10 durations =============================
+27.15s call     crpi_v38/tests/test_phase3_expected_baselines.py::test_req13_same_match_future_delivery_leakage
+19.66s call     crpi_v38/tests/test_phase7_synthetic_ci.py::test_tier2_chronological_forecasting_tests_a_through_e_synthetic
+13.28s setup    crpi_v38/tests/test_phase3_expected_baselines.py::test_normalized_fields_presence
+10.39s call     crpi_v38/tests/test_phase2_state_roles.py::test_exhaustive_bowler_population_reconciliation
+10.29s call     crpi_v38/tests/test_phase2_state_roles.py::test_real_data_shortened_ipl_final_2023
+9.94s call     crpi_v38/tests/test_phase2_state_roles.py::test_ipl_final_2023_ball_by_ball_forensic_fidelity
+7.18s call     crpi_v38/tests/test_phase7_synthetic_ci.py::test_tier2_live_phase5_validation_perturbation_synthetic
+5.59s call     crpi_v38/tests/test_phase7_synthetic_ci.py::test_tier2_synthetic_mini_bootstrap_parity
+5.25s call     crpi_v38/tests/test_phase2_state_roles.py::test_priority_3_uncertainty_flagging
+4.84s call     crpi_v38/tests/test_phase7_research_verification.py::test_model_c_exact_parity_with_locked_historical_csvs
+======================= 145 passed in 146.58s (0:02:26) =======================

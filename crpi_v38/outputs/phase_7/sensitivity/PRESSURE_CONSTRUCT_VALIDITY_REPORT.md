@@ -1,7 +1,7 @@
 # PRESSURE_CONSTRUCT_VALIDITY_REPORT.md — Cricket State Difficulty vs Win-Probability Leverage
 
 **Stage:** Phase 7.4 — Construct Validity & Win-Probability Leverage Investigation  
-**Backing Data:** [pressure_construct_validity.json](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/sensitivity/pressure_construct_validity.json)
+**Backing Data:** [pressure_construct_validity.json](pressure_construct_validity.json)
 
 ---
 

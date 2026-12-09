@@ -4,7 +4,7 @@
 **Engines Audited:**
 - Historical Submission Bootstrap: `crpi_v38/run_phase6_2_3_bootstrap_1000.py` (Fixed baseline, fixed player role)
 - Phase 7.3 Reference & Fast Vectorized Engine: `crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py` & `run_phase7_3_bootstrap.py`
-**Backing Data:** [CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/bootstrap/CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv), [RANKING_STABILITY_COMPARISON.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/bootstrap/RANKING_STABILITY_COMPARISON.csv), [phase7_3_summary.json](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/bootstrap/phase7_3_summary.json)
+**Backing Data:** [CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv](CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv), [RANKING_STABILITY_COMPARISON.csv](RANKING_STABILITY_COMPARISON.csv), [phase7_3_summary.json](phase7_3_summary.json)
 
 ---
 

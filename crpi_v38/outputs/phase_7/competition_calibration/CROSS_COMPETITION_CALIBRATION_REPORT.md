@@ -2,7 +2,7 @@
 
 **Stage:** Phase 7.5 — Competition Strength Calibration & Hierarchical Residual Bias  
 **Script:** `crpi_v38/research/phase_7/competition_calibration/run_phase7_5_calibration.py`  
-**Backing Data:** [COMPETITION_RESIDUAL_DIAGNOSTICS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/competition_calibration/COMPETITION_RESIDUAL_DIAGNOSTICS.csv), [PLAYER_CROSSOVER_ANALYSIS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/competition_calibration/PLAYER_CROSSOVER_ANALYSIS.csv), [LEAVE_ONE_COMPETITION_OUT_RESULTS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/competition_calibration/LEAVE_ONE_COMPETITION_OUT_RESULTS.csv)
+**Backing Data:** [COMPETITION_RESIDUAL_DIAGNOSTICS.csv](COMPETITION_RESIDUAL_DIAGNOSTICS.csv), [PLAYER_CROSSOVER_ANALYSIS.csv](PLAYER_CROSSOVER_ANALYSIS.csv), [LEAVE_ONE_COMPETITION_OUT_RESULTS.csv](LEAVE_ONE_COMPETITION_OUT_RESULTS.csv)
 
 ---
 

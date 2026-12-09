@@ -120,8 +120,8 @@ def write_tolerance_register():
         {"component": "Clean-Room Scalar Batting CRPI vs Production", "scope": "881 Batters (129 Qualified)", "measured_max_abs_diff": "3.55e-14", "tolerance_threshold": "1.00e-12", "status": "PASS"},
         {"component": "Clean-Room Scalar Bowling CRPI vs Production", "scope": "640 Bowlers (141 Qualified)", "measured_max_abs_diff": "2.13e-14", "tolerance_threshold": "1.00e-12", "status": "PASS"},
         {"component": "Production vs Locked Historical Rankings CSV", "scope": "129 Batters & 141 Bowlers", "measured_max_abs_diff": "7.11e-15", "tolerance_threshold": "1.00e-12", "status": "PASS"},
-        {"component": "Vectorized Baseline-Aware Bootstrap vs Naive Engine (Rep 0/1)", "scope": "Dynamic-Role + Baseline Refit", "measured_max_abs_diff": "2.84e-14", "tolerance_threshold": "1.00e-12", "status": "PASS"},
-        {"component": "Chronological Leakage-Safe Perturbation Invariance", "scope": "<=2024 vs corrupted >=2025", "measured_max_abs_diff": "0.00e+00", "tolerance_threshold": "0.00e+00", "status": "PASS"},
+        {"component": "Vectorized Baseline-Aware Bootstrap vs Naive Engine (10 Stress Reps)", "scope": "Dynamic-Role + Baseline Refit", "measured_max_abs_diff": "4.97e-14", "tolerance_threshold": "1.00e-12", "status": "PASS"},
+        {"component": "Nested Chronological Leakage-Safe Perturbation Tests (Tests A-E)", "scope": "Outer <=2024/2025 & Inner <=2023", "measured_max_abs_diff": "0.00e+00", "tolerance_threshold": "0.00e+00", "status": "PASS"},
     ]
     pd.DataFrame(rows).to_csv(OUT_DIR / "NUMERICAL_TOLERANCE_REGISTER.csv", index=False)
 

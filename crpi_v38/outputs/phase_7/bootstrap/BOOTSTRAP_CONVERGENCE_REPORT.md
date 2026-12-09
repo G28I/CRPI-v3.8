@@ -1,7 +1,7 @@
 # BOOTSTRAP_CONVERGENCE_REPORT.md — Monte Carlo Convergence & Precision Proof (`B = 50..1000`)
 
 **Stage:** Phase 7.3 — Monte Carlo Standard Error & Split-Half Convergence Audit  
-**Backing Data:** [MONTE_CARLO_DIAGNOSTICS.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/bootstrap/MONTE_CARLO_DIAGNOSTICS.csv), [phase7_3_summary.json](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/bootstrap/phase7_3_summary.json)
+**Backing Data:** [MONTE_CARLO_DIAGNOSTICS.csv](MONTE_CARLO_DIAGNOSTICS.csv), [phase7_3_summary.json](phase7_3_summary.json)
 
 ---
 

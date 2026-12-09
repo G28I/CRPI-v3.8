@@ -1,7 +1,7 @@
 # TACTICAL_ROLE_INTELLIGENCE_REPORT.md — Observable Matchup, Phase & Innings Profiling
 
 **Stage:** Phase 7.7 — Tactical Role Intelligence Matrix (`270` Qualified Records)  
-**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](file:///c:/Users/ramak/OneDrive/Desktop/rr_auction/crpi_v38/outputs/phase_7/tactical_intelligence/PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv)
+**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv)
 
 *Methodological Note: Every rate and split below is computed strictly from observable ball-by-ball fields (`pace_or_spin`, `batting_type`, `bowling_type`, `phase`, `innings`) on high-pressure (`Q >= 70`) deliveries. Context splits with fewer than 15 balls are suppressed (`NaN`).*
 
