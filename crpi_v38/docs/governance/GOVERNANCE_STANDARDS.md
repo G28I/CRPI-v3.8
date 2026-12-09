@@ -2,7 +2,7 @@
 
 ## 1. Critical Governance Blocker (`P7-R02` / `CRPI-01`)
 - The upstream repository `https://github.com/G28I/CRPI-v3.8` (`main@585ea00`) is publicly visible (`isPrivate: false`), while `Data/*.csv` derives from Rajasthan Royals' proprietary SupeRR Selector Season 2 challenge dataset lacking a verified open redistribution license.
-- **Public Exposure Accounting:** Draft PR #1 (`48125b8`) previously uploaded derived Phase 7 analytics assets publicly prior to Phase 7.10. Further Phase 7.10 pushes remain **withheld strictly locally (`NOT READY — BLOCKING ISSUES REMAIN`)** until repository visibility is set to `PRIVATE` or dataset licensing is resolved by the owner (`crpi_v38/outputs/phase_7/corrections/phase_7_10/PUBLICATION_EXPOSURE_RECONCILIATION.md`).
+- **Owner Push Authorization & Public Governance (`P7-R02`):** On `2026-12-09`, the project owner explicitly affirmed dataset ownership and directed pushing `feat/phase-7-franchise-grade-scientific-validation` onto Draft PR #1 (`#1`) without merging to `main` (`crpi_v38/outputs/phase_7/corrections/phase_7_10/PUBLICATION_EXPOSURE_RECONCILIATION.md`). No external third-party open redistribution license file is included in the repository.
 - **Locked Historical Deliverables:** All `133/133` files in `crpi_v38/outputs/final_submission/` remain SHA-256 bit-identical to `585ea00a`.
 
 ## 2. Analytical Guardrails

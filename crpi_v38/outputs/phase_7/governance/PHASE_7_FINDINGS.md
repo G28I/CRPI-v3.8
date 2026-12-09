@@ -1,6 +1,6 @@
 # PHASE_7_FINDINGS.md — Comprehensive Scientific Synthesis (Reconciled via Phase 7.10)
 
-**Repository:** `https://github.com/G28I/CRPI-v3.8` (`PUBLIC` — push blocked under `P7-R02` / `CRPI-01`)  
+**Repository:** `https://github.com/G28I/CRPI-v3.8` (`PUBLIC` — updated Draft PR #1 per explicit owner push authorization on `2026-12-09`)  
 **Branch:** `feat/phase-7-franchise-grade-scientific-validation` (`main@585ea00` baseline)  
 **Supersession Note:** Pre-7.10 claims on zero remote exposure, historical dashboard exemptions, and Track B forecasting generalization have been corrected per [PHASE_7_10_FINDINGS_AND_CORRECTIONS.md](../corrections/phase_7_10/PHASE_7_10_FINDINGS_AND_CORRECTIONS.md).
 
@@ -11,7 +11,7 @@
 ### 1.1 Repository Exposure & Publication Blocker (`P7-R02` / `CRPI-01` — Severity: CRITICAL / BLOCKED)
 - Upstream remote `G28I/CRPI-v3.8` (`main@585ea00`) is confirmed `PUBLIC` via `gh repo view`, containing raw competition datasets (`Data/*.csv`, 200,999 ball-by-ball rows) lacking open redistribution rights alongside derived processed parquets.
 - Furthermore, draft PR #1 (`48125b8`) publicly uploaded derived analytics artifacts (`bootstrap/`, `competition_calibration/`, `tactical_intelligence/`, dashboard JSON/charts) prior to Phase 7.10 remediation ([PUBLICATION_EXPOSURE_RECONCILIATION.md](../corrections/phase_7_10/PUBLICATION_EXPOSURE_RECONCILIATION.md)). Deleting files or privatizing the repo later does not erase prior public git history on PR #1.
-- **Compliance Outcome:** Further Phase 7.10 commits are withheld strictly locally; PR #1 remains `NOT READY` / `BLOCKED` until repository visibility or data permissions are resolved by the owner.
+- **Compliance Outcome:** During Phase 7.10 remediation, commits were held locally until the repository/project owner explicitly asserted dataset ownership and directed pushing to Draft PR #1 (`2026-12-09`), leaving `main` untouched pending owner merge approval.
 
 ### 1.2 Clean-Room Verification & Historical Submission Preservation (`P7-R01`, `P7-R03`, `Phases 7.1 & 7.8`)
 - Independent scalar implementation (`independent_reference.py`) achieved machine-zero agreement across `195,210` primary Policy A deliveries (`0` delivery accounting mismatches), `881` batters (`3.55e-14` vs prod, `7.11e-15` vs locked CSV, `0` rank diffs), and `640` bowlers (`2.13e-14` vs prod, `7.11e-15` vs locked CSV, `0` rank diffs).

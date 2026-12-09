@@ -5,7 +5,7 @@
 **Author:** Ramakrishna Chitiprolu  
 
 > [!IMPORTANT]
-> **Data Governance & Public Exposure Blocker (`P7-R02` / `CRPI-01`):** Upstream `github.com/G28I/CRPI-v38` (`main`) is `PUBLIC` while competition ball-by-ball CSVs (`Data/*.csv`) lack verified open redistribution rights, and Draft PR #1 (`48125b8`) previously uploaded derived analytics assets publicly. All Phase 7.10 remediation commits remain strictly local (**`NOT READY — BLOCKING ISSUES REMAIN`**) pending repository privatization or dataset license clearance by the project owner. GitHub Actions CI executes solely in an isolated workspace with `CRPI_STRICT_DATA_DIR=1` and zero proprietary datasets.
+> **Data Governance & PR Push Notice (`P7-R02` / `CRPI-01`):** Upstream `github.com/G28I/CRPI-v3.8` is `PUBLIC`. While the Phase 7.10 audit initially held new commits locally pending redistribution clearance, on `2026-12-09` the project/repository owner explicitly affirmed dataset ownership and authorized pushing `feat/phase-7-franchise-grade-scientific-validation` onto Draft PR #1 (`#1`) awaiting merge review. GitHub Actions CI executes solely in an isolated workspace with `CRPI_STRICT_DATA_DIR=1` and zero proprietary datasets.
 
 ---
 

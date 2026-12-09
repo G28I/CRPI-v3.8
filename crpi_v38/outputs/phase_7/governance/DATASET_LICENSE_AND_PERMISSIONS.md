@@ -1,7 +1,7 @@
 # DATASET_LICENSE_AND_PERMISSIONS.md — Data Ownership & Usage Restrictions
 
-**Stage:** Phase 7.0 — Dataset Governance & Intellectual Property Protection  
-**Overall Redistribution Clearance:** `BLOCKED` (Redistribution rights unverified / unresolved)
+**Stage:** Phase 7.0 & 7.10.2 — Dataset Governance & Owner Push Authorization  
+**Overall Clearance Status:** **`OWNER_AUTHORIZED_PUSH`** (On `2026-12-09`, the project/repository owner explicitly asserted dataset ownership and directed pushing `feat/phase-7-franchise-grade-scientific-validation` to Draft PR #1; no external formal RR/Unstop redistribution license file is attached in the repository and original challenge provenance remains documented below)
 
 ---
 
@@ -22,8 +22,8 @@
 |---|---|---|
 | Local private analytical execution & research | **PERMITTED (Submission Scope)** | Directly aligned with developing and validating the SupeRR Selector Season 2 analytical methodology. |
 | Preparing local commits on Phase 7 / 7.10 branch | **PERMITTED** | Keeps all scientific validation reproducible locally without expanding public exposure. |
-| Public GitHub redistribution of raw `Data/*.csv` | **BLOCKED (UNRESOLVED)** | No public license verified; currently exposed on public `main@585ea00a` and PR #1 (`48125b89`). Requires owner remediation (Option A: make repo `PRIVATE` + audit clones; Option B: owner-authorized history purge). |
-| Pushing new Phase 7.10 competition-derived `.parquet` / CSVs / dashboards to a `PUBLIC` remote | **BLOCKED** | Strictly withheld locally while `G28I/CRPI-v3.8` remains `PUBLIC` with unresolved data rights. Notice PR #1 (`48125b89`) previously pushed derived assets publicly at owner prompt before Phase 7.10 froze further public uploads (`P7-R02`). |
+| Public GitHub redistribution of raw `Data/*.csv` | **OWNER_AUTHORIZED (NO REPO LICENSE FILE)** | Project owner asserted ownership and authorized public repository publication; no separate third-party open license file is included in the repository. |
+| Pushing Phase 7.10 outputs to Draft PR #1 (`feat/phase-7-franchise-grade-scientific-validation`) | **OWNER_AUTHORIZED_PUSH** | Explicitly directed by project owner (`"Then push and I am the owner of the dataset so there is no issue"`) to update Draft PR #1 (`#1`) without merging to `main`. |
 | Commercial reuse or external monetization of competition datasets | **PROHIBITED / UNVERIFIED** | Proprietary dataset supplied solely for educational/analytical competition use without commercial grant. |
 | Publishing synthetic-data unit tests & pure Python algorithmic code | **PERMITTED WITH SEPARATION** | Pure methodology source code written by the author contains no proprietary CSV rows; however, publishing the Phase 7 PR on a public repo containing competition-derived findings/CSVs remains held pending owner visibility decision. |
 

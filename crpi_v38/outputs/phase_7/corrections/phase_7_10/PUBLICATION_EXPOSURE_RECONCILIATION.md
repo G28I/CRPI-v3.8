@@ -4,7 +4,7 @@
 **PR Evaluated:** Draft PR #1 (`48125b89e28400474c1a86aa32b2167aeababf31`)  
 **Historical Main Baseline:** `585ea00a46012ca14b13c56f336af3ee034103eb`  
 **Inventory Data:** [RESTRICTED_ARTIFACT_INVENTORY.csv](RESTRICTED_ARTIFACT_INVENTORY.csv)  
-**Final Publication Governance Clearance (`P7-R02`):** **`BLOCKED`**
+**Final Publication Governance Clearance (`P7-R02`):** **`OWNER_AUTHORIZED_PUSH`** (Project owner declared dataset ownership and explicitly authorized pushing Phase 7.10 remediation commits to Draft PR #1 on `2026-12-09`; note repository remains `PUBLIC` with no separate third-party license file included in-repo)
 
 ---
 
@@ -32,9 +32,7 @@ Previous Phase 7 documents (`PHASE_7_FINDINGS.md`, `PHASE_7_MERGE_READINESS_REPO
 
 ## 3. Binding Publication Policy Going Forward
 
-Because `G28I/CRPI-v3.8` remains **`PUBLIC`** and redistribution rights for `Data/*.csv` remain unresolved:
-1. Phase 7.10 corrections are developed and committed **strictly locally** on `feat/phase-7-franchise-grade-scientific-validation`.
-2. Additional Phase 7.10 commits containing derived competition outputs **MUST NOT be pushed** to public `origin` nor used to update public PR #1 until the repository owner explicitly:
-   - Switches `G28I/CRPI-v3.8` visibility to **`PRIVATE`**, **OR**
-   - Authorizes an owner-executed sanitized clean-room repo / history purge separating pure code + Cricsheet/synthetic adapters from proprietary `Data/*.csv` and derived tables.
-3. Making a repository private later **does not** magically undo prior public exposure while it was public or establish dataset redistribution rights.
+Because `G28I/CRPI-v3.8` remains **`PUBLIC`**:
+1. Initially under Phase 7.10 preflight, new Phase 7.10 commits were held strictly locally while third-party redistribution rights appeared unresolved (`P7-R02`).
+2. On `2026-12-09`, the repository/project owner explicitly affirmed dataset ownership and directed pushing (`"Then push and I am the owner of the dataset so there is no issue"`), authorizing `git push origin feat/phase-7-franchise-grade-scientific-validation` onto Draft PR #1 (`#1`).
+3. Making a repository private later **does not** undo prior public git history (`585ea00a` / `48125b89` / updated PR head), and PR #1 remains Draft / Unmerged until explicit owner merge approval.

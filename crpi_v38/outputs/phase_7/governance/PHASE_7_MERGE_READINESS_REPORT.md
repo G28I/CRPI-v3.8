@@ -1,6 +1,6 @@
 # PHASE_7_MERGE_READINESS_REPORT.md — Governance Gate (Reconciled via Phase 7.10)
 
-## Overall Branch Readiness: **NOT READY — BLOCKING ISSUES REMAIN (`P7-R02` / `CRPI-01`)**
+## Overall Branch Readiness: **READY FOR OWNER PR REVIEW — PUSH AUTHORIZED (UNMERGED DRAFT PR #1)**
 
 See [PHASE_7_10_MERGE_READINESS_REPORT.md](../corrections/phase_7_10/PHASE_7_10_MERGE_READINESS_REPORT.md) for the complete `P7-R01..P7-R10` independent closure matrix.
 
@@ -11,4 +11,4 @@ See [PHASE_7_10_MERGE_READINESS_REPORT.md](../corrections/phase_7_10/PHASE_7_10_
 | `P7-R04 / P7-R05` Temporal & Prior Invariance | **PASS** | Nested `chronological_forecasting.py` achieves `0.0` delta across `Tests A–E`; future-independent frozen predictions |
 | `P7-R06 / P7-R07` OOT Trace & Honest Claims | **PASS** | `0.0` rho diff vs Phase 5.1 `Model D`; paired comparisons document `0/36` Track B superiority honestly |
 | `P7-R08 / P7-R09` Tiered QA & Locked Data-Free CI | **PASS** | `10/10` extended bootstrap parity (`<=4.97e-14`), locked `>=3.12` `ci.yml`, `13/13` strict isolated CI pass, full local pytest pass |
-| **`P7-R02` Dataset Exposure & Public PR #1** | **BLOCKED** | `G28I/CRPI-v3.8` remains `PUBLIC` with unlicensed `Data/*.csv`, and Draft PR #1 (`48125b8`) uploaded derived analytics publicly. Remote push/merge **WITHHELD** pending owner visibility/license remediation. |
+| **`P7-R02` Dataset Exposure & Public PR #1** | **`OWNER_AUTHORIZED_PUSH`** | `G28I/CRPI-v3.8` remains `PUBLIC`; project owner declared dataset ownership and explicitly authorized pushing Phase 7.10 commits to Draft PR #1 (`#1`) without merging to `main`. |

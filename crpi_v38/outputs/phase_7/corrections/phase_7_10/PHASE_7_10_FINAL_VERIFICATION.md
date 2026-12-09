@@ -14,4 +14,4 @@
 | **Isolated Locked Data-Free CI (`P7-R09`)** | `python -u crpi_v38/research/phase_7/corrections/run_phase7_10_9_isolated_ci_verify.py` | Exit `0`; `9/9` locked packages match; `find_data_file` raises `FileNotFoundError`; **`13 / 13`** synthetic tests pass in clean temp dir | **PASS** |
 | **Full Local Pytest Suite** | `python -u -m pytest crpi_v38/tests -v --tb=short --durations=10` | Exit `0`; **`145 passed in 146.58s (0:02:26)`** across `13` modules (`0` failed, `0` skipped) | **PASS** |
 | **Dashboard Visual QA (`P7-R10`)** | `validate_phase7_dashboard.py` (Headless Chromium) | Exit `0`; `0` console/page errors, `5/5` charts loaded, separate `professional_release/dashboard/index.html` only | **PASS** |
-| **Public Repo & PR #1 Exposure (`P7-R02`)** | `gh repo view G28I/CRPI-v3.8` & `gh pr view 1` | Repo `PUBLIC` (`isPrivate: false`); PR #1 `OPEN` Draft (`48125b8`); **push withheld** cleanly | **BLOCKED** |
+| **Public Repo & PR #1 Push (`P7-R02`)** | `gh repo view G28I/CRPI-v3.8` & owner push directive | Repo `PUBLIC`; PR #1 `OPEN` Draft; **branch push explicitly authorized by dataset/repo owner on `2026-12-09`** | **OWNER_AUTHORIZED_PUSH** |
