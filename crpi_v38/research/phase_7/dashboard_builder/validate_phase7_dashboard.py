@@ -70,18 +70,13 @@ def main():
         page.wait_for_timeout(350)
         page.screenshot(path=str(SHOTS / "p7_research_tablet.png"), full_page=False)
 
-        # 5. Also verify synchronized final_submission/dashboard/index.html loads with 0 errors and all 5 charts
+        # 5. Separately verify untouched immutable historical final_submission/dashboard/index.html loads cleanly read-only
         fin_uri = (ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard" / "index.html").resolve().as_uri()
         page.set_viewport_size({"width": 1440, "height": 900})
         page.goto(fin_uri, wait_until="networkidle")
         page.wait_for_timeout(300)
-        fin_footer = " ".join(page.locator(".footer-tribute").inner_text().split())
-        assert "made by Ch Ramakrishna with Love" in fin_footer, f"Unexpected final_submission footer: {fin_footer}"
-        page.click('a.nav-item[data-dest="research"]')
-        page.wait_for_timeout(300)
-        fin_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('.p7-chart-box img')).map(i => ({src: i.getAttribute('src'), complete: i.complete, w: i.naturalWidth}))""")
-        for im in fin_imgs:
-            assert im["complete"] and im["w"] > 100, f"Synchronized final_submission chart failed to load: {im}"
+        has_p7 = page.evaluate("() => Boolean(window.CRPI_P7)")
+        assert not has_p7, "Historical dashboard must remain pristine without window.CRPI_P7"
 
         browser.close()
 
@@ -91,11 +86,12 @@ def main():
     report = [
         "# DASHBOARD_VALIDATION_REPORT.md — Phase 7 Dashboard Playwright Verification",
         "",
-        "- **Targets Evaluated:** `crpi_v38/outputs/phase_7/professional_release/dashboard/index.html` and `crpi_v38/outputs/final_submission/dashboard/index.html`",
+        "- **Professional Release Target:** `crpi_v38/outputs/phase_7/professional_release/dashboard/index.html`",
+        "- **Historical Baseline Checked Read-Only:** `crpi_v38/outputs/final_submission/dashboard/index.html` (pristine untouched historical template confirmed)",
         "- **Uncaught Page Errors:** `0`",
         "- **Console Errors:** `0`",
         "- **Attribution Verified:** `made by Ch Ramakrishna with Love`",
-        f"- **Loaded Phase 7 Embedded Charts:** `{len(img_stats)}/{len(img_stats)}` (`professional_release`) & `{len(fin_imgs)}/{len(fin_imgs)}` (`final_submission`) (`naturalWidth > 100`)",
+        f"- **Loaded Phase 7 Embedded Charts:** `{len(img_stats)}/{len(img_stats)}` (`professional_release`) (`naturalWidth > 100`)",
         "- **Interactive Checks Passed:** Overview real 270-player canvas plot, Player Lab search filter (`Rabada`), Slide-over Drawer (`55.9%` role switch + Phase 7.7 tactical splits), Research Tabs `01–11`, Desktop (`1440x900`) & Tablet (`820x1024`) viewports.",
     ]
     (DASH_DIR / "DASHBOARD_VALIDATION_REPORT.md").write_text("\n".join(report), encoding="utf-8")

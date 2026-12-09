@@ -54,24 +54,28 @@ def test_model_c_exact_parity_with_locked_historical_csvs():
 
 
 def test_historical_submission_immutability_checksums():
-    """Verify raw data, processed parquets, pipeline scripts, and non-dashboard final_submission files remain unaltered."""
+    """Verify raw data, processed parquets, pipeline scripts, and ALL 133 final_submission files remain unaltered."""
     chk_path = PHASE7_OUT / "governance" / "HISTORICAL_SUBMISSION_CHECKSUMS.csv"
     assert chk_path.exists(), "HISTORICAL_SUBMISSION_CHECKSUMS.csv missing"
     chk = pd.read_csv(chk_path)
 
-    # Categories required strictly bit-identical to baseline 585ea00
-    immutable_cats = {"raw_data", "processed_data", "pipeline_script", "outputs_root"}
+    # All historical categories (including final_submission/dashboard/*) are strictly immutable vs 585ea00
+    immutable_cats = {"raw_data", "processed_data", "pipeline_script", "outputs_root", "final_submission"}
     checked = 0
     for _, r in chk.iterrows():
         rel = str(r["path"]).replace("\\", "/")
         cat = str(r["category"])
-        if cat in immutable_cats or (cat == "final_submission" and "/dashboard/" not in rel):
+        if cat in immutable_cats:
             fp = ROOT / rel
             assert fp.exists(), f"Locked file missing: {rel}"
             h = hashlib.sha256(fp.read_bytes()).hexdigest()
             assert h == r["sha256"], f"Immutable artifact modified unexpectedly: {rel}"
             checked += 1
-    assert checked >= 190
+    assert checked >= 211
+
+    fin_files = sorted(p for p in (OUTPUTS_DIR / "final_submission").rglob("*") if p.is_file())
+    assert len(fin_files) == 133, f"Expected exact 133 historical submission files, found {len(fin_files)}"
+    assert not (OUTPUTS_DIR / "final_submission" / "dashboard" / "charts").exists()
 
 
 def test_phase7_1_and_7_2_audit_deliverables():
@@ -130,13 +134,14 @@ def test_phase7_4_to_7_7_artifacts_integrity():
 
 
 def test_phase7_9_upgraded_dashboard_integrity():
-    """Verify synchronized upgraded dashboards retain locked Top-10 rankings and clean Phase 7 integration."""
+    """Verify separate professional release dashboard preserves locked Top-10 rankings without touching historical files."""
     fin_dir = ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard"
     rel_dir = PHASE7_OUT / "professional_release" / "dashboard"
 
     fin_data = json.loads((fin_dir / "dashboard_data.json").read_text(encoding="utf-8"))
     rel_data = json.loads((rel_dir / "dashboard_data.json").read_text(encoding="utf-8"))
     assert "phase7" in rel_data and "phase7" not in fin_data
+    assert "window.CRPI_P7 =" not in (fin_dir / "index.html").read_text(encoding="utf-8")
 
     for disc in ("batters", "bowlers"):
         assert len(fin_data[disc]) == len(rel_data[disc])
@@ -146,17 +151,16 @@ def test_phase7_9_upgraded_dashboard_integrity():
             assert a["qualified_rank"] == b["qualified_rank"]
             assert a["crpi_score"] == b["crpi_score"]
 
-    for html_path in (rel_dir / "index.html", fin_dir / "index.html"):
-        html_txt = html_path.read_text(encoding="utf-8")
-        assert "made by Ch Ramakrishna with" in html_txt and "Love" in html_txt
-        assert html_txt.count("window.CRPI_P7 =") == 1
-        assert html_txt.count("function openPlayerProfile(") == 1
-        assert html_txt.count("function renderResearchData(") == 1
-        for chart_name in (
-            "p7_bootstrap_conditional_vs_baseline_aware.png",
-            "p7_parameter_sensitivity_and_eb.png",
-            "p7_competition_bias_and_crossover.png",
-            "p7_track_b_walkforward_forecasting.png",
-            "p7_tactical_matchup_quadrant.png",
-        ):
-            assert (html_path.parent / "charts" / chart_name).exists()
+    html_txt = (rel_dir / "index.html").read_text(encoding="utf-8")
+    assert "made by Ch Ramakrishna with" in html_txt and "Love" in html_txt
+    assert html_txt.count("window.CRPI_P7 =") == 1
+    assert html_txt.count("function openPlayerProfile(") == 1
+    assert html_txt.count("function renderResearchData(") == 1
+    for chart_name in (
+        "p7_bootstrap_conditional_vs_baseline_aware.png",
+        "p7_parameter_sensitivity_and_eb.png",
+        "p7_competition_bias_and_crossover.png",
+        "p7_track_b_walkforward_forecasting.png",
+        "p7_tactical_matchup_quadrant.png",
+    ):
+        assert (rel_dir / "charts" / chart_name).exists()

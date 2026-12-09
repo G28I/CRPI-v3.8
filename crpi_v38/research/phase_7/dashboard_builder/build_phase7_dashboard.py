@@ -8,14 +8,13 @@ Upgrades the CRPI v3.8 Interactive Intelligence Dashboard using verified Phase 7
   - Implements real Canvas hover preview + click-to-profile interaction in Player Lab.
   - Populates ALL 11 Research & Evidence tabs with full process transparency, formulas,
     live tables, defect resolutions (DEF-P7-01..10), OOT track separation, and Phase 7 charts.
-  - Removes emoji clutter and outputs to BOTH:
-      1. crpi_v38/outputs/phase_7/professional_release/dashboard/index.html (+ data & charts/)
-      2. crpi_v38/outputs/final_submission/dashboard/index.html (preserving locked rankings JSON)
+  - Outputs exclusively to:
+      crpi_v38/outputs/phase_7/professional_release/dashboard/ (+ data & charts/)
+    while reading crpi_v38/outputs/final_submission/dashboard/ strictly as read-only input.
 """
 
 import json
 import shutil
-import subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -433,28 +432,19 @@ def main():
     base_data = json.loads(base_json_path.read_text(encoding="utf-8"))
     p7 = build_p7_payload(base_data)
 
-    # Copy Phase 7 charts into professional_release/dashboard/charts/ and final_submission/dashboard/charts/
-    src_charts = SRC_DASH / "charts"
-    src_charts.mkdir(parents=True, exist_ok=True)
+    # Copy Phase 7 charts exclusively into professional_release/dashboard/charts/ (never touch final_submission/)
     for png in (OUT_P7 / "charts").glob("p7_*.png"):
         shutil.copy2(png, REL_CHARTS / png.name)
-        shutil.copy2(png, src_charts / png.name)
 
-    # Save enriched JSON/JS in professional_release/dashboard/ (keeping final_submission/dashboard/dashboard_data.* untouched)
+    # Save enriched JSON/JS strictly in professional_release/dashboard/
     enriched_data = dict(base_data)
     enriched_data["phase7"] = p7
     (REL_DASH / "dashboard_data.json").write_text(json.dumps(enriched_data, indent=2), encoding="utf-8")
     (REL_DASH / "dashboard_data.js").write_text("window.CRPI_DATA = " + json.dumps(enriched_data) + ";\n", encoding="utf-8")
 
-    # Read pristine baseline template cleanly from f1c3a49 (prevents double-patching across reruns)
-    try:
-        html = subprocess.check_output(
-            ["git", "show", "f1c3a49:crpi_v38/outputs/final_submission/dashboard/index.html"],
-            cwd=ROOT,
-        ).decode("utf-8")
-    except Exception:
-        html = (SRC_DASH / "index.html").read_text(encoding="utf-8")
-    assert "window.CRPI_P7 =" not in html, "Base dashboard template must not already be Phase-7 patched"
+    # Read immutable baseline dashboard template cleanly as read-only input
+    html = (SRC_DASH / "index.html").read_text(encoding="utf-8")
+    assert "window.CRPI_P7 =" not in html, "Immutable final_submission/dashboard/index.html must remain unpatched"
 
     # 1. Inject EXTRA_CSS
     assert "    @media (max-width: 1024px) {" in html
@@ -852,12 +842,10 @@ def main():
     assert html.count("function renderResearchData(") == 1, "Duplicate renderResearchData detected"
     assert html.count("window.CRPI_P7 =") == 1, "Duplicate CRPI_P7 payload detected"
 
-    # Write professional release dashboard AND synchronize refined index.html cleanly to final_submission/dashboard/
+    # Write exclusively to professional_release/dashboard/index.html (zero writes to final_submission/)
     (REL_DASH / "index.html").write_text(html, encoding="utf-8")
-    (SRC_DASH / "index.html").write_text(html, encoding="utf-8")
-    print("Successfully built Phase 7 upgraded dashboard in BOTH:")
-    print("  1.", REL_DASH / "index.html")
-    print("  2.", SRC_DASH / "index.html")
+    print("Successfully built Phase 7 upgraded dashboard (strictly separate from historical submission):")
+    print("  ->", REL_DASH / "index.html")
 
 
 if __name__ == "__main__":

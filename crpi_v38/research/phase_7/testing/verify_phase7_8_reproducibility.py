@@ -85,7 +85,7 @@ def audit_historical_checksums():
             if cur_hash == r["sha256"]:
                 status = "UNCHANGED"
             else:
-                status = "EXPECTED_DEFECT_FIX_OR_DASHBOARD_UPDATE" if cat == "src" or "/dashboard/" in rel else "MODIFIED"
+                status = "EXPECTED_DEFECT_FIX" if cat == "src" else "MODIFIED"
         results.append({"category": cat, "path": rel, "status": status, "baseline_sha": r["sha256"][:12], "current_sha": cur_hash[:12]})
 
     rdf = pd.DataFrame(results)
@@ -97,13 +97,13 @@ def audit_historical_checksums():
         "",
         "## 1. Category-Level SHA-256 Integrity Summary",
         "",
-        "| Category | Total Recorded | Bit-Identical Unchanged | Expected Updated (`src` fixes / Dashboard UI) | Unexpectedly Modified / Missing |",
+        "| Category | Total Recorded | Bit-Identical Unchanged | Authorized `src` Defect Fixes | Unexpectedly Modified / Missing |",
         "|---|---:|---:|---:|---:|",
     ]
     for cat, g in rdf.groupby("category"):
         unch = int((g["status"] == "UNCHANGED").sum())
-        exp = int((g["status"] == "EXPECTED_DEFECT_FIX_OR_DASHBOARD_UPDATE").sum())
-        unexp = int((~g["status"].isin(["UNCHANGED", "EXPECTED_DEFECT_FIX_OR_DASHBOARD_UPDATE"])).sum())
+        exp = int((g["status"] == "EXPECTED_DEFECT_FIX").sum())
+        unexp = int((~g["status"].isin(["UNCHANGED", "EXPECTED_DEFECT_FIX"])).sum())
         lines.append(f"| `{cat}` | {len(g)} | {unch} | {exp} | {unexp} |")
 
     upd = rdf[rdf["status"] != "UNCHANGED"]
