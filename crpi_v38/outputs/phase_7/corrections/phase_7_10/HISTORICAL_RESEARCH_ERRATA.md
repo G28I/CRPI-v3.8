@@ -21,4 +21,22 @@ In legacy `crpi_v38/src/phase5_validation_engine.py`, `run_pressure_and_baseline
 ## 2. Historical Submission Boundary Integrity (`CRPI_V3_8_MASTER_FINAL_REPORT.md`)
 - Historical files under `crpi_v38/outputs/final_submission/` and `crpi_v38/outputs/phase5_experimental/` are retained unmodified as historical records.
 - Corrected Phase 5 engine methods now execute genuine parameter sweeps across synthetic and full-data tests (`run_phase7_10_3_hardcoded_audit.py`).
-- Exact reconciliation of historical OOT correlation metrics (`PHASE_5_1_FINAL_STATISTICAL_AUDIT.md:118–121`) is separately recorded in [HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv](HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv).
+
+---
+
+## 3. Errata Ledger — Historical Out-of-Time Correlation Reproduction (`P7-R06`)
+
+Earlier Phase 7 scripts (`run_phase7_6_predictive_validity.py` in commit `48125b8`) tested alternative qualification gates (`>=20b/2m`, `>=10b/1m`) rather than matching the exact historical Phase 5.1 configuration (`PHASE_5_1_FINAL_STATISTICAL_AUDIT.md:118–121`). Forensic trace (`run_phase7_10_4_5_6_7_forecasting.py`, [HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv](HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv)) **exactly reproduces all four reported metrics to 4 decimal places** (`abs_rho_diff = 0.0`, identical `n`, `pval`, `kendall_tau`, and `top10_overlap`) under the following exact specification:
+
+- **Scoring Spec:** **Model D** (`use_tier_multiplier=True`) scored over precomputed `primary_pressure_baseline.parquet`
+- **Historical Gate:** `year <= 2024` (`>= 50` HP balls, `>= 5` HP matches)
+- **Future Season Gate:** Single target year `year == 2025` or `year == 2026` (`>= 25` HP balls, `>= 3` HP matches)
+
+| Evaluation | Reported `N` | Reproduced `N` | Reported Spearman $\rho$ | Reproduced $\rho$ (Model D) | Model C Reference $\rho$ | Exact 4-Dec Match? | Identified Scope & Limitation |
+|---|---:|---:|---:|---:|---:|:---:|---|
+| **2025 Batting** | `82` | `82` | `+0.1457` ($p=0.1915$, $\tau=+0.1009$) | **`+0.1457`** | `+0.1467` | **EXACT MATCH** | Non-significant ($p=0.19$); top-10 overlap `0/10`; evaluated on precomputed career-role `primary_pressure_baseline.parquet`. |
+| **2025 Bowling** | `90` | `90` | `+0.0253` ($p=0.8126$, $\tau=+0.0182$) | **`+0.0253`** | `+0.0256` | **EXACT MATCH** | Pure noise ($p=0.81$); top-10 overlap `0/10`. |
+| **2026 Batting** | `58` | `58` | `-0.1639` ($p=0.2189$, $\tau=-0.1059$) | **`-0.1639`** | `-0.1711` | **EXACT MATCH** | Negative rank correlation ($p=0.22$); top-10 overlap `0/10`. |
+| **2026 Bowling** | `64` | `64` | `+0.0087` ($p=0.9459$, $\tau=-0.0069$) | **`+0.0087`** | `+0.0081` | **EXACT MATCH** | Pure noise ($p=0.95$); top-10 overlap `1/10`. |
+
+**Governance Note:** Because these historical runs evaluated `Model D` on `primary_pressure_baseline.parquet` (using career-wide tactical roles from 2022–2026) and yielded null-to-negative correlations (`p >= 0.19`), they corroborate Phase 7.10.7's core finding: CRPI point scores evaluate historical execution retrospectively and do not forecast single-season high-pressure future rankings.
