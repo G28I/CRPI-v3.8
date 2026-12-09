@@ -142,18 +142,49 @@ def main():
     txt = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
     (OUT_DIR / "PHASE_7_TEST_RESULTS.txt").write_text(txt, encoding="utf-8")
 
-    # Run synthetic CI suite in empty-data isolation mode
-    synth_dir = OUT_DIR / "_empty_ci_probe"
-    synth_dir.mkdir(exist_ok=True)
-    ci_env = os.environ.copy()
-    ci_env["CRPI_DATA_DIR"] = str(synth_dir)
-    proc_ci = subprocess.run(
-        [sys.executable, "-m", "pytest", "crpi_v38/tests/test_cricket_arithmetic.py", "crpi_v38/tests/test_phase7_synthetic_ci.py", "-v", "--tb=short"],
-        cwd=str(ROOT),
-        env=ci_env,
-        capture_output=True,
-        text=True,
-    )
+    # Run synthetic CI suite in a genuinely isolated data-free temporary workspace (P7-R09)
+    import shutil
+    import tempfile
+
+    with tempfile.TemporaryDirectory(prefix="crpi_isolated_ci_") as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        iso_ws = tmp_path / "ws"
+        empty_data = tmp_path / "empty_data"
+        empty_data.mkdir(parents=True, exist_ok=True)
+        for rel in [
+            "pyproject.toml",
+            "requirements-lock.txt",
+            "crpi_v38/research/phase_7/mathematical_audit/independent_reference.py",
+            "crpi_v38/research/phase_7/forecasting/chronological_forecasting.py",
+            "crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py",
+            "crpi_v38/tests/test_cricket_arithmetic.py",
+            "crpi_v38/tests/test_phase7_synthetic_ci.py",
+        ]:
+            dst = iso_ws / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / rel, dst)
+        shutil.copytree(ROOT / "crpi_v38" / "src", iso_ws / "crpi_v38" / "src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+
+        ci_env = os.environ.copy()
+        ci_env["CRPI_DATA_DIR"] = str(empty_data)
+        ci_env["CRPI_STRICT_DATA_DIR"] = "1"
+        proc_ci = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "crpi_v38/tests/test_cricket_arithmetic.py",
+                "crpi_v38/tests/test_phase7_synthetic_ci.py",
+                "-m",
+                "synthetic_ci",
+                "-v",
+                "--tb=short",
+            ],
+            cwd=str(iso_ws),
+            env=ci_env,
+            capture_output=True,
+            text=True,
+        )
 
     print(f"AST Test Inventory: {len(inv)} verified test functions across {inv['module'].nunique()} modules")
     print(f"Full Test Exit Code: {proc.returncode}")

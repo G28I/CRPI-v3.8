@@ -50,18 +50,20 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
     env_dir = os.environ.get("CRPI_DATA_DIR")
     if env_dir:
         search_dirs.append(Path(env_dir).resolve())
-        
-    # 2. Canonical and standard project-relative locations
-    search_dirs.extend([
-        PROJECT_ROOT / "Data",
-        PROJECT_ROOT / "data" / "raw",
-        PROJECT_ROOT / "data",
-        PROJECT_ROOT,
-        BASE_DIR / "Data",
-        BASE_DIR / "data" / "raw",
-        BASE_DIR / "data",
-        BASE_DIR,
-    ])
+
+    strict_mode = os.environ.get("CRPI_STRICT_DATA_DIR", "").strip().lower() in ("1", "true", "yes")
+    if not strict_mode:
+        # 2. Canonical and standard project-relative locations (suppressed under strict CI isolation)
+        search_dirs.extend([
+            PROJECT_ROOT / "Data",
+            PROJECT_ROOT / "data" / "raw",
+            PROJECT_ROOT / "data",
+            PROJECT_ROOT,
+            BASE_DIR / "Data",
+            BASE_DIR / "data" / "raw",
+            BASE_DIR / "data",
+            BASE_DIR,
+        ])
     
     for d in search_dirs:
         if not d.exists():
