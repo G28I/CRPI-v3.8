@@ -1,0 +1,6 @@
+scenario,matches,qual_gate,qualified_batters,common_batters,batting_rho_vs_base,batting_top10_overlap,qualified_bowlers,common_bowlers,bowling_rho_vs_base,bowling_top10_overlap
+Full Policy A (All 3 Tiers),826,120b/10m,129,129,1.0,10,141,141,1.0,10
+Exclude Emerging (IPL + T20I Only),796,120b/10m,128,128,0.9898,8,139,139,0.9947,10
+IPL Only (Strict Domestic Pinnacle),360,80b/7m,88,72,0.813,5,91,82,0.8239,3
+T20I Only (Asia Cups + Bilaterals),436,80b/7m,109,85,0.8622,6,119,95,0.7653,5
+Exclude T20I Asia Cups (IPL + Bilaterals + Emg),788,120b/10m,121,121,0.9789,9,138,138,0.9892,10

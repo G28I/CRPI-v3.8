@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crpi-v38"
+version = "3.8.7"
+description = "Cricket Pressure Reliability Intelligence (CRPI v3.8) — Independent Scientific Validation & Franchise Intelligence Suite"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2.0,<4.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "scipy>=1.12.0,<2.0.0",
+    "pyarrow>=15.0.0",
+    "matplotlib>=3.8.0,<4.0.0",
+    "seaborn>=0.13.0",
+    "scikit-learn>=1.5.0",
+    "python-pptx>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["crpi_v38/tests"]
+pythonpath = ["."]
+addopts = "-ra -q"
+markers = [
+    "requires_data: tests requiring proprietary raw Data/*.csv or prebuilt crpi_v38/data/processed/*.parquet fixtures",
+    "synthetic_ci: zero-proprietary-data tests eligible to execute in clean GitHub Actions CI",
+    "tier1_unit: Tier 1 pure mathematical and arithmetic unit tests (no proprietary data)",
+    "tier2_synthetic_integration: Tier 2 clean-room synthetic pipeline, perturbation invariance, and parity integration tests (no proprietary data)",
+    "tier3_computational_research: Tier 3 live full-data computational research regression tests",
+    "tier4_artifact_integrity: Tier 4 schema, checksum, immutability, and rendered dashboard verification tests",
+    "tier5_full_reproduction: Tier 5 full-scale bootstrap and sweep reproduction checks",
+]

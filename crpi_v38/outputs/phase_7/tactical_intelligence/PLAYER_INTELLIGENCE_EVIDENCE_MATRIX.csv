@@ -1,0 +1,271 @@
+discipline,qualified_rank,player_id,player_name,role,handed_or_style,crpi_score,hp_balls,hp_matches,uncond_retention_pct,cond_retention_pct,median_rank,ci_90_low,ci_90_high,reliability_tier,pp_share_pct,mid_share_pct,death_share_pct,vs_pace_or_rhb_balls,vs_pace_or_rhb_rate,vs_pace_or_rhb_impact,vs_spin_or_lhb_balls,vs_spin_or_lhb_rate,vs_spin_or_lhb_impact,inn1_balls,inn1_impact,inn2_balls,inn2_impact
+Batting,1,796,Matthew Wade,Finisher,LHB,61.3,208,16,76.1,82.0,5.0,1.0,127.0,High Reliability,0.0,15.9,84.1,175,161.7,75.9,33,124.2,-4.0,73,16.1,135,88.7
+Batting,2,6396,Tim David,Finisher,RHB,59.39,520,46,41.7,41.7,13.0,2.0,57.0,Moderate Reliability,1.5,36.9,61.5,402,190.0,66.4,118,122.9,11.5,260,55.0,260,52.9
+Batting,3,37052,Naman Dhir,Top Order,RHB,59.27,234,22,50.4,51.3,10.0,1.0,54.0,Moderate Shortlist Evidence,11.1,36.8,52.1,162,181.5,58.8,72,188.9,66.8,141,43.6,93,88.0
+Batting,4,7897,Namboori Tilak Varma,Middle Order,LHB,58.79,873,52,48.9,48.9,11.0,2.0,37.0,Moderate Reliability,12.4,58.0,29.7,507,160.6,39.6,366,131.4,36.1,450,25.4,423,51.7
+Batting,5,20702,Tristan Stubbs,Finisher,RHB,58.07,557,42,33.3,33.3,16.0,3.0,54.0,Moderate Reliability,8.4,57.3,34.3,348,156.6,37.6,209,148.8,35.4,241,17.4,316,51.6
+Batting,6,2756,Shashank Singh,Finisher,RHB,57.9,376,30,41.4,41.4,14.0,1.0,54.0,Moderate Reliability,2.7,47.6,49.7,231,182.7,61.2,145,150.3,55.3,158,52.0,218,64.0
+Batting,7,1699,Suryakumar Yadav,Middle Order,RHB,57.03,578,44,23.1,23.1,21.0,3.0,70.0,Moderate Reliability,16.8,58.8,24.4,328,180.8,38.8,250,153.6,36.1,276,46.0,302,30.0
+Batting,8,8101,Ashutosh Sharma,Finisher,RHB,56.56,296,25,14.1,14.1,31.0,6.0,88.0,Sample Sensitive,0.0,38.9,61.1,197,183.2,50.8,99,139.4,-4.6,109,1.9,187,50.0
+Batting,9,1318,Andre Russell,Finisher,RHB,56.34,502,42,22.3,22.3,26.0,3.0,88.0,Moderate Reliability,0.0,48.4,51.6,332,163.9,42.4,170,176.5,43.6,305,66.6,197,6.1
+Batting,10,1077,David Miller,Middle Order,LHB,56.04,652,55,15.1,15.1,30.0,5.0,85.0,Sample Sensitive,7.1,65.0,27.9,410,150.5,8.9,242,173.6,55.2,217,-6.9,435,42.5
+Batting,11,2984,Sikandar Raza,Middle Order,RHB,55.98,421,34,20.8,20.8,28.0,3.0,88.0,Moderate Reliability,11.4,57.5,31.1,261,153.6,17.1,160,136.9,14.7,237,4.9,184,30.7
+Batting,12,2417,Akeal Hosein,Lower/Tail,LHB,55.96,214,30,23.3,23.9,27.0,3.0,97.0,Moderate Reliability,0.0,41.6,58.4,141,139.7,30.6,73,108.2,-20.4,74,5.1,140,17.5
+Batting,13,2436,Dasun Shanaka,Finisher,RHB,55.74,470,41,16.5,16.5,27.0,5.0,74.0,Sample Sensitive,1.1,48.9,50.0,279,164.2,37.1,191,130.4,7.2,241,3.7,229,47.3
+Batting,14,6726,Romario Shepherd,Finisher,RHB,55.5,581,55,10.2,10.2,34.0,7.0,83.0,Sample Sensitive,0.2,44.4,55.4,380,162.1,53.8,201,137.3,10.2,294,53.7,287,23.4
+Batting,15,4260,Heinrich Klaasen,Middle Order,RHB,55.49,523,38,14.1,14.1,28.0,6.0,79.0,Sample Sensitive,10.7,64.1,25.2,267,147.2,-8.2,256,168.0,72.7,297,36.1,226,25.2
+Batting,16,6460,Ayush Badoni,Middle Order,RHB,55.42,463,37,19.7,19.7,27.0,4.0,77.0,Sample Sensitive,5.0,50.1,44.9,305,165.9,45.2,158,121.5,-2.0,288,42.9,175,6.3
+Batting,17,3374,Mark Chapman,Middle Order,LHB,55.42,277,22,12.6,12.7,33.0,5.0,88.0,Sample Sensitive,16.6,63.2,20.2,154,144.8,38.7,123,147.2,18.4,185,9.5,92,70.2
+Batting,18,6423,Riyan Parag,Middle Order,RHB,55.26,355,34,13.7,13.7,30.0,5.0,86.0,Sample Sensitive,9.3,53.8,36.9,209,160.8,13.7,146,154.8,26.2,238,21.0,117,14.6
+Batting,19,8182,Donovan Ferreira,Finisher,RHB,55.22,228,19,14.8,15.3,35.0,5.0,105.0,Sample Sensitive,6.1,64.0,29.8,126,157.1,3.4,102,187.3,61.6,141,39.7,87,12.8
+Batting,20,2680,Nurul Hasan,Finisher,RHB,55.1,136,15,14.2,23.0,79.5,4.0,134.0,Sample Sensitive,2.9,41.2,55.9,76,148.7,46.8,60,120.0,0.2,68,60.3,68,-7.8
+Batting,21,7741,Gareth Delany,Finisher,RHB,55.09,229,19,18.6,19.2,34.0,3.0,100.0,Sample Sensitive,0.4,35.4,64.2,139,173.4,65.5,90,84.4,-41.5,179,16.5,50,48.2
+Batting,22,8,Mahendra Singh Dhoni,Finisher,RHB,55.08,388,36,10.4,10.4,37.0,5.0,95.0,Sample Sensitive,1.3,23.7,75.0,255,176.1,42.6,133,109.8,15.0,185,6.6,203,57.4
+Batting,23,3275,Alzarri Joseph,Lower/Tail,RHB,55.02,129,20,3.8,6.4,58.0,12.0,135.0,Sample Sensitive,0.0,10.1,89.9,101,92.1,16.2,28,107.1,-36.0,51,36.5,78,-15.8
+Batting,24,143,Dinesh Karthik,Finisher,RHB,54.99,424,38,13.3,13.3,33.0,4.0,83.0,Sample Sensitive,1.4,35.8,62.7,304,179.9,48.7,120,139.2,31.2,256,37.9,168,52.7
+Batting,25,1107,Mohammad Nabi,Middle Order,RHB,54.84,408,35,9.9,9.9,41.0,6.0,103.0,Sample Sensitive,9.3,57.8,32.8,210,155.7,18.3,198,132.8,15.3,306,24.0,102,-4.5
+Batting,26,3276,Gudakesh Motie,Finisher,LHB,54.82,125,19,11.0,21.1,109.5,5.0,136.0,Sample Sensitive,0.0,39.2,60.8,62,141.9,34.2,63,155.6,-33.1,57,44.4,68,-36.7
+Batting,27,2921,Fakhar Zaman,Top Order,LHB,54.75,152,13,7.2,10.4,56.0,8.0,134.0,Sample Sensitive,17.8,54.6,27.6,85,154.1,54.8,67,150.7,18.4,121,40.4,31,32.3
+Batting,28,152,Ravindra Jadeja,Finisher,LHB,54.6,581,50,0.8,0.8,41.0,17.0,78.0,Sample Sensitive,4.1,38.6,57.3,405,146.4,21.8,176,109.1,-1.1,343,8.8,238,23.6
+Batting,29,6448,Ibrahim Zadran,Top Order,RHB,54.57,175,10,4.3,8.5,117.0,12.0,135.0,Sample Sensitive,14.9,49.1,36.0,104,122.1,30.0,71,123.9,51.8,94,19.9,81,60.8
+Batting,30,2463,Ryan Burl,Middle Order,LHB,54.29,417,27,4.7,4.7,47.0,11.0,99.0,Sample Sensitive,6.7,65.2,28.1,246,122.0,3.9,171,133.3,30.3,243,-3.5,174,40.2
+Batting,31,3323,Jimmy Neesham,Finisher,LHB,54.22,280,26,2.0,2.0,43.0,14.0,92.0,Sample Sensitive,1.1,69.6,29.3,149,151.0,-13.1,131,129.8,21.7,174,12.7,106,-12.4
+Batting,32,7905,Tanzim Sakib,Lower/Tail,RHB,54.18,161,17,8.7,11.0,47.0,8.0,133.0,Sample Sensitive,0.0,42.9,57.1,101,121.8,-10.1,60,100.0,7.4,56,-27.4,105,9.2
+Batting,33,6651,Towhid Hridoy,Middle Order,RHB,54.15,221,18,23.9,27.4,38.0,2.0,131.0,Moderate Reliability,23.1,48.0,29.0,124,131.5,38.5,97,144.3,22.6,98,8.8,123,49.6
+Batting,34,4986,Rovman Powell,Middle Order,RHB,54.06,762,61,9.3,9.3,38.0,7.0,93.0,Sample Sensitive,7.6,59.8,32.5,422,153.8,25.8,340,121.8,2.1,351,-5.0,411,32.5
+Batting,35,4755,Shivam Dube,Middle Order,LHB,53.96,635,52,4.1,4.1,43.0,11.0,90.0,Sample Sensitive,1.3,63.3,35.4,432,147.7,10.1,203,165.5,66.2,328,24.3,307,32.1
+Batting,36,1101,George Dockrell,Finisher,RHB,53.88,274,26,9.2,9.2,41.0,7.0,100.0,Sample Sensitive,0.0,55.5,44.5,147,146.9,14.8,127,142.5,31.0,143,-7.7,131,55.1
+Batting,37,3916,Jitesh Sharma,Finisher,RHB,53.81,397,43,2.1,2.1,45.0,15.0,89.0,Sample Sensitive,2.3,67.3,30.5,251,167.7,19.1,146,145.2,24.3,223,10.6,174,34.3
+Batting,38,4708,Rinku Singh,Finisher,LHB,53.65,613,49,5.0,5.0,48.0,11.0,89.0,Sample Sensitive,5.5,45.0,49.4,387,167.2,54.7,226,122.6,2.5,379,9.7,234,77.1
+Batting,39,2382,Jamie Overton,Finisher,RHB,53.61,135,15,2.2,3.7,68.0,15.0,135.0,Sample Sensitive,0.0,38.5,61.5,97,161.9,43.3,38,100.0,-115.9,73,-29.5,62,31.4
+Batting,40,2639,Marcus Stoinis,Middle Order,RHB,53.47,468,45,9.5,9.5,43.5,7.0,103.0,Sample Sensitive,10.5,52.4,37.2,300,177.0,38.1,168,137.5,4.2,209,36.6,259,17.3
+Batting,41,3125,Nicholas Pooran,Top Order,LHB,53.44,579,43,3.1,3.1,54.0,13.0,102.0,Sample Sensitive,5.7,63.4,30.9,332,168.1,29.2,247,147.8,37.6,303,19.9,276,47.0
+Batting,42,6288,Shubman Gill,Top Order,RHB,53.27,123,11,3.3,7.6,124.0,14.0,136.0,Sample Sensitive,17.9,58.5,23.6,53,154.7,8.0,70,157.1,47.1,80,18.6,43,51.8
+Batting,43,4773,Jaker Ali Anik,Middle Order,RHB,53.2,352,22,5.5,5.5,51.0,10.0,99.0,Sample Sensitive,2.8,57.7,39.5,219,157.1,39.3,133,98.5,7.8,250,35.0,102,8.8
+Batting,44,7325,Harpreet Brar,Lower/Tail,LHB,53.0,131,21,8.6,13.7,72.0,7.0,134.0,Sample Sensitive,0.0,38.2,61.8,87,135.6,-18.5,44,100.0,4.0,73,1.6,58,-26.7
+Batting,45,3647,Shreyas Iyer,Middle Order,RHB,52.96,331,31,6.2,6.2,47.0,9.0,103.0,Sample Sensitive,10.9,60.7,28.4,212,156.6,23.2,119,159.7,23.1,207,12.5,124,40.9
+Batting,46,7472,Shahbaz Ahmed,Finisher,LHB,52.91,310,26,3.0,3.0,53.0,15.0,93.0,Sample Sensitive,2.6,46.8,50.6,207,147.8,28.6,103,102.9,-20.4,184,19.5,126,1.8
+Batting,47,4722,Rashid Khan,Finisher,RHB,52.84,472,63,6.2,6.2,47.0,9.0,98.0,Sample Sensitive,0.0,33.5,66.5,327,168.5,4.4,145,127.6,29.0,218,-23.9,254,42.7
+Batting,48,2633,Jason Holder,Finisher,RHB,52.79,332,49,3.5,3.5,59.0,13.0,113.0,Sample Sensitive,0.9,45.2,53.9,194,167.0,13.7,138,138.4,-24.9,118,-38.6,214,17.7
+Batting,49,6676,Azmatullah Omarzai,Finisher,RHB,52.78,385,33,3.7,3.7,56.0,12.0,109.0,Sample Sensitive,4.9,59.0,36.1,199,154.3,11.1,186,137.1,14.0,305,32.4,80,-63.7
+Batting,50,813,Jos Buttler,Top Order,RHB,52.62,154,14,3.1,4.5,88.0,14.0,134.0,Sample Sensitive,1.9,67.5,30.5,77,172.7,39.0,77,148.1,6.2,68,-29.3,86,63.6
+Batting,51,7059,Nehal Wadhera,Middle Order,LHB,52.62,306,26,3.3,3.3,57.0,14.0,111.0,Sample Sensitive,14.7,68.3,17.0,160,121.9,-16.9,146,158.9,28.2,171,4.6,135,4.6
+Batting,52,4229,George Linde,Finisher,LHB,52.47,131,12,4.3,8.1,99.5,12.0,135.0,Sample Sensitive,0.0,48.9,51.1,80,147.5,-31.7,51,180.4,79.8,104,12.1,27,10.1
+Batting,53,5882,Afif Hossain,Middle Order,LHB,52.41,139,11,2.0,4.1,121.0,20.0,135.0,Sample Sensitive,17.3,56.8,25.9,67,132.8,1.7,72,118.1,3.4,99,20.2,40,-41.0
+Batting,54,3297,Shimron Hetmyer,Finisher,LHB,52.35,620,54,0.7,0.7,60.0,25.0,97.0,Sample Sensitive,5.3,53.2,41.5,354,162.4,23.5,266,130.1,15.5,301,14.6,319,25.2
+Batting,55,2687,Roston Chase,Middle Order,RHB,52.15,201,22,5.0,5.4,65.0,11.0,127.0,Sample Sensitive,17.4,47.8,34.8,124,134.7,11.6,77,115.6,2.5,118,40.1,83,-37.3
+Batting,56,20006,Ramandeep Singh,Finisher,RHB,51.97,220,26,2.4,2.5,65.0,16.0,116.0,Sample Sensitive,0.0,48.6,51.4,126,172.2,18.2,94,134.0,-2.3,122,19.9,98,-3.7
+Batting,57,7808,Marco Jansen,Finisher,RHB,51.96,246,30,3.8,3.8,66.0,13.0,120.0,Sample Sensitive,0.0,41.5,58.5,150,122.0,-31.7,96,152.1,12.0,109,-11.0,137,-17.5
+Batting,58,8221,Nitish Reddy,Middle Order,RHB,51.94,274,27,6.5,6.5,58.0,9.0,115.0,Sample Sensitive,18.6,60.2,21.2,165,132.1,-12.0,109,166.1,50.8,165,-8.3,109,45.1
+Batting,59,198,Manish Pandey,Top Order,RHB,51.73,147,10,0.1,0.2,119.0,40.0,135.0,Sample Sensitive,13.6,66.0,20.4,85,140.0,-19.2,62,130.6,46.8,101,8.8,46,8.2
+Batting,60,3330,Hardik Pandya,Middle Order,RHB,51.61,704,55,1.1,1.1,65.5,22.0,107.0,Sample Sensitive,6.4,55.3,38.4,455,149.9,14.7,249,145.4,42.1,449,35.1,255,5.5
+Batting,61,3926,Rahul Tewatia,Finisher,LHB,51.47,386,42,0.8,0.8,70.5,25.0,110.0,Sample Sensitive,0.5,38.6,60.9,292,151.7,13.2,94,136.2,-7.7,122,-3.1,264,13.3
+Batting,62,1596,Moeen Ali,Finisher,LHB,51.41,265,30,2.8,2.8,64.0,14.0,116.0,Sample Sensitive,5.3,59.2,35.5,150,161.3,20.3,115,141.7,-24.9,99,-49.3,166,30.5
+Batting,63,3056,Iftikhar Ahmed,Middle Order,RHB,51.4,212,18,5.6,5.9,62.0,9.0,123.0,Sample Sensitive,3.3,59.0,37.7,125,156.8,-6.0,87,119.5,39.6,136,9.8,76,18.0
+Batting,64,3628,Kagiso Rabada,Lower/Tail,LHB,51.33,141,25,2.3,3.2,82.0,16.0,134.0,Sample Sensitive,0.0,20.6,79.4,109,130.3,-5.8,32,81.2,-116.5,62,11.0,79,-63.8
+Batting,65,4812,Harry Tector,Middle Order,RHB,51.32,166,12,4.0,5.6,71.5,13.0,134.0,Sample Sensitive,9.0,57.8,33.1,96,153.1,33.9,70,110.0,-21.0,125,12.5,41,5.5
+Batting,66,5039,Rajat Patidar,Middle Order,RHB,51.27,131,14,5.1,8.9,95.0,10.0,134.0,Sample Sensitive,12.2,64.9,22.9,94,155.3,22.5,37,200.0,16.4,67,63.1,64,-23.5
+Batting,67,2003,Bhanuka Rajapaksa,Middle Order,LHB,51.25,128,10,4.6,11.3,125.0,11.0,136.0,Sample Sensitive,12.5,56.2,31.2,67,152.2,11.3,61,113.1,35.7,112,28.9,16,-18.8
+Batting,68,2876,Axar Patel,Finisher,LHB,51.11,876,86,0.0,0.0,72.0,39.0,104.0,Sample Sensitive,7.3,44.5,48.2,594,135.2,-4.4,282,136.9,30.8,500,9.7,376,3.3
+Batting,69,4840,Odean Smith,Finisher,RHB,51.03,123,17,7.7,15.4,121.0,7.0,136.0,Sample Sensitive,0.0,15.4,84.6,105,144.8,37.9,18,100.0,-105.4,77,24.2,46,4.7
+Batting,70,4101,Mitchell Santner,Finisher,LHB,50.94,390,48,0.2,0.2,76.0,30.0,112.0,Sample Sensitive,3.1,39.7,57.2,264,130.3,13.4,126,115.9,-19.1,262,-10.1,128,29.4
+Batting,71,4409,Sam Curran,Finisher,LHB,50.87,436,40,0.1,0.1,71.0,32.0,106.0,Sample Sensitive,5.3,56.7,38.1,241,134.0,-6.6,195,131.8,1.1,285,6.9,151,-22.2
+Batting,72,6725,Sherfane Rutherford,Middle Order,LHB,50.78,380,33,7.3,7.3,75.0,7.0,124.0,Sample Sensitive,6.8,56.6,36.6,238,174.8,33.0,142,149.3,-4.3,116,1.3,264,26.8
+Batting,73,2847,Shardul Thakur,Finisher,RHB,50.76,179,26,3.3,3.6,90.0,14.0,130.0,Sample Sensitive,0.0,29.1,70.9,123,156.9,-26.6,56,119.6,-20.1,82,11.5,97,-55.1
+Batting,74,3605,Aiden Markram,Middle Order,RHB,50.66,332,27,1.4,1.4,69.0,21.0,111.0,Sample Sensitive,19.6,54.5,25.9,210,150.0,23.8,122,147.5,4.4,175,9.6,157,24.6
+Batting,75,5379,Mark Adair,Finisher,RHB,50.63,246,24,2.8,2.8,72.0,18.0,115.0,Sample Sensitive,0.0,28.0,72.0,171,152.0,14.0,75,136.0,12.4,131,13.7,115,13.3
+Batting,76,3648,Deepak Hooda,Top Order,RHB,50.42,247,23,0.3,0.3,80.0,32.0,120.0,Sample Sensitive,10.1,60.3,29.6,151,146.4,21.3,96,125.0,-25.1,155,20.6,92,-25.9
+Batting,77,5808,Karim Janat,Middle Order,RHB,50.41,155,14,0.5,0.8,103.0,25.0,134.0,Sample Sensitive,9.7,59.4,31.0,63,127.0,-1.7,92,97.8,-35.6,105,-12.7,50,-41.0
+Batting,78,23450,Sai Sudharsan,Top Order,LHB,50.36,135,10,0.0,0.0,124.0,46.0,136.0,Sample Sensitive,8.1,69.6,22.2,93,140.9,3.0,42,147.6,41.0,65,32.3,70,-1.3
+Batting,79,953,Lokesh Rahul,Top Order,RHB,50.3,212,18,0.2,0.2,81.0,30.0,122.0,Sample Sensitive,19.8,55.2,25.0,138,149.3,5.6,74,147.3,22.4,106,4.7,106,18.3
+Batting,80,3782,M Shahrukh Khan,Finisher,RHB,50.17,250,27,0.3,0.3,78.0,30.0,116.0,Sample Sensitive,3.6,53.6,42.8,152,171.7,10.8,98,110.2,-3.0,125,4.5,125,6.4
+Batting,81,6433,Darwish Rasooli,Middle Order,RHB,50.14,161,12,0.3,0.4,91.0,28.0,134.0,Sample Sensitive,10.6,75.2,14.3,75,117.3,-14.1,86,105.8,4.8,144,0.7,17,-43.4
+Batting,82,4853,Glenn Phillips,Middle Order,RHB,49.92,265,23,1.6,1.6,74.0,17.0,124.0,Sample Sensitive,14.7,65.7,19.6,147,154.4,35.0,118,129.7,-18.1,186,11.1,79,12.1
+Batting,83,494,Kieron Pollard,Middle Order,RHB,49.88,143,14,1.0,1.5,89.0,27.0,135.0,Sample Sensitive,0.0,33.6,66.4,102,135.3,19.9,41,92.7,-55.8,41,36.6,102,-17.3
+Batting,84,6355,Shaheen Afridi,Lower/Tail,LHB,49.82,163,24,3.3,3.8,82.5,15.0,130.0,Sample Sensitive,0.0,25.8,74.2,120,128.3,-14.0,43,88.4,-79.3,95,-5.9,68,-66.6
+Batting,85,838,Glenn Maxwell,Middle Order,RHB,49.77,183,20,10.2,11.7,80.0,2.0,130.0,Sample Sensitive,20.8,55.7,23.5,122,170.5,65.9,61,131.1,-62.2,82,4.0,101,38.8
+Batting,86,7446,Abdul Samad,Finisher,RHB,49.48,333,32,0.0,0.0,80.0,32.0,117.0,Sample Sensitive,0.0,49.2,50.8,227,169.6,15.1,106,98.1,-24.6,193,25.5,140,-29.3
+Batting,87,5837,Mahedi Hasan,Finisher,RHB,49.43,198,19,0.1,0.1,88.0,42.0,126.0,Sample Sensitive,7.6,51.0,41.4,111,123.4,-13.4,87,92.0,-26.4,112,-11.0,86,-29.7
+Batting,88,2258,Sanju Samson,Top Order,RHB,49.26,187,17,0.4,0.4,88.0,33.0,130.0,Sample Sensitive,10.7,72.7,16.6,106,140.6,-27.3,81,163.0,48.6,91,-37.7,96,46.6
+Batting,89,4117,Ishan Kishan,Top Order,LHB,49.11,122,15,0.9,1.8,120.0,37.0,136.0,Sample Sensitive,19.7,50.8,29.5,82,179.3,24.5,40,127.5,-51.9,92,15.3,30,-49.4
+Batting,90,6160,Chamika Karunaratne,Finisher,RHB,49.0,147,14,0.1,0.1,101.0,49.0,134.0,Sample Sensitive,0.0,17.7,82.3,97,117.5,-3.4,50,70.0,-11.9,105,-9.6,42,1.8
+Batting,91,21790,Tashinga Musekiwa,Finisher,RHB,48.99,141,17,0.1,0.1,95.0,41.0,134.0,Sample Sensitive,0.7,55.3,44.0,72,143.1,15.5,69,85.5,-76.4,49,-106.4,92,11.6
+Batting,92,7260,Dhruv Jurel,Top Order,RHB,48.86,301,28,2.5,2.5,83.0,18.0,122.0,Sample Sensitive,5.3,39.9,54.8,202,174.8,18.7,99,146.5,27.9,101,-19.3,200,42.4
+Batting,93,4639,Wellington Masakadza,Lower/Tail,LHB,48.75,146,20,0.0,0.0,99.0,50.0,134.0,Sample Sensitive,0.0,39.7,60.3,89,111.2,-22.9,57,103.5,-79.6,82,-64.1,64,-20.6
+Batting,94,2490,Mohammad Nawaz,Finisher,LHB,48.71,312,33,0.1,0.1,87.0,43.0,119.0,Sample Sensitive,0.3,32.4,67.3,199,160.8,-5.2,113,91.2,-8.2,195,-17.2,117,11.8
+Batting,95,507,Mohammad Mahmudullah,Middle Order,RHB,48.57,149,10,0.0,0.0,123.0,35.0,135.0,Sample Sensitive,6.0,76.5,17.4,61,129.5,-19.7,88,121.6,14.6,73,-1.2,76,2.2
+Batting,96,5939,Cameron Green,Middle Order,RHB,48.27,230,25,1.8,1.8,89.0,24.0,123.0,Sample Sensitive,18.3,54.8,27.0,120,121.7,-3.1,110,139.1,3.8,145,-6.1,85,10.9
+Batting,97,6512,Michael Bracewell,Finisher,LHB,48.18,216,23,0.2,0.2,92.0,33.0,127.0,Sample Sensitive,3.7,53.2,43.1,105,155.2,-4.1,111,106.3,-20.2,189,10.1,27,-169.3
+Batting,98,25139,Shubham Dubey,Finisher,LHB,48.16,132,16,0.8,1.3,109.0,31.0,135.0,Sample Sensitive,4.5,32.6,62.9,92,172.8,1.8,40,112.5,-19.5,45,-96.3,87,42.8
+Batting,99,21781,Clive Madande,Finisher,RHB,48.08,230,19,0.0,0.0,94.0,40.0,126.0,Sample Sensitive,1.7,62.2,36.1,123,117.9,6.4,107,82.2,-46.6,170,-7.9,60,-47.4
+Batting,100,7903,Shamim Hossain,Finisher,LHB,48.05,196,20,0.6,0.7,100.0,39.0,130.0,Sample Sensitive,2.0,53.6,44.4,118,129.7,-14.8,78,123.1,18.4,158,19.8,38,-90.5
+Batting,101,3489,Salman Agha,Middle Order,RHB,47.97,260,19,0.1,0.1,91.0,39.0,124.0,Sample Sensitive,17.3,60.4,22.3,119,109.2,24.6,141,107.1,-13.5,220,-6.4,40,60.8
+Batting,102,25213,Dewald Brevis,Middle Order,RHB,47.6,155,17,1.7,2.2,108.0,24.0,134.0,Sample Sensitive,29.0,65.8,5.2,97,114.4,-20.2,58,148.3,20.5,127,17.1,28,-104.9
+Batting,103,5189,Faheem Ashraf,Finisher,LHB,47.42,192,23,0.4,0.4,94.0,32.0,127.0,Sample Sensitive,0.0,28.6,71.4,102,170.6,19.2,90,105.6,-37.9,119,-31.7,73,31.7
+Batting,104,360,Bhuvneshwar Kumar,Lower/Tail,RHB,47.33,156,32,0.0,0.0,99.0,50.0,133.0,Sample Sensitive,0.0,19.9,80.1,113,96.5,-55.8,43,74.4,-28.6,65,-74.1,91,-29.8
+Batting,105,4246,Nitish Rana,Top Order,LHB,47.21,182,18,5.9,7.2,81.0,9.0,133.0,Sample Sensitive,27.5,58.2,14.3,114,147.4,20.2,68,145.6,-8.2,129,3.8,53,23.6
+Batting,106,4106,Daryl Mitchell,Middle Order,RHB,46.9,340,31,0.4,0.4,97.0,40.0,122.0,Sample Sensitive,15.9,55.9,28.2,208,158.2,10.8,132,122.7,5.3,203,7.0,137,11.1
+Batting,107,4904,Kamindu Mendis,Middle Order,LHB,46.79,239,23,0.7,0.7,101.0,33.0,128.0,Sample Sensitive,7.5,64.9,27.6,126,135.7,-1.0,113,116.8,-29.8,137,-20.3,102,-7.0
+Batting,108,4391,Liam Livingstone,Middle Order,RHB,46.66,378,37,0.4,0.4,97.0,35.0,124.0,Sample Sensitive,9.0,54.0,37.0,229,176.4,34.1,149,116.1,-4.7,217,8.2,161,33.1
+Batting,109,4703,Rishabh Pant,Middle Order,LHB,46.53,254,25,0.5,0.5,94.0,28.0,126.0,Sample Sensitive,10.2,67.3,22.4,135,143.0,-35.1,119,126.1,3.8,141,-29.5,113,-1.2
+Batting,110,3644,Kuldeep Yadav,Lower/Tail,LHB,46.52,200,37,0.1,0.1,104.0,54.0,126.0,Sample Sensitive,0.0,14.5,85.5,148,81.8,-41.5,52,69.2,-41.6,61,-16.9,139,-52.4
+Batting,111,2526,Ish Sodhi,Lower/Tail,RHB,46.51,133,27,0.2,0.3,116.0,50.0,135.0,Sample Sensitive,0.0,12.8,87.2,87,100.0,-105.7,46,134.8,-37.3,99,-100.7,34,-27.6
+Batting,112,4823,Washington Sundar,Middle Order,LHB,46.13,314,32,0.2,0.2,101.0,41.0,127.0,Sample Sensitive,1.3,41.1,57.6,219,140.6,-14.0,95,95.8,8.2,153,-24.2,161,8.8
+Batting,113,7544,Venkatesh Iyer,Top Order,LHB,46.12,159,19,0.3,0.4,112.0,52.0,134.0,Sample Sensitive,15.7,48.4,35.8,100,142.0,18.5,59,101.7,-0.4,134,17.3,25,-20.1
+Batting,114,29888,Harshit Rana,Finisher,RHB,45.72,141,17,0.1,0.2,113.0,56.0,134.0,Sample Sensitive,0.7,47.5,51.8,93,104.3,-21.1,48,125.0,-33.0,63,-58.8,78,1.9
+Batting,115,4926,Shadab Khan,Finisher,RHB,44.91,146,14,0.0,0.0,109.5,59.0,134.0,Sample Sensitive,6.8,43.8,49.3,83,119.3,-62.1,63,136.5,16.3,125,-14.0,21,-113.4
+Batting,116,1758,Patrick Cummins,Finisher,RHB,44.65,235,33,0.5,0.5,106.0,36.0,129.0,Sample Sensitive,0.0,31.1,68.9,164,157.9,14.8,71,126.8,-4.7,147,21.0,88,-11.3
+Batting,117,6464,Arshdeep Singh,Lower/Tail,LHB,44.54,129,38,0.0,0.0,121.0,75.0,135.0,Sample Sensitive,0.0,7.0,93.0,101,101.0,-55.1,28,75.0,-141.8,71,-43.9,58,-110.6
+Batting,118,305,Ravichandran Ashwin,Middle Order,RHB,44.44,187,29,0.4,0.4,106.0,41.0,130.0,Sample Sensitive,0.0,50.3,49.7,109,153.2,12.8,78,116.7,-66.8,140,-11.6,47,-46.6
+Batting,119,7094,Curtis Campher,Middle Order,RHB,44.39,214,22,0.3,0.3,112.0,61.0,131.0,Sample Sensitive,10.3,74.3,15.4,103,130.1,5.9,111,105.4,-32.7,164,3.3,50,-71.4
+Batting,120,4219,Krunal Pandya,Middle Order,LHB,42.55,294,36,0.0,0.0,115.0,63.0,131.0,Sample Sensitive,6.8,47.6,45.6,193,136.8,4.0,101,108.9,-69.3,176,-15.1,118,-30.2
+Batting,121,786,Chris Jordan,Finisher,RHB,41.69,129,19,0.1,0.2,122.0,68.0,135.0,Sample Sensitive,0.0,27.9,72.1,81,150.6,-9.8,48,75.0,-93.0,71,-25.6,58,-59.3
+Batting,122,4900,Wanindu Hasaranga,Finisher,RHB,41.29,331,48,0.0,0.0,122.0,106.0,132.0,Sample Sensitive,0.0,47.1,52.9,204,123.5,-73.4,127,113.4,-32.8,232,-35.4,99,-110.4
+Batting,123,4111,Khushdil Shah,Finisher,LHB,41.01,170,14,0.0,0.0,122.0,92.0,134.0,Sample Sensitive,10.6,71.8,17.6,74,78.4,-63.4,96,101.0,-45.2,91,-61.5,79,-43.4
+Batting,124,4895,Charith Asalanka,Middle Order,LHB,40.82,180,22,0.2,0.2,121.0,73.0,134.0,Sample Sensitive,14.4,71.7,13.9,72,112.5,-17.0,108,118.5,-58.7,141,-17.9,39,-129.0
+Batting,125,19316,Maheesh Theekshana,Lower/Tail,RHB,40.58,199,35,0.0,0.0,123.0,108.0,134.0,Sample Sensitive,0.0,25.6,74.4,137,60.6,-105.6,62,69.4,-66.6,67,-141.9,132,-68.9
+Batting,126,4494,Abhinav Manohar,Finisher,RHB,40.16,132,16,0.0,0.0,126.0,101.0,136.0,Sample Sensitive,4.5,57.6,37.9,78,121.8,-60.5,54,90.7,-42.3,113,-40.3,19,-128.7
+Batting,127,3298,Jofra Archer,Finisher,RHB,40.14,134,27,0.0,0.0,124.0,80.0,135.0,Sample Sensitive,0.0,33.6,66.4,111,134.2,-43.6,23,91.3,-51.2,71,-13.7,63,-80.0
+Batting,128,8380,Mohammad Rishad Hossain,Finisher,RHB,38.89,140,26,0.3,0.5,124.0,67.0,135.0,Sample Sensitive,0.0,59.3,40.7,54,131.5,-26.3,86,111.6,-94.5,57,-94.7,83,-50.0
+Batting,129,2261,Harshal Patel,Finisher,RHB,38.15,138,27,0.0,0.0,126.0,113.0,135.0,Sample Sensitive,0.0,25.4,74.6,107,99.1,-106.0,31,109.7,64.1,70,-83.8,68,-51.3
+Bowling,1,5577,Sai Kishore,Middle Specialist,Slow left-arm orthodox,61.91,166,13,74.4,92.3,4.0,1.0,145.0,High Reliability,3.6,61.4,34.9,114,6.16,65.0,52,7.96,55.3,120,61.7,46,62.8
+Bowling,2,2417,Akeal Hosein,Multi-Phase,Slow left-arm orthodox,60.53,276,33,67.7,67.7,7.0,1.0,32.0,High Reliability,13.4,76.1,10.5,191,5.47,59.1,85,5.36,41.0,168,30.8,108,88.9
+Bowling,3,5979,Abrar Ahmed,Middle Specialist,Right-arm Leg-Break,60.28,308,26,73.5,73.5,6.0,1.0,21.0,High Reliability,4.2,68.2,27.6,219,4.74,61.7,89,5.39,63.9,178,68.9,130,53.0
+Bowling,4,781,Sunil Narine,Middle Specialist,Right-arm offbreak,59.25,448,34,50.4,50.4,10.0,3.0,28.0,High Reliability,1.3,73.9,24.8,279,6.04,43.1,169,5.22,43.1,254,46.8,194,38.3
+Bowling,5,2490,Mohammad Nawaz,Middle Specialist,Slow left-arm orthodox,58.78,253,23,44.7,45.1,12.0,2.0,65.0,Moderate Reliability,2.4,83.0,14.6,192,5.72,49.5,61,6.2,57.0,124,14.1,129,86.7
+Bowling,6,34485,Sufiyan Muqeem,Middle Specialist,Left-arm Chinaman,58.54,232,16,47.0,48.6,12.0,1.0,108.0,Moderate Reliability,0.0,74.6,25.4,153,4.78,69.9,79,6.99,38.4,71,86.4,161,46.5
+Bowling,7,5837,Mahedi Hasan,Multi-Phase,Right-arm offbreak,57.83,233,25,33.1,33.4,15.0,3.0,49.0,Moderate Reliability,13.7,68.7,17.6,112,5.36,52.6,121,6.5,-2.4,184,10.7,49,75.3
+Bowling,8,3628,Kagiso Rabada,Powerplay Specialist,Right-arm Fast,57.74,350,42,23.2,23.2,24.0,4.0,88.0,Moderate Reliability,14.3,30.9,54.9,253,7.75,26.4,97,9.4,-16.0,215,12.4,135,18.5
+Bowling,9,2382,Jamie Overton,Middle Specialist,Right-arm Fast,57.54,239,18,37.8,38.6,14.0,3.0,65.0,Moderate Reliability,0.8,49.4,49.8,143,6.5,51.0,96,7.0,15.4,144,38.1,95,34.7
+Bowling,10,2878,Mohit Sharma,Death Specialist,Right-arm medium-fast,56.67,292,24,35.3,35.3,17.0,2.0,92.0,Moderate Reliability,0.0,35.3,64.7,180,8.53,33.4,112,8.04,30.9,135,-17.8,157,75.9
+Bowling,11,3644,Kuldeep Yadav,Middle Specialist,Left-arm Chinaman,56.52,700,54,26.1,26.1,19.0,3.0,63.0,Moderate Reliability,0.0,74.9,25.1,423,7.48,35.7,277,6.52,34.9,446,40.9,254,25.8
+Bowling,12,4900,Wanindu Hasaranga,Middle Specialist,Right-arm Leg-Break,56.05,684,51,8.1,8.1,25.0,9.0,62.0,Sample Sensitive,1.8,71.6,26.6,476,7.16,30.4,208,8.02,42.9,384,51.7,300,11.4
+Bowling,13,4926,Shadab Khan,Middle Specialist,Right-arm Leg-Break,55.76,257,24,10.9,10.9,28.0,8.0,81.0,Sample Sensitive,0.0,83.3,16.7,168,5.93,43.7,89,7.82,-20.5,116,5.2,141,34.5
+Bowling,14,3697,Kyle Jamieson,Multi-Phase,Right-arm medium,55.71,153,16,17.7,22.9,32.0,5.0,146.0,Sample Sensitive,15.0,20.9,64.1,110,6.27,14.3,43,6.28,28.9,84,28.4,69,6.0
+Bowling,15,2463,Ryan Burl,Middle Specialist,Right-arm Leg-Break,54.71,133,11,6.7,12.2,68.0,9.0,148.0,Sample Sensitive,0.0,91.0,9.0,112,7.23,11.9,21,5.14,38.2,115,21.0,18,-15.4
+Bowling,16,2933,Jasprit Bumrah,Multi-Phase,Right-arm Fast,54.63,549,51,4.1,4.1,36.0,11.0,82.0,Sample Sensitive,8.4,28.2,63.4,385,7.2,5.5,164,5.63,71.2,301,25.1,248,25.5
+Bowling,17,28,Ishant Sharma,Powerplay Specialist,Right-arm fast-medium,54.6,125,16,9.2,17.3,120.0,5.0,148.0,Sample Sensitive,16.8,38.4,44.8,87,9.66,-9.2,38,8.05,97.5,75,25.7,50,21.0
+Bowling,18,4641,Lungi Ngidi,Multi-Phase,Right-arm Fast,54.45,222,25,14.8,14.9,30.0,5.0,91.0,Sample Sensitive,5.4,26.1,68.5,159,7.85,20.9,63,9.05,-1.6,140,23.3,82,-0.1
+Bowling,19,6256,Varun Chakravarthy,Middle Specialist,Right-arm Leg-Break,54.41,816,61,2.7,2.7,32.0,13.0,62.0,Sample Sensitive,4.3,69.7,26.0,566,6.92,28.0,250,6.82,13.0,385,26.3,431,20.7
+Bowling,20,1107,Mohammad Nabi,Middle Specialist,Right-arm offbreak,54.34,208,17,12.7,13.3,29.0,6.0,120.0,Sample Sensitive,0.0,88.5,11.5,128,6.47,18.4,80,6.9,-19.6,129,23.3,79,-27.0
+Bowling,21,4373,Mustafizur Rahman,Multi-Phase,Left-arm medium,54.08,636,49,4.1,4.1,34.0,11.0,81.0,Sample Sensitive,7.9,23.7,68.4,454,7.06,23.3,182,6.99,30.0,469,25.9,167,23.4
+Bowling,22,6355,Shaheen Afridi,Multi-Phase,Left-arm Fast,53.96,287,31,11.2,11.2,34.0,7.0,83.0,Sample Sensitive,4.9,17.1,78.0,186,6.52,57.2,101,8.26,1.7,152,42.9,135,32.3
+Bowling,23,6450,Mujeeb Ur Rahman,Multi-Phase,Right-arm offbreak,53.62,205,20,9.7,10.1,38.0,6.0,120.1,Sample Sensitive,12.7,57.6,29.8,139,6.82,43.6,66,6.91,-15.8,99,52.6,106,-1.3
+Bowling,24,4722,Rashid Khan,Middle Specialist,Right-arm Leg-Break,53.25,985,76,0.3,0.3,43.0,17.0,81.0,Sample Sensitive,1.0,64.5,34.5,681,7.73,4.4,304,6.28,49.7,541,9.1,444,29.4
+Bowling,25,4101,Mitchell Santner,Middle Specialist,Slow left-arm orthodox,53.24,494,39,1.1,1.1,43.0,16.0,81.0,Sample Sensitive,3.6,74.5,21.9,423,6.38,8.4,71,6.93,37.2,199,-6.2,295,25.3
+Bowling,26,2681,Taskin Ahmed,Multi-Phase,Right-arm Fast,53.18,284,30,4.9,4.9,36.0,11.0,83.0,Sample Sensitive,5.3,32.4,62.3,187,7.86,7.8,97,6.62,43.9,176,36.9,108,-6.4
+Bowling,27,6523,Blessing Muzarabani,Multi-Phase,Right-arm fast-medium,52.65,189,21,5.6,5.9,47.0,9.0,132.0,Sample Sensitive,17.5,11.1,71.4,140,7.11,24.5,49,7.22,2.8,148,17.9,41,22.7
+Bowling,28,1813,Deepak Chahar,Powerplay Specialist,Right-arm medium,52.6,201,24,5.1,5.2,55.0,10.0,123.0,Sample Sensitive,31.3,29.9,38.8,134,9.67,-22.6,67,7.25,17.4,113,-9.5,88,-9.3
+Bowling,29,7327,Rasikh Salam,Multi-Phase,Right-arm medium,52.58,217,17,7.3,7.7,46.0,8.0,129.0,Sample Sensitive,12.4,33.2,54.4,109,8.53,51.6,108,8.89,-1.9,76,38.8,141,17.1
+Bowling,30,6669,Mohsin Khan,Multi-Phase,Left-arm medium-fast,52.57,166,17,10.3,11.7,44.0,6.0,143.0,Sample Sensitive,5.4,37.3,57.2,102,9.18,6.9,64,5.62,100.8,82,17.4,84,68.4
+Bowling,31,6161,Rahul Chahar,Middle Specialist,Right-arm Leg-Break,52.56,223,18,1.5,1.5,46.0,15.0,107.0,Sample Sensitive,0.0,63.7,36.3,165,7.13,15.1,58,6.0,10.1,132,17.6,91,8.1
+Bowling,32,8661,Matheesha Pathirana,Death Specialist,Right-arm medium,52.41,565,39,9.0,9.0,46.0,7.0,113.0,Sample Sensitive,1.1,35.4,63.5,376,7.05,34.3,189,7.59,19.3,279,31.8,286,26.7
+Bowling,33,5940,Riley Meredith,Multi-Phase,Right-arm Fast,52.27,125,14,0.9,1.6,85.5,19.0,148.0,Sample Sensitive,4.8,24.0,71.2,72,7.67,42.5,53,8.6,-10.6,99,-0.4,26,100.1
+Bowling,34,7690,Saim Ayub,Middle Specialist,Right-arm offbreak,52.12,135,17,0.3,0.5,75.5,22.0,146.0,Sample Sensitive,4.4,78.5,17.0,84,7.43,-5.3,51,6.12,-17.9,35,-28.5,100,-3.6
+Bowling,35,278,Tim Southee,Multi-Phase,Right-arm medium-fast,51.99,231,25,3.4,3.4,50.0,13.0,107.0,Sample Sensitive,0.4,26.4,73.2,165,7.31,32.5,66,9.55,-19.4,81,16.6,150,17.6
+Bowling,36,2526,Ish Sodhi,Middle Specialist,Right-arm Leg-Break,51.76,342,28,0.3,0.3,54.0,21.0,95.0,Sample Sensitive,0.0,86.8,13.2,255,7.81,15.0,87,8.62,-32.4,135,14.9,207,-4.9
+Bowling,37,4823,Washington Sundar,Middle Specialist,Right-arm offbreak,51.74,234,25,4.8,4.8,50.0,11.0,116.0,Sample Sensitive,7.3,62.0,30.8,153,7.49,5.6,81,6.15,14.8,140,-16.0,94,45.7
+Bowling,38,1318,Andre Russell,Death Specialist,Right-arm fast-medium,51.72,261,33,7.9,7.9,53.0,7.0,125.0,Sample Sensitive,0.8,31.0,68.2,185,9.44,35.4,76,10.34,-22.4,113,72.1,148,-24.1
+Bowling,39,47050,Shamar Joseph,Multi-Phase,Right-arm Fast,51.62,148,11,3.3,5.2,91.0,13.0,147.0,Sample Sensitive,10.1,27.7,62.2,91,8.77,3.8,57,7.79,0.9,121,7.5,27,-19.5
+Bowling,40,3298,Jofra Archer,Multi-Phase,Right-arm Fast,51.62,278,30,4.3,4.3,51.0,12.0,99.0,Sample Sensitive,13.3,21.9,64.7,140,7.2,11.7,138,7.78,19.8,158,14.9,120,16.7
+Bowling,41,6628,Gerald Coetzee,Multi-Phase,Right-arm Fast,51.56,153,16,7.5,9.4,60.0,7.0,145.0,Sample Sensitive,21.6,11.1,67.3,99,7.45,27.4,54,8.67,6.9,89,-34.7,64,98.1
+Bowling,42,2847,Shardul Thakur,Multi-Phase,Right-arm medium,51.55,281,28,1.6,1.6,57.0,15.0,117.0,Sample Sensitive,2.1,33.1,64.8,167,7.69,16.7,114,9.68,-17.1,131,-1.0,150,6.5
+Bowling,43,6512,Michael Bracewell,Middle Specialist,Right-arm offbreak,51.5,224,20,8.3,8.5,51.0,8.0,124.0,Sample Sensitive,8.0,88.8,3.1,124,6.82,49.0,100,6.78,-32.3,117,1.4,107,26.7
+Bowling,44,22920,Jacob Duffy,Powerplay Specialist,Right-arm fast-medium,51.34,259,25,6.7,6.7,65.0,9.0,135.0,Sample Sensitive,19.7,29.7,50.6,166,7.95,12.8,93,9.29,-25.0,124,17.5,135,-17.8
+Bowling,45,7920,Nathan Ellis,Multi-Phase,Right-arm fast-medium,51.28,365,30,2.3,2.3,52.0,15.0,104.0,Sample Sensitive,5.8,24.1,70.1,229,8.57,-21.7,136,6.79,52.7,239,14.9,126,-10.7
+Bowling,46,6287,Yash Thakur,Multi-Phase,Right-arm medium,51.28,246,19,1.7,1.7,56.0,18.0,114.0,Sample Sensitive,6.1,38.2,55.7,144,8.75,22.9,102,9.29,-39.6,77,-42.1,169,15.3
+Bowling,47,1389,Sean Abbott,Multi-Phase,Right-arm fast-medium,51.27,159,13,14.5,18.8,59.5,4.0,146.0,Sample Sensitive,10.1,38.4,51.6,117,7.38,40.7,42,9.14,-35.9,117,29.2,42,-4.0
+Bowling,48,29888,Harshit Rana,Multi-Phase,Right-arm medium-fast,51.14,318,27,3.0,3.0,62.0,14.0,117.0,Sample Sensitive,17.0,29.6,53.5,218,8.26,-6.3,100,7.98,12.8,200,-15.8,118,25.9
+Bowling,49,22134,Luke Jongwe,Death Specialist,Right-arm medium,51.1,142,13,0.7,1.1,83.0,24.0,147.0,Sample Sensitive,5.6,40.8,53.5,89,8.22,-0.2,53,7.47,-21.6,71,-1.7,71,-14.7
+Bowling,50,7967,Noor Ahmad,Middle Specialist,Left-arm Chinaman,51.09,536,41,2.0,2.0,57.0,17.0,108.0,Sample Sensitive,0.0,75.2,24.8,335,6.97,14.7,201,7.61,29.9,230,44.5,306,2.0
+Bowling,51,39657,Eshan Malinga,Multi-Phase,Right-arm fast-medium,50.92,275,23,1.5,1.5,59.0,21.0,109.0,Sample Sensitive,7.3,28.7,64.0,170,7.59,8.9,105,8.91,-12.9,92,-45.8,183,22.5
+Bowling,52,7364,Haris Rauf,Multi-Phase,Right-arm Fast,50.87,346,34,5.0,5.0,62.0,11.0,120.0,Sample Sensitive,11.3,23.4,65.3,188,8.81,17.7,158,8.66,12.9,166,42.3,180,-8.8
+Bowling,53,4219,Krunal Pandya,Middle Specialist,Slow left-arm orthodox,50.73,316,36,0.3,0.3,59.0,26.0,104.0,Sample Sensitive,1.3,82.6,16.1,199,7.36,24.1,117,7.95,-26.0,134,-5.0,182,13.3
+Bowling,54,25048,Umran Malik,Middle Specialist,Right-arm medium,50.57,240,17,0.9,0.9,67.0,22.0,131.0,Sample Sensitive,5.0,68.3,26.7,173,7.73,24.8,67,9.22,-35.3,161,-11.1,79,46.8
+Bowling,55,8221,Nitish Reddy,Middle Specialist,Right-arm medium-fast,50.54,209,22,1.9,1.9,66.0,17.0,131.0,Sample Sensitive,2.9,60.3,36.8,162,8.7,10.8,47,8.94,-10.7,64,-39.1,145,26.2
+Bowling,56,1612,Yuzvendra Chahal,Middle Specialist,Right-arm Leg-Break,50.5,669,58,0.2,0.2,68.0,32.0,103.0,Sample Sensitive,1.0,64.9,34.1,431,7.6,26.9,238,9.2,-11.5,259,-20.9,410,35.1
+Bowling,57,2636,Adam Zampa,Middle Specialist,Right-arm Leg-Break,50.44,405,33,1.8,1.8,66.0,20.0,118.0,Sample Sensitive,0.7,59.5,39.8,270,8.38,-0.7,135,7.91,6.7,227,2.0,178,1.5
+Bowling,58,2261,Harshal Patel,Death Specialist,Right-arm medium-fast,50.31,754,61,0.8,0.8,75.0,23.0,125.0,Sample Sensitive,1.6,32.4,66.0,495,7.87,24.7,259,9.47,-37.1,350,30.4,404,-19.7
+Bowling,59,8380,Mohammad Rishad Hossain,Middle Specialist,Right-arm Leg-Break,50.21,424,30,0.1,0.1,68.0,27.0,111.0,Sample Sensitive,0.0,74.8,25.2,291,7.26,15.3,133,8.48,-14.7,286,-3.7,138,26.2
+Bowling,60,4265,T Natarajan,Multi-Phase,Left-arm medium,50.2,430,32,0.8,0.8,68.0,22.0,114.0,Sample Sensitive,9.3,33.3,57.4,250,8.59,-6.9,180,8.53,-17.9,289,-3.6,141,-27.8
+Bowling,61,19316,Maheesh Theekshana,Multi-Phase,Right-arm offbreak,50.17,640,51,0.0,0.0,71.0,38.0,100.0,Sample Sensitive,8.1,53.6,38.3,384,7.48,-2.1,256,7.17,-14.0,336,-3.2,304,-10.8
+Bowling,62,360,Bhuvneshwar Kumar,Powerplay Specialist,Right-arm medium,50.16,553,57,2.3,2.3,73.0,17.0,126.0,Sample Sensitive,10.7,11.8,77.6,353,8.97,-4.7,200,8.49,11.4,245,47.5,308,-35.0
+Bowling,63,5944,Mohammed Siraj,Powerplay Specialist,Right-arm medium-fast,50.12,452,52,1.5,1.5,72.0,21.0,125.0,Sample Sensitive,14.6,19.5,65.9,301,8.55,-10.3,151,7.87,0.6,213,-20.7,239,6.0
+Bowling,64,829,Mitchell Starc,Multi-Phase,Left-arm Fast,50.11,215,26,6.4,6.5,71.5,9.0,130.0,Sample Sensitive,14.4,17.2,68.4,153,8.63,20.2,62,10.35,98.5,137,56.6,78,18.0
+Bowling,65,1566,Mohammed Shami,Powerplay Specialist,Right-arm Fast,50.1,266,35,3.4,3.4,79.0,15.0,132.0,Sample Sensitive,20.3,20.3,59.4,173,9.36,-3.7,93,9.03,-15.2,191,-28.8,75,46.9
+Bowling,66,2687,Roston Chase,Middle Specialist,Right-arm offbreak,50.1,146,17,0.4,0.6,84.0,27.0,146.0,Sample Sensitive,10.3,76.7,13.0,83,6.8,-5.6,63,6.67,21.2,109,-23.1,37,91.6
+Bowling,67,830,Josh Hazlewood,Multi-Phase,Right-arm fast-medium,50.09,498,46,0.4,0.4,69.0,21.0,121.0,Sample Sensitive,14.1,26.5,59.4,346,8.98,-1.7,152,7.07,20.3,238,-4.0,260,13.4
+Bowling,68,4692,Lockie Ferguson,Multi-Phase,Right-arm Fast,50.08,333,31,2.2,2.2,67.0,17.0,120.0,Sample Sensitive,2.7,36.9,60.4,220,7.47,-12.9,113,7.33,24.5,112,12.4,221,-6.1
+Bowling,69,2054,Jason Behrendorff,Powerplay Specialist,Left-arm fast-medium,49.96,125,14,1.9,3.6,126.0,18.0,148.0,Sample Sensitive,15.2,36.8,48.0,75,10.0,-43.5,50,9.84,31.1,83,19.0,42,-78.6
+Bowling,70,1758,Patrick Cummins,Multi-Phase,Right-arm Fast,49.93,326,28,1.0,1.0,71.0,21.0,122.0,Sample Sensitive,9.8,34.0,56.1,217,8.82,-18.2,109,8.2,17.5,143,-20.4,183,4.5
+Bowling,71,3323,Jimmy Neesham,Middle Specialist,Right-arm medium-fast,49.9,205,20,1.7,1.8,77.0,20.0,137.0,Sample Sensitive,5.4,57.1,37.6,151,8.19,1.1,54,7.33,32.0,124,24.9,81,-14.3
+Bowling,72,152,Ravindra Jadeja,Middle Specialist,Slow left-arm orthodox,49.87,442,38,0.1,0.1,70.5,30.0,112.0,Sample Sensitive,0.0,94.8,5.2,253,6.83,16.8,189,8.73,-25.9,216,4.4,226,-7.1
+Bowling,73,4874,Richard Ngarava,Multi-Phase,Left-arm fast-medium,49.82,193,19,0.4,0.4,76.0,25.0,136.0,Sample Sensitive,15.0,3.1,81.9,148,8.15,1.5,45,7.2,-4.1,140,-2.6,53,7.4
+Bowling,74,7741,Gareth Delany,Middle Specialist,Right-arm Leg-Break,49.75,132,14,1.8,3.0,101.0,20.0,147.0,Sample Sensitive,0.0,68.2,31.8,95,7.52,-27.8,37,6.49,64.4,81,11.7,51,-23.7
+Bowling,75,3275,Alzarri Joseph,Multi-Phase,Right-arm medium-fast,49.73,303,34,1.1,1.1,78.0,21.0,134.0,Sample Sensitive,4.6,23.8,71.6,182,9.26,-33.5,121,8.18,20.3,197,-1.0,106,-32.8
+Bowling,76,6464,Arshdeep Singh,Multi-Phase,Left-arm medium-fast,49.71,965,104,0.0,0.0,75.0,39.0,113.0,Sample Sensitive,9.3,17.6,73.1,651,8.63,6.1,314,8.37,6.4,428,14.8,537,-0.6
+Bowling,77,5441,Barry McCarthy,Multi-Phase,Right-arm medium,49.46,201,18,0.0,0.0,78.0,32.0,137.0,Sample Sensitive,9.0,30.3,60.7,137,7.97,-13.3,64,7.5,-8.2,118,-34.1,83,19.8
+Bowling,78,3174,Matt Henry,Powerplay Specialist,Right-arm fast-medium,49.46,132,16,1.1,1.7,113.0,22.0,147.0,Sample Sensitive,0.0,36.4,63.6,89,9.1,-10.1,43,11.86,-36.2,44,14.3,88,-34.2
+Bowling,79,8049,Naseem Shah,Multi-Phase,Right-arm medium-fast,49.38,155,15,0.9,1.1,86.0,22.0,145.0,Sample Sensitive,11.0,22.6,66.5,100,7.2,10.2,55,7.75,-12.6,97,33.1,58,-49.1
+Bowling,80,3276,Gudakesh Motie,Middle Specialist,Slow left-arm orthodox,49.34,181,19,1.2,1.4,87.0,26.0,142.0,Sample Sensitive,0.0,80.1,19.9,138,7.87,10.6,43,9.63,-25.5,118,-12.7,63,31.6
+Bowling,81,2984,Sikandar Raza,Middle Specialist,Right-arm offbreak,49.34,326,24,0.8,0.8,75.0,30.0,120.0,Sample Sensitive,0.0,86.2,13.8,257,7.05,-8.4,69,6.52,18.7,243,-6.0,83,6.9
+Bowling,82,5809,Naveen ul Haq,Multi-Phase,Right-arm medium-fast,49.3,327,26,0.7,0.7,76.0,28.0,122.0,Sample Sensitive,14.1,13.8,72.2,217,8.6,-6.6,110,7.15,13.2,170,11.2,157,-11.9
+Bowling,83,5939,Cameron Green,Middle Specialist,Right-arm medium,49.22,224,24,0.2,0.2,84.0,32.0,136.0,Sample Sensitive,5.4,58.9,35.7,147,8.86,-42.6,77,6.39,59.9,104,-29.5,120,13.0
+Bowling,84,2633,Jason Holder,Multi-Phase,Right-arm medium-fast,49.21,632,62,0.0,0.0,75.0,26.0,121.0,Sample Sensitive,4.9,32.9,62.2,349,8.42,47.4,283,9.27,-32.1,353,19.8,279,2.7
+Bowling,85,4391,Liam Livingstone,Middle Specialist,Right-arm Leg-Break,49.07,219,20,1.0,1.0,80.5,22.0,137.0,Sample Sensitive,0.0,72.6,27.4,140,8.61,-35.5,79,7.52,61.1,123,15.6,96,-21.3
+Bowling,86,23,Piyush Chawla,Middle Specialist,Right-arm Leg-Break,48.87,132,10,0.0,0.0,134.0,56.0,148.0,Sample Sensitive,0.0,90.9,9.1,77,8.49,0.8,55,8.62,-53.8,74,2.9,58,-53.7
+Bowling,87,38855,Mohammad Saifuddin,Multi-Phase,Right-arm medium-fast,48.86,159,15,3.0,3.6,93.0,15.0,144.0,Sample Sensitive,3.1,22.0,74.8,111,7.3,12.0,48,7.0,-43.1,94,22.5,65,-42.7
+Bowling,88,6683,Mayank Markande,Middle Specialist,Right-arm Leg-Break,48.64,166,11,0.8,1.3,117.0,32.0,148.0,Sample Sensitive,0.0,81.9,18.1,88,8.66,22.0,78,7.69,-34.7,100,16.5,66,-36.8
+Bowling,89,7322,Yash Dayal,Multi-Phase,Left-arm medium-fast,48.38,232,26,3.1,3.1,86.0,13.0,137.0,Sample Sensitive,10.3,34.1,55.6,139,8.37,-7.6,93,8.0,14.8,102,-22.1,130,20.0
+Bowling,90,1487,Adam Milne,Multi-Phase,Right-arm Fast,48.35,137,15,4.8,6.8,121.0,11.0,147.0,Sample Sensitive,4.4,24.8,70.8,82,9.73,50.7,55,9.6,-44.4,58,63.0,79,-25.3
+Bowling,91,27960,Mayank Yadav,Multi-Phase,Right-arm Fast,48.23,187,15,0.8,0.9,89.0,26.0,144.0,Sample Sensitive,5.3,58.3,36.4,101,6.06,43.2,86,9.35,-78.3,108,-28.2,79,9.6
+Bowling,92,58246,Prince Yadav,Multi-Phase,Right-arm Fast,48.19,195,15,0.5,0.5,88.0,29.0,141.0,Sample Sensitive,11.3,28.2,60.5,107,8.02,-2.9,88,8.05,-38.1,141,14.1,54,-101.3
+Bowling,93,2334,Dwaine Pretorius,Death Specialist,Right-arm medium-fast,48.16,165,11,0.0,0.0,122.0,60.0,146.0,Sample Sensitive,0.0,40.6,59.4,116,8.53,-6.6,49,9.67,-72.1,76,-72.5,89,15.3
+Bowling,94,7503,Ravi Bishnoi,Middle Specialist,Right-arm Leg-Break,48.13,905,72,0.0,0.0,94.0,59.0,126.0,Sample Sensitive,3.1,69.3,27.6,561,8.8,-12.5,344,7.64,-8.2,319,-16.8,586,-7.7
+Bowling,95,2399,Dushmantha Chameera,Multi-Phase,Right-arm Fast,48.12,299,29,0.2,0.2,88.0,33.0,131.0,Sample Sensitive,6.7,25.4,67.9,213,8.79,-11.4,86,7.88,-16.4,192,-11.4,107,-15.4
+Bowling,96,2876,Axar Patel,Middle Specialist,Slow left-arm orthodox,47.98,806,79,0.0,0.0,90.0,52.0,122.0,Sample Sensitive,5.0,72.3,22.7,608,6.83,-8.6,198,9.21,-39.8,427,10.3,379,-46.1
+Bowling,97,7240,FazalHaq Farooqi,Multi-Phase,Left-arm medium,47.78,259,32,0.0,0.0,87.0,42.0,125.0,Sample Sensitive,5.4,4.2,90.3,198,8.24,-42.5,61,6.89,76.0,148,-25.2,111,-2.5
+Bowling,98,395,Karn Sharma,Middle Specialist,Right-arm Leg-Break,47.73,176,14,0.0,0.0,104.0,38.0,145.0,Sample Sensitive,0.0,83.0,17.0,117,8.72,14.2,59,12.0,-74.0,61,-61.2,115,9.0
+Bowling,99,8530,Kartik Tyagi,Multi-Phase,Right-arm medium-fast,47.61,131,10,1.7,3.4,135.0,28.0,148.0,Sample Sensitive,8.4,29.8,61.8,81,10.0,-24.2,50,9.0,-8.9,75,60.5,56,-129.6
+Bowling,100,786,Chris Jordan,Death Specialist,Right-arm fast-medium,47.55,240,19,0.2,0.2,104.0,44.0,139.0,Sample Sensitive,5.8,28.7,65.4,155,9.52,-32.6,85,7.27,-47.4,82,15.4,158,-65.7
+Bowling,101,479,Adil Rashid,Middle Specialist,Right-arm Leg-Break,47.34,484,37,0.0,0.0,100.0,47.0,133.0,Sample Sensitive,0.0,80.8,19.2,280,9.28,-49.3,204,7.29,57.7,222,-15.4,262,5.2
+Bowling,102,4639,Wellington Masakadza,Middle Specialist,Slow left-arm orthodox,47.24,157,12,0.0,0.0,113.0,48.0,146.0,Sample Sensitive,8.3,76.4,15.3,138,7.13,-4.1,19,13.26,-149.6,145,-18.1,12,
+Bowling,103,36982,Suyash Sharma,Middle Specialist,Right-arm Leg-Break,47.16,312,26,0.1,0.1,100.0,42.9,132.0,Sample Sensitive,0.0,80.8,19.2,167,8.34,-16.6,145,6.95,-19.7,147,11.3,165,-44.0
+Bowling,104,6676,Azmatullah Omarzai,Powerplay Specialist,Right-arm medium-fast,46.93,288,35,0.3,0.3,98.0,36.0,137.0,Sample Sensitive,16.0,31.9,52.1,190,9.85,-47.3,98,8.27,5.8,116,-51.4,172,-15.0
+Bowling,105,3330,Hardik Pandya,Multi-Phase,Right-arm medium-fast,46.88,479,51,0.0,0.0,99.0,58.0,128.0,Sample Sensitive,7.9,56.2,35.9,308,8.59,-26.0,171,8.49,10.2,282,-11.1,197,-16.0
+Bowling,106,2320,Trent Boult,Powerplay Specialist,Left-arm fast-medium,46.79,361,41,0.2,0.2,98.0,34.0,134.0,Sample Sensitive,13.3,28.5,58.2,237,9.19,-28.6,124,8.66,-17.7,167,-16.1,194,-32.2
+Bowling,107,6281,Abhishek Sharma,Middle Specialist,Slow left-arm orthodox,46.76,193,24,0.2,0.2,102.0,42.0,139.0,Sample Sensitive,0.0,77.2,22.8,165,8.51,-30.3,28,4.71,52.8,47,-2.2,146,-23.6
+Bowling,108,1944,Keshav Maharaj,Middle Specialist,Slow left-arm orthodox,46.61,198,16,0.0,0.0,105.0,47.0,140.0,Sample Sensitive,1.0,89.4,9.6,135,8.53,-41.8,63,7.71,19.6,117,-37.6,81,-0.2
+Bowling,109,2436,Dasun Shanaka,Middle Specialist,Right-arm medium,46.36,181,19,0.0,0.0,104.0,52.0,141.0,Sample Sensitive,5.0,64.6,30.4,130,9.05,-26.2,51,7.53,-4.4,87,-33.7,94,-7.2
+Bowling,110,3653,Avesh Khan,Multi-Phase,Right-arm medium,46.28,642,61,0.0,0.0,106.0,63.0,131.0,Sample Sensitive,5.5,27.4,67.1,417,9.32,-18.0,225,8.4,-14.6,264,-17.0,378,-16.7
+Bowling,111,7905,Tanzim Sakib,Multi-Phase,Right-arm fast-medium,46.26,260,23,0.0,0.0,105.5,67.0,132.0,Sample Sensitive,7.7,47.7,44.6,150,8.68,-22.5,110,7.75,-44.2,179,-30.4,81,-34.1
+Bowling,112,4489,Prasidh Krishna,Multi-Phase,Right-arm medium-fast,46.23,386,37,0.0,0.0,107.0,41.0,139.0,Sample Sensitive,5.2,41.7,53.1,268,9.4,-3.1,118,8.59,-27.9,161,-42.1,225,11.7
+Bowling,113,5189,Faheem Ashraf,Multi-Phase,Right-arm Fast,45.96,162,19,0.2,0.2,114.0,42.0,145.0,Sample Sensitive,9.3,48.1,42.6,93,8.32,-3.1,69,9.13,-64.2,74,15.4,88,-66.6
+Bowling,114,4807,Joshua Little,Multi-Phase,Left-arm Fast,45.9,250,21,0.0,0.0,105.0,50.0,134.0,Sample Sensitive,12.0,39.6,48.4,172,8.27,-36.3,78,7.69,-8.3,167,-13.1,83,-56.5
+Bowling,115,4409,Sam Curran,Multi-Phase,Left-arm medium-fast,45.86,414,40,0.0,0.0,104.0,62.0,133.0,Sample Sensitive,6.0,33.3,60.6,250,9.12,0.1,164,9.18,-38.1,233,-14.4,181,-15.9
+Bowling,116,6806,Tushar Deshpande,Multi-Phase,Right-arm medium,45.8,286,32,0.0,0.0,111.0,56.0,135.0,Sample Sensitive,8.0,13.3,78.7,198,9.67,6.2,88,9.95,-33.7,139,-8.9,147,-3.6
+Bowling,117,1071,Jaydev Unadkat,Multi-Phase,Left-arm medium-fast,45.56,149,17,0.5,0.7,114.0,34.0,146.0,Sample Sensitive,6.0,43.0,51.0,125,9.41,-3.0,24,8.5,-28.2,55,27.1,94,-27.3
+Bowling,118,4816,Khaleel Ahmed,Powerplay Specialist,Left-arm medium,45.55,268,32,0.1,0.1,107.0,40.0,139.0,Sample Sensitive,14.2,28.7,57.1,199,9.86,-7.7,69,9.13,-72.7,156,-32.2,112,-11.8
+Bowling,119,7052,Dunith Wellalage,Multi-Phase,Slow left-arm orthodox,45.37,145,11,0.1,0.2,135.0,53.0,148.0,Sample Sensitive,17.9,57.9,24.1,119,8.02,-16.8,26,12.92,-105.2,125,-28.2,20,-61.2
+Bowling,120,4837,Obed McCoy,Multi-Phase,Left-arm fast-medium,45.29,225,23,0.6,0.6,108.0,37.0,139.0,Sample Sensitive,0.0,18.7,81.3,141,9.11,3.9,84,9.86,-20.5,142,-10.0,83,2.7
+Bowling,121,19312,Nuwan Thushara,Multi-Phase,Right-arm medium-fast,45.23,202,21,0.0,0.0,118.0,66.0,142.0,Sample Sensitive,19.3,11.9,68.8,126,8.62,-26.1,76,9.39,-49.2,170,-45.9,32,28.0
+Bowling,122,5808,Karim Janat,Middle Specialist,Right-arm medium,45.12,122,13,0.1,0.2,137.0,59.0,149.0,Sample Sensitive,0.0,64.8,35.2,80,8.25,-41.6,42,9.57,-82.5,75,-22.8,47,-108.7
+Bowling,123,1596,Moeen Ali,Middle Specialist,Right-arm offbreak,45.05,194,22,0.1,0.1,114.0,40.0,142.0,Sample Sensitive,0.5,91.2,8.2,99,11.15,-36.2,95,6.76,-16.9,64,17.4,130,-48.6
+Bowling,124,7344,Shoriful Islam,Multi-Phase,Left-arm medium-fast,44.89,208,21,0.0,0.0,115.0,70.0,140.0,Sample Sensitive,12.5,26.0,61.5,156,9.19,-41.2,52,8.19,-13.0,177,-44.6,31,24.5
+Bowling,125,305,Ravichandran Ashwin,Middle Specialist,Right-arm offbreak,44.83,384,36,0.0,0.0,118.0,65.0,140.0,Sample Sensitive,8.1,74.7,17.2,218,7.73,-23.2,166,7.7,-27.4,153,-48.4,231,-9.5
+Bowling,126,7808,Marco Jansen,Multi-Phase,Left-arm medium-fast,44.77,296,32,0.0,0.0,117.0,70.0,138.0,Sample Sensitive,24.0,33.1,42.9,176,8.62,-27.3,120,9.25,-51.3,167,-34.4,129,-40.5
+Bowling,127,58134,Digvesh Rathi,Middle Specialist,Right-arm Leg-Break,44.71,130,12,0.0,0.0,136.0,81.0,148.0,Sample Sensitive,13.8,53.1,33.1,86,8.79,-17.6,44,9.68,-66.7,84,-71.2,46,34.3
+Bowling,128,8746,Vaibhav Arora,Powerplay Specialist,Right-arm Fast,44.61,215,27,0.5,0.5,109.0,32.0,141.0,Sample Sensitive,19.1,12.6,68.4,125,10.51,-42.6,90,8.13,6.5,103,1.9,112,-44.2
+Bowling,129,5379,Mark Adair,Multi-Phase,Right-arm fast-medium,44.38,213,25,0.3,0.3,124.0,60.0,142.0,Sample Sensitive,4.2,2.8,93.0,144,10.33,-5.3,69,7.65,-5.3,133,-31.9,80,37.3
+Bowling,130,2639,Marcus Stoinis,Middle Specialist,Right-arm medium,43.31,258,28,0.0,0.0,125.0,65.0,142.0,Sample Sensitive,7.0,55.0,38.0,142,9.38,3.7,116,10.5,-23.2,121,-10.9,137,-6.5
+Bowling,131,6726,Romario Shepherd,Middle Specialist,Right-arm fast-medium,43.28,480,50,0.0,0.0,128.0,96.0,143.0,Sample Sensitive,2.5,47.9,49.6,295,10.23,-52.5,185,8.95,6.6,267,-25.6,213,-35.6
+Bowling,132,3629,Corbin Bosch,Middle Specialist,Right-arm fast-medium,42.89,128,10,0.0,0.0,138.0,97.0,149.0,Sample Sensitive,9.4,38.3,52.3,87,8.69,-26.9,41,9.8,-59.5,55,-135.1,73,34.6
+Bowling,133,4755,Shivam Dube,Middle Specialist,Right-arm medium,42.82,231,23,0.2,0.2,128.0,72.0,144.0,Sample Sensitive,0.0,74.0,26.0,156,9.58,-21.2,75,10.56,-66.8,117,-29.6,114,-42.6
+Bowling,134,2411,Sandeep Sharma,Multi-Phase,Right-arm medium-fast,42.55,330,30,0.0,0.0,129.0,75.0,144.0,Sample Sensitive,11.8,17.3,70.9,182,10.38,-24.3,148,8.88,-44.2,190,-16.8,140,-55.4
+Bowling,135,5041,Mukesh Kumar,Multi-Phase,Right-arm Fast,42.39,374,35,0.0,0.0,127.0,85.0,143.0,Sample Sensitive,6.1,25.4,68.4,237,10.3,-46.1,137,9.37,-16.9,163,-43.7,211,-28.9
+Bowling,136,5738,Xavier Bartlett,Multi-Phase,Right-arm fast-medium,41.91,132,17,0.1,0.2,135.0,80.0,148.0,Sample Sensitive,9.1,29.5,61.4,68,9.53,-48.7,64,10.41,-54.9,101,-26.5,31,-136.7
+Bowling,137,4487,Vyshak Kumar,Middle Specialist,Right-arm medium,41.83,150,15,0.4,0.5,135.0,57.0,148.0,Sample Sensitive,5.3,34.7,60.0,85,11.44,-64.3,65,7.38,-9.0,77,-30.0,73,-50.7
+Bowling,138,2315,Reece Topley,Multi-Phase,Left-arm medium-fast,41.37,150,18,0.6,0.7,129.0,53.0,146.0,Sample Sensitive,8.7,23.3,68.0,91,10.95,-33.5,59,7.93,-27.7,44,-93.3,106,-6.2
+Bowling,139,21784,Brad Evans,Multi-Phase,Right-arm Fast,41.25,129,14,2.0,3.3,138.0,29.0,148.0,Sample Sensitive,27.1,9.3,63.6,78,7.77,30.8,51,13.06,-108.3,79,-60.4,50,28.4
+Bowling,140,7270,Anrich Nortje,Multi-Phase,Right-arm Fast,40.91,247,21,0.0,0.0,132.0,69.0,146.0,Sample Sensitive,0.0,35.6,64.4,161,9.91,-60.9,86,10.26,-50.9,157,-45.1,90,-78.6
+Bowling,141,7472,Shahbaz Ahmed,Middle Specialist,Slow left-arm orthodox,37.92,130,17,0.0,0.0,140.0,124.0,149.0,Sample Sensitive,10.0,83.1,6.9,106,11.49,-109.6,24,8.0,-12.6,60,-113.6,70,-73.8

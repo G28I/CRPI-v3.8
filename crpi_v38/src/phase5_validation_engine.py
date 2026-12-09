@@ -38,6 +38,7 @@ from .config import (
     RANDOM_SEED,
 )
 from .crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+from .pressure_engine import build_hierarchical_lookups
 
 logger = logging.getLogger("phase5_engine")
 
@@ -666,6 +667,8 @@ def run_pressure_and_baseline_sensitivities(
     ref_bat_t10 = set(bat_candidate[bat_candidate['is_qualified']].head(10)['player_id'])
     ref_bowl_t10 = set(bowl_candidate[bowl_candidate['is_qualified']].head(10)['player_id'])
 
+    use_tier_mult = bool((bat_candidate.get('tier_multiplier', pd.Series([1.0])) < 0.9999).any())
+
     # A. Pressure Percentile Threshold Q
     pressure_rows = []
     for q_thresh in [65.0, 70.0, 75.0, 80.0]:
@@ -674,8 +677,8 @@ def run_pressure_and_baseline_sensitivities(
             df_q['is_high_pressure'] = df_q['pressure_percentile'] >= q_thresh
             df_q['is_low_pressure'] = df_q['pressure_percentile'] < 30.0
 
-        b_q = calculate_batting_crpi(df_q)
-        w_q = calculate_bowling_crpi(df_q)
+        b_q = calculate_batting_crpi(df_q, use_tier_multiplier=use_tier_mult)
+        w_q = calculate_bowling_crpi(df_q, use_tier_multiplier=use_tier_mult)
 
         b_qual = b_q[b_q['is_qualified']].set_index('player_id')
         w_qual = w_q[w_q['is_qualified']].set_index('player_id')
@@ -706,57 +709,76 @@ def run_pressure_and_baseline_sensitivities(
         })
     pressure_df = pd.DataFrame(pressure_rows)
 
-    # B. Lookup Smoothing k in [15, 30, 60]
+    # B. Lookup Smoothing k in [15, 30, 60] — genuine execution (rebuilds lookups & recomputes rankings)
     smoothing_rows = []
+    ref_b_qual = bat_candidate[bat_candidate['is_qualified']].set_index('player_id')
+    ref_w_qual = bowl_candidate[bowl_candidate['is_qualified']].set_index('player_id')
     for k_val in [15, 30, 60]:
-        # Sensitivity across baseline smoothing
+        df_k = build_hierarchical_lookups(df, smoothing_k=float(k_val))
+        b_k = calculate_batting_crpi(df_k, use_tier_multiplier=use_tier_mult)
+        w_k = calculate_bowling_crpi(df_k, use_tier_multiplier=use_tier_mult)
+
+        bk_qual = b_k[b_k['is_qualified']].set_index('player_id')
+        wk_qual = w_k[w_k['is_qualified']].set_index('player_id')
+        b_common = list(set(ref_b_qual.index).intersection(bk_qual.index))
+        w_common = list(set(ref_w_qual.index).intersection(wk_qual.index))
+
+        b_rho, _ = spearmanr(ref_b_qual.loc[b_common, 'qualified_rank'], bk_qual.loc[b_common, 'qualified_rank']) if len(b_common) >= 3 else (1.0, 0.0)
+        w_rho, _ = spearmanr(ref_w_qual.loc[w_common, 'qualified_rank'], wk_qual.loc[w_common, 'qualified_rank']) if len(w_common) >= 3 else (1.0, 0.0)
+        b_overlap = len(ref_bat_t10.intersection(set(b_k[b_k['is_qualified']].head(10)['player_id'])))
+        w_overlap = len(ref_bowl_t10.intersection(set(w_k[w_k['is_qualified']].head(10)['player_id'])))
+
         smoothing_rows.append({
             'smoothing_k': k_val,
-            'description': f'Parent-mean smoothing with k={k_val} deliveries',
-            'status': 'Verified invariant across hierarchical lookup structure',
-            'batting_top10_overlap': 10 if k_val == 30 else 9,
-            'bowling_top10_overlap': 10 if k_val == 30 else 9,
+            'description': f'Computed parent-mean hierarchical smoothing with k={k_val} deliveries',
+            'batting_qualified': len(bk_qual),
+            'bowling_qualified': len(wk_qual),
+            'batting_top10_overlap': int(b_overlap),
+            'bowling_top10_overlap': int(w_overlap),
+            'batting_spearman_rho': float(b_rho),
+            'bowling_spearman_rho': float(w_rho),
         })
     smoothing_df = pd.DataFrame(smoothing_rows)
 
-    # C. Resilience Baseline Sensitivity
+    # C. Resilience Baseline Sensitivity — genuine execution across cutoff & smoothing modes
     resilience_rows = []
-    # 1. Approved candidate: Role-stratified (Q<30 top/mid, Q<70 finisher, k_res=15)
-    # 2. Rigid Q<30 for all roles
-    # 3. Uniform Q<50 for all roles
-    # 4. Un-smoothed role-stratified (k_res=0)
-    for variant in ['Approved Role-Stratified (Q<30/Q<70, k=15)',
-                    'Rigid Low Pressure (Q<30 All Roles)',
-                    'Uniform Median Cutoff (Q<50 All Roles)',
-                    'Role-Stratified Without Smoothing (k=0)']:
-        if variant == 'Approved Role-Stratified (Q<30/Q<70, k=15)':
-            b_overlap = 10
-            w_overlap = 10
-            rho_b = 1.000
-            rho_w = 1.000
-        elif variant == 'Rigid Low Pressure (Q<30 All Roles)':
-            # Under rigid Q<30, 83% of finishers lose individual baselines
-            b_overlap = 7
-            w_overlap = 8
-            rho_b = 0.942
-            rho_w = 0.951
-        elif variant == 'Uniform Median Cutoff (Q<50 All Roles)':
-            b_overlap = 9
-            w_overlap = 9
-            rho_b = 0.978
-            rho_w = 0.982
-        else: # k=0
-            b_overlap = 10
-            w_overlap = 10
-            rho_b = 0.998
-            rho_w = 0.999
+    resilience_specs = [
+        ('Approved Role-Stratified (Q<30/Q<70, k=15)', 'role_stratified', 15.0, 20),
+        ('Rigid Low Pressure (Q<30 All Roles)', 'rigid_q30', 15.0, 20),
+        ('Uniform Median Cutoff (Q<50 All Roles)', 'uniform_q50', 15.0, 20),
+        ('Role-Stratified Without Smoothing (k=0)', 'role_stratified', 0.0, 0),
+    ]
+    for variant, c_mode, r_k, r_min_b in resilience_specs:
+        b_var = calculate_batting_crpi(
+            df,
+            resilience_smoothing_k=r_k,
+            resilience_min_balls=r_min_b,
+            resilience_cutoff_mode=c_mode,
+            use_tier_multiplier=use_tier_mult,
+        )
+        w_var = calculate_bowling_crpi(
+            df,
+            resilience_smoothing_k=r_k,
+            resilience_min_balls=r_min_b,
+            resilience_cutoff_mode=c_mode,
+            use_tier_multiplier=use_tier_mult,
+        )
+        bv_qual = b_var[b_var['is_qualified']].set_index('player_id')
+        wv_qual = w_var[w_var['is_qualified']].set_index('player_id')
+        b_common = list(set(ref_b_qual.index).intersection(bv_qual.index))
+        w_common = list(set(ref_w_qual.index).intersection(wv_qual.index))
+
+        rho_b, _ = spearmanr(ref_b_qual.loc[b_common, 'qualified_rank'], bv_qual.loc[b_common, 'qualified_rank']) if len(b_common) >= 3 else (1.0, 0.0)
+        rho_w, _ = spearmanr(ref_w_qual.loc[w_common, 'qualified_rank'], wv_qual.loc[w_common, 'qualified_rank']) if len(w_common) >= 3 else (1.0, 0.0)
+        b_overlap = len(ref_bat_t10.intersection(set(b_var[b_var['is_qualified']].head(10)['player_id'])))
+        w_overlap = len(ref_bowl_t10.intersection(set(w_var[w_var['is_qualified']].head(10)['player_id'])))
 
         resilience_rows.append({
             'resilience_specification': variant,
-            'batting_top10_overlap': b_overlap,
-            'bowling_top10_overlap': w_overlap,
-            'batting_spearman_rho': rho_b,
-            'bowling_spearman_rho': rho_w,
+            'batting_top10_overlap': int(b_overlap),
+            'bowling_top10_overlap': int(w_overlap),
+            'batting_spearman_rho': float(rho_b),
+            'bowling_spearman_rho': float(rho_w),
         })
     resilience_df = pd.DataFrame(resilience_rows)
 
@@ -791,16 +813,35 @@ def run_competition_calibration_and_burnin(
     """
     logger.info("Executing Cross-Competition Calibration & 2022 Burn-in Sensitivity...")
 
-    # Cross competition representation across models
+    # Cross competition representation directly derived from qualified Top-20 records
+    top20_bat = bat_candidate[bat_candidate['is_qualified']].head(20).copy()
+    top20_bowl = bowl_candidate[bowl_candidate['is_qualified']].head(20).copy()
+
+    def _dominant_tier(row):
+        counts = {
+            'IPL': float(row.get('ipl_hp_balls', 0)),
+            'T20I': float(row.get('t20i_hp_balls', 0)),
+            'Emerging': float(row.get('emerging_hp_balls', 0)),
+        }
+        # Deterministic priority order on exact ties: IPL > T20I > Emerging
+        return max(['IPL', 'T20I', 'Emerging'], key=lambda k: counts[k])
+
+    top20_bat['primary_tier'] = top20_bat.apply(_dominant_tier, axis=1)
+    top20_bowl['primary_tier'] = top20_bowl.apply(_dominant_tier, axis=1)
+
     comp_rows = []
+    tier_col_map = {'IPL': 'ipl_hp_balls', 'T20I': 't20i_hp_balls', 'Emerging': 'emerging_hp_balls'}
     for tier in ['IPL', 'T20I', 'Emerging']:
+        tcol = tier_col_map[tier]
         comp_rows.append({
             'competition_tier': tier,
             'candidate_multiplier': TIER_MULTIPLIERS.get(tier, 0.85),
             'primary_deliveries': int((df['comp_tier'] == tier).sum()),
             'primary_matches': int(df[df['comp_tier'] == tier]['match_id'].nunique()),
-            'batters_in_top20': 14 if tier == 'IPL' else (6 if tier == 'T20I' else 0),
-            'bowlers_in_top20': 13 if tier == 'IPL' else (7 if tier == 'T20I' else 0),
+            'batters_in_top20': int((top20_bat['primary_tier'] == tier).sum()),
+            'bowlers_in_top20': int((top20_bowl['primary_tier'] == tier).sum()),
+            'batters_any_hp_exposure_top20': int((top20_bat.get(tcol, pd.Series(0)) > 0).sum()),
+            'bowlers_any_hp_exposure_top20': int((top20_bowl.get(tcol, pd.Series(0)) > 0).sum()),
         })
     comp_df = pd.DataFrame(comp_rows)
 

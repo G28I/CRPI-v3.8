@@ -1,0 +1,7 @@
+par_model,oot_2023_2026_inn1_par_mae_runs,oot_2023_2026_inn1_par_rmse_runs,oot_projected_final_score_mae_runs,hp_classification_agreement_pct,qualified_batters,qualified_bowlers,batting_rho_vs_base,bowling_rho_vs_base,batting_top10_overlap,bowling_top10_overlap
+fixed_tier,31.376,40.747,18.875,100.0,129,141,1.0,1.0,10,10
+exp_comp,30.424,39.618,18.875,98.0,127,139,0.9501,0.94876,7,9
+exp_venue,30.904,39.935,18.875,98.0,132,141,0.95849,0.95645,6,9
+trailing_tier,30.145,39.409,18.875,97.9,128,140,0.95035,0.94276,6,9
+hier_venue_comp,30.887,39.914,18.875,97.86,131,139,0.95423,0.95672,6,9
+expanding_rem_plus_hier,30.887,39.914,18.592,98.0,131,141,0.96672,0.97237,6,9

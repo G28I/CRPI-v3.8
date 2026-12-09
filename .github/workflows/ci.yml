@@ -1,0 +1,78 @@
+name: CRPI v3.8 Clean-Room Locked CI
+
+on:
+  push:
+    branches: ["feat/phase-7-franchise-grade-scientific-validation", "main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  synthetic-locked-ci:
+    name: Locked Synthetic CI (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository source
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Enforce locked dependencies strictly (requirements-lock.txt)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir -r requirements-lock.txt
+          python -c "
+          import importlib.metadata as md
+          mismatches = []
+          for line in open('requirements-lock.txt'):
+              s = line.strip()
+              if not s or s.startswith('#'):
+                  continue
+              pkg, req_ver = s.split('==', 1)
+              inst_ver = md.version(pkg)
+              print(f'{pkg}: expected={req_ver} installed={inst_ver}')
+              if inst_ver != req_ver:
+                  mismatches.append((pkg, req_ver, inst_ver))
+          assert not mismatches, f'Lock mismatches: {mismatches}'
+          "
+
+      - name: Prepare isolated data-free workspace & execute Tier 1-2 synthetic suite
+        run: |
+          ISO_WS="${{ runner.temp }}/crpi_ci_workspace"
+          EMPTY_DATA="${{ runner.temp }}/empty_crpi_data"
+          rm -rf "$ISO_WS" "$EMPTY_DATA"
+          mkdir -p "$ISO_WS/crpi_v38/research/phase_7/mathematical_audit" \
+                   "$ISO_WS/crpi_v38/research/phase_7/forecasting" \
+                   "$ISO_WS/crpi_v38/research/phase_7/uncertainty" \
+                   "$ISO_WS/crpi_v38/tests" \
+                   "$EMPTY_DATA"
+
+          cp pyproject.toml requirements-lock.txt "$ISO_WS/"
+          cp -r crpi_v38/src "$ISO_WS/crpi_v38/src"
+          cp crpi_v38/research/phase_7/mathematical_audit/independent_reference.py "$ISO_WS/crpi_v38/research/phase_7/mathematical_audit/"
+          cp crpi_v38/research/phase_7/forecasting/chronological_forecasting.py "$ISO_WS/crpi_v38/research/phase_7/forecasting/"
+          cp crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py "$ISO_WS/crpi_v38/research/phase_7/uncertainty/"
+          cp crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py "$ISO_WS/crpi_v38/tests/"
+
+          cd "$ISO_WS"
+          export CRPI_DATA_DIR="$EMPTY_DATA"
+          export CRPI_STRICT_DATA_DIR=1
+          python -m compileall -q crpi_v38/src crpi_v38/tests
+          python -c "
+          import os, pytest
+          from crpi_v38.src.config import find_data_file
+          try:
+              find_data_file('matches.csv')
+              raise AssertionError('Expected FileNotFoundError in strict isolated CI!')
+          except FileNotFoundError as exc:
+              print('Verified strict data isolation:', exc)
+          "
+          python -m pytest crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py -m synthetic_ci -v --tb=short

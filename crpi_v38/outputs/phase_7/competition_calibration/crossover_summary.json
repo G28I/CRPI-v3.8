@@ -1,0 +1,22 @@
+[
+  {
+    "discipline": "Batting",
+    "crossover_players_ge40b_each": 54,
+    "mean_ipl_impact": -1.08,
+    "mean_t20i_impact": 6.29,
+    "mean_diff_ipl_minus_t20i": -7.38,
+    "paired_t_pval": 0.3835,
+    "spearman_ipl_vs_t20i": 0.1575,
+    "spearman_pval": 0.2552
+  },
+  {
+    "discipline": "Bowling",
+    "crossover_players_ge40b_each": 69,
+    "mean_ipl_impact": -14.94,
+    "mean_t20i_impact": -5.81,
+    "mean_diff_ipl_minus_t20i": -9.12,
+    "paired_t_pval": 0.0914,
+    "spearman_ipl_vs_t20i": 0.1285,
+    "spearman_pval": 0.2925
+  }
+]

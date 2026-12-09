@@ -1,0 +1,52 @@
+{
+  "wp_leverage_correlation": [
+    {
+      "innings": 1,
+      "oot_deliveries": 40771,
+      "oot_wp_brier": 0.2271,
+      "oot_wp_logloss": 0.6457,
+      "spearman_q_vs_wp_leverage": -0.3785,
+      "spearman_q_vs_wp_closeness": -0.2411
+    },
+    {
+      "innings": 2,
+      "oot_deliveries": 36882,
+      "oot_wp_brier": 0.1367,
+      "oot_wp_logloss": 0.4188,
+      "spearman_q_vs_wp_leverage": -0.2664,
+      "spearman_q_vs_wp_closeness": -0.1558
+    }
+  ],
+  "cricket_state_contrast": {
+    "High Pressure (Q >= 70)": {
+      "deliveries": 60219,
+      "pct_of_primary": 30.85,
+      "mean_pre_wickets": 5.17,
+      "pct_death_overs": 45.96,
+      "mean_inn2_rrr": 18.75,
+      "mean_inn1_par_deficit": 11.96,
+      "mean_team_runs_per_ball": 1.3669,
+      "wicket_rate_pct": 6.86
+    },
+    "Low Pressure (Q < 30)": {
+      "deliveries": 47453,
+      "pct_of_primary": 24.31,
+      "mean_pre_wickets": 0.58,
+      "pct_death_overs": 5.15,
+      "mean_inn2_rrr": 6.64,
+      "mean_inn1_par_deficit": -10.68,
+      "mean_team_runs_per_ball": 1.3926,
+      "wicket_rate_pct": 4.32
+    },
+    "Moderate (30 <= Q < 70)": {
+      "deliveries": 87538,
+      "pct_of_primary": 44.84,
+      "mean_pre_wickets": 2.12,
+      "pct_death_overs": 15.79,
+      "mean_inn2_rrr": 9.61,
+      "mean_inn1_par_deficit": -19.62,
+      "mean_team_runs_per_ball": 1.4537,
+      "wicket_rate_pct": 4.9
+    }
+  }
+}

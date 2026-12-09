@@ -1,0 +1,31 @@
+discipline,reliability_order,point_rank,player_name,role,crpi_score,hp_matches,hp_balls,uncond_retention_pct,median_rank,ci_90,reliability_tier
+Batting,1,1,Matthew Wade,Finisher,61.3,16,208,76.1,5.0,"[1, 127]",High Reliability
+Batting,2,3,Naman Dhir,Top Order,59.27,22,234,50.4,10.0,"[1, 54]",Moderate Shortlist Evidence
+Batting,3,4,Namboori Tilak Varma,Middle Order,58.79,52,873,48.9,11.0,"[2, 37]",Moderate Reliability
+Batting,4,2,Tim David,Finisher,59.39,46,520,41.7,13.0,"[2, 57]",Moderate Reliability
+Batting,5,6,Shashank Singh,Finisher,57.9,30,376,41.4,14.0,"[1, 54]",Moderate Reliability
+Batting,6,5,Tristan Stubbs,Finisher,58.07,42,557,33.3,16.0,"[3, 54]",Moderate Reliability
+Batting,7,33,Towhid Hridoy,Middle Order,54.15,18,221,23.9,38.0,"[2, 131]",Moderate Reliability
+Batting,8,12,Akeal Hosein,Lower/Tail,55.96,30,214,23.3,27.0,"[3, 97]",Moderate Reliability
+Batting,9,7,Suryakumar Yadav,Middle Order,57.03,44,578,23.1,21.0,"[3, 70]",Moderate Reliability
+Batting,10,9,Andre Russell,Finisher,56.34,42,502,22.3,26.0,"[3, 88]",Moderate Reliability
+Batting,11,11,Sikandar Raza,Middle Order,55.98,34,421,20.8,28.0,"[3, 88]",Moderate Reliability
+Batting,12,16,Ayush Badoni,Middle Order,55.42,37,463,19.7,27.0,"[4, 77]",Sample Sensitive
+Batting,13,21,Gareth Delany,Finisher,55.09,19,229,18.6,34.0,"[3, 100]",Sample Sensitive
+Batting,14,13,Dasun Shanaka,Finisher,55.74,41,470,16.5,27.0,"[5, 74]",Sample Sensitive
+Batting,15,10,David Miller,Middle Order,56.04,55,652,15.1,30.0,"[5, 85]",Sample Sensitive
+Bowling,1,1,Sai Kishore,Middle Specialist,61.91,13,166,74.4,4.0,"[1, 145]",High Reliability
+Bowling,2,3,Abrar Ahmed,Middle Specialist,60.28,26,308,73.5,6.0,"[1, 21]",High Reliability
+Bowling,3,2,Akeal Hosein,Multi-Phase,60.53,33,276,67.7,7.0,"[1, 32]",High Reliability
+Bowling,4,4,Sunil Narine,Middle Specialist,59.25,34,448,50.4,10.0,"[3, 28]",High Reliability
+Bowling,5,6,Sufiyan Muqeem,Middle Specialist,58.54,16,232,47.0,12.0,"[1, 108]",Moderate Reliability
+Bowling,6,5,Mohammad Nawaz,Middle Specialist,58.78,23,253,44.7,12.0,"[2, 65]",Moderate Reliability
+Bowling,7,9,Jamie Overton,Middle Specialist,57.54,18,239,37.8,14.0,"[3, 65]",Moderate Reliability
+Bowling,8,10,Mohit Sharma,Death Specialist,56.67,24,292,35.3,17.0,"[2, 92]",Moderate Reliability
+Bowling,9,7,Mahedi Hasan,Multi-Phase,57.83,25,233,33.1,15.0,"[3, 49]",Moderate Reliability
+Bowling,10,11,Kuldeep Yadav,Middle Specialist,56.52,54,700,26.1,19.0,"[3, 63]",Moderate Reliability
+Bowling,11,8,Kagiso Rabada,Powerplay Specialist,57.74,42,350,23.2,24.0,"[4, 88]",Moderate Reliability
+Bowling,12,14,Kyle Jamieson,Multi-Phase,55.71,16,153,17.7,32.0,"[5, 146]",Sample Sensitive
+Bowling,13,18,Lungi Ngidi,Multi-Phase,54.45,25,222,14.8,30.0,"[5, 91]",Sample Sensitive
+Bowling,14,47,Sean Abbott,Multi-Phase,51.27,13,159,14.5,59.5,"[4, 146]",Sample Sensitive
+Bowling,15,20,Mohammad Nabi,Middle Specialist,54.34,17,208,12.7,29.0,"[6, 120]",Sample Sensitive

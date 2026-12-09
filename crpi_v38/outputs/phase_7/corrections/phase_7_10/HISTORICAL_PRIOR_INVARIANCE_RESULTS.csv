@@ -1,0 +1,6 @@
+invariance_test,scenario,max_abs_prior_and_prediction_delta,invariance_pass
+Test A,Outer future perturbation (modify 2025 -> preserve <=2024),0.0,True
+Test B,Inner future perturbation (modify 2024 -> preserve <=2023 features),0.0,True
+Test C,Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions),0.0,True
+Test D,Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant),0.0,True
+Test E,"Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant",0.0,True

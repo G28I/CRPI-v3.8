@@ -1,0 +1,25 @@
+fold,discipline,target,hist_eligible_n,eval_n,model,mae,rmse,spearman_rho,rho_95ci_low,rho_95ci_high,kendall_tau,top10_overlap
+Train<= 2024 -> Test 2025,Batting,target_hp_impact,241,104,"Experimental: Ridge (alpha=50, scaled)",37.708,49.227,0.0924,-0.1088,0.2837,0.0657,1
+Train<= 2024 -> Test 2025,Batting,target_hp_impact,241,104,"Experimental: Lasso (alpha=0.5, scaled)",37.9,49.72,0.067,-0.1301,0.2628,0.0467,1
+Train<= 2024 -> Test 2025,Batting,target_hp_impact,241,104,Experimental: Shallow GBR (depth=2),37.794,48.946,0.0961,-0.1097,0.287,0.0609,3
+Train<= 2024 -> Test 2025,Batting,target_all_impact,241,137,"Experimental: Ridge (alpha=50, scaled)",20.893,28.214,0.1577,-0.0166,0.3414,0.1095,0
+Train<= 2024 -> Test 2025,Batting,target_all_impact,241,137,"Experimental: Lasso (alpha=0.5, scaled)",20.936,28.137,0.1841,0.0093,0.3603,0.1234,0
+Train<= 2024 -> Test 2025,Batting,target_all_impact,241,137,Experimental: Shallow GBR (depth=2),21.99,28.787,0.0738,-0.1042,0.2434,0.0432,2
+Train<= 2024 -> Test 2025,Bowling,target_hp_impact,245,123,"Experimental: Ridge (alpha=50, scaled)",39.786,51.316,0.1585,-0.0316,0.3459,0.1118,3
+Train<= 2024 -> Test 2025,Bowling,target_hp_impact,245,123,"Experimental: Lasso (alpha=0.5, scaled)",39.624,51.295,0.1316,-0.0587,0.3223,0.0913,4
+Train<= 2024 -> Test 2025,Bowling,target_hp_impact,245,123,Experimental: Shallow GBR (depth=2),39.664,51.358,0.1313,-0.0599,0.3152,0.0873,1
+Train<= 2024 -> Test 2025,Bowling,target_all_impact,245,138,"Experimental: Ridge (alpha=50, scaled)",23.606,30.058,0.2971,0.1355,0.445,0.2005,1
+Train<= 2024 -> Test 2025,Bowling,target_all_impact,245,138,"Experimental: Lasso (alpha=0.5, scaled)",23.533,29.91,0.26,0.0967,0.4123,0.1694,1
+Train<= 2024 -> Test 2025,Bowling,target_all_impact,245,138,Experimental: Shallow GBR (depth=2),23.572,30.282,0.2334,0.0485,0.4067,0.1635,2
+Train<= 2025 -> Test 2026,Batting,target_hp_impact,291,93,"Experimental: Ridge (alpha=50, scaled)",44.425,54.463,0.05,-0.1767,0.2644,0.0332,1
+Train<= 2025 -> Test 2026,Batting,target_hp_impact,291,93,"Experimental: Lasso (alpha=0.5, scaled)",44.263,54.338,0.0692,-0.1569,0.2799,0.0444,2
+Train<= 2025 -> Test 2026,Batting,target_hp_impact,291,93,Experimental: Shallow GBR (depth=2),44.215,54.281,0.0313,-0.2056,0.2651,0.0279,3
+Train<= 2025 -> Test 2026,Batting,target_all_impact,291,118,"Experimental: Ridge (alpha=50, scaled)",25.622,32.027,0.1918,0.0095,0.3721,0.1297,2
+Train<= 2025 -> Test 2026,Batting,target_all_impact,291,118,"Experimental: Lasso (alpha=0.5, scaled)",25.829,32.33,0.1627,-0.0214,0.3416,0.1082,2
+Train<= 2025 -> Test 2026,Batting,target_all_impact,291,118,Experimental: Shallow GBR (depth=2),27.972,35.752,-0.0646,-0.2519,0.1325,-0.044,0
+Train<= 2025 -> Test 2026,Bowling,target_hp_impact,305,112,"Experimental: Ridge (alpha=50, scaled)",45.917,59.835,0.0574,-0.1467,0.2511,0.0376,1
+Train<= 2025 -> Test 2026,Bowling,target_hp_impact,305,112,"Experimental: Lasso (alpha=0.5, scaled)",46.346,60.014,0.0444,-0.1518,0.2436,0.0322,0
+Train<= 2025 -> Test 2026,Bowling,target_hp_impact,305,112,Experimental: Shallow GBR (depth=2),44.951,59.745,0.1154,-0.0638,0.2986,0.0763,2
+Train<= 2025 -> Test 2026,Bowling,target_all_impact,305,120,"Experimental: Ridge (alpha=50, scaled)",25.065,31.729,0.1664,-0.006,0.3309,0.1087,0
+Train<= 2025 -> Test 2026,Bowling,target_all_impact,305,120,"Experimental: Lasso (alpha=0.5, scaled)",25.167,31.778,0.1646,-0.006,0.3257,0.1101,2
+Train<= 2025 -> Test 2026,Bowling,target_all_impact,305,120,Experimental: Shallow GBR (depth=2),25.379,31.837,0.079,-0.1024,0.2557,0.0576,0

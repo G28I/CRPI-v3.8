@@ -1,0 +1,3 @@
+comparison,common_qualified,role_reclassifications,max_score_diff,max_abs_rank_shift,spearman_rho
+Early 2022-2024 Batting (Full-Window Roles vs Strictly <=2024 Roles),178,25,6.101212379512859,71,0.9629078366557473
+Early 2022-2024 Bowling (Full-Window Roles vs Strictly <=2024 Roles),170,12,4.834133327939988,63,0.9830069430450474
