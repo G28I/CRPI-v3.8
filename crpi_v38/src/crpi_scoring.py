@@ -41,6 +41,7 @@ def calculate_batting_crpi(
     min_matches_qualify: int = MIN_PRESSURE_MATCHES_QUALIFY_BATTER,
     resilience_smoothing_k: float = 15.0,
     resilience_min_balls: int = 20,
+    resilience_cutoff_mode: str = "role_stratified",
     use_tier_multiplier: bool = True,
     use_shrinkage: bool = True,
 ) -> pd.DataFrame:
@@ -135,23 +136,42 @@ def calculate_batting_crpi(
     b_faced['role'] = b_faced['striker_id'].map(player_roles).fillna('Middle Order')
 
     # DEF-13: Role-Stratified Resilience Baseline condition
-    # Finishers & Lower/Tail: General Non-High Pressure (Q < 70)
-    # Top Order & Middle Order: Ordinary Low Pressure (Q < 30)
+    # "role_stratified": Finishers & Lower/Tail Q < 70; Top & Middle Order Q < 30
+    # "rigid_q30": Uniform Q < 30 across all roles
+    # "uniform_q50": Uniform Q < 50 across all roles
     is_finisher_or_lower = b_faced['role'].isin(['Finisher', 'Lower/Tail'])
-    if 'pressure_index' in b_faced.columns:
-        cond_finisher = b_faced['pressure_index'] < 70.0
-        cond_top_mid = b_faced['pressure_index'] < 30.0
-    elif 'pressure_percentile' in b_faced.columns:
-        cond_finisher = b_faced['pressure_percentile'] < 70.0
-        cond_top_mid = b_faced['pressure_percentile'] < 30.0
-    elif 'is_low_pressure' in b_faced.columns:
-        cond_finisher = ~b_faced['is_high_pressure']
-        cond_top_mid = b_faced['is_low_pressure']
+    if resilience_cutoff_mode == "role_stratified":
+        if 'pressure_index' in b_faced.columns:
+            cond_finisher = b_faced['pressure_index'] < 70.0
+            cond_top_mid = b_faced['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_faced.columns:
+            cond_finisher = b_faced['pressure_percentile'] < 70.0
+            cond_top_mid = b_faced['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_faced.columns:
+            cond_finisher = ~b_faced['is_high_pressure']
+            cond_top_mid = b_faced['is_low_pressure']
+        else:
+            cond_finisher = ~b_faced['is_high_pressure']
+            cond_top_mid = ~b_faced['is_high_pressure']
+        b_faced['is_resilience_base'] = np.where(is_finisher_or_lower, cond_finisher, cond_top_mid)
+    elif resilience_cutoff_mode == "rigid_q30":
+        if 'pressure_index' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['is_low_pressure']
+        else:
+            b_faced['is_resilience_base'] = ~b_faced['is_high_pressure']
+    elif resilience_cutoff_mode == "uniform_q50":
+        if 'pressure_index' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_index'] < 50.0
+        elif 'pressure_percentile' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_percentile'] < 50.0
+        else:
+            b_faced['is_resilience_base'] = ~b_faced['is_high_pressure']
     else:
-        cond_finisher = ~b_faced['is_high_pressure']
-        cond_top_mid = ~b_faced['is_high_pressure']
-
-    b_faced['is_resilience_base'] = np.where(is_finisher_or_lower, cond_finisher, cond_top_mid)
+        raise ValueError(f"Unsupported resilience_cutoff_mode: {resilience_cutoff_mode}")
     base_faced = b_faced[b_faced['is_resilience_base']].copy()
 
     base_agg = base_faced.groupby('striker_id').agg(
@@ -198,12 +218,12 @@ def calculate_batting_crpi(
     # Empirical Bayes baseline smoothing (k_res = 15) when base_balls < 20
     k_res = resilience_smoothing_k
     batters['base_sr_adj'] = np.where(
-        batters['base_balls'] >= resilience_min_balls,
-        batters['base_sr_raw'],
+        batters['base_balls'] <= 0,
+        batters['role_base_sr'],
         np.where(
-            batters['base_balls'] > 0,
-            (batters['base_balls'] * batters['base_sr_raw'] + k_res * batters['role_base_sr']) / (batters['base_balls'] + k_res),
-            batters['role_base_sr']
+            batters['base_balls'] >= resilience_min_balls,
+            batters['base_sr_raw'],
+            (batters['base_balls'] * batters['base_sr_raw'] + k_res * batters['role_base_sr']) / np.maximum(1e-12, batters['base_balls'] + k_res)
         )
     )
 
@@ -379,6 +399,7 @@ def calculate_bowling_crpi(
     min_matches_qualify: int = MIN_PRESSURE_MATCHES_QUALIFY_BOWLER,
     resilience_smoothing_k: float = 15.0,
     resilience_min_balls: int = 20,
+    resilience_cutoff_mode: str = "role_stratified",
     use_tier_multiplier: bool = True,
     use_shrinkage: bool = True,
 ) -> pd.DataFrame:
@@ -491,20 +512,38 @@ def calculate_bowling_crpi(
     # DEF-13: Death Specialists benchmarked against General Non-High Pressure (Q < 70)
     # Powerplay, Middle, Multi-Phase benchmarked against Ordinary Low Pressure (Q < 30)
     is_death_spec = b_legal['role'] == 'Death Specialist'
-    if 'pressure_index' in b_legal.columns:
-        cond_death = b_legal['pressure_index'] < 70.0
-        cond_other = b_legal['pressure_index'] < 30.0
-    elif 'pressure_percentile' in b_legal.columns:
-        cond_death = b_legal['pressure_percentile'] < 70.0
-        cond_other = b_legal['pressure_percentile'] < 30.0
-    elif 'is_low_pressure' in b_legal.columns:
-        cond_death = ~b_legal['is_high_pressure']
-        cond_other = b_legal['is_low_pressure']
+    if resilience_cutoff_mode == "role_stratified":
+        if 'pressure_index' in b_legal.columns:
+            cond_death = b_legal['pressure_index'] < 70.0
+            cond_other = b_legal['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_legal.columns:
+            cond_death = b_legal['pressure_percentile'] < 70.0
+            cond_other = b_legal['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_legal.columns:
+            cond_death = ~b_legal['is_high_pressure']
+            cond_other = b_legal['is_low_pressure']
+        else:
+            cond_death = ~b_legal['is_high_pressure']
+            cond_other = ~b_legal['is_high_pressure']
+        b_legal['is_resilience_base'] = np.where(is_death_spec, cond_death, cond_other)
+    elif resilience_cutoff_mode == "rigid_q30":
+        if 'pressure_index' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['is_low_pressure']
+        else:
+            b_legal['is_resilience_base'] = ~b_legal['is_high_pressure']
+    elif resilience_cutoff_mode == "uniform_q50":
+        if 'pressure_index' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_index'] < 50.0
+        elif 'pressure_percentile' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_percentile'] < 50.0
+        else:
+            b_legal['is_resilience_base'] = ~b_legal['is_high_pressure']
     else:
-        cond_death = ~b_legal['is_high_pressure']
-        cond_other = ~b_legal['is_high_pressure']
-
-    b_legal['is_resilience_base'] = np.where(is_death_spec, cond_death, cond_other)
+        raise ValueError(f"Unsupported resilience_cutoff_mode: {resilience_cutoff_mode}")
     base_legal = b_legal[b_legal['is_resilience_base']].copy()
 
     base_agg = base_legal.groupby('bowler_id').agg(
@@ -544,15 +583,15 @@ def calculate_bowling_crpi(
     )
     bowlers['role_base_econ'] = bowlers['role'].map(role_base_econ).fillna(8.0)
 
-    # Baseline smoothing (k_res = 15) when base_balls < 24
+    # Baseline smoothing (k_res = 15) when base_balls < 20
     k_res = resilience_smoothing_k
     bowlers['base_econ_adj'] = np.where(
-        bowlers['base_balls'] >= resilience_min_balls,
-        bowlers['base_econ_raw'],
+        bowlers['base_balls'] <= 0,
+        bowlers['role_base_econ'],
         np.where(
-            bowlers['base_balls'] > 0,
-            (bowlers['base_balls'] * bowlers['base_econ_raw'] + k_res * bowlers['role_base_econ']) / (bowlers['base_balls'] + k_res),
-            bowlers['role_base_econ']
+            bowlers['base_balls'] >= resilience_min_balls,
+            bowlers['base_econ_raw'],
+            (bowlers['base_balls'] * bowlers['base_econ_raw'] + k_res * bowlers['role_base_econ']) / np.maximum(1e-12, bowlers['base_balls'] + k_res)
         )
     )
 
