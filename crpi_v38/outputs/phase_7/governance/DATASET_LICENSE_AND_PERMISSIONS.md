@@ -21,9 +21,9 @@
 | Activity | Status | Governance Rationale |
 |---|---|---|
 | Local private analytical execution & research | **PERMITTED (Submission Scope)** | Directly aligned with developing and validating the SupeRR Selector Season 2 analytical methodology. |
-| Preparing local commits on Phase 7 branch | **PERMITTED** | Keeps all scientific validation reproducible locally without expanding public exposure. |
-| Public GitHub redistribution of raw `Data/*.csv` | **BLOCKED (UNRESOLVED)** | No public license verified; currently already exposed on `main@585ea00a` (`CRPI-01`). Requires owner remediation (make repo `PRIVATE` or purge via owner action). |
-| Publishing derived `.parquet` / newly generated competition-derived CSVs to a `PUBLIC` remote | **BLOCKED** | Directly prohibited under Phase 7 governance until repo visibility is set `PRIVATE` or owner secures written redistribution clearance. |
+| Preparing local commits on Phase 7 / 7.10 branch | **PERMITTED** | Keeps all scientific validation reproducible locally without expanding public exposure. |
+| Public GitHub redistribution of raw `Data/*.csv` | **BLOCKED (UNRESOLVED)** | No public license verified; currently exposed on public `main@585ea00a` and PR #1 (`48125b89`). Requires owner remediation (Option A: make repo `PRIVATE` + audit clones; Option B: owner-authorized history purge). |
+| Pushing new Phase 7.10 competition-derived `.parquet` / CSVs / dashboards to a `PUBLIC` remote | **BLOCKED** | Strictly withheld locally while `G28I/CRPI-v3.8` remains `PUBLIC` with unresolved data rights. Notice PR #1 (`48125b89`) previously pushed derived assets publicly at owner prompt before Phase 7.10 froze further public uploads (`P7-R02`). |
 | Commercial reuse or external monetization of competition datasets | **PROHIBITED / UNVERIFIED** | Proprietary dataset supplied solely for educational/analytical competition use without commercial grant. |
 | Publishing synthetic-data unit tests & pure Python algorithmic code | **PERMITTED WITH SEPARATION** | Pure methodology source code written by the author contains no proprietary CSV rows; however, publishing the Phase 7 PR on a public repo containing competition-derived findings/CSVs remains held pending owner visibility decision. |
 
