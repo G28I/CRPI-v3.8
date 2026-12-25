@@ -9,13 +9,13 @@ from pathlib import Path
 from typing import Tuple
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR
+from crpi_v38.src.stat_utils import safe_spearman
 from crpi_v38.src.etl_utils import determine_player_roles
 from crpi_v38.src.pressure_engine import (
     compute_dynamic_par_and_chase,
@@ -80,25 +80,27 @@ def check_role_leakage_impact(primary_state: pd.DataFrame, full_baseline: pd.Dat
     bat_role_changes = m_bat[m_bat["role_orig"] != m_bat["role_safe"]]
     bowl_role_changes = m_bowl[m_bowl["role_orig"] != m_bowl["role_safe"]]
 
-    bat_rho, _ = spearmanr(m_bat["crpi_score_orig"], m_bat["crpi_score_safe"])
-    bowl_rho, _ = spearmanr(m_bowl["crpi_score_orig"], m_bowl["crpi_score_safe"])
+    sp_bat = safe_spearman(m_bat["crpi_score_orig"], m_bat["crpi_score_safe"], min_samples=3)
+    sp_bowl = safe_spearman(m_bowl["crpi_score_orig"], m_bowl["crpi_score_safe"], min_samples=3)
 
     comp_rows = [
         {
             "comparison": "Early 2022-2024 Batting (Full-Window Roles vs Strictly <=2024 Roles)",
             "common_qualified": len(m_bat),
             "role_reclassifications": len(bat_role_changes),
-            "max_score_diff": float(np.max(np.abs(m_bat["crpi_score_orig"] - m_bat["crpi_score_safe"]))),
-            "max_abs_rank_shift": int(np.max(np.abs(m_bat["qualified_rank_orig"] - m_bat["qualified_rank_safe"]))),
-            "spearman_rho": float(bat_rho),
+            "max_score_diff": float(np.max(np.abs(m_bat["crpi_score_orig"] - m_bat["crpi_score_safe"]))) if len(m_bat) > 0 else np.nan,
+            "max_abs_rank_shift": int(np.max(np.abs(m_bat["qualified_rank_orig"] - m_bat["qualified_rank_safe"]))) if len(m_bat) > 0 else 0,
+            "spearman_rho": sp_bat["rho"],
+            "spearman_status": sp_bat["status"],
         },
         {
             "comparison": "Early 2022-2024 Bowling (Full-Window Roles vs Strictly <=2024 Roles)",
             "common_qualified": len(m_bowl),
             "role_reclassifications": len(bowl_role_changes),
-            "max_score_diff": float(np.max(np.abs(m_bowl["crpi_score_orig"] - m_bowl["crpi_score_safe"]))),
-            "max_abs_rank_shift": int(np.max(np.abs(m_bowl["qualified_rank_orig"] - m_bowl["qualified_rank_safe"]))),
-            "spearman_rho": float(bowl_rho),
+            "max_score_diff": float(np.max(np.abs(m_bowl["crpi_score_orig"] - m_bowl["crpi_score_safe"]))) if len(m_bowl) > 0 else np.nan,
+            "max_abs_rank_shift": int(np.max(np.abs(m_bowl["qualified_rank_orig"] - m_bowl["qualified_rank_safe"]))) if len(m_bowl) > 0 else 0,
+            "spearman_rho": sp_bowl["rho"],
+            "spearman_status": sp_bowl["status"],
         },
     ]
     return comp_rows, bat_role_changes, bowl_role_changes

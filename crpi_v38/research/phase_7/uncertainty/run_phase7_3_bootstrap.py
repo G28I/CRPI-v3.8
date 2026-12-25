@@ -23,7 +23,6 @@ import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
@@ -36,6 +35,7 @@ from crpi_v38.src.config import (
     WICKET_VALUATION_RUNS,
 )
 from crpi_v38.src.etl_utils import determine_player_roles
+from crpi_v38.src.stat_utils import safe_bootstrap_interval, safe_spearman
 from crpi_v38.research.phase_7.uncertainty.benchmark_phase7_3_bootstrap import (
     run_single_baseline_aware_replicate,
 )
@@ -728,16 +728,17 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
             idx = pidx_map[pid]
             dm = denom_map.get((disc, pid), {})
 
+            min_ci_reps = 20 if B >= 20 else max(1, B)
             # Dynamic-Role Baseline-Aware distributions
             qual_mask = dr_q[:, idx]
             elig_n = int(qual_mask.sum())
             ranks_q = dr_r[qual_mask, idx]
             top10_n = int((ranks_q <= 10).sum()) if elig_n > 0 else 0
             u_prob = top10_n / B
-            c_prob = top10_n / elig_n if elig_n > 0 else 0.0
+            c_prob = top10_n / elig_n if elig_n > 0 else np.nan
             med_r = float(np.median(ranks_q)) if elig_n > 0 else np.nan
-            ci_lo = float(np.percentile(ranks_q, 5.0)) if elig_n > 0 else np.nan
-            ci_hi = float(np.percentile(ranks_q, 95.0)) if elig_n > 0 else np.nan
+            dr_ci = safe_bootstrap_interval(ranks_q, min_valid_reps=min_ci_reps, lower_q=5.0, upper_q=95.0)
+            ci_lo, ci_hi = dr_ci["low"], dr_ci["high"]
             sc_q = dr_s[qual_mask, idx]
             sc_sd = float(np.std(sc_q, ddof=1)) if elig_n > 1 else np.nan
             role_sw_pct = float((dr_rl[:, idx] != fixed_rl[idx]).mean() * 100.0)
@@ -749,14 +750,14 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
             fr_ranks_q = fr_r[fr_qual_mask, idx]
             fr_t10 = int((fr_ranks_q <= 10).sum()) if fr_elig_n > 0 else 0
             fr_u_prob = fr_t10 / B
-            fr_c_prob = fr_t10 / fr_elig_n if fr_elig_n > 0 else 0.0
+            fr_c_prob = fr_t10 / fr_elig_n if fr_elig_n > 0 else np.nan
             fr_med_r = float(np.median(fr_ranks_q)) if fr_elig_n > 0 else np.nan
-            fr_ci_lo = float(np.percentile(fr_ranks_q, 5.0)) if fr_elig_n > 0 else np.nan
-            fr_ci_hi = float(np.percentile(fr_ranks_q, 95.0)) if fr_elig_n > 0 else np.nan
+            fr_ci = safe_bootstrap_interval(fr_ranks_q, min_valid_reps=min_ci_reps, lower_q=5.0, upper_q=95.0)
+            fr_ci_lo, fr_ci_hi = fr_ci["low"], fr_ci["high"]
 
             p6_w = float(pr["rank_ci_90_high"] - pr["rank_ci_90_low"])
-            dr_w = float(ci_hi - ci_lo) if elig_n > 0 else np.nan
-            fr_w = float(fr_ci_hi - fr_ci_lo) if fr_elig_n > 0 else np.nan
+            dr_w = float(ci_hi - ci_lo) if np.isfinite(ci_hi) and np.isfinite(ci_lo) else np.nan
+            fr_w = float(fr_ci_hi - fr_ci_lo) if np.isfinite(fr_ci_hi) and np.isfinite(fr_ci_lo) else np.nan
 
             comp_rows.append({
                 "discipline": disc,
@@ -774,18 +775,20 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
                 "p6_ci90_width": round(p6_w, 1),
                 "fr_ba_eval_pct": round(fr_elig_n / B * 100.0, 1),
                 "fr_ba_uncond_top10_pct": round(fr_u_prob * 100.0, 2),
-                "fr_ba_cond_top10_pct": round(fr_c_prob * 100.0, 2),
-                "fr_ba_median_rank": round(fr_med_r, 1),
-                "fr_ba_ci90_low": round(fr_ci_lo, 1),
-                "fr_ba_ci90_high": round(fr_ci_hi, 1),
-                "fr_ba_ci90_width": round(fr_w, 1),
+                "fr_ba_cond_top10_pct": round(fr_c_prob * 100.0, 2) if np.isfinite(fr_c_prob) else np.nan,
+                "fr_ba_median_rank": round(fr_med_r, 1) if np.isfinite(fr_med_r) else np.nan,
+                "fr_ba_ci90_low": round(fr_ci_lo, 1) if np.isfinite(fr_ci_lo) else np.nan,
+                "fr_ba_ci90_high": round(fr_ci_hi, 1) if np.isfinite(fr_ci_hi) else np.nan,
+                "fr_ba_ci90_width": round(fr_w, 1) if np.isfinite(fr_w) else np.nan,
+                "fr_ba_ci90_status": fr_ci["status"],
                 "dr_ba_eval_pct": round(elig_n / B * 100.0, 1),
                 "dr_ba_uncond_top10_pct": round(u_prob * 100.0, 2),
-                "dr_ba_cond_top10_pct": round(c_prob * 100.0, 2),
-                "dr_ba_median_rank": round(med_r, 1),
-                "dr_ba_ci90_low": round(ci_lo, 1),
-                "dr_ba_ci90_high": round(ci_hi, 1),
-                "dr_ba_ci90_width": round(dr_w, 1),
+                "dr_ba_cond_top10_pct": round(c_prob * 100.0, 2) if np.isfinite(c_prob) else np.nan,
+                "dr_ba_median_rank": round(med_r, 1) if np.isfinite(med_r) else np.nan,
+                "dr_ba_ci90_low": round(ci_lo, 1) if np.isfinite(ci_lo) else np.nan,
+                "dr_ba_ci90_high": round(ci_hi, 1) if np.isfinite(ci_hi) else np.nan,
+                "dr_ba_ci90_width": round(dr_w, 1) if np.isfinite(dr_w) else np.nan,
+                "dr_ba_ci90_status": dr_ci["status"],
                 "dr_ba_score_sd": round(sc_sd, 3),
                 "dr_ba_role_switch_pct": round(role_sw_pct, 2),
                 "dr_ba_mcse_pct": round(mcse * 100.0, 2),
@@ -803,6 +806,7 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
         t10 = sub[sub["base_rank"] <= 10]
         next15 = sub[(sub["base_rank"] >= 11) & (sub["base_rank"] <= 25)]
         for scope_lbl, s_df in [("Top 10 Point Estimate", t10), ("Ranks 11-25 Bubble", next15), (f"All Qualified (n={len(sub)})", sub)]:
+            sp_med = safe_spearman(s_df["p6_median_rank"], s_df["dr_ba_median_rank"], min_samples=3)
             stab_rows.append({
                 "discipline": disc,
                 "cohort": scope_lbl,
@@ -815,7 +819,8 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
                 "dr_ba_mean_ci90_width": round(float(s_df["dr_ba_ci90_width"].mean()), 2),
                 "mean_role_switch_pct": round(float(s_df["dr_ba_role_switch_pct"].mean()), 2),
                 "median_width_ratio_dr_vs_p6": round(float(s_df["width_ratio_dr_vs_p6"].median()), 3),
-                "rho_p6_vs_dr_median_rank": round(float(spearmanr(s_df["p6_median_rank"].fillna(999), s_df["dr_ba_median_rank"].fillna(999))[0]), 4) if len(s_df) >= 3 else np.nan,
+                "rho_p6_vs_dr_median_rank": round(float(sp_med["rho"]), 4) if np.isfinite(sp_med["rho"]) else np.nan,
+                "rho_p6_vs_dr_status": sp_med["status"],
             })
     stab_df = pd.DataFrame(stab_rows)
     stab_df.to_csv(OUT_DIR / "RANKING_STABILITY_COMPARISON.csv", index=False)
@@ -840,13 +845,14 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
             t10_ci_widths = []
             for j in top10_pids:
                 rq = dr_r[:b_chk, j][dr_q[:b_chk, j]]
-                if len(rq) > 0:
-                    t10_ci_widths.append(float(np.percentile(rq, 95.0) - np.percentile(rq, 5.0)))
+                ci_chk = safe_bootstrap_interval(rq, min_valid_reps=min(20, b_chk), lower_q=5.0, upper_q=95.0)
+                if np.isfinite(ci_chk["high"]) and np.isfinite(ci_chk["low"]):
+                    t10_ci_widths.append(float(ci_chk["high"] - ci_chk["low"]))
             mc_rows.append({
                 "discipline": disc,
                 "iterations_B": b_chk,
                 "top10_mean_uncond_ret_pct": round(float(np.mean(t10_u) * 100.0), 2),
-                "top10_mean_ci90_width": round(float(np.mean(t10_ci_widths)), 2),
+                "top10_mean_ci90_width": round(float(np.mean(t10_ci_widths)), 2) if t10_ci_widths else np.nan,
                 "max_ret_prob_drift_vs_prev_pct": round(drift_prev, 2) if not np.isnan(drift_prev) else np.nan,
                 "max_ret_prob_drift_vs_final_pct": round(drift_final, 2),
                 "max_mcse_pct": round(max_mcse, 2),
@@ -864,9 +870,10 @@ def summarize_and_export(ctx, results, parity_rows, elapsed_sec):
             all_pids = [pidx_map[int(x)] for x in p6_df["player_id"]]
             h1 = np.array([(dr_r[:half, j][dr_q[:half, j]] <= 10).sum() / half for j in all_pids])
             h2 = np.array([(dr_r[half:, j][dr_q[half:, j]] <= 10).sum() / (B - half) for j in all_pids])
-            rho_s, _ = spearmanr(h1, h2)
+            sp_h = safe_spearman(h1, h2, min_samples=3)
             split_halves[disc] = {
-                "split_half_retention_spearman": round(float(rho_s), 5),
+                "split_half_retention_spearman": round(float(sp_h["rho"]), 5) if np.isfinite(sp_h["rho"]) else None,
+                "split_half_status": sp_h["status"],
                 "max_abs_retention_diff_pct": round(float(np.max(np.abs(h1 - h2)) * 100.0), 2),
             }
 

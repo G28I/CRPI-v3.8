@@ -10,7 +10,6 @@ import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr, kendalltau
 from scipy.special import expit
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -18,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR
+from crpi_v38.src.stat_utils import safe_spearman, top_k_player_ids
 from crpi_v38.src.pressure_engine import (
     compute_dynamic_par_and_chase,
     normalize_pressure_expanding,
@@ -160,8 +160,20 @@ def evaluate_dynamic_par_models(primary_state: pd.DataFrame):
 
         cb = list(set(base_q_bat.index).intersection(mq_bat.index))
         cw = list(set(base_q_bowl.index).intersection(mq_bowl.index))
-        rho_b, _ = spearmanr(base_q_bat.loc[cb, "qualified_rank"], mq_bat.loc[cb, "qualified_rank"])
-        rho_w, _ = spearmanr(base_q_bowl.loc[cw, "qualified_rank"], mq_bowl.loc[cw, "qualified_rank"])
+        sp_b = safe_spearman(
+            base_q_bat.loc[cb, "qualified_rank"] if cb else [],
+            mq_bat.loc[cb, "qualified_rank"] if cb else [],
+            min_samples=3,
+        )
+        sp_w = safe_spearman(
+            base_q_bowl.loc[cw, "qualified_rank"] if cw else [],
+            mq_bowl.loc[cw, "qualified_rank"] if cw else [],
+            min_samples=3,
+        )
+        qb_df_m = m_bat[m_bat["is_qualified"]].copy()
+        qw_df_m = m_bowl[m_bowl["is_qualified"]].copy()
+        t10_b = len(ref_bat_ids.intersection(top_k_player_ids(qb_df_m, "crpi_score", k=10))) if len(qb_df_m) >= 10 and len(ref_bat_ids) == 10 else np.nan
+        t10_w = len(ref_bowl_ids.intersection(top_k_player_ids(qw_df_m, "crpi_score", k=10))) if len(qw_df_m) >= 10 and len(ref_bowl_ids) == 10 else np.nan
 
         rows.append({
             "par_model": model_name,
@@ -171,10 +183,12 @@ def evaluate_dynamic_par_models(primary_state: pd.DataFrame):
             "hp_classification_agreement_pct": round(hp_agree * 100, 2),
             "qualified_batters": len(mq_bat),
             "qualified_bowlers": len(mq_bowl),
-            "batting_rho_vs_base": round(float(rho_b), 5),
-            "bowling_rho_vs_base": round(float(rho_w), 5),
-            "batting_top10_overlap": len(ref_bat_ids.intersection(set(m_bat[m_bat["is_qualified"]].head(10)["player_id"]))),
-            "bowling_top10_overlap": len(ref_bowl_ids.intersection(set(m_bowl[m_bowl["is_qualified"]].head(10)["player_id"]))),
+            "batting_rho_vs_base": round(float(sp_b["rho"]), 5) if np.isfinite(sp_b["rho"]) else np.nan,
+            "batting_rho_status": sp_b["status"],
+            "bowling_rho_vs_base": round(float(sp_w["rho"]), 5) if np.isfinite(sp_w["rho"]) else np.nan,
+            "bowling_rho_status": sp_w["status"],
+            "batting_top10_overlap": t10_b,
+            "bowling_top10_overlap": t10_w,
         })
     pd.DataFrame(rows).to_csv(OUT_DIR / "DYNAMIC_PAR_COMPARISON.csv", index=False)
     return rows
@@ -251,19 +265,20 @@ def evaluate_pressure_construct_and_wp(df: pd.DataFrame):
             X_wkt[:, 2] = np.maximum(0.0, X_wkt[:, 2] - 1.0)
 
         wp_swing = np.abs(predict_wp(X_six, w, mu, sd) - predict_wp(X_wkt, w, mu, sd))
-        rho_q_wp, p_q_wp = spearmanr(test["pressure_percentile"].values, wp_swing)
+        sp_wp = safe_spearman(test["pressure_percentile"].values, wp_swing, min_samples=3)
         p_curr = predict_wp(X_te, w, mu, sd)
-        # Closely contested win prob: near 0.50 -> closeness = 1 - 2*|p - 0.5|
         closeness = 1.0 - 2.0 * np.abs(p_curr - 0.5)
-        rho_q_close, _ = spearmanr(test["pressure_percentile"].values, closeness)
+        sp_cl = safe_spearman(test["pressure_percentile"].values, closeness, min_samples=3)
 
         wp_rows.append({
             "innings": inn,
             "oot_deliveries": len(test),
             "oot_wp_brier": round(brier, 4),
             "oot_wp_logloss": round(logloss, 4),
-            "spearman_q_vs_wp_leverage": round(float(rho_q_wp), 4),
-            "spearman_q_vs_wp_closeness": round(float(rho_q_close), 4),
+            "spearman_q_vs_wp_leverage": round(float(sp_wp["rho"]), 4) if np.isfinite(sp_wp["rho"]) else None,
+            "spearman_q_vs_wp_leverage_status": sp_wp["status"],
+            "spearman_q_vs_wp_closeness": round(float(sp_cl["rho"]), 4) if np.isfinite(sp_cl["rho"]) else None,
+            "spearman_q_vs_wp_closeness_status": sp_cl["status"],
         })
 
     # Also compare actual cricket state distributions Q>=70 vs Q<70
@@ -294,10 +309,12 @@ def run_real_parameter_sensitivity_and_interactions(df: pd.DataFrame):
     """
     base_bat = calculate_batting_crpi(df, use_tier_multiplier=False, kp=5.0)
     base_bowl = calculate_bowling_crpi(df, use_tier_multiplier=False, kp=5.0)
-    ref_b_t10 = set(base_bat[base_bat["is_qualified"]].head(10)["player_id"])
-    ref_w_t10 = set(base_bowl[base_bowl["is_qualified"]].head(10)["player_id"])
-    qb_ref = base_bat[base_bat["is_qualified"]].set_index("player_id")
-    qw_ref = base_bowl[base_bowl["is_qualified"]].set_index("player_id")
+    qb_ref_df = base_bat[base_bat["is_qualified"]].copy()
+    qw_ref_df = base_bowl[base_bowl["is_qualified"]].copy()
+    ref_b_t10 = top_k_player_ids(qb_ref_df, "crpi_score", k=10) if len(qb_ref_df) >= 10 else set()
+    ref_w_t10 = top_k_player_ids(qw_ref_df, "crpi_score", k=10) if len(qw_ref_df) >= 10 else set()
+    qb_ref = qb_ref_df.set_index("player_id")
+    qw_ref = qw_ref_df.set_index("player_id")
 
     # 1. Real Lookup Smoothing k in [15, 30, 60]
     smooth_rows = []
@@ -305,18 +322,30 @@ def run_real_parameter_sensitivity_and_interactions(df: pd.DataFrame):
         df_k = build_hierarchical_lookups(df, smoothing_k=k)
         bk = calculate_batting_crpi(df_k, use_tier_multiplier=False, kp=5.0)
         wk = calculate_bowling_crpi(df_k, use_tier_multiplier=False, kp=5.0)
-        bk_q = bk[bk["is_qualified"]].set_index("player_id")
-        wk_q = wk[wk["is_qualified"]].set_index("player_id")
+        bk_df = bk[bk["is_qualified"]].copy()
+        wk_df = wk[wk["is_qualified"]].copy()
+        bk_q = bk_df.set_index("player_id")
+        wk_q = wk_df.set_index("player_id")
         cb = list(set(qb_ref.index).intersection(bk_q.index))
         cw = list(set(qw_ref.index).intersection(wk_q.index))
-        rho_b, _ = spearmanr(qb_ref.loc[cb, "qualified_rank"], bk_q.loc[cb, "qualified_rank"])
-        rho_w, _ = spearmanr(qw_ref.loc[cw, "qualified_rank"], wk_q.loc[cw, "qualified_rank"])
+        sp_b = safe_spearman(
+            qb_ref.loc[cb, "qualified_rank"] if cb else [],
+            bk_q.loc[cb, "qualified_rank"] if cb else [],
+            min_samples=3,
+        )
+        sp_w = safe_spearman(
+            qw_ref.loc[cw, "qualified_rank"] if cw else [],
+            wk_q.loc[cw, "qualified_rank"] if cw else [],
+            min_samples=3,
+        )
         smooth_rows.append({
             "smoothing_k": k,
-            "batting_rho": round(float(rho_b), 6),
-            "bowling_rho": round(float(rho_w), 6),
-            "batting_top10_overlap": len(ref_b_t10.intersection(set(bk[bk["is_qualified"]].head(10)["player_id"]))),
-            "bowling_top10_overlap": len(ref_w_t10.intersection(set(wk[wk["is_qualified"]].head(10)["player_id"]))),
+            "batting_rho": round(float(sp_b["rho"]), 6) if np.isfinite(sp_b["rho"]) else np.nan,
+            "batting_rho_status": sp_b["status"],
+            "bowling_rho": round(float(sp_w["rho"]), 6) if np.isfinite(sp_w["rho"]) else np.nan,
+            "bowling_rho_status": sp_w["status"],
+            "batting_top10_overlap": len(ref_b_t10.intersection(top_k_player_ids(bk_df, "crpi_score", k=10))) if len(bk_df) >= 10 and len(ref_b_t10) == 10 else np.nan,
+            "bowling_top10_overlap": len(ref_w_t10.intersection(top_k_player_ids(wk_df, "crpi_score", k=10))) if len(wk_df) >= 10 and len(ref_w_t10) == 10 else np.nan,
         })
 
     # 2. Multi-parameter interaction grid: (weights, Q, kp)
@@ -342,22 +371,34 @@ def run_real_parameter_sensitivity_and_interactions(df: pd.DataFrame):
             for kp in kp_opts:
                 bv = calculate_batting_crpi(dq, weights=w_dict, kp=kp, use_tier_multiplier=False)
                 wv = calculate_bowling_crpi(dq, weights=w_dict, kp=kp, use_tier_multiplier=False)
-                bvq = bv[bv["is_qualified"]].set_index("player_id")
-                wvq = wv[wv["is_qualified"]].set_index("player_id")
+                bv_df = bv[bv["is_qualified"]].copy()
+                wv_df = wv[wv["is_qualified"]].copy()
+                bvq = bv_df.set_index("player_id")
+                wvq = wv_df.set_index("player_id")
                 cb = list(set(qb_ref.index).intersection(bvq.index))
                 cw = list(set(qw_ref.index).intersection(wvq.index))
-                rb, _ = spearmanr(qb_ref.loc[cb, "qualified_rank"], bvq.loc[cb, "qualified_rank"])
-                rw, _ = spearmanr(qw_ref.loc[cw, "qualified_rank"], wvq.loc[cw, "qualified_rank"])
-                ob = len(ref_b_t10.intersection(set(bv[bv["is_qualified"]].head(10)["player_id"])))
-                ow = len(ref_w_t10.intersection(set(wv[wv["is_qualified"]].head(10)["player_id"])))
+                sp_b = safe_spearman(
+                    qb_ref.loc[cb, "qualified_rank"] if cb else [],
+                    bvq.loc[cb, "qualified_rank"] if cb else [],
+                    min_samples=3,
+                )
+                sp_w = safe_spearman(
+                    qw_ref.loc[cw, "qualified_rank"] if cw else [],
+                    wvq.loc[cw, "qualified_rank"] if cw else [],
+                    min_samples=3,
+                )
+                ob = len(ref_b_t10.intersection(top_k_player_ids(bv_df, "crpi_score", k=10))) if len(bv_df) >= 10 and len(ref_b_t10) == 10 else np.nan
+                ow = len(ref_w_t10.intersection(top_k_player_ids(wv_df, "crpi_score", k=10))) if len(wv_df) >= 10 and len(ref_w_t10) == 10 else np.nan
                 inter_rows.append({
                     "pressure_Q": q,
                     "weights": w_label,
                     "kp": kp,
                     "bat_qualified": len(bvq),
                     "bowl_qualified": len(wvq),
-                    "bat_rho_vs_ref": round(float(rb), 4),
-                    "bowl_rho_vs_ref": round(float(rw), 4),
+                    "bat_rho_vs_ref": round(float(sp_b["rho"]), 4) if np.isfinite(sp_b["rho"]) else np.nan,
+                    "bat_rho_status": sp_b["status"],
+                    "bowl_rho_vs_ref": round(float(sp_w["rho"]), 4) if np.isfinite(sp_w["rho"]) else np.nan,
+                    "bowl_rho_status": sp_w["status"],
                     "bat_top10_overlap": ob,
                     "bowl_top10_overlap": ow,
                 })
@@ -407,7 +448,7 @@ def evaluate_empirical_bayes_shrinkage(df: pd.DataFrame):
         crpi_eb = w_eb * q["crpi_raw"] + (1.0 - w_eb) * q["role_mu_raw"]
         score_eb = np.clip(50.0 + 10.0 * crpi_eb, 0.0, 100.0)
         rank_eb = crpi_eb.rank(ascending=False, method="min").astype(int)
-        rho, _ = spearmanr(q["qualified_rank"], rank_eb)
+        sp_eb = safe_spearman(q["qualified_rank"], rank_eb, min_samples=3)
         t10_overlap = len(set(q.head(10)["player_id"]).intersection(set(q.loc[rank_eb <= 10, "player_id"])))
         eb_rows.append({
             "discipline": disc,
@@ -416,7 +457,8 @@ def evaluate_empirical_bayes_shrinkage(df: pd.DataFrame):
             "estimated_tau2_true": round(tau2_est, 2),
             "implied_data_estimated_kp": round(implied_kp, 2),
             "fixed_kp_model_c": 5.0,
-            "spearman_rho_eb_vs_model_c": round(float(rho), 5),
+            "spearman_rho_eb_vs_model_c": round(float(sp_eb["rho"]), 5) if np.isfinite(sp_eb["rho"]) else None,
+            "spearman_status": sp_eb["status"],
             "top10_overlap_eb_vs_model_c": t10_overlap,
         })
 
@@ -441,7 +483,7 @@ def evaluate_empirical_bayes_shrinkage(df: pd.DataFrame):
     w_eb_w = q_bw["hp_matches"] / (q_bw["hp_matches"] + implied_kp_w)
     crpi_eb_w = w_eb_w * q_bw["crpi_raw"] + (1.0 - w_eb_w) * q_bw["role_mu_raw"]
     rank_eb_w = crpi_eb_w.rank(ascending=False, method="min").astype(int)
-    rho_w, _ = spearmanr(q_bw["qualified_rank"], rank_eb_w)
+    sp_eb_w = safe_spearman(q_bw["qualified_rank"], rank_eb_w, min_samples=3)
     t10_w = len(set(q_bw.head(10)["player_id"]).intersection(set(q_bw.loc[rank_eb_w <= 10, "player_id"])))
     eb_rows.append({
         "discipline": "Bowling",
@@ -450,7 +492,8 @@ def evaluate_empirical_bayes_shrinkage(df: pd.DataFrame):
         "estimated_tau2_true": round(tau2_w, 2),
         "implied_data_estimated_kp": round(implied_kp_w, 2),
         "fixed_kp_model_c": 5.0,
-        "spearman_rho_eb_vs_model_c": round(float(rho_w), 5),
+        "spearman_rho_eb_vs_model_c": round(float(sp_eb_w["rho"]), 5) if np.isfinite(sp_eb_w["rho"]) else None,
+        "spearman_status": sp_eb_w["status"],
         "top10_overlap_eb_vs_model_c": t10_w,
     })
 

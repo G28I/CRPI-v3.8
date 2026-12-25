@@ -17,13 +17,13 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR
+from crpi_v38.src.stat_utils import safe_spearman
 from crpi_v38.research.phase_7.forecasting.chronological_forecasting import _prepare_base_cols
 
 OUTPUT_DIR = ROOT / "crpi_v38" / "outputs"
@@ -65,13 +65,22 @@ def compute_track_a_retrospective() -> dict:
         conv_bowl, left_on="player_id", right_index=True, how="inner"
     )
 
+    sp_b_sr = safe_spearman(bat_m["crpi_score"], bat_m["conv_sr"], min_samples=3)
+    sp_b_avg = safe_spearman(bat_m["crpi_score"], bat_m["conv_avg"], min_samples=3)
+    sp_w_ec = safe_spearman(bowl_m["crpi_score"], -bowl_m["conv_econ"], min_samples=3)
+    sp_w_sr = safe_spearman(bowl_m["crpi_score"], -bowl_m["conv_sr"], min_samples=3)
+
     summary = {
         "batting_n": int(len(bat_m)),
-        "batting_crpi_vs_conv_sr_spearman": round(float(spearmanr(bat_m["crpi_score"], bat_m["conv_sr"])[0]), 4),
-        "batting_crpi_vs_conv_avg_spearman": round(float(spearmanr(bat_m["crpi_score"], bat_m["conv_avg"])[0]), 4),
+        "batting_crpi_vs_conv_sr_spearman": round(sp_b_sr["rho"], 4) if np.isfinite(sp_b_sr["rho"]) else None,
+        "batting_crpi_vs_conv_sr_status": sp_b_sr["status"],
+        "batting_crpi_vs_conv_avg_spearman": round(sp_b_avg["rho"], 4) if np.isfinite(sp_b_avg["rho"]) else None,
+        "batting_crpi_vs_conv_avg_status": sp_b_avg["status"],
         "bowling_n": int(len(bowl_m)),
-        "bowling_crpi_vs_neg_conv_econ_spearman": round(float(spearmanr(bowl_m["crpi_score"], -bowl_m["conv_econ"])[0]), 4),
-        "bowling_crpi_vs_neg_conv_sr_spearman": round(float(spearmanr(bowl_m["crpi_score"], -bowl_m["conv_sr"])[0]), 4),
+        "bowling_crpi_vs_neg_conv_econ_spearman": round(sp_w_ec["rho"], 4) if np.isfinite(sp_w_ec["rho"]) else None,
+        "bowling_crpi_vs_neg_conv_econ_status": sp_w_ec["status"],
+        "bowling_crpi_vs_neg_conv_sr_spearman": round(sp_w_sr["rho"], 4) if np.isfinite(sp_w_sr["rho"]) else None,
+        "bowling_crpi_vs_neg_conv_sr_status": sp_w_sr["status"],
     }
     (PRED_DIR / "track_a_retrospective.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary

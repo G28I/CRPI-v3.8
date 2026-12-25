@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr, ttest_rel, wilcoxon
+from scipy.stats import ttest_rel, wilcoxon
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR
 from crpi_v38.src.crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+from crpi_v38.src.stat_utils import safe_spearman, top_k_player_ids
 
 OUT_DIR = ROOT / "crpi_v38" / "outputs" / "phase_7" / "competition_calibration"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -157,16 +158,18 @@ def compute_within_player_crossover(df: pd.DataFrame):
         if len(sub_list) >= 3:
             sdf = pd.DataFrame(sub_list)
             t_stat, p_val = ttest_rel(sdf["ipl_impact_rate"], sdf["t20i_impact_rate"])
-            r_corr, r_p = spearmanr(sdf["ipl_impact_rate"], sdf["t20i_impact_rate"])
+            sp_c = safe_spearman(sdf["ipl_impact_rate"], sdf["t20i_impact_rate"], min_samples=3)
+            r_corr, r_p = sp_c["rho"], sp_c["p_value"]
             summary.append({
                 "discipline": disc,
                 "crossover_players_ge40b_each": len(sdf),
                 "mean_ipl_impact": round(float(sdf["ipl_impact_rate"].mean()), 2),
                 "mean_t20i_impact": round(float(sdf["t20i_impact_rate"].mean()), 2),
                 "mean_diff_ipl_minus_t20i": round(float(sdf["diff_ipl_minus_t20i"].mean()), 2),
-                "paired_t_pval": round(float(p_val), 4),
-                "spearman_ipl_vs_t20i": round(float(r_corr), 4),
-                "spearman_pval": round(float(r_p), 4),
+                "paired_t_pval": round(float(p_val), 4) if np.isfinite(p_val) else np.nan,
+                "spearman_ipl_vs_t20i": round(float(r_corr), 4) if np.isfinite(r_corr) else np.nan,
+                "spearman_pval": round(float(r_p), 4) if np.isfinite(r_p) else np.nan,
+                "spearman_status": sp_c["status"],
             })
     return summary, all_cross
 
@@ -175,10 +178,12 @@ def run_leave_one_competition_out(df: pd.DataFrame):
     """Run Model C across competition subsets (Full, IPL Only, T20I Only, Exclude Emerging, Exclude World Cups)."""
     base_bat = calculate_batting_crpi(df, use_tier_multiplier=False)
     base_bowl = calculate_bowling_crpi(df, use_tier_multiplier=False)
-    qb_ref = base_bat[base_bat["is_qualified"]].set_index("player_id")
-    qw_ref = base_bowl[base_bowl["is_qualified"]].set_index("player_id")
-    top10_b = set(base_bat[base_bat["is_qualified"]].head(10)["player_id"])
-    top10_w = set(base_bowl[base_bowl["is_qualified"]].head(10)["player_id"])
+    qb_ref_df = base_bat[base_bat["is_qualified"]].copy()
+    qw_ref_df = base_bowl[base_bowl["is_qualified"]].copy()
+    qb_ref = qb_ref_df.set_index("player_id")
+    qw_ref = qw_ref_df.set_index("player_id")
+    top10_b = top_k_player_ids(qb_ref_df, "crpi_score", k=10) if len(qb_ref_df) >= 10 else set()
+    top10_w = top_k_player_ids(qw_ref_df, "crpi_score", k=10) if len(qw_ref_df) >= 10 else set()
 
     scenarios = [
         ("Full Policy A (All 3 Tiers)", df, 120, 10),
@@ -192,25 +197,38 @@ def run_leave_one_competition_out(df: pd.DataFrame):
     for label, sub_df, min_b, min_m in scenarios:
         b_res = calculate_batting_crpi(sub_df, min_balls_qualify=min_b, min_matches_qualify=min_m, use_tier_multiplier=False)
         w_res = calculate_bowling_crpi(sub_df, min_balls_qualify=min_b, min_matches_qualify=min_m, use_tier_multiplier=False)
-        bq = b_res[b_res["is_qualified"]].set_index("player_id")
-        wq = w_res[w_res["is_qualified"]].set_index("player_id")
+        bq_df = b_res[b_res["is_qualified"]].copy()
+        wq_df = w_res[w_res["is_qualified"]].copy()
+        bq = bq_df.set_index("player_id")
+        wq = wq_df.set_index("player_id")
         cb = list(set(qb_ref.index).intersection(bq.index))
         cw = list(set(qw_ref.index).intersection(wq.index))
-        rb, _ = spearmanr(qb_ref.loc[cb, "qualified_rank"], bq.loc[cb, "qualified_rank"]) if len(cb) >= 3 else (np.nan, np.nan)
-        rw, _ = spearmanr(qw_ref.loc[cw, "qualified_rank"], wq.loc[cw, "qualified_rank"]) if len(cw) >= 3 else (np.nan, np.nan)
-        ob = len(top10_b.intersection(set(b_res[b_res["is_qualified"]].head(10)["player_id"])))
-        ow = len(top10_w.intersection(set(w_res[w_res["is_qualified"]].head(10)["player_id"])))
+        sp_b = safe_spearman(
+            qb_ref.loc[cb, "qualified_rank"] if cb else [],
+            bq.loc[cb, "qualified_rank"] if cb else [],
+            min_samples=3,
+        )
+        sp_w = safe_spearman(
+            qw_ref.loc[cw, "qualified_rank"] if cw else [],
+            wq.loc[cw, "qualified_rank"] if cw else [],
+            min_samples=3,
+        )
+        rb, rw = sp_b["rho"], sp_w["rho"]
+        ob = len(top10_b.intersection(top_k_player_ids(bq_df, "crpi_score", k=10))) if (len(top10_b) == 10 and len(bq_df) >= 10) else np.nan
+        ow = len(top10_w.intersection(top_k_player_ids(wq_df, "crpi_score", k=10))) if (len(top10_w) == 10 and len(wq_df) >= 10) else np.nan
         rows.append({
             "scenario": label,
             "matches": int(sub_df["match_id"].nunique()),
             "qual_gate": f"{min_b}b/{min_m}m",
             "qualified_batters": len(bq),
             "common_batters": len(cb),
-            "batting_rho_vs_base": round(float(rb), 4),
+            "batting_rho_vs_base": round(float(rb), 4) if np.isfinite(rb) else np.nan,
+            "batting_rho_status": sp_b["status"],
             "batting_top10_overlap": ob,
             "qualified_bowlers": len(wq),
             "common_bowlers": len(cw),
-            "bowling_rho_vs_base": round(float(rw), 4),
+            "bowling_rho_vs_base": round(float(rw), 4) if np.isfinite(rw) else np.nan,
+            "bowling_rho_status": sp_w["status"],
             "bowling_top10_overlap": ow,
         })
     loco_df = pd.DataFrame(rows)

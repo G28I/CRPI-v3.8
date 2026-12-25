@@ -26,12 +26,17 @@ Zero future-season leakage:
 from typing import Dict, Tuple, Any, List
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr, kendalltau
 from sklearn.linear_model import Ridge, Lasso
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.preprocessing import StandardScaler
 
 from crpi_v38.src.config import DEFAULT_SMOOTHING_K, PRESSURE_PERCENTILE_DEFAULT, BURN_IN_YEAR
+from crpi_v38.src.stat_utils import (
+    safe_bootstrap_interval,
+    safe_kendall,
+    safe_spearman,
+    top_k_player_ids,
+)
 from crpi_v38.src.chronological_engine import (
     ERR_BENCHMARK,
     TIER_PAR_MAP,
@@ -377,34 +382,36 @@ def evaluate_with_paired_bootstrap(
     def _metrics(y_true, y_hat):
         mae = float(np.mean(np.abs(y_true - y_hat)))
         rmse = float(np.sqrt(np.mean((y_true - y_hat) ** 2)))
-        rho = float(spearmanr(y_true, y_hat)[0]) if np.std(y_hat) > 1e-12 else 0.0
-        tau = float(kendalltau(y_true, y_hat)[0]) if np.std(y_hat) > 1e-12 else 0.0
+        sp = safe_spearman(y_true, y_hat, min_samples=3)
+        kd = safe_kendall(y_true, y_hat, min_samples=3)
         t10 = len(set(np.argsort(-y_true)[:10]).intersection(set(np.argsort(-y_hat)[:10])))
-        return mae, rmse, rho, tau, t10
+        return mae, rmse, sp["rho"], kd["tau"], sp["status"], t10
 
-    ref_mae, ref_rmse, ref_rho, ref_tau, ref_t10 = _metrics(y, y_ref)
+    ref_mae, ref_rmse, ref_rho, ref_tau, ref_sp_status, ref_t10 = _metrics(y, y_ref)
 
     perf_rows = []
     paired_rows = []
+    min_ci_reps = 20 if n_boot >= 20 else max(1, n_boot)
     for m_label, col in MODEL_COL_MAP:
         yh = eval_df[col].values
-        mae, rmse, rho, tau, t10 = _metrics(y, yh)
+        mae, rmse, rho, tau, sp_status, t10 = _metrics(y, yh)
 
         b_rhos, d_maes, d_rmses, d_rhos, d_taus, d_t10s = [], [], [], [], [], []
         for idx in idx_mat:
             yi, yhi, yri = y[idx], yh[idx], y_ref[idx]
-            m_m, r_m, rh_m, ta_m, t_m = _metrics(yi, yhi)
-            m_r, r_r, rh_r, ta_r, t_r = _metrics(yi, yri)
-            if not np.isnan(rh_m):
+            m_m, r_m, rh_m, ta_m, _, t_m = _metrics(yi, yhi)
+            m_r, r_r, rh_r, ta_r, _, t_r = _metrics(yi, yri)
+            if np.isfinite(rh_m):
                 b_rhos.append(rh_m)
             d_maes.append(m_m - m_r)
             d_rmses.append(r_m - r_r)
-            if not (np.isnan(rh_m) or np.isnan(rh_r)):
+            if np.isfinite(rh_m) and np.isfinite(rh_r):
                 d_rhos.append(rh_m - rh_r)
-            if not (np.isnan(ta_m) or np.isnan(ta_r)):
+            if np.isfinite(ta_m) and np.isfinite(ta_r):
                 d_taus.append(ta_m - ta_r)
             d_t10s.append(float(t_m - t_r))
 
+        rho_ci = safe_bootstrap_interval(b_rhos, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
         perf_rows.append({
             "fold": fold_label,
             "discipline": discipline,
@@ -414,19 +421,33 @@ def evaluate_with_paired_bootstrap(
             "model": m_label,
             "mae": round(mae, 3),
             "rmse": round(rmse, 3),
-            "spearman_rho": round(rho, 4),
-            "rho_95ci_low": round(float(np.percentile(b_rhos, 2.5)), 4),
-            "rho_95ci_high": round(float(np.percentile(b_rhos, 97.5)), 4),
-            "kendall_tau": round(tau, 4),
+            "spearman_rho": round(float(rho), 4) if np.isfinite(rho) else np.nan,
+            "spearman_status": sp_status,
+            "rho_95ci_low": round(float(rho_ci["low"]), 4) if np.isfinite(rho_ci["low"]) else np.nan,
+            "rho_95ci_high": round(float(rho_ci["high"]), 4) if np.isfinite(rho_ci["high"]) else np.nan,
+            "rho_ci_status": rho_ci["status"],
+            "rho_valid_boot_reps": rho_ci["valid_count"],
+            "kendall_tau": round(float(tau), 4) if np.isfinite(tau) else np.nan,
             "top10_overlap": t10,
         })
 
         if col != "pred_conv_stat":
-            d_rho_lo, d_rho_hi = float(np.percentile(d_rhos, 2.5)), float(np.percentile(d_rhos, 97.5))
-            d_mae_lo, d_mae_hi = float(np.percentile(d_maes, 2.5)), float(np.percentile(d_maes, 97.5))
-            d_rmse_lo, d_rmse_hi = float(np.percentile(d_rmses, 2.5)), float(np.percentile(d_rmses, 97.5))
-            d_tau_lo, d_tau_hi = float(np.percentile(d_taus, 2.5)), float(np.percentile(d_taus, 97.5))
-            d_t10_lo, d_t10_hi = float(np.percentile(d_t10s, 2.5)), float(np.percentile(d_t10s, 97.5))
+            ci_mae = safe_bootstrap_interval(d_maes, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+            ci_rmse = safe_bootstrap_interval(d_rmses, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+            ci_rho = safe_bootstrap_interval(d_rhos, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+            ci_tau = safe_bootstrap_interval(d_taus, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+            ci_t10 = safe_bootstrap_interval(d_t10s, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+
+            d_rho_lo, d_rho_hi = ci_rho["low"], ci_rho["high"]
+            d_mae_lo, d_mae_hi = ci_mae["low"], ci_mae["high"]
+            d_rmse_lo, d_rmse_hi = ci_rmse["low"], ci_rmse["high"]
+            d_tau_lo, d_tau_hi = ci_tau["low"], ci_tau["high"]
+            d_t10_lo, d_t10_hi = ci_t10["low"], ci_t10["high"]
+
+            distinct = bool(
+                (np.isfinite(d_rho_lo) and np.isfinite(d_rho_hi) and d_rho_lo > 0 and d_rho_hi > 0)
+                or (np.isfinite(d_mae_lo) and np.isfinite(d_mae_hi) and d_mae_lo < 0 and d_mae_hi < 0)
+            )
             paired_rows.append({
                 "fold": fold_label,
                 "discipline": discipline,
@@ -435,16 +456,18 @@ def evaluate_with_paired_bootstrap(
                 "model": m_label,
                 "baseline_reference": "Baseline: Conventional Career SR/Econ",
                 "delta_mae": round(mae - ref_mae, 4),
-                "delta_mae_95ci": f"[{d_mae_lo:.3f}, {d_mae_hi:.3f}]",
+                "delta_mae_95ci": f"[{d_mae_lo:.3f}, {d_mae_hi:.3f}]" if np.isfinite(d_mae_lo) else "SUPPRESSED",
                 "delta_rmse": round(rmse - ref_rmse, 4),
-                "delta_rmse_95ci": f"[{d_rmse_lo:.3f}, {d_rmse_hi:.3f}]",
-                "delta_spearman_rho": round(rho - ref_rho, 4),
-                "delta_rho_95ci": f"[{d_rho_lo:.4f}, {d_rho_hi:.4f}]",
-                "delta_kendall_tau": round(tau - ref_tau, 4),
-                "delta_tau_95ci": f"[{d_tau_lo:.4f}, {d_tau_hi:.4f}]",
+                "delta_rmse_95ci": f"[{d_rmse_lo:.3f}, {d_rmse_hi:.3f}]" if np.isfinite(d_rmse_lo) else "SUPPRESSED",
+                "delta_spearman_rho": round(float(rho - ref_rho), 4) if (np.isfinite(rho) and np.isfinite(ref_rho)) else np.nan,
+                "delta_rho_95ci": f"[{d_rho_lo:.4f}, {d_rho_hi:.4f}]" if np.isfinite(d_rho_lo) else "SUPPRESSED",
+                "delta_rho_ci_status": ci_rho["status"],
+                "delta_rho_valid_boot_reps": ci_rho["valid_count"],
+                "delta_kendall_tau": round(float(tau - ref_tau), 4) if (np.isfinite(tau) and np.isfinite(ref_tau)) else np.nan,
+                "delta_tau_95ci": f"[{d_tau_lo:.4f}, {d_tau_hi:.4f}]" if np.isfinite(d_tau_lo) else "SUPPRESSED",
                 "delta_top10_overlap": t10 - ref_t10,
-                "delta_top10_95ci": f"[{d_t10_lo:.1f}, {d_t10_hi:.1f}]",
-                "statistically_distinct_from_conv_at_95pct": bool((d_rho_lo > 0 and d_rho_hi > 0) or (d_mae_lo < 0 and d_mae_hi < 0)),
+                "delta_top10_95ci": f"[{d_t10_lo:.1f}, {d_t10_hi:.1f}]" if np.isfinite(d_t10_lo) else "SUPPRESSED",
+                "statistically_distinct_from_conv_at_95pct": distinct,
             })
 
     return perf_rows, paired_rows, coverage_info

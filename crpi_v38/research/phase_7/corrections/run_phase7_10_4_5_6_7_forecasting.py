@@ -18,7 +18,6 @@ import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr, kendalltau
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
@@ -26,6 +25,7 @@ sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR
 from crpi_v38.src.crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+from crpi_v38.src.stat_utils import safe_kendall, safe_spearman, top_k_player_ids
 from crpi_v38.research.phase_7.forecasting.chronological_forecasting import (
     build_inner_fold,
     build_outer_fold,
@@ -40,17 +40,25 @@ CORR_DIR.mkdir(parents=True, exist_ok=True)
 PRED_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def reconcile_historical_oot_metrics(primary_base: pd.DataFrame) -> pd.DataFrame:
+def reconcile_historical_oot_metrics(
+    primary_base: pd.DataFrame,
+    allow_legacy_contaminated_reproduction: bool = False,
+) -> pd.DataFrame:
     """
-    Phase 7.10.6 (P7-R06): Forensic tracing of PHASE_5_1_FINAL_STATISTICAL_AUDIT.md lines 118-121:
+    Phase 7.10.6 (P7-R06): LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE.
+    Forensic tracing of PHASE_5_1_FINAL_STATISTICAL_AUDIT.md lines 118-121:
       2025 Bat:  n=82, rho=+0.1457, p=0.1915, tau=+0.1009, top10_overlap=0/10
       2025 Bowl: n=90, rho=+0.0253, p=0.8126, tau=+0.0182, top10_overlap=0/10
       2026 Bat:  n=58, rho=-0.1639, p=0.2189, tau=-0.1059, top10_overlap=0/10
       2026 Bowl: n=64, rho=+0.0087, p=0.9459, tau=-0.0069, top10_overlap=1/10
-    Configuration identified: Model D (use_tier_multiplier=True), Train <=2024 (min 50b / 5m)
-    vs Test season alone (min 25b / 3m), using legacy primary_pressure_baseline.parquet.
-    Also evaluates Model C (use_tier_multiplier=False) on same cutoffs for comparison.
+    Requires explicit opt-in via allow_legacy_contaminated_reproduction=True.
     """
+    if not allow_legacy_contaminated_reproduction:
+        raise RuntimeError(
+            "LEGACY CONTAMINATED REPRODUCTION BLOCKED (P7-R11): "
+            "reconcile_historical_oot_metrics() intentionally evaluates primary_pressure_baseline.parquet. "
+            "Pass allow_legacy_contaminated_reproduction=True explicitly for forensic reproduction."
+        )
     targets = [
         ("2025", "Batting", 82, 0.1457, 0.1915, 0.1009, 0),
         ("2025", "Bowling", 90, 0.0253, 0.8126, 0.0182, 0),
@@ -75,28 +83,40 @@ def reconcile_historical_oot_metrics(primary_base: pd.DataFrame) -> pd.DataFrame
                 tr_sub = tr_w_q
             te_sub = te_res[te_res["is_qualified"]].copy()
             m = tr_sub.merge(te_sub, on="player_id", suffixes=("_tr", "_te"))
-            rho, pval = spearmanr(m["crpi_score_tr"], m["crpi_score_te"])
-            tau, _ = kendalltau(m["crpi_score_tr"], m["crpi_score_te"])
-            t10 = len(set(tr_sub.head(10)["player_id"]).intersection(set(te_sub.head(10)["player_id"])))
-            abs_diff = abs(round(float(rho), 4) - rep_rho)
-            status = "HISTORICAL RESULT — EXACT REPRODUCTION (4-DEC MATCH)" if (tm_flag and len(m) == rep_n and abs_diff == 0.0 and round(float(tau), 4) == rep_tau) else "COMPARATIVE REFERENCE (MODEL C)"
+            sp = safe_spearman(m["crpi_score_tr"], m["crpi_score_te"], min_samples=3)
+            kd = safe_kendall(m["crpi_score_tr"], m["crpi_score_te"], min_samples=3)
+            rho, pval, tau = sp["rho"], sp["p_value"], kd["tau"]
+            t10 = (
+                len(top_k_player_ids(tr_sub, "crpi_score", k=10).intersection(top_k_player_ids(te_sub, "crpi_score", k=10)))
+                if len(tr_sub) >= 10 and len(te_sub) >= 10
+                else np.nan
+            )
+            abs_diff = abs(round(float(rho), 4) - rep_rho) if np.isfinite(rho) else np.nan
+            status = (
+                "HISTORICAL RESULT — EXACT REPRODUCTION (4-DEC MATCH)"
+                if (tm_flag and len(m) == rep_n and np.isfinite(abs_diff) and abs_diff == 0.0 and np.isfinite(tau) and round(float(tau), 4) == rep_tau)
+                else "COMPARATIVE REFERENCE (MODEL C)"
+            )
             rows.append({
                 "evaluation_season": int(te_yr),
                 "discipline": disc,
                 "model_tested": model_lbl,
+                "provenance_classification": "LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE",
                 "train_gate": "year<=2024: >=50 HP balls, >=5 matches",
                 "test_gate": f"year=={te_yr}: >=25 HP balls, >=3 matches",
                 "reported_n": rep_n,
                 "reproduced_n": int(len(m)),
                 "reported_spearman_rho": rep_rho,
-                "reproduced_spearman_rho": round(float(rho), 4),
-                "abs_rho_diff": round(abs_diff, 6),
+                "reproduced_spearman_rho": round(float(rho), 4) if np.isfinite(rho) else np.nan,
+                "spearman_status": sp["status"],
+                "abs_rho_diff": round(abs_diff, 6) if np.isfinite(abs_diff) else np.nan,
                 "reported_pval": rep_p,
-                "reproduced_pval": round(float(pval), 4),
+                "reproduced_pval": round(float(pval), 4) if np.isfinite(pval) else np.nan,
                 "reported_tau": rep_tau,
-                "reproduced_tau": round(float(tau), 4),
+                "reproduced_tau": round(float(tau), 4) if np.isfinite(tau) else np.nan,
+                "kendall_status": kd["status"],
                 "reported_top10_overlap": rep_ov,
-                "reproduced_top10_overlap": int(t10),
+                "reproduced_top10_overlap": int(t10) if np.isfinite(t10) else np.nan,
                 "source_artifact": "PHASE_5_1_FINAL_STATISTICAL_AUDIT.md:118-121",
                 "reproduction_command": "python -u crpi_v38/research/phase_7/corrections/run_phase7_10_4_5_6_7_forecasting.py",
                 "clearance_status": status,
@@ -128,9 +148,9 @@ def main():
     pd.DataFrame(prior_rows).to_csv(CORR_DIR / "HISTORICAL_PRIOR_INVARIANCE_RESULTS.csv", index=False)
     assert pert_df["invariance_pass"].all(), f"Perturbation invariance failure detected:\n{pert_df}"
 
-    # 2. Phase 7.10.6 Historical OOT Metric Reconciliation
-    print("Running Phase 7.10.6 Historical Predictive Metric Reconciliation...", flush=True)
-    recon_df = reconcile_historical_oot_metrics(primary_base)
+    # 2. Phase 7.10.6 Historical OOT Metric Reconciliation (explicit opt-in to forensic reproduction)
+    print("Running Phase 7.10.6 Historical Predictive Metric Reconciliation (LEGACY REPRODUCTION)...", flush=True)
+    recon_df = reconcile_historical_oot_metrics(primary_base, allow_legacy_contaminated_reproduction=True)
     recon_df.to_csv(CORR_DIR / "HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv", index=False)
 
     # 3. Phase 7.10.4 + 7.10.5 + 7.10.7 Clean Walk-Forward Forecasting + Paired Comparisons
