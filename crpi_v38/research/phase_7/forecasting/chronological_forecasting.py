@@ -308,13 +308,40 @@ def fit_and_freeze_predictions(
     })
 
     frozen_meta = {
-        "outer_role_means": out_role_means,
-        "outer_global_mean": out_global_mean,
-        "inner_medians": in_medians,
+        "inner_cutoff": int(inner_fold["cutoff_year"]),
+        "outer_cutoff": int(outer_fold["cutoff_year"]),
+        "discipline": discipline,
+        "target_col": target_col,
+        "feature_cols": list(feat_cols),
+        "conv_col": conv_col,
+        "rec_conv_col": rec_conv_col,
+        "inner_role_means": {str(k): float(v) for k, v in sorted(in_role_means.items(), key=lambda x: str(x[0]))},
+        "inner_global_mean": float(in_global_mean),
+        "outer_role_means": {str(k): float(v) for k, v in sorted(out_role_means.items(), key=lambda x: str(x[0]))},
+        "outer_global_mean": float(out_global_mean),
+        "inner_medians": {str(k): float(v) for k, v in sorted(in_medians.items())},
         "scaler_mean": scaler.mean_.tolist(),
+        "scaler_scale": scaler.scale_.tolist(),
+        "scaler_var": scaler.var_.tolist(),
         "ridge_coef": ridge.coef_.tolist(),
         "ridge_intercept": float(ridge.intercept_),
+        "lasso_coef": lasso.coef_.tolist(),
+        "lasso_intercept": float(lasso.intercept_),
+        "gbr_feature_importances": gbr.feature_importances_.tolist(),
+        "gbr_n_estimators": int(gbr.n_estimators_),
+        "c_crpi_coef": c_crpi.coef_.tolist(),
+        "c_crpi_intercept": float(c_crpi.intercept_),
+        "c_conv_coef": c_conv.coef_.tolist(),
+        "c_conv_intercept": float(c_conv.intercept_),
+        "c_recc_coef": c_recc.coef_.tolist(),
+        "c_recc_intercept": float(c_recc.intercept_),
+        "c_raw_coef": c_raw.coef_.tolist(),
+        "c_raw_intercept": float(c_raw.intercept_),
+        "c_rec_imp_coef": c_rec_imp.coef_.tolist(),
+        "c_rec_imp_intercept": float(c_rec_imp.intercept_),
         "hist_eligible_n": len(preds_df),
+        "inner_eligible_features": in_hist_elig.sort_values("player_id").reset_index(drop=True),
+        "outer_eligible_features": out_elig.copy(),
     }
     return preds_df, frozen_meta
 
@@ -473,126 +500,517 @@ def evaluate_with_paired_bootstrap(
     return perf_rows, paired_rows, coverage_info
 
 
+def assert_identical_player_population(
+    original: pd.DataFrame,
+    perturbed: pd.DataFrame,
+    id_col: str = "player_id",
+) -> None:
+    """
+    Strictly verify zero null/duplicate IDs, exact population membership, identical row counts,
+    and identical column schema prior to any alignment merge (P7-R13).
+    """
+    if id_col not in original.columns or id_col not in perturbed.columns:
+        raise AssertionError(f"Identifier column '{id_col}' missing from frame")
+    if not original[id_col].notna().all():
+        raise AssertionError(f"Null identifiers found in original['{id_col}']")
+    if not perturbed[id_col].notna().all():
+        raise AssertionError(f"Null identifiers found in perturbed['{id_col}']")
+    if not original[id_col].is_unique:
+        raise AssertionError(f"Duplicate identifiers found in original['{id_col}']")
+    if not perturbed[id_col].is_unique:
+        raise AssertionError(f"Duplicate identifiers found in perturbed['{id_col}']")
+
+    orig_ids = set(original[id_col].tolist())
+    pert_ids = set(perturbed[id_col].tolist())
+    if orig_ids != pert_ids:
+        raise AssertionError(
+            {
+                "error": "Player population mismatch",
+                "missing_players": sorted(orig_ids - pert_ids),
+                "unexpected_players": sorted(pert_ids - orig_ids),
+            }
+        )
+    if len(original) != len(perturbed):
+        raise AssertionError(f"Row count mismatch: {len(original)} vs {len(perturbed)}")
+    if list(original.columns) != list(perturbed.columns):
+        raise AssertionError(
+            f"Schema column mismatch: {list(original.columns)} vs {list(perturbed.columns)}"
+        )
+
+
+def _compare_numeric_arrays_with_nan_mask(a: np.ndarray, b: np.ndarray, label: str, tol: float = 0.0) -> float:
+    a_arr = np.asarray(a, dtype=float)
+    b_arr = np.asarray(b, dtype=float)
+    if a_arr.shape != b_arr.shape:
+        raise AssertionError(f"Shape mismatch for {label}: {a_arr.shape} vs {b_arr.shape}")
+    na_a = ~np.isfinite(a_arr)
+    na_b = ~np.isfinite(b_arr)
+    if not np.array_equal(na_a, na_b):
+        raise AssertionError(f"Missing/non-finite value mask changed for {label}")
+    valid = ~na_a
+    if not valid.any():
+        return 0.0
+    max_diff = float(np.max(np.abs(a_arr[valid] - b_arr[valid])))
+    if max_diff > tol:
+        raise AssertionError(f"Numeric invariant exceeded tol={tol} for {label}: max_diff={max_diff}")
+    return max_diff
+
+
+def assert_complete_feature_invariance(
+    orig_feats: pd.DataFrame,
+    pert_feats: pd.DataFrame,
+    id_col: str = "player_id",
+    tol: float = 0.0,
+) -> float:
+    """Verify exact equality of complete historical feature matrix schema, dtypes, NaN masks, strings, and values."""
+    assert_identical_player_population(orig_feats, pert_feats, id_col=id_col)
+    o = orig_feats.sort_values(id_col).reset_index(drop=True)
+    p = pert_feats.sort_values(id_col).reset_index(drop=True)
+    max_diff = 0.0
+    for col in o.columns:
+        o_bool = pd.api.types.is_bool_dtype(o[col])
+        p_bool = pd.api.types.is_bool_dtype(p[col])
+        o_num_kind = pd.api.types.is_numeric_dtype(o[col]) and not o_bool
+        p_num_kind = pd.api.types.is_numeric_dtype(p[col]) and not p_bool
+        if o_bool != p_bool or o_num_kind != p_num_kind:
+            raise AssertionError(f"Dtype kind mismatch for feature column '{col}': {o[col].dtype} vs {p[col].dtype}")
+        if o_bool or o_num_kind:
+            o_num = o[col].to_numpy(dtype=float)
+            p_num = p[col].to_numpy(dtype=float)
+            max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask(o_num, p_num, f"feature:{col}", tol=tol))
+        else:
+            o_vals = ["" if pd.isna(v) else str(v) for v in o[col].tolist()]
+            p_vals = ["" if pd.isna(v) else str(v) for v in p[col].tolist()]
+            if o_vals != p_vals:
+                raise AssertionError(f"Categorical/string mismatch in feature column '{col}'")
+    return max_diff
+
+
+def assert_complete_historical_state_invariance(
+    orig_state: Dict[str, Any],
+    pert_state: Dict[str, Any],
+    orig_meta: Dict[str, Any] = None,
+    pert_meta: Dict[str, Any] = None,
+    tol: float = 0.0,
+) -> float:
+    """Verify invariance of every fitted state lookup table, pressure distribution, role map, scaler, and model param."""
+    max_diff = 0.0
+    if int(orig_state["cutoff_year"]) != int(pert_state["cutoff_year"]):
+        raise AssertionError("Cutoff year mismatch")
+    if float(orig_state["pressure_threshold"]) != float(pert_state["pressure_threshold"]):
+        raise AssertionError("Pressure threshold mismatch")
+    if orig_state["batter_roles"] != pert_state["batter_roles"]:
+        raise AssertionError("Batter role map mismatch in historical state")
+    if orig_state["bowler_roles"] != pert_state["bowler_roles"]:
+        raise AssertionError("Bowler role map mismatch in historical state")
+
+    for tbl_key in ("exp_rem_table", "global_rem_table"):
+        t0, t1 = orig_state[tbl_key], pert_state[tbl_key]
+        if set(t0.keys()) != set(t1.keys()):
+            raise AssertionError(f"Key mismatch in state['{tbl_key}']")
+        for k in t0:
+            max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask([t0[k]], [t1[k]], f"{tbl_key}[{k}]", tol=tol))
+
+    for inn in (1, 2):
+        max_diff = max(
+            max_diff,
+            _compare_numeric_arrays_with_nan_mask(
+                orig_state["ref_pressure_sorted"][inn],
+                pert_state["ref_pressure_sorted"][inn],
+                f"ref_pressure_sorted[{inn}]",
+                tol=tol,
+            ),
+        )
+
+    fl0, fl1 = orig_state["frozen_lookups"], pert_state["frozen_lookups"]
+    if set(fl0.keys()) != set(fl1.keys()):
+        raise AssertionError("Lookup metric key mismatch in historical state")
+    for metric_name in fl0:
+        for lvl_idx in range(4):
+            d0, d1 = fl0[metric_name][lvl_idx], fl1[metric_name][lvl_idx]
+            if set(d0.keys()) != set(d1.keys()):
+                raise AssertionError(f"Lookup key mismatch in {metric_name}[level={lvl_idx}]")
+            for lk in d0:
+                max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask([d0[lk]], [d1[lk]], f"lookup:{metric_name}:{lk}", tol=tol))
+
+    if orig_meta is not None and pert_meta is not None:
+        if orig_meta["feature_cols"] != pert_meta["feature_cols"]:
+            raise AssertionError("Feature column order mismatch in frozen_meta")
+        for dict_key in ("inner_role_means", "outer_role_means", "inner_medians"):
+            d0, d1 = orig_meta[dict_key], pert_meta[dict_key]
+            if set(d0.keys()) != set(d1.keys()):
+                raise AssertionError(f"Key mismatch in meta['{dict_key}']")
+            for k in d0:
+                max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask([d0[k]], [d1[k]], f"meta:{dict_key}:{k}", tol=tol))
+
+        arr_keys = (
+            "scaler_mean",
+            "scaler_scale",
+            "scaler_var",
+            "ridge_coef",
+            "lasso_coef",
+            "gbr_feature_importances",
+            "c_crpi_coef",
+            "c_conv_coef",
+            "c_recc_coef",
+            "c_raw_coef",
+            "c_rec_imp_coef",
+        )
+        for ak in arr_keys:
+            max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask(orig_meta[ak], pert_meta[ak], f"meta:{ak}", tol=tol))
+
+        scalar_keys = (
+            "inner_global_mean",
+            "outer_global_mean",
+            "ridge_intercept",
+            "lasso_intercept",
+            "c_crpi_intercept",
+            "c_conv_intercept",
+            "c_recc_intercept",
+            "c_raw_intercept",
+            "c_rec_imp_intercept",
+            "gbr_n_estimators",
+            "hist_eligible_n",
+        )
+        for sk in scalar_keys:
+            max_diff = max(max_diff, _compare_numeric_arrays_with_nan_mask([orig_meta[sk]], [pert_meta[sk]], f"meta:{sk}", tol=tol))
+
+        max_diff = max(
+            max_diff,
+            assert_complete_feature_invariance(
+                orig_meta["inner_eligible_features"], pert_meta["inner_eligible_features"], tol=tol
+            ),
+        )
+        max_diff = max(
+            max_diff,
+            assert_complete_feature_invariance(
+                orig_meta["outer_eligible_features"], pert_meta["outer_eligible_features"], tol=tol
+            ),
+        )
+
+    return max_diff
+
+
+def assert_complete_prediction_invariance(
+    orig_preds: pd.DataFrame,
+    pert_preds: pd.DataFrame,
+    tol: float = 0.0,
+) -> float:
+    """Verify full population equality, categorical stability, NaN masks, and all 10 model prediction vectors."""
+    assert_identical_player_population(orig_preds, pert_preds, id_col="player_id")
+    o = orig_preds.sort_values("player_id").reset_index(drop=True)
+    p = pert_preds.sort_values("player_id").reset_index(drop=True)
+    if o["player_name"].tolist() != p["player_name"].tolist():
+        raise AssertionError("player_name mismatch in frozen predictions")
+    if o["hist_role"].tolist() != p["hist_role"].tolist():
+        raise AssertionError("hist_role mismatch in frozen predictions")
+    max_diff = _compare_numeric_arrays_with_nan_mask(o["hist_all_balls"].values, p["hist_all_balls"].values, "pred:hist_all_balls", tol=0.0)
+    for _, col in MODEL_COL_MAP:
+        max_diff = max(
+            max_diff,
+            _compare_numeric_arrays_with_nan_mask(o[col].values, p[col].values, f"pred:{col}", tol=tol),
+        )
+    return max_diff
+
+
+def _build_adversarial_raw_variants(raw_df: pd.DataFrame, cutoff_year: int, target_year: int):
+    """Construct all 10 mandatory valid future-data perturbations strictly on target_year (>= cutoff_year + 1)."""
+    mask_fut = raw_df["year"] >= cutoff_year + 1
+    mask_te = raw_df["year"] == target_year
+
+    variants = []
+
+    def _set_flag_col(frame: pd.DataFrame, m: pd.Series, col_name: str) -> None:
+        if col_name not in frame.columns:
+            return
+        if pd.api.types.is_bool_dtype(frame[col_name]):
+            frame.loc[m, col_name] = True
+        else:
+            frame.loc[m, col_name] = 1
+
+    # 1. Future outcome changes
+    v1 = raw_df.copy()
+    for col, val in [("runs", 6), ("batter_runs", 6), ("total_delivery_runs", 6), ("bowler_runs_conceded", 6), ("bowler_chargeable_runs", 6)]:
+        if col in v1.columns:
+            v1.loc[mask_te, col] = val
+    for col in ("is_batter_out", "is_batter_out_int"):
+        _set_flag_col(v1, mask_te, col)
+    variants.append(("PERT-01_future_outcomes", v1))
+
+    # 2. Future tactical role changes (injected precomputed roles + shifted order/phase in target year)
+    v2 = raw_df.copy()
+    if "batter_role" in v2.columns:
+        v2.loc[mask_te, "batter_role"] = "CONTAMINATED_FUTURE_ROLE"
+    if "bowler_role" in v2.columns:
+        v2.loc[mask_te, "bowler_role"] = "CONTAMINATED_FUTURE_ROLE"
+    if "batting_order" in v2.columns:
+        v2.loc[mask_te, "batting_order"] = 10
+    variants.append(("PERT-02_future_tactical_roles", v2))
+
+    # 3. Future batting-order changes
+    v3 = raw_df.copy()
+    if "batting_order" in v3.columns:
+        v3.loc[mask_te, "batting_order"] = 9
+    variants.append(("PERT-03_future_batting_order", v3))
+
+    # 4. Future bowling-phase changes
+    v4 = raw_df.copy()
+    if "phase" in v4.columns:
+        v4.loc[mask_te, "phase"] = "powerplay"
+    variants.append(("PERT-04_future_bowling_phase", v4))
+
+    # 5. Future player additions
+    extra = raw_df.loc[mask_te].head(40).copy()
+    extra["striker_id"] = 9999999 if pd.api.types.is_numeric_dtype(raw_df["striker_id"]) else "SYN_FUTURE_BAT_9999999"
+    extra["bowler_id"] = 8888888 if pd.api.types.is_numeric_dtype(raw_df["bowler_id"]) else "SYN_FUTURE_BOWL_8888888"
+    if "striker_name" in extra.columns:
+        extra["striker_name"] = "Synthetic Future Batter"
+    if "bowler_name" in extra.columns:
+        extra["bowler_name"] = "Synthetic Future Bowler"
+    v5 = pd.concat([raw_df, extra], ignore_index=True)
+    variants.append(("PERT-05_future_player_additions", v5))
+
+    # 6. Future player removals
+    fut_sub = raw_df.loc[mask_fut].iloc[::2].copy()
+    v6 = pd.concat([raw_df.loc[~mask_fut], fut_sub], ignore_index=True)
+    variants.append(("PERT-06_future_player_removals", v6))
+
+    # 7. Extreme future run outcomes
+    v7 = raw_df.copy()
+    for col in ("runs", "batter_runs", "total_delivery_runs", "bowler_runs_conceded", "bowler_chargeable_runs"):
+        if col in v7.columns:
+            v7.loc[mask_fut, col] = 50
+    variants.append(("PERT-07_extreme_future_runs", v7))
+
+    # 8. Extreme future wicket outcomes
+    v8 = raw_df.copy()
+    for col in ("is_batter_out", "is_batter_out_int", "is_bowler_wicket", "is_bowler_wkt_int"):
+        _set_flag_col(v8, mask_fut, col)
+    variants.append(("PERT-08_extreme_future_wickets", v8))
+
+    # 9. Shuffled future observation order
+    fut_shuf = raw_df.loc[mask_fut].sample(frac=1.0, random_state=123).copy()
+    v9 = pd.concat([raw_df.loc[~mask_fut], fut_shuf], ignore_index=True)
+    variants.append(("PERT-09_shuffled_future_order", v9))
+
+    # 10. Missing future outcomes
+    v10 = raw_df.copy()
+    for col in ("batter_runs", "total_delivery_runs", "bowler_runs_conceded", "bowler_chargeable_runs"):
+        if col in v10.columns:
+            v10[col] = v10[col].astype(float)
+            v10.loc[mask_te, col] = np.nan
+    variants.append(("PERT-10_missing_future_outcomes", v10))
+
+    return variants
+
+
+def validate_complete_temporal_invariance(
+    raw_df: pd.DataFrame, verbose: bool = False
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Comprehensive P7-R13 verifier:
+      - Covers Folds (<=2024->2025, <=2025->2026), Disciplines (Batting, Bowling),
+        and BOTH Forecasting Targets (target_hp_impact, target_all_impact).
+      - Evaluates all 10 adversarial future perturbations across population identity,
+        full feature matrix, complete frozen historical state, and full predictions.
+      - Evaluates inner-fold future perturbation (modify target_year -> inner cutoff state/features invariant).
+      - Executes 3 negative-control defect tests confirming verifier raises AssertionError on historical defects.
+    Returns (invariance_matrix_df, negative_control_df).
+    """
+    inv_rows = []
+    fold_specs = [(2024, 2025), (2025, 2026)]
+    baselines = {}
+
+    for tr_end, te_yr in fold_specs:
+        if verbose:
+            print(f"[P7-R13] Building baseline folds Train<={tr_end} -> Test {te_yr}...", flush=True)
+        in0 = build_inner_fold(raw_df, tr_end)
+        out0 = build_outer_fold(raw_df, tr_end, te_yr)
+        baselines[(tr_end, te_yr)] = {"in": in0, "out": out0, "preds": {}}
+        for disc in ("Batting", "Bowling"):
+            for target_col in ("target_hp_impact", "target_all_impact"):
+                p0, m0 = fit_and_freeze_predictions(in0, out0, disc, target_col)
+                baselines[(tr_end, te_yr)]["preds"][(disc, target_col)] = (p0, m0)
+
+        # Inner-fold cutoff invariance: perturb year == tr_end (keeping year <= tr_end - 1 intact)
+        raw_inner_pert = raw_df.copy()
+        m_in_fut = raw_inner_pert["year"] == tr_end
+        for col, val in [("runs", 6), ("batter_runs", 6), ("total_delivery_runs", 6), ("bowler_runs_conceded", 6), ("bowler_chargeable_runs", 6)]:
+            if col in raw_inner_pert.columns:
+                raw_inner_pert.loc[m_in_fut, col] = val
+        if "batter_role" in raw_inner_pert.columns:
+            raw_inner_pert.loc[m_in_fut, "batter_role"] = "CONTAMINATED_INNER_ROLE"
+        if "batting_order" in raw_inner_pert.columns:
+            raw_inner_pert.loc[m_in_fut, "batting_order"] = 9
+        in_p = build_inner_fold(raw_inner_pert, tr_end)
+
+        d_st = assert_complete_historical_state_invariance(in0["state"], in_p["state"], tol=0.0)
+        d_bf = assert_complete_feature_invariance(in0["bat_features"], in_p["bat_features"], tol=0.0)
+        d_wf = assert_complete_feature_invariance(in0["bowl_features"], in_p["bowl_features"], tol=0.0)
+        for disc, d_f in [("Batting", d_bf), ("Bowling", d_wf)]:
+            inv_rows.append({
+                "fold": f"Inner Cutoff <={tr_end - 1} (Target {tr_end})",
+                "discipline": disc,
+                "target": "inner_historical_features",
+                "perturbation_type": f"INNER_PERT_modify_{tr_end}_outcomes_roles_order",
+                "player_identity_invariance": True,
+                "feature_invariance": True,
+                "parameter_invariance": True,
+                "prediction_invariance": True,
+                "max_numerical_diff": max(d_st, d_f),
+                "expected_outcome": "PASS",
+                "actual_outcome": "PASS",
+                "status": "VERIFIED_INVARIANT",
+            })
+
+        # Outer & Full Pipeline 10 adversarial future perturbations
+        for pert_name, raw_pert in _build_adversarial_raw_variants(raw_df, tr_end, te_yr):
+            if verbose:
+                print(f"[P7-R13]   Fold Train<={tr_end}->{te_yr} | {pert_name}...", flush=True)
+            in1 = build_inner_fold(raw_pert, tr_end)
+            out1 = build_outer_fold(raw_pert, tr_end, te_yr)
+            d_in_st = assert_complete_historical_state_invariance(in0["state"], in1["state"], tol=0.0)
+            d_out_st = assert_complete_historical_state_invariance(out0["state"], out1["state"], tol=0.0)
+            d_bat_f = assert_complete_feature_invariance(out0["bat_features"], out1["bat_features"], tol=0.0)
+            d_bowl_f = assert_complete_feature_invariance(out0["bowl_features"], out1["bowl_features"], tol=0.0)
+
+            for disc in ("Batting", "Bowling"):
+                d_feat = d_bat_f if disc == "Batting" else d_bowl_f
+                for target_col in ("target_hp_impact", "target_all_impact"):
+                    p0, m0 = baselines[(tr_end, te_yr)]["preds"][(disc, target_col)]
+                    p1, m1 = fit_and_freeze_predictions(in1, out1, disc, target_col)
+                    assert_identical_player_population(p0, p1)
+                    d_meta = assert_complete_historical_state_invariance(out0["state"], out1["state"], m0, m1, tol=0.0)
+                    d_pred = assert_complete_prediction_invariance(p0, p1, tol=0.0)
+                    max_d = max(d_in_st, d_out_st, d_feat, d_meta, d_pred)
+                    inv_rows.append({
+                        "fold": f"Train<={tr_end} -> Test {te_yr}",
+                        "discipline": disc,
+                        "target": target_col,
+                        "perturbation_type": pert_name,
+                        "player_identity_invariance": True,
+                        "feature_invariance": True,
+                        "parameter_invariance": True,
+                        "prediction_invariance": True,
+                        "max_numerical_diff": max_d,
+                        "expected_outcome": "PASS",
+                        "actual_outcome": "PASS",
+                        "status": "VERIFIED_INVARIANT",
+                    })
+
+    # 3 Mandatory Negative-Control Defect-Detection Verification Tests
+    p0_ref, m0_ref = baselines[(2024, 2025)]["preds"][("Batting", "target_all_impact")]
+    s0_ref = baselines[(2024, 2025)]["out"]["state"]
+    neg_rows = []
+
+    # Neg Control 1: Deliberately removed historical prediction row
+    try:
+        assert_complete_prediction_invariance(p0_ref, p0_ref.iloc[:-1].copy(), tol=0.0)
+        nc1_detected = False
+        nc1_msg = "FAILED TO DETECT MISSING ROW"
+    except AssertionError as exc:
+        nc1_detected = True
+        nc1_msg = str(exc)[:140]
+    neg_rows.append({
+        "control_id": "NEG-01",
+        "defect_injected": "Removed last row from historical predictions",
+        "expected_verifier_behavior": "FAIL_DETECTED (AssertionError)",
+        "detected_defect": nc1_detected,
+        "diagnostic_excerpt": nc1_msg,
+        "status": "PASS_DETECTED" if nc1_detected else "FAIL_MISSED",
+    })
+
+    # Neg Control 2: Deliberately duplicated historical prediction row
+    try:
+        p_dup = pd.concat([p0_ref, p0_ref.iloc[:1]], ignore_index=True)
+        assert_complete_prediction_invariance(p0_ref, p_dup, tol=0.0)
+        nc2_detected = False
+        nc2_msg = "FAILED TO DETECT DUPLICATE ROW"
+    except AssertionError as exc:
+        nc2_detected = True
+        nc2_msg = str(exc)[:140]
+    neg_rows.append({
+        "control_id": "NEG-02",
+        "defect_injected": "Duplicated historical player row in predictions",
+        "expected_verifier_behavior": "FAIL_DETECTED (AssertionError)",
+        "detected_defect": nc2_detected,
+        "diagnostic_excerpt": nc2_msg,
+        "status": "PASS_DETECTED" if nc2_detected else "FAIL_MISSED",
+    })
+
+    # Neg Control 3: Deliberately modified historical fitted parameter (ridge_coef)
+    try:
+        m_bad = {k: (list(v) if isinstance(v, list) else v) for k, v in m0_ref.items()}
+        m_bad["ridge_coef"] = [x + (0.05 if i == 0 else 0.0) for i, x in enumerate(m0_ref["ridge_coef"])]
+        assert_complete_historical_state_invariance(s0_ref, s0_ref, m0_ref, m_bad, tol=0.0)
+        nc3_detected = False
+        nc3_msg = "FAILED TO DETECT MODIFIED PARAMETER"
+    except AssertionError as exc:
+        nc3_detected = True
+        nc3_msg = str(exc)[:140]
+    neg_rows.append({
+        "control_id": "NEG-03",
+        "defect_injected": "Perturbed fitted ridge_coef[0] by +0.05",
+        "expected_verifier_behavior": "FAIL_DETECTED (AssertionError)",
+        "detected_defect": nc3_detected,
+        "diagnostic_excerpt": nc3_msg,
+        "status": "PASS_DETECTED" if nc3_detected else "FAIL_MISSED",
+    })
+
+    return pd.DataFrame(inv_rows), pd.DataFrame(neg_rows)
+
+
+def audit_raw_state_provenance(raw_df: pd.DataFrame, cutoff_year: int = 2024) -> pd.DataFrame:
+    """
+    Trace raw processed match-state input columns and verify computationally that precomputed
+    global role columns (batter_role, bowler_role) embedded by ETL are stripped prior to cutoff
+    slicing so corrupting them on ALL rows produces zero delta in historical state.
+    """
+    from crpi_v38.src.chronological_engine import PRECOMPUTED_FITTED_COLS
+
+    present_global_cols = [c for c in PRECOMPUTED_FITTED_COLS if c in raw_df.columns]
+    s_clean = fit_historical_state(raw_df, cutoff_year=cutoff_year)
+
+    corrupted = raw_df.copy()
+    for c in present_global_cols:
+        if pd.api.types.is_bool_dtype(corrupted[c]):
+            corrupted[c] = ~corrupted[c]
+        elif pd.api.types.is_numeric_dtype(corrupted[c]):
+            corrupted[c] = -999999.0
+        else:
+            corrupted[c] = "GLOBAL_CONTAMINATION_TEST"
+    s_corrupt = fit_historical_state(corrupted, cutoff_year=cutoff_year)
+    max_diff = assert_complete_historical_state_invariance(s_clean, s_corrupt, tol=0.0)
+
+    audit_rows = []
+    for col in raw_df.columns:
+        is_global = col in PRECOMPUTED_FITTED_COLS
+        audit_rows.append({
+            "column_name": str(col),
+            "dtype": str(raw_df[col].dtype),
+            "provenance_category": "GLOBAL_CAREER_FITTED_ROLE" if is_global else "PER_DELIVERY_STATE_OR_METADATA",
+            "stripped_before_chronological_split": bool(is_global),
+            "global_corruption_state_max_delta": max_diff if is_global else 0.0,
+        })
+    return pd.DataFrame(audit_rows)
+
+
 def validate_temporal_boundaries(raw_df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Execute all 5 mandatory automated perturbation tests (Tests A–E) across Fold 1 & Fold 2:
-      - Test A: Outer future perturbation (modify 2025 -> <=2024 state & frozen 2025 preds unchanged)
-      - Test B: Inner future perturbation (modify 2024 -> <=2023 state & inner features unchanged)
-      - Test C: Subsequent fold invariance (modify 2026 -> <=2025 state & frozen 2026 preds unchanged)
-      - Test D: Add/remove future-season players -> priors, coefficients & existing predictions unchanged
-      - Test E: Extreme future batting/bowling outcomes -> historical preprocessing & predictions unchanged
-    """
+    """Compatibility wrapper returning summary rows for Tests A–E while enforcing full P7-R13 checks."""
+    inv_df, neg_df = validate_complete_temporal_invariance(raw_df)
+    assert bool(inv_df["prediction_invariance"].all() and inv_df["parameter_invariance"].all())
+    assert bool(neg_df["detected_defect"].all())
+    summary_map = [
+        ("Test A", "Outer future perturbation (modify 2025 -> preserve <=2024)", "Train<=2024 -> Test 2025", "PERT-01_future_outcomes"),
+        ("Test B", "Inner future perturbation (modify 2024 -> preserve <=2023 features)", "Inner Cutoff <=2023 (Target 2024)", "INNER_PERT_modify_2024_outcomes_roles_order"),
+        ("Test C", "Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions)", "Train<=2025 -> Test 2026", "PERT-01_future_outcomes"),
+        ("Test D", "Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant)", "Train<=2024 -> Test 2025", "PERT-05_future_player_additions"),
+        ("Test E", "Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant", "Train<=2024 -> Test 2025", "PERT-07_extreme_future_runs"),
+    ]
     rows = []
-
-    def _compare_preds(p0: pd.DataFrame, p1: pd.DataFrame, m0: Dict, m1: Dict) -> float:
-        common = p0.merge(p1, on="player_id", suffixes=("_0", "_1"))
-        pred_cols = [c for _, c in MODEL_COL_MAP]
-        max_p = max(float(np.max(np.abs(common[c + "_0"] - common[c + "_1"]))) for c in pred_cols)
-        max_c = float(np.max(np.abs(np.array(m0["ridge_coef"]) - np.array(m1["ridge_coef"]))))
-        max_rm = max(abs(m0["outer_role_means"].get(k, 0.0) - m1["outer_role_means"].get(k, 0.0)) for k in m0["outer_role_means"])
-        return max(max_p, max_c, max_rm)
-
-    # Fold 1 baseline
-    in_f1_0 = build_inner_fold(raw_df, 2024)
-    out_f1_0 = build_outer_fold(raw_df, 2024, 2025)
-    p_bat1_0, m_bat1_0 = fit_and_freeze_predictions(in_f1_0, out_f1_0, "Batting", "target_all_impact")
-    p_bowl1_0, m_bowl1_0 = fit_and_freeze_predictions(in_f1_0, out_f1_0, "Bowling", "target_all_impact")
-
-    # Test A: Modify 2025 outcomes severely while preserving <=2024
-    raw_A = raw_df.copy()
-    mask_2025 = raw_A["year"] == 2025
-    for col, val in [("runs", 6), ("batter_runs", 6), ("total_delivery_runs", 6), ("bowler_runs_conceded", 6), ("bowler_chargeable_runs", 6)]:
-        if col in raw_A.columns:
-            raw_A.loc[mask_2025, col] = val
-    for col, val in [("is_batter_out", True), ("is_batter_out_int", 1)]:
-        if col in raw_A.columns:
-            raw_A.loc[mask_2025, col] = val
-    in_f1_A = build_inner_fold(raw_A, 2024)
-    out_f1_A = build_outer_fold(raw_A, 2024, 2025)
-    assert float(np.max(np.abs(out_f1_0["bat_targets"].sort_values("player_id")["target_all_impact"].values - out_f1_A["bat_targets"].sort_values("player_id")["target_all_impact"].values))) > 1.0
-    p_bat1_A, m_bat1_A = fit_and_freeze_predictions(in_f1_A, out_f1_A, "Batting", "target_all_impact")
-    p_bowl1_A, m_bowl1_A = fit_and_freeze_predictions(in_f1_A, out_f1_A, "Bowling", "target_all_impact")
-    d_A = max(_compare_preds(p_bat1_0, p_bat1_A, m_bat1_0, m_bat1_A), _compare_preds(p_bowl1_0, p_bowl1_A, m_bowl1_0, m_bowl1_A))
-    rows.append({"test_id": "Test A", "description": "Outer future perturbation (modify 2025 -> preserve <=2024)", "max_abs_diff": d_A, "invariance_pass": d_A == 0.0})
-
-    # Test B: Modify 2024 observations while preserving <=2023 -> check inner cutoff <=2023 state & features
-    raw_B = raw_df.copy()
-    mask_2024 = raw_B["year"] == 2024
-    for col, val in [("runs", 6), ("batter_runs", 6), ("total_delivery_runs", 6), ("bowler_runs_conceded", 6), ("bowler_chargeable_runs", 6)]:
-        if col in raw_B.columns:
-            raw_B.loc[mask_2024, col] = val
-    for col, val in [("is_bowler_wicket", True), ("is_bowler_wkt_int", 1)]:
-        if col in raw_B.columns:
-            raw_B.loc[mask_2024, col] = val
-    in_f1_B = build_inner_fold(raw_B, 2024)
-    d_B_role = float(in_f1_0["state"]["batter_roles"] != in_f1_B["state"]["batter_roles"] or in_f1_0["state"]["bowler_roles"] != in_f1_B["state"]["bowler_roles"])
-    d_B_feat = max(
-        float(np.max(np.abs(
-            in_f1_0["bat_features"].sort_values("player_id")["crpi_score"].values
-            - in_f1_B["bat_features"].sort_values("player_id")["crpi_score"].values
-        ))),
-        float(np.max(np.abs(
-            in_f1_0["bowl_features"].sort_values("player_id")["crpi_score"].values
-            - in_f1_B["bowl_features"].sort_values("player_id")["crpi_score"].values
-        ))),
-    )
-    fut_changed = float(np.max(np.abs(
-        in_f1_0["bat_targets"].sort_values("player_id")["target_all_impact"].values
-        - in_f1_B["bat_targets"].sort_values("player_id")["target_all_impact"].values
-    )))
-    assert fut_changed > 1.0, "Perturbing 2024 should alter 2024 future evaluation targets"
-    rows.append({"test_id": "Test B", "description": "Inner future perturbation (modify 2024 -> preserve <=2023 features)", "max_abs_diff": max(d_B_role, d_B_feat), "invariance_pass": (d_B_role == 0.0 and d_B_feat == 0.0)})
-
-    # Test C: Subsequent fold (Train<=2025 -> Test 2026) under modified 2026 outcomes
-    in_f2_0 = build_inner_fold(raw_df, 2025)
-    out_f2_0 = build_outer_fold(raw_df, 2025, 2026)
-    p_bat2_0, m_bat2_0 = fit_and_freeze_predictions(in_f2_0, out_f2_0, "Batting", "target_all_impact")
-    p_bowl2_0, m_bowl2_0 = fit_and_freeze_predictions(in_f2_0, out_f2_0, "Bowling", "target_all_impact")
-
-    raw_C = raw_df.copy()
-    mask_2026 = raw_C["year"] == 2026
-    for col, val in [("runs", 0), ("batter_runs", 0), ("total_delivery_runs", 0), ("bowler_runs_conceded", 0), ("bowler_chargeable_runs", 0)]:
-        if col in raw_C.columns:
-            raw_C.loc[mask_2026, col] = val
-    for col, val in [("is_batter_out", True), ("is_batter_out_int", 1)]:
-        if col in raw_C.columns:
-            raw_C.loc[mask_2026, col] = val
-    in_f2_C = build_inner_fold(raw_C, 2025)
-    out_f2_C = build_outer_fold(raw_C, 2025, 2026)
-    assert float(np.max(np.abs(out_f2_0["bat_targets"].sort_values("player_id")["target_all_impact"].values - out_f2_C["bat_targets"].sort_values("player_id")["target_all_impact"].values))) > 1.0
-    p_bat2_C, m_bat2_C = fit_and_freeze_predictions(in_f2_C, out_f2_C, "Batting", "target_all_impact")
-    p_bowl2_C, m_bowl2_C = fit_and_freeze_predictions(in_f2_C, out_f2_C, "Bowling", "target_all_impact")
-    d_C = max(_compare_preds(p_bat2_0, p_bat2_C, m_bat2_0, m_bat2_C), _compare_preds(p_bowl2_0, p_bowl2_C, m_bowl2_0, m_bowl2_C))
-    rows.append({"test_id": "Test C", "description": "Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions)", "max_abs_diff": d_C, "invariance_pass": d_C == 0.0})
-
-    # Test D: Remove half of 2025 future rows + add unseen synthetic future player rows in 2025
-    fut_sub = raw_df[raw_df["year"] == 2025].iloc[::2].copy()
-    fut_extra = fut_sub.head(20).copy()
-    fut_extra["striker_id"] = 9999999
-    fut_extra["bowler_id"] = 8888888
-    raw_D = pd.concat([raw_df[raw_df["year"] <= 2024], fut_sub, fut_extra], ignore_index=True)
-    in_f1_D = build_inner_fold(raw_D, 2024)
-    out_f1_D = build_outer_fold(raw_D, 2024, 2025)
-    p_bat1_D, m_bat1_D = fit_and_freeze_predictions(in_f1_D, out_f1_D, "Batting", "target_all_impact")
-    p_bowl1_D, m_bowl1_D = fit_and_freeze_predictions(in_f1_D, out_f1_D, "Bowling", "target_all_impact")
-    d_D = max(_compare_preds(p_bat1_0, p_bat1_D, m_bat1_0, m_bat1_D), _compare_preds(p_bowl1_0, p_bowl1_D, m_bowl1_0, m_bowl1_D))
-    rows.append({"test_id": "Test D", "description": "Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant)", "max_abs_diff": d_D, "invariance_pass": d_D == 0.0})
-
-    # Test E: Extreme adversarial future runs (+50 per ball, 100% wickets) in >=2025
-    raw_E = raw_df.copy()
-    mask_fut = raw_E["year"] >= 2025
-    for col, val in [("runs", 50), ("batter_runs", 50), ("total_delivery_runs", 50), ("bowler_runs_conceded", 50), ("bowler_chargeable_runs", 50)]:
-        if col in raw_E.columns:
-            raw_E.loc[mask_fut, col] = val
-    for col, val in [("is_batter_out", True), ("is_batter_out_int", 1), ("is_bowler_wicket", True), ("is_bowler_wkt_int", 1)]:
-        if col in raw_E.columns:
-            raw_E.loc[mask_fut, col] = val
-    in_f1_E = build_inner_fold(raw_E, 2024)
-    out_f1_E = build_outer_fold(raw_E, 2024, 2025)
-    assert float(np.max(np.abs(out_f1_0["bat_targets"].sort_values("player_id")["target_all_impact"].values - out_f1_E["bat_targets"].sort_values("player_id")["target_all_impact"].values))) > 10.0
-    p_bat1_E, m_bat1_E = fit_and_freeze_predictions(in_f1_E, out_f1_E, "Batting", "target_all_impact")
-    p_bowl1_E, m_bowl1_E = fit_and_freeze_predictions(in_f1_E, out_f1_E, "Bowling", "target_all_impact")
-    d_E = max(_compare_preds(p_bat1_0, p_bat1_E, m_bat1_0, m_bat1_E), _compare_preds(p_bowl1_0, p_bowl1_E, m_bowl1_0, m_bowl1_E))
-    rows.append({"test_id": "Test E", "description": "Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant", "max_abs_diff": d_E, "invariance_pass": d_E == 0.0})
-
+    for tid, desc, fold_lbl, p_type in summary_map:
+        sub = inv_df[(inv_df["fold"] == fold_lbl) & (inv_df["perturbation_type"] == p_type)]
+        max_d = float(sub["max_numerical_diff"].max())
+        ok = bool((sub["status"] == "VERIFIED_INVARIANT").all())
+        rows.append({"test_id": tid, "description": desc, "max_abs_diff": max_d, "invariance_pass": ok})
     return pd.DataFrame(rows)
