@@ -8,6 +8,7 @@ without modifying or overwriting original November 17 rankings or Phase 4 files.
 """
 
 import sys
+import argparse
 import logging
 import time
 from pathlib import Path
@@ -29,6 +30,7 @@ from src.phase5_validation_engine import (
     run_preflight_reconciliation,
     run_four_model_comparison,
     run_stratified_match_bootstrap_1000,
+    run_causal_temporal_oot_validation,
     run_temporal_and_oot_validation,
     run_pressure_and_baseline_sensitivities,
     run_competition_calibration_and_burnin,
@@ -43,6 +45,16 @@ logger = logging.getLogger("05_phase5_validator")
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Stage 05: CRPI Phase 5 Validation Runner")
+    parser.add_argument(
+        "--legacy-repro",
+        action="store_true",
+        help=(
+            "Explicit opt-in to run LEGACY HISTORICAL REPRODUCTION (NOT LEAKAGE-FREE) "
+            "temporal validation to a scratch reproduction subfolder."
+        ),
+    )
+    args = parser.parse_args()
     start_time = time.time()
     logger.info("================================================================================")
     logger.info("CRPI v3.8 — IMPLEMENTATION PHASE 5: STATISTICAL VALIDATION & ROBUSTNESS TESTING")
@@ -98,10 +110,30 @@ def main():
     logger.info(f"  Mean Top-10 Batting Retention: {bat_boot.head(10)['top10_retention_prob'].mean()*100:.1f}%")
     logger.info(f"  Mean Top-10 Bowling Retention: {bowl_boot.head(10)['top10_retention_prob'].mean()*100:.1f}%")
 
-    # 6. Temporal and Out-of-Time Validation
-    temporal_df = run_temporal_and_oot_validation(df)
-    temporal_df.to_csv(PHASE5_EXPERIMENTAL_DIR / "phase5_temporal_validation.csv", index=False)
-    logger.info("[8/16] Temporal and out-of-time validation saved successfully.")
+    # 6. Causal Temporal Calibration & Out-of-Time Rank Stability (P7-R11)
+    raw_state_path = PROCESSED_DATA_DIR / "primary_state.parquet"
+    if not raw_state_path.exists():
+        raise FileNotFoundError(
+            f"Causal temporal validation requires raw state parquet at {raw_state_path}."
+        )
+    logger.info(f"Loading raw match-state parquet for causal temporal evaluation: {raw_state_path}...")
+    raw_state_df = pd.read_parquet(raw_state_path)
+    causal_temporal_df = run_causal_temporal_oot_validation(raw_state_df)
+    causal_temporal_df.to_csv(PHASE5_EXPERIMENTAL_DIR / "causal_temporal_validation.csv", index=False)
+    logger.info("[8/16] Causal temporal calibration & rank-stability saved successfully.")
+
+    if args.legacy_repro:
+        repro_dir = OUTPUTS_DIR / "phase_7" / "scratch" / "legacy_reproduction"
+        repro_dir.mkdir(parents=True, exist_ok=True)
+        legacy_df = run_temporal_and_oot_validation(
+            df, allow_legacy_contaminated_reproduction=True
+        )
+        legacy_df.to_csv(
+            repro_dir / "phase5_temporal_validation_legacy_repro.csv", index=False
+        )
+        logger.warning(
+            f"LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE saved to {repro_dir}."
+        )
 
     # 7. Parameter Sensitivity Grids (Pressure, Smoothing, Resilience, Qualifications)
     pressure_df, smoothing_df, resilience_df, qual_df = run_pressure_and_baseline_sensitivities(df, bat_candidate, bowl_candidate)
