@@ -29,24 +29,25 @@ Because `numpy==2.5.3` and `scipy==1.18.1` declare `Requires-Python: >=3.12`, `p
 
 - **Workspace Constructed:** Clean temporary copy (`crpi_7_10_ci_iso_*`) containing **only** `crpi_v38/src/`, standalone reference/chronological/bootstrap modules, and `test_cricket_arithmetic.py` + `test_phase7_synthetic_ci.py` (`Data/`, `crpi_v38/data/`, and `crpi_v38/outputs/` strictly absent).
 - **Strict Resolution Guard (`CRPI_STRICT_DATA_DIR=1`):** Executing `find_data_file('matches.csv')` with `CRPI_DATA_DIR` set to an empty directory cleanly refused fallback to workspace `Data/` and terminated with:
-  - `Please verify raw datasets exist in 'C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_83hqbnog\ws\Data' or set the 'CRPI_DATA_DIR' environment variable.`
+  - `Please verify raw datasets exist in 'C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_wyr4ji4t\ws\Data' or set the 'CRPI_DATA_DIR' environment variable.`
 - **Source Bytecode Check:** `python -m compileall -q crpi_v38/src crpi_v38/tests` exited `0`.
 
 ### Isolated Synthetic CI Pytest Output
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-rootdir: C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_83hqbnog\ws
+rootdir: C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_wyr4ji4t\ws
 configfile: pyproject.toml
 plugins: anyio-4.15.1, asyncio-1.4.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 21 items / 3 deselected / 18 selected
+collected 27 items / 3 deselected / 24 selected
 
-crpi_v38\tests\test_cricket_arithmetic.py ......                         [ 33%]
-crpi_v38\tests\test_phase7_synthetic_ci.py .......                       [ 72%]
-crpi_v38\tests\test_phase7_10_11_residual_integrity.py .....             [100%]
+crpi_v38\tests\test_cricket_arithmetic.py ......                         [ 25%]
+crpi_v38\tests\test_phase7_synthetic_ci.py .......                       [ 54%]
+crpi_v38\tests\test_phase7_10_11_residual_integrity.py .....             [ 75%]
+crpi_v38\tests\test_stage1_closure_regression.py ......                  [100%]
 
-================= 18 passed, 3 deselected in 64.99s (0:01:04) =================
+====================== 24 passed, 3 deselected in 28.56s ======================
 ```
 
 **Boundary Statement (`P7-R09`):** Passing isolated synthetic CI proves pure cricket arithmetic, Model C formula alignment, zero-variance/empty-slice edge guards, nested chronological perturbation invariance (`Tests A–E`), and small-sample synthetic bootstrap parity without proprietary data. It does **not** substitute for full-dataset (`826`-match Policy A) verification run locally under `@pytest.mark.requires_data`.

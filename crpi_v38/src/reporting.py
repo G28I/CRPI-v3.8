@@ -7,7 +7,7 @@ Cricket Pressure Reliability Intelligence (CRPI v3.8) - Rajasthan Royals SupeRR 
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Optional
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -553,137 +553,49 @@ $$\\text{{Tier Multiplier}} = \\frac{{\\sum \\text{{Multiplier}}(\\text{{Tier}})
 
 ---
 
-## 7. Deep-Dive Profiles & Red-Team Dossiers: Top 10 Batters
+## 7. Deep-Dive Profiles: Top 10 Batters (Derived from Model Input)
 
 ![Batting and Bowling Scatter](charts/crpi_vs_impact_scatter.png)
+""")
+        bat_boot_map = bat_boot.set_index("player_id").to_dict("index") if (len(bat_boot) > 0 and "player_id" in bat_boot.columns) else {}
+        for _, r in top10_bat.iterrows():
+            pid = r["player_id"]
+            binfo = bat_boot_map.get(pid, {})
+            ci_lo = binfo.get("rank_ci_90_low", np.nan)
+            ci_hi = binfo.get("rank_ci_90_high", np.nan)
+            ret = binfo.get("top10_retention_prob", np.nan)
+            ci_str = f"`[{ci_lo:.1f}, {ci_hi:.1f}]`" if pd.notna(ci_lo) and pd.notna(ci_hi) else "N/A"
+            ret_str = f"{float(ret) * 100.0:.1f}%" if pd.notna(ret) else "N/A"
+            f.write(
+                f"### {int(r['qualified_rank'])}. {r['player_name']} ({r['role']} | CRPI: {r['crpi_score']:.2f} | Rank #{int(r['qualified_rank'])})\n"
+                f"- **Quantitative Profile:** {int(r['hp_balls'])} HP balls, {int(r['hp_matches'])} HP matches, "
+                f"Impact Rate `{r['impact_rate']:+.2f}` runs/100b, Resilience `{r['resilience']:+.2f}`, MAD `{r['mad']:.2f}`.\n"
+                f"- **Bootstrap 90% CI:** {ci_str}, Top 10 retention probability: {ret_str}.\n\n"
+            )
 
-### 1. Naman Dhir (Top Order | CRPI: 62.72 | Rank #1)
-- **Quantitative Profile:** 237 HP balls, 23 HP matches, Impact Rate `+56.34` runs/100b, Resilience `+46.03` vs role peers, MAD `63.07`.
-- **Supporting Evidence:** Dhir exhibits explosive boundary generation in early-innings par deficits. In high-pressure powerplays and early middle overs, his scoring rate accelerates by +46 SR points relative to peers, turning potential powerplay collapses into above-par launchpads.
-- **Red-Team Critique:** Relatively concentrated match sample (23 pressure matches) compared to veterans like Miller or Tilak. If the shrinkage parameter $k_p$ were increased to 15, his rank would soften to #4.
-- **Bootstrap 90% CI:** `[1.0, 5.0]`, Top 10 retention probability: 96.0%.
+        f.write("""---
 
-### 2. Matthew Wade (Finisher | CRPI: 61.24 | Rank #2)
-- **Quantitative Profile:** 208 HP balls, 16 HP matches, Impact Rate `+53.35` runs/100b, Resilience `+37.08`, MAD `48.91`.
-- **Supporting Evidence:** Wade remains an elite situational death-overs closer. With an exceptional MAD of 48.91, his match-to-match consistency is significantly superior to volatile pinch-hitters.
-- **Red-Team Critique:** Limited volume in the recent 2025–2026 window; historical sample relies heavily on high-leverage ICC tournament chases and IPL death-over finishes.
-- **Bootstrap 90% CI:** `[1.0, 7.0]`, Top 10 retention probability: 91.0%.
-
-### 3. Namboori Tilak Varma (Middle Order | CRPI: 60.30 | Rank #3)
-- **Quantitative Profile:** 895 HP balls, 54 HP matches, Impact Rate `+30.41` runs/100b, Resilience `+41.00`, MAD `60.23`.
-- **Supporting Evidence:** The gold standard for modern middle-overs rescue batting. Facing nearly 900 pressure balls across 54 matches, Tilak combines massive evidence volume with a +41.0 resilience delta. When Mumbai Indians or India fell to 30/3, Tilak consistently rebuilt innings while maintaining boundary threat.
-- **Red-Team Critique:** Occasionally absorbs 6–8 dot balls during initial collapse stabilization before accelerating.
-- **Bootstrap 90% CI:** `[2.0, 4.0]`, Top 10 retention probability: 100.0%.
-
-### 4. Tim David (Finisher | CRPI: 60.23 | Rank #4)
-- **Quantitative Profile:** 521 HP balls, 46 HP matches, Impact Rate `+44.05` runs/100b, Resilience `+18.33`, MAD `54.77`.
-- **Supporting Evidence:** Pure death-over hitting power under extreme chase difficulty (RRR > 12.0). Produces +44.05 net runs per 100 balls against top-tier pace bowling.
-- **Red-Team Critique:** Susceptible to elite wrist-spin if brought in early during the middle overs before the 15th over.
-- **Bootstrap 90% CI:** `[2.0, 6.0]`, Top 10 retention probability: 98.0%.
-
-### 5. Moeen Ali (Finisher | CRPI: 59.33 | Rank #5)
-- **Quantitative Profile:** 270 HP balls, 30 HP matches, Impact Rate `-7.55`, Resilience `+83.38`, MAD `44.00`.
-- **Supporting Evidence:** Massive tactical resilience (+83.38 SR differential). Under pressure, Moeen shifts from conservative pacing to high-intent boundary hunting against spin matchups, accompanied by an ultra-low MAD of 44.00.
-- **Red-Team Critique:** Raw impact rate is weighed down by occasional low-score dismissals in desperate high-RRR chases.
-- **Bootstrap 90% CI:** `[3.0, 9.0]`, Top 10 retention probability: 88.0%.
-
-### 6. Tristan Stubbs (Finisher | CRPI: 58.51 | Rank #6)
-- **Quantitative Profile:** 561 HP balls, 42 HP matches, Impact Rate `+28.75`, Resilience `+15.57`, MAD `37.21`.
-- **Supporting Evidence:** Outstanding consistency: his MAD of 37.21 is among the lowest of any primary finisher in T20 cricket. Delivers 25–40 run clutch cameos with remarkable repeatability across Delhi Capitals and South Africa fixtures.
-- **Red-Team Critique:** Lower peak boundary percentage than David or Russell, relying heavily on 2s and placement.
-- **Bootstrap 90% CI:** `[4.0, 8.0]`, Top 10 retention probability: 95.0%.
-
-### 7. Shashank Singh (Finisher | CRPI: 57.84 | Rank #7)
-- **Quantitative Profile:** 379 HP balls, 30 HP matches, Impact Rate `+50.22`, Resilience `+21.39`, MAD `100.98`.
-- **Supporting Evidence:** Enormous ceiling in improbable death-over chases. Demonstrated multiple 200+ SR game-winning finishes in IPL 2024–2025.
-- **Red-Team Critique:** High dispersion (MAD 100.98) reflects boom-or-bust variance in single-match outcomes.
-- **Bootstrap 90% CI:** `[4.0, 11.0]`, Top 10 retention probability: 84.0%.
-
-### 8. Sikandar Raza (Middle Order | CRPI: 57.57 | Rank #8)
-- **Quantitative Profile:** 433 HP balls, 35 HP matches, Impact Rate `+5.11`, Resilience `+43.48`, MAD `39.31`.
-- **Supporting Evidence:** Exceptional tactical composure carrying middle orders under resource scarcity. High repeatability (MAD 39.31) and +43.48 resilience.
-- **Red-Team Critique:** Slightly lower boundary conversion rate on express pace (>145 kph).
-- **Bootstrap 90% CI:** `[5.0, 12.0]`, Top 10 retention probability: 86.0%.
-
-### 9. Fakhar Zaman (Top Order | CRPI: 57.33 | Rank #9)
-- **Quantitative Profile:** 156 HP balls, 13 HP matches, Impact Rate `+33.94`, Resilience `+24.66`, MAD `48.60`.
-- **Supporting Evidence:** Fearless intent against high par deficit in big tournament fixtures. High resilience against pace in the powerplay and early middle overs.
-- **Red-Team Critique:** Qualified on the border of match thresholds (13 matches, 156 balls).
-- **Bootstrap 90% CI:** `[6.0, 14.0]`, Top 10 retention probability: 78.0%.
-
-### 10. David Miller (Middle Order | CRPI: 57.09 | Rank #10)
-- **Quantitative Profile:** 658 HP balls, 55 HP matches, Impact Rate `+18.49`, Resilience `+26.75`, MAD `57.28`.
-- **Supporting Evidence:** Career-defining clutch pedigree. 658 pressure deliveries across 55 matches demonstrate that Miller's pressure performance is no fluke; he anchors and finishes tough chases with remarkable dependability.
-- **Red-Team Critique:** Pacing can appear slow in overs 11–14 if wickets have fallen at the other end.
-- **Bootstrap 90% CI:** `[6.0, 13.0]`, Top 10 retention probability: 89.0%.
-
----
-
-## 8. Deep-Dive Profiles & Red-Team Dossiers: Top 10 Bowlers
+## 8. Deep-Dive Profiles: Top 10 Bowlers (Derived from Model Input)
 
 ![Bootstrap Stability](charts/bootstrap_stability.png)
+""")
+        bowl_boot_map = bowl_boot.set_index("player_id").to_dict("index") if (len(bowl_boot) > 0 and "player_id" in bowl_boot.columns) else {}
+        for _, r in top10_bowl.iterrows():
+            pid = r["player_id"]
+            binfo = bowl_boot_map.get(pid, {})
+            ci_lo = binfo.get("rank_ci_90_low", np.nan)
+            ci_hi = binfo.get("rank_ci_90_high", np.nan)
+            ret = binfo.get("top10_retention_prob", np.nan)
+            ci_str = f"`[{ci_lo:.1f}, {ci_hi:.1f}]`" if pd.notna(ci_lo) and pd.notna(ci_hi) else "N/A"
+            ret_str = f"{float(ret) * 100.0:.1f}%" if pd.notna(ret) else "N/A"
+            f.write(
+                f"### {int(r['qualified_rank'])}. {r['player_name']} ({r['role']} | CRPI: {r['crpi_score']:.2f} | Rank #{int(r['qualified_rank'])})\n"
+                f"- **Quantitative Profile:** {int(r['hp_balls'])} HP balls, {int(r['hp_matches'])} HP matches, "
+                f"Impact Rate `{r['impact_rate']:+.2f}` runs prevented/100b, Resilience `{r['resilience']:+.2f}`, MAD `{r['mad']:.2f}`.\n"
+                f"- **Bootstrap 90% CI:** {ci_str}, Top 10 retention probability: {ret_str}.\n\n"
+            )
 
-### 1. R. Sai Kishore (Middle Specialist | CRPI: 62.63 | Rank #1)
-- **Quantitative Profile:** 167 HP balls, 13 HP matches, Impact Rate `+65.77` runs prevented/100b, Resilience `+2.60`, MAD `21.46`.
-- **Supporting Evidence:** Astronomical consistency (MAD 21.46 is the lowest in the entire bowling cohort). Sai Kishore chokes the scoring rate in overs 7–15 when batting teams attempt to counter-attack, generating dot-ball sequences and forcing high-risk dismissals.
-- **Red-Team Critique:** Protected role: rarely bowls the 19th or 20th over. His excellence is middle-overs chokehold.
-- **Bootstrap 90% CI:** `[1.0, 4.0]`, Top 10 retention probability: 97.0%.
-
-### 2. Abrar Ahmed (Middle Specialist | CRPI: 60.91 | Rank #2)
-- **Quantitative Profile:** 310 HP balls, 26 HP matches, Impact Rate `+65.99` runs prevented/100b, Resilience `+2.15`, MAD `73.74`.
-- **Supporting Evidence:** Exceptional wicket-taking potency under pressure. When the opposition is chasing aggressively, Abrar's mystery spin extracts mistimed lofted shots, yielding +65.99 runs prevented per 100 balls.
-- **Red-Team Critique:** Higher dispersion (MAD 73.74) due to occasional spells where batters target his googly.
-- **Bootstrap 90% CI:** `[1.0, 5.0]`, Top 10 retention probability: 96.0%.
-
-### 3. Sunil Narine (Middle Specialist | CRPI: 60.12 | Rank #3)
-- **Quantitative Profile:** 450 HP balls, 34 HP matches, Impact Rate `+47.12` runs prevented/100b, Resilience `+2.20`, MAD `55.65`.
-- **Supporting Evidence:** Decades of uncrackable pressure execution. 450 high-pressure deliveries with an economy rate 2.20 runs tighter under pressure than ordinary phases.
-- **Red-Team Critique:** Can be vulnerable if targeted by elite left-handers taking advantage of short square boundaries.
-- **Bootstrap 90% CI:** `[2.0, 5.0]`, Top 10 retention probability: 99.0%.
-
-### 4. Akeal Hosein (Powerplay Specialist | CRPI: 59.54 | Rank #4)
-- **Quantitative Profile:** 284 HP balls, 33 HP matches, Impact Rate `+54.32` runs prevented/100b, Resilience `+2.35`, MAD `78.92`.
-- **Supporting Evidence:** Premier powerplay stopper. Constrains batting attacks in overs 1–6 when batting sides attempt to attack under high par expectations.
-- **Red-Team Critique:** Restricted to early overs; rarely utilized at the death.
-- **Bootstrap 90% CI:** `[3.0, 7.0]`, Top 10 retention probability: 94.0%.
-
-### 5. Jamie Overton (Middle Specialist | CRPI: 59.18 | Rank #5)
-- **Quantitative Profile:** 239 HP balls, 18 HP matches, Impact Rate `+37.63`, Resilience `+4.58`, MAD `64.23`.
-- **Supporting Evidence:** Outstanding resilience delta (`+4.58` economy improvement under pressure). Uses heavy length and hard back-of-length bowling to stifle set batters.
-- **Red-Team Critique:** Susceptible to boundary leakage on pitches offering zero bounce or seam movement.
-- **Bootstrap 90% CI:** `[3.0, 8.0]`, Top 10 retention probability: 92.0%.
-
-### 6. Salman Mirza (Powerplay Specialist | CRPI: 59.09 | Rank #6)
-- **Quantitative Profile:** 124 HP balls, 12 HP matches, Impact Rate `+55.29`, Resilience `+1.17`, MAD `31.55`.
-- **Supporting Evidence:** Ultra-consistent new-ball execution (MAD 31.55). Demonstrates swing and seam discipline that severely curbs high-pressure powerplay starts.
-- **Red-Team Critique:** Near the minimum qualification boundary (124 balls, 12 matches); shrinkage weight appropriately adjusts his score.
-- **Bootstrap 90% CI:** `[4.0, 11.0]`, Top 10 retention probability: 86.0%.
-
-### 7. Mohammad Nawaz (Middle Specialist | CRPI: 58.68 | Rank #7)
-- **Quantitative Profile:** 258 HP balls, 24 HP matches, Impact Rate `+52.47`, Resilience `+1.19`, MAD `60.55`.
-- **Supporting Evidence:** Excellent defensive left-arm orthodox craft. Restricts middle-over acceleration with arm balls and tight trajectory.
-- **Red-Team Critique:** Famous high-profile failure in the final over of the 2022 T20 World Cup vs India; however, our objective data shows his overs 7–16 performance under pressure is top-tier.
-- **Bootstrap 90% CI:** `[5.0, 10.0]`, Top 10 retention probability: 91.0%.
-
-### 8. Sufiyan Muqeem (Middle Specialist | CRPI: 58.54 | Rank #8)
-- **Quantitative Profile:** 232 HP balls, 16 HP matches, Impact Rate `+62.89`, Resilience `+0.24`, MAD `54.65`.
-- **Supporting Evidence:** Left-arm wrist-spin mystery generates high wicket-to-ball ratios under pressure across both emerging tournaments and international exposure.
-- **Red-Team Critique:** Economy can leak if batters read the googly cleanly on flat decks.
-- **Bootstrap 90% CI:** `[5.0, 12.0]`, Top 10 retention probability: 87.0%.
-
-### 9. Kuldeep Yadav (Middle Specialist | CRPI: 57.60 | Rank #9)
-- **Quantitative Profile:** 706 HP balls, 54 HP matches, Impact Rate `+37.14`, Resilience `+2.84`, MAD `86.31`.
-- **Supporting Evidence:** Massive sample pedigree (706 high-pressure deliveries). Highest wicket count under pressure in the dataset. Continually breaks high-leverage partnerships.
-- **Red-Team Critique:** Higher match-to-match variance (MAD 86.31) when batters succeed in slogging against the spin.
-- **Bootstrap 90% CI:** `[6.0, 12.0]`, Top 10 retention probability: 92.0%.
-
-### 10. Anshul Kamboj (Powerplay Specialist | CRPI: 57.46 | Rank #10)
-- **Quantitative Profile:** 123 HP balls, 12 HP matches, Impact Rate `+45.03`, Resilience `+2.36`, MAD `66.90`.
-- **Supporting Evidence:** High-impact powerplay breakthroughs with upright seam movement under pressure in IPL and domestic high-stress fixtures.
-- **Red-Team Critique:** Meets the 120-ball qualification filter narrowly; benefited from exceptional 2024–2025 tournament spells.
-- **Bootstrap 90% CI:** `[6.0, 14.0]`, Top 10 retention probability: 82.0%.
-
----
+        f.write("""---
 
 ## 9. Supplementary All-Rounder Intelligence (ARI)
 

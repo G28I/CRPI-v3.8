@@ -158,7 +158,7 @@ def build_p7_payload(base_data: dict) -> dict:
         "wf_hp_impact": wf_all[wf_all["target"] == "target_hp_impact"].to_dict("records"),
         "paired_all_impact": paired_cmp[paired_cmp["target"] == "target_all_impact"].to_dict("records") if not paired_cmp.empty else [],
         "ext_bootstrap_reps": ext_par_n,
-        "tactical_shortlist": shortlist.head(20).to_dict("records"),
+        "tactical_shortlist": shortlist.to_dict("records"),
         "defects": defects.to_dict("records"),
         "perturbation": pert.to_dict("records"),
         "leakage_diff": orig_vs_safe.to_dict("records"),
@@ -448,11 +448,11 @@ def main():
     for png in (OUT_P7 / "charts").glob("p7_*.png"):
         shutil.copy2(png, REL_CHARTS / png.name)
 
-    # Save enriched JSON/JS strictly in professional_release/dashboard/
-    enriched_data = dict(base_data)
+    # Save enriched JSON/JS strictly in professional_release/dashboard/ (allow_nan=False enforces zero NaN)
+    enriched_data = _clean_json(dict(base_data))
     enriched_data["phase7"] = p7
-    (REL_DASH / "dashboard_data.json").write_text(json.dumps(enriched_data, indent=2), encoding="utf-8")
-    (REL_DASH / "dashboard_data.js").write_text("window.CRPI_DATA = " + json.dumps(enriched_data) + ";\n", encoding="utf-8")
+    (REL_DASH / "dashboard_data.json").write_text(json.dumps(enriched_data, indent=2, allow_nan=False), encoding="utf-8")
+    (REL_DASH / "dashboard_data.js").write_text("window.CRPI_DATA = " + json.dumps(enriched_data, allow_nan=False) + ";\n", encoding="utf-8")
 
     # Read immutable baseline dashboard template cleanly as read-only input
     html = (SRC_DASH / "index.html").read_text(encoding="utf-8")

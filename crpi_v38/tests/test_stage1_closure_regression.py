@@ -16,6 +16,9 @@ from crpi_v38.src.crpi_scoring import (
 )
 from crpi_v38.src.reporting import write_master_methodology_report
 from crpi_v38.research.phase_7.forecasting.chronological_forecasting import classify_ci_direction
+from crpi_v38.research.phase_7.tactical_intelligence.run_phase7_7_tactical_intelligence import (
+    build_reliability_aware_shortlist,
+)
 
 
 def _make_delivery(
@@ -202,27 +205,30 @@ def test_c1_03_direction_aware_significance_fixtures():
 
 @pytest.mark.synthetic_ci
 @pytest.mark.tier2_synthetic_integration
-def test_c1_04_shortlist_dynamic_vs_fixed_and_tiebreak(tmp_path):
-    # Verify deterministic shortlist sorting handles missing values, ties, and discipline separation
-    boot_rows = [
-        {"discipline": "Bowling", "player_id": 20, "player_name": "P_Tie_B", "dr_ba_uncond_top10_pct": 50.0, "dr_ba_cond_top10_pct": 60.0, "dr_ba_eval_pct": 83.3, "dr_ba_median_rank": 5.0, "dr_ba_ci90_low": 2.0, "dr_ba_ci90_high": 12.0, "dr_ba_role_switch_pct": 10.0, "p6_uncond_top10_pct": 90.0},
-        {"discipline": "Bowling", "player_id": 10, "player_name": "P_Tie_A", "dr_ba_uncond_top10_pct": 50.0, "dr_ba_cond_top10_pct": 55.0, "dr_ba_eval_pct": 90.9, "dr_ba_median_rank": 6.0, "dr_ba_ci90_low": 3.0, "dr_ba_ci90_high": 11.0, "dr_ba_role_switch_pct": 5.0, "p6_uncond_top10_pct": 10.0},
-        {"discipline": "Batting", "player_id": 10, "player_name": "P_Tie_A", "dr_ba_uncond_top10_pct": 5.0, "dr_ba_cond_top10_pct": 5.0, "dr_ba_eval_pct": 100.0, "dr_ba_median_rank": 40.0, "dr_ba_ci90_low": 20.0, "dr_ba_ci90_high": 70.0, "dr_ba_role_switch_pct": 2.0, "p6_uncond_top10_pct": 5.0},
-        {"discipline": "Bowling", "player_id": 30, "player_name": "P_Missing", "dr_ba_uncond_top10_pct": np.nan, "dr_ba_cond_top10_pct": np.nan, "dr_ba_eval_pct": np.nan, "dr_ba_median_rank": np.nan, "dr_ba_ci90_low": np.nan, "dr_ba_ci90_high": np.nan, "dr_ba_role_switch_pct": np.nan, "p6_uncond_top10_pct": 95.0},
-    ]
-    bdf = pd.DataFrame(boot_rows)
-    bowl = bdf[bdf["discipline"] == "Bowling"].copy()
-    bowl["crpi_score"] = [60.0, 60.0, 70.0]  # P_Tie_A & P_Tie_B tied at 50% ret & 60.0 score -> id 10 < 20 wins; NaN goes last
-    sorted_bowl = bowl.sort_values(
-        ["dr_ba_uncond_top10_pct", "crpi_score", "player_id"],
-        ascending=[False, False, True],
-        na_position="last",
-    )
-    assert sorted_bowl["player_id"].tolist() == [10, 20, 30]
-    # Discipline lookup must keep Batting id=10 distinct from Bowling id=10
-    bmap = bdf.set_index(["discipline", "player_id"]).to_dict("index")
-    assert bmap[("Bowling", 10)]["dr_ba_uncond_top10_pct"] == 50.0
-    assert bmap[("Batting", 10)]["dr_ba_uncond_top10_pct"] == 5.0
+def test_c1_04_shortlist_dynamic_vs_fixed_and_tiebreak():
+    # Invoke production build_reliability_aware_shortlist() directly on synthetic matrix
+    mat = pd.DataFrame([
+        {"discipline": "Bowling", "qualified_rank": 2, "player_id": 20, "player_name": "P_Tie_B", "role": "Middle Specialist", "crpi_score": 60.0, "hp_matches": 15, "hp_balls": 150, "uncond_retention_pct": 50.0, "cond_retention_pct": 60.0, "qual_prob_pct": 83.3, "median_rank": 5.0, "ci_90_low": 2.0, "ci_90_high": 12.0, "role_switch_pct": 10.0, "p6_fixed_uncond_retention_pct": 90.0, "historical_p6_fixed_role_reliability_tier": "High", "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY", "reliability_tier": "High"},
+        {"discipline": "Bowling", "qualified_rank": 3, "player_id": 10, "player_name": "P_Tie_A", "role": "Middle Specialist", "crpi_score": 60.0, "hp_matches": 16, "hp_balls": 160, "uncond_retention_pct": 50.0, "cond_retention_pct": 55.0, "qual_prob_pct": 90.9, "median_rank": 6.0, "ci_90_low": 3.0, "ci_90_high": 11.0, "role_switch_pct": 5.0, "p6_fixed_uncond_retention_pct": 10.0, "historical_p6_fixed_role_reliability_tier": "Low", "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY", "reliability_tier": "Low"},
+        {"discipline": "Batting", "qualified_rank": 1, "player_id": 10, "player_name": "P_Tie_A", "role": "Opener", "crpi_score": 61.0, "hp_matches": 18, "hp_balls": 180, "uncond_retention_pct": 5.0, "cond_retention_pct": 5.0, "qual_prob_pct": 100.0, "median_rank": 40.0, "ci_90_low": 20.0, "ci_90_high": 70.0, "role_switch_pct": 2.0, "p6_fixed_uncond_retention_pct": 5.0, "historical_p6_fixed_role_reliability_tier": "Low", "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY", "reliability_tier": "Low"},
+        {"discipline": "Bowling", "qualified_rank": 1, "player_id": 30, "player_name": "P_Missing", "role": "Death Specialist", "crpi_score": 70.0, "hp_matches": 12, "hp_balls": 125, "uncond_retention_pct": np.nan, "cond_retention_pct": np.nan, "qual_prob_pct": np.nan, "median_rank": np.nan, "ci_90_low": np.nan, "ci_90_high": np.nan, "role_switch_pct": np.nan, "p6_fixed_uncond_retention_pct": 95.0, "historical_p6_fixed_role_reliability_tier": "High", "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY", "reliability_tier": "High"},
+    ])
+    sl = build_reliability_aware_shortlist(mat, top_n=15)
+    bowl_sl = sl[sl["discipline"] == "Bowling"]
+    bat_sl = sl[sl["discipline"] == "Batting"]
+
+    # Production sorting: dynamic uncond_retention_pct desc (not p6_fixed), crpi_score desc, player_id asc, NaN last
+    assert bowl_sl["player_id"].tolist() == [10, 20, 30]
+    assert bowl_sl.loc[bowl_sl["player_id"] == 30, "ci_90"].iloc[0] == "NA"
+    # Discipline separation for identical player_id=10
+    assert bat_sl.loc[bat_sl["player_id"] == 10, "uncond_retention_pct"].iloc[0] == 5.0
+    assert bowl_sl.loc[bowl_sl["player_id"] == 10, "uncond_retention_pct"].iloc[0] == 50.0
+    assert bowl_sl["dynamic_reliability_classification"].eq("NOT_DEFINED_HISTORICAL_P6_TIER_ONLY").all()
+
+    # Duplicate player_id within same discipline must be rejected by production shortlist builder
+    dup_mat = pd.concat([mat, mat.iloc[[0]]], ignore_index=True)
+    with pytest.raises(AssertionError, match="Duplicate or null player_id"):
+        build_reliability_aware_shortlist(dup_mat, top_n=15)
 
 
 # =============================================================================
@@ -270,6 +276,8 @@ def test_c1_05_reporting_reflects_actual_crossover_and_inputs(tmp_path):
     txt1 = r1.read_text(encoding="utf-8")
     assert "12 unique players" in txt1
     assert "31 players" not in txt1
+    assert "Naman Dhir (Top Order | CRPI: 62.72 | Rank #1)" not in txt1
+    assert "1. B1 (Opener | CRPI: 65.00 | Rank #1)" in txt1
     assert "proving that our competition tier calibration successfully normalizes" not in txt1
     assert "rho = 0.123" in txt1
 

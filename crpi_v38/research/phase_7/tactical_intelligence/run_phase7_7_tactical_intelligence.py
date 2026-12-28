@@ -199,15 +199,31 @@ def compute_player_intelligence_matrix(df: pd.DataFrame, out_dir: Path = OUT_DIR
     mat = pd.DataFrame(rows)
     mat.to_csv(out_dir / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv", index=False)
 
-    # Reliability-aware shortlist analysis using Phase 7.3 dynamic-role baseline-aware retention + deterministic tie-breaking
+    short_df = build_reliability_aware_shortlist(mat, top_n=15)
+    short_df.to_csv(out_dir / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv", index=False)
+    write_tactical_reports(mat, out_dir=out_dir)
+    return mat
+
+
+def build_reliability_aware_shortlist(mat: pd.DataFrame, top_n: int = 15) -> pd.DataFrame:
+    """
+    Build the reliability-aware shortlist using Phase 7.3 dynamic-role baseline-aware
+    unconditional retention with deterministic tie-breaking (uncond_retention_pct desc,
+    crpi_score desc, player_id asc). Keeps Batting and Bowling strictly separate.
+    """
     short_rows = []
     for disc in ["Batting", "Bowling"]:
         sub = mat[mat["discipline"] == disc].copy()
+        if len(sub) == 0:
+            continue
+        assert sub["player_id"].notna().all() and sub["player_id"].is_unique, (
+            f"Duplicate or null player_id in {disc} matrix"
+        )
         rel_sorted = sub.sort_values(
             ["uncond_retention_pct", "crpi_score", "player_id"],
             ascending=[False, False, True],
             na_position="last",
-        ).head(15)
+        ).head(top_n)
         for rank_rel, (_, rr) in enumerate(rel_sorted.iterrows(), start=1):
             ci_str = (
                 f"[{rr['ci_90_low']:.0f}, {rr['ci_90_high']:.0f}]"
@@ -224,20 +240,116 @@ def compute_player_intelligence_matrix(df: pd.DataFrame, out_dir: Path = OUT_DIR
                 "crpi_score": rr["crpi_score"],
                 "hp_matches": rr["hp_matches"],
                 "hp_balls": rr["hp_balls"],
-                "bootstrap_source": rr["bootstrap_source"],
+                "bootstrap_source": rr.get("bootstrap_source", "Phase 7.3 Dynamic-Role Baseline-Aware (1,000 reps)"),
                 "uncond_retention_pct": rr["uncond_retention_pct"],
-                "cond_retention_pct": rr["cond_retention_pct"],
-                "qual_prob_pct": rr["qual_prob_pct"],
+                "cond_retention_pct": rr.get("cond_retention_pct", np.nan),
+                "qual_prob_pct": rr.get("qual_prob_pct", np.nan),
                 "median_rank": rr["median_rank"],
                 "ci_90": ci_str,
-                "role_switch_pct": rr["role_switch_pct"],
-                "p6_fixed_uncond_retention_pct": rr["p6_fixed_uncond_retention_pct"],
-                "historical_p6_fixed_role_reliability_tier": rr["historical_p6_fixed_role_reliability_tier"],
-                "dynamic_reliability_classification": rr["dynamic_reliability_classification"],
-                "reliability_tier": rr["reliability_tier"],
+                "role_switch_pct": rr.get("role_switch_pct", np.nan),
+                "p6_fixed_uncond_retention_pct": rr.get("p6_fixed_uncond_retention_pct", np.nan),
+                "historical_p6_fixed_role_reliability_tier": rr.get("historical_p6_fixed_role_reliability_tier", rr.get("reliability_tier", "Unclassified")),
+                "dynamic_reliability_classification": rr.get("dynamic_reliability_classification", "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY"),
+                "reliability_tier": rr.get("reliability_tier", "Unclassified"),
             })
-    pd.DataFrame(short_rows).to_csv(out_dir / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv", index=False)
-    return mat
+    return pd.DataFrame(short_rows)
+
+
+def _fmt_imp(v) -> str:
+    return f"{float(v):+.1f}" if pd.notna(v) else "NaN"
+
+
+def _fmt_rate(v, dec: int = 1) -> str:
+    return f"{float(v):.{dec}f}" if pd.notna(v) else "NaN"
+
+
+def write_tactical_reports(mat: pd.DataFrame, out_dir: Path = OUT_DIR) -> None:
+    """Regenerate tactical intelligence markdown reports directly from the evidence matrix."""
+    out_dir = Path(out_dir)
+    bat10 = mat[(mat["discipline"] == "Batting") & (mat["qualified_rank"] <= 10)].sort_values("qualified_rank")
+    bowl10 = mat[(mat["discipline"] == "Bowling") & (mat["qualified_rank"] <= 10)].sort_values("qualified_rank")
+
+    lines = [
+        "# TACTICAL_ROLE_INTELLIGENCE_REPORT.md — Observable Matchup, Phase & Innings Profiling",
+        "",
+        f"**Stage:** Phase 7.7 / Stage 1 Closure — Tactical Role Intelligence Matrix (`{len(mat)}` Qualified Records)  ",
+        "**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv)",
+        "",
+        "*Methodological Note: Every rate and split below is computed strictly from observable ball-by-ball fields (`pace_or_spin`, `batting_type`, `bowling_type`, `phase`, `innings`) on high-pressure (`Q >= 70`) deliveries. Bowling economy and tactical impact include bowler-chargeable runs from wides and no-balls with legal-ball denominators (`>= 15` legal balls gate).*",
+        "",
+        "---",
+        "",
+        "## 1. Top 10 Batters — Tactical Matchup & Innings Context Profiles (CRPI Impact = runs added / 100b)",
+        "",
+        "| Rank | Batter | Role (Hand) | Death Share | `vs Pace` Impact (SR) | `vs Spin` Impact (SR) | Setting `Inn 1` Impact | Chasing `Inn 2` Impact |",
+        "|---:|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for _, r in bat10.iterrows():
+        lines.append(
+            f"| {int(r['qualified_rank'])} | {r['player_name']} | {r['role']} ({r['handed_or_style']}) | "
+            f"{r['death_share_pct']:.1f}% | **{_fmt_imp(r['vs_pace_or_rhb_impact'])}** ({_fmt_rate(r['vs_pace_or_rhb_rate'], 1)}) | "
+            f"**{_fmt_imp(r['vs_spin_or_lhb_impact'])}** ({_fmt_rate(r['vs_spin_or_lhb_rate'], 1)}) | "
+            f"{_fmt_imp(r['inn1_impact'])} | {_fmt_imp(r['inn2_impact'])} |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 2. Top 10 Bowlers — Handedness & Phase Containment Profiles (CRPI Impact = runs prevented / 100b)",
+        "",
+        "| Rank | Bowler | Role (Style) | PP / Death Share (%) | `vs RHB` Impact (Econ) | `vs LHB` Impact (Econ) | `Inn 1` / `Inn 2` Impact |",
+        "|---:|---|---|---:|---:|---:|---:|",
+    ])
+    for _, r in bowl10.iterrows():
+        lines.append(
+            f"| {int(r['qualified_rank'])} | {r['player_name']} | {r['role']} ({r['handed_or_style']}) | "
+            f"{r['pp_share_pct']:.1f}% / {r['death_share_pct']:.1f}% | "
+            f"**{_fmt_imp(r['vs_pace_or_rhb_impact'])}** ({_fmt_rate(r['vs_pace_or_rhb_rate'], 2)}) | "
+            f"**{_fmt_imp(r['vs_spin_or_lhb_impact'])}** ({_fmt_rate(r['vs_spin_or_lhb_rate'], 2)}) | "
+            f"{_fmt_imp(r['inn1_impact'])} / {_fmt_imp(r['inn2_impact'])} |"
+        )
+
+    (out_dir / "TACTICAL_ROLE_INTELLIGENCE_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Contextual comparisons derived strictly from mat
+    by_name_bat = mat[mat["discipline"] == "Batting"].set_index("player_name")
+    by_name_bowl = mat[mat["discipline"] == "Bowling"].set_index("player_name")
+
+    def _b(name):
+        return by_name_bat.loc[name]
+
+    def _w(name):
+        return by_name_bowl.loc[name]
+
+    wade, shashank, tilak = _b("Matthew Wade"), _b("Shashank Singh"), _b("Namboori Tilak Varma")
+    russell, miller, ashutosh = _b("Andre Russell"), _b("David Miller"), _b("Ashutosh Sharma")
+    abrar, narine, mahedi = _w("Abrar Ahmed"), _w("Sunil Narine"), _w("Mahedi Hasan")
+    sai, kuldeep, rabada = _w("Sai Kishore"), _w("Kuldeep Yadav"), _w("Kagiso Rabada")
+
+    comp_lines = [
+        "# CONTEXTUAL_PLAYER_COMPARISON_REPORT.md — Multi-Axis Comparison Case Studies",
+        "",
+        "**Stage:** Phase 7.7 / Stage 1 Closure — Contextual Player Evaluation Beyond Raw Rank  ",
+        "**Backing Data:** [PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv](PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv), [EMERGING_CROSSOVER_CORRECTED.csv](../competition_calibration/EMERGING_CROSSOVER_CORRECTED.csv)",
+        "",
+        "---",
+        "",
+        "## 1. Illustrative Pairwise Tactical Contrasts (Derived from Corrected Matrix)",
+        "",
+        "1. **Pace Finisher Polarity vs Balanced Symmetry:**",
+        f"   - **Matthew Wade (`#{int(wade['qualified_rank'])}`)** scores `{wade['crpi_score']:.2f}` (`{int(wade['hp_matches'])}m`, `{int(wade['hp_balls'])}b`) behind pace death hitting (`{_fmt_imp(wade['vs_pace_or_rhb_impact'])}` vs pace, `{_fmt_rate(wade['vs_pace_or_rhb_rate'], 1)}` SR, `{_fmt_imp(wade['inn2_impact'])}` Inn 2) vs `{_fmt_imp(wade['vs_spin_or_lhb_impact'])}` vs spin (`{_fmt_rate(wade['vs_spin_or_lhb_rate'], 1)}` SR) across `{wade['death_share_pct']:.1f}%` death overs.",
+        f"   - **Shashank Singh (`#{int(shashank['qualified_rank'])}`, `{shashank['crpi_score']:.2f}`)** and **Namboori Tilak Varma (`#{int(tilak['qualified_rank'])}`, `{tilak['crpi_score']:.2f}`)** provide symmetric pace/spin splits (`{_fmt_imp(shashank['vs_pace_or_rhb_impact'])} / {_fmt_imp(shashank['vs_spin_or_lhb_impact'])}` and `{_fmt_imp(tilak['vs_pace_or_rhb_impact'])} / {_fmt_imp(tilak['vs_spin_or_lhb_impact'])}`).",
+        "2. **Innings Context Polarization:**",
+        f"   - **Andre Russell (`#{int(russell['qualified_rank'])}`)** records `{_fmt_imp(russell['inn1_impact'])}` in Innings 1 (`{int(russell['inn1_balls'])}b`) vs `{_fmt_imp(russell['inn2_impact'])}` in Innings 2 (`{int(russell['inn2_balls'])}b`).",
+        f"   - **David Miller (`#{int(miller['qualified_rank'])}`)** and **Ashutosh Sharma (`#{int(ashutosh['qualified_rank'])}`)** record `{_fmt_imp(miller['inn2_impact'])}` and `{_fmt_imp(ashutosh['inn2_impact'])}` in Innings 2 vs `{_fmt_imp(miller['inn1_impact'])}` and `{_fmt_imp(ashutosh['inn1_impact'])}` in Innings 1.",
+        "3. **Spinner Matchup Neutrality vs Platoon Specialist:**",
+        f"   - **Abrar Ahmed (`{_fmt_imp(abrar['vs_pace_or_rhb_impact'])}` vs RHB [`{_fmt_rate(abrar['vs_pace_or_rhb_rate'], 2)}` econ], `{_fmt_imp(abrar['vs_spin_or_lhb_impact'])}` vs LHB [`{_fmt_rate(abrar['vs_spin_or_lhb_rate'], 2)}` econ])** and **Sunil Narine (`{_fmt_imp(narine['vs_pace_or_rhb_impact'])}` vs RHB [`{_fmt_rate(narine['vs_pace_or_rhb_rate'], 2)}` econ], `{_fmt_imp(narine['vs_spin_or_lhb_impact'])}` vs LHB [`{_fmt_rate(narine['vs_spin_or_lhb_rate'], 2)}` econ])** hold positive impact across both batting hands, whereas **Mahedi Hasan (`{_fmt_imp(mahedi['vs_pace_or_rhb_impact'])}` vs RHB, `{_fmt_imp(mahedi['vs_spin_or_lhb_impact'])}` vs LHB)** shows sharp handedness sensitivity.",
+        "4. **Gate-Sensitive Leaders vs Deep-Sample Anchors (Phase 7.3 DR-BA Uncertainty):**",
+        f"   - **Sai Kishore (`#{int(sai['qualified_rank'])}`, `{int(sai['hp_matches'])}m`, `{sai['crpi_score']:.2f}`)** holds `{sai['uncond_retention_pct']:.1f}%` DR-BA Top-10 retention (`[{sai['ci_90_low']:.0f}, {sai['ci_90_high']:.0f}]`, P6.2.3 fixed `{sai['p6_fixed_uncond_retention_pct']:.1f}%`), while **Abrar Ahmed (`#{int(abrar['qualified_rank'])}`, `{int(abrar['hp_matches'])}m`, `{abrar['crpi_score']:.2f}`)** holds `{abrar['uncond_retention_pct']:.1f}%` (`[{abrar['ci_90_low']:.0f}, {abrar['ci_90_high']:.0f}]`).",
+        f"   - **Kuldeep Yadav (`#{int(kuldeep['qualified_rank'])}`, `{int(kuldeep['hp_matches'])}m`, `{int(kuldeep['hp_balls'])}b`)** holds `{kuldeep['uncond_retention_pct']:.1f}%` DR-BA retention (`[{kuldeep['ci_90_low']:.0f}, {kuldeep['ci_90_high']:.0f}]`) ahead of **Kagiso Rabada (`#{int(rabada['qualified_rank'])}`)** at `{rabada['uncond_retention_pct']:.1f}%` (`[{rabada['ci_90_low']:.0f}, {rabada['ci_90_high']:.0f}]`, P6.2.3 fixed `{rabada['p6_fixed_uncond_retention_pct']:.1f}%`, `{rabada['role_switch_pct']:.1f}%` role-switch frequency).",
+    ]
+    (out_dir / "CONTEXTUAL_PLAYER_COMPARISON_REPORT.md").write_text("\n".join(comp_lines) + "\n", encoding="utf-8")
 
 
 def main():
