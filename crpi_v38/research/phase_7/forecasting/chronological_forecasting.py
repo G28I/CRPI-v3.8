@@ -483,12 +483,24 @@ def evaluate_with_paired_bootstrap(
     seed: int = 42,
 ):
     """Apply future eligibility filter strictly AFTER predictions are frozen, compute point & paired diffs."""
+    if "player_id" not in preds_df.columns:
+        raise ValueError("preds_df missing required column: ['player_id']")
+    if not preds_df["player_id"].notna().all():
+        raise ValueError("Null player_id values found in preds_df")
+    if not preds_df["player_id"].is_unique:
+        raise ValueError("Duplicate player_id values found in preds_df")
+
     fu_gate_col = "fu_hp_balls" if target_col == "target_hp_impact" else "fu_all_balls"
     req_fut_cols = {"player_id", fu_gate_col, target_col, "fut_observed_role"}
     missing_fut = sorted(req_fut_cols - set(fut_targets.columns))
     if missing_fut:
         raise ValueError(f"fut_targets missing required columns: {missing_fut}")
-    merged = preds_df.merge(fut_targets, on="player_id", how="left")
+    if not fut_targets["player_id"].notna().all():
+        raise ValueError("Null player_id values found in fut_targets")
+    if not fut_targets["player_id"].is_unique:
+        raise ValueError("Duplicate player_id values found in fut_targets")
+
+    merged = preds_df.merge(fut_targets, on="player_id", how="left", validate="one_to_one")
 
     hist_eligible_n = len(preds_df)
     missing_from_future_n = int(merged[fu_gate_col].isna().sum())
@@ -497,6 +509,13 @@ def evaluate_with_paired_bootstrap(
 
     eval_df = present[(present[fu_gate_col] >= min_fu_b) & present[target_col].notna()].copy().reset_index(drop=True)
     eval_n = len(eval_df)
+    if missing_from_future_n + below_gate_n + eval_n != hist_eligible_n:
+        raise AssertionError(
+            f"Coverage accounting mismatch: {missing_from_future_n} + {below_gate_n} + {eval_n} != {hist_eligible_n}"
+        )
+    cov_pct = round(100.0 * eval_n / max(1, hist_eligible_n), 2)
+    if not (0.0 <= cov_pct <= 100.0):
+        raise AssertionError(f"Coverage percentage out of bounds [0, 100]: {cov_pct}")
     role_changed_n = int((eval_df["hist_role"] != eval_df["fut_observed_role"]).sum()) if eval_n > 0 else 0
 
     coverage_info = {
@@ -507,7 +526,7 @@ def evaluate_with_paired_bootstrap(
         "missing_from_future_n": missing_from_future_n,
         "below_future_ball_gate_n": below_gate_n,
         "eval_qualified_n": eval_n,
-        "eval_coverage_pct": round(100.0 * eval_n / max(1, hist_eligible_n), 2),
+        "eval_coverage_pct": cov_pct,
         "role_changed_in_eval_n": role_changed_n,
     }
 
@@ -876,9 +895,15 @@ def assert_complete_prediction_invariance(
         raise AssertionError("hist_role mismatch in frozen predictions")
     max_diff = _compare_numeric_arrays_with_nan_mask(o["hist_all_balls"].values, p["hist_all_balls"].values, "pred:hist_all_balls", tol=0.0)
     for _, col in MODEL_COL_MAP:
+        o_vals = o[col].to_numpy(dtype=float)
+        p_vals = p[col].to_numpy(dtype=float)
+        if not np.isfinite(o_vals).all():
+            raise AssertionError(f"Non-finite prediction values in orig_preds['{col}']")
+        if not np.isfinite(p_vals).all():
+            raise AssertionError(f"Non-finite prediction values in pert_preds['{col}']")
         max_diff = max(
             max_diff,
-            _compare_numeric_arrays_with_nan_mask(o[col].values, p[col].values, f"pred:{col}", tol=tol),
+            _compare_numeric_arrays_with_nan_mask(o_vals, p_vals, f"pred:{col}", tol=tol),
         )
     return max_diff
 

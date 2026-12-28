@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from crpi_v38.research.phase_7.forecasting.chronological_forecasting import (
+    MODEL_COL_MAP,
     assert_complete_feature_invariance,
     assert_complete_historical_state_invariance,
     assert_complete_prediction_invariance,
@@ -197,3 +198,79 @@ def test_c2_03_effective_inner_tactical_perturbations_and_negative_controls():
     p_bad.iloc[0, p_bad.columns.get_loc("pred_model_c")] += 0.01
     with pytest.raises(AssertionError):
         assert_complete_prediction_invariance(preds0, p_bad, tol=0.0)
+
+
+# =============================================================================
+# C2-R01 & C2-R02: Duplicate Evaluation Identities & Non-Finite Predictions
+# =============================================================================
+
+
+@pytest.mark.synthetic_ci
+@pytest.mark.tier1_unit
+def test_c2_r01_duplicate_and_null_evaluation_identities():
+    preds_1 = pd.DataFrame([{
+        "player_id": 101, "player_name": "P101", "hist_role": "Opener", "hist_all_balls": 120,
+        **{col: 10.0 for _, col in MODEL_COL_MAP},
+    }])
+    fut_valid = pd.DataFrame([{
+        "player_id": 101, "fu_all_balls": 80, "target_all_impact": 12.0, "fut_observed_role": "Opener",
+    }])
+
+    # 1. Valid 1-row evaluation below 20-player threshold reconciles cleanly (100% coverage, no metrics)
+    perf, paired, cov = evaluate_with_paired_bootstrap(preds_1, fut_valid, "valid_1", "Batting", "target_all_impact", min_fu_b=60)
+    assert perf == [] and paired == []
+    assert cov["hist_eligible_prediction_n"] == 1
+    assert cov["missing_from_future_n"] + cov["below_future_ball_gate_n"] + cov["eval_qualified_n"] == 1
+    assert cov["eval_coverage_pct"] == 100.0
+
+    # 2. Duplicate future target IDs (below 20-player threshold, reproducing 200% coverage bug) -> must raise ValueError
+    fut_dup = pd.concat([fut_valid, fut_valid], ignore_index=True)
+    with pytest.raises(ValueError, match="Duplicate"):
+        evaluate_with_paired_bootstrap(preds_1, fut_dup, "dup_fut", "Batting", "target_all_impact", min_fu_b=60)
+
+    # 3. Duplicate prediction IDs -> must raise ValueError
+    preds_dup = pd.concat([preds_1, preds_1], ignore_index=True)
+    with pytest.raises(ValueError, match="Duplicate"):
+        evaluate_with_paired_bootstrap(preds_dup, fut_valid, "dup_pred", "Batting", "target_all_impact", min_fu_b=60)
+
+    # 4. Null player_id in predictions or future targets -> must raise ValueError
+    preds_null = preds_1.copy()
+    preds_null["player_id"] = np.nan
+    with pytest.raises(ValueError, match="Null"):
+        evaluate_with_paired_bootstrap(preds_null, fut_valid, "null_pred", "Batting", "target_all_impact", min_fu_b=60)
+
+    fut_null = fut_valid.copy()
+    fut_null["player_id"] = np.nan
+    with pytest.raises(ValueError, match="Null"):
+        evaluate_with_paired_bootstrap(preds_1, fut_null, "null_fut", "Batting", "target_all_impact", min_fu_b=60)
+
+    # 5. Valid empty future targets -> 0% coverage, full reconciliation
+    fut_empty = fut_valid.iloc[0:0].copy()
+    _, _, cov_e = evaluate_with_paired_bootstrap(preds_1, fut_empty, "empty", "Batting", "target_all_impact", min_fu_b=60)
+    assert cov_e["eval_coverage_pct"] == 0.0
+    assert cov_e["missing_from_future_n"] == 1
+
+
+@pytest.mark.synthetic_ci
+@pytest.mark.tier1_unit
+def test_c2_r02_non_finite_prediction_rejection():
+    base = pd.DataFrame([{
+        "player_id": 101, "player_name": "P101", "hist_role": "Opener", "hist_all_balls": 120,
+        **{col: 5.0 for _, col in MODEL_COL_MAP},
+    }])
+
+    # 1. Valid finite identical predictions pass with 0.0 diff
+    assert assert_complete_prediction_invariance(base, base.copy(), tol=0.0) == 0.0
+
+    # 2. Matching NaN, +inf, -inf across all 10 model columns must be rejected (never treated as invariant)
+    for bad_val in (np.nan, np.inf, -np.inf):
+        p_both = base.copy()
+        p_both["pred_model_c"] = bad_val
+        with pytest.raises(AssertionError, match="Non-finite"):
+            assert_complete_prediction_invariance(p_both, p_both.copy(), tol=0.0)
+
+        # 3. Non-finite on one side only must also be rejected
+        with pytest.raises(AssertionError):
+            assert_complete_prediction_invariance(base, p_both, tol=0.0)
+        with pytest.raises(AssertionError):
+            assert_complete_prediction_invariance(p_both, base, tol=0.0)
