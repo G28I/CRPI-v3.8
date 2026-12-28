@@ -321,6 +321,44 @@ def generate_visual_charts(
     logger.info(f"Saved {sens_path}")
 
 
+def _build_bootstrap_lookup(boot_df: pd.DataFrame, label: str) -> Tuple[Dict[Any, Dict[str, Any]], Tuple[str, str, str]]:
+    """
+    Validate and index a bootstrap summary DataFrame for player profile rendering.
+
+    Supports the live `run_match_level_bootstrap()` schema (`p05_rank`, `p95_rank`,
+    `top10_probability`) as primary, and the historical Phase 6.2.3 CSV schema
+    (`rank_ci_90_low`, `rank_ci_90_high`, `top10_retention_prob`). Raises ValueError
+    when a non-empty DataFrame is missing required columns so schema mismatches
+    cannot silently suppress all bootstrap statistics.
+    """
+    if boot_df is None or len(boot_df) == 0:
+        return {}, ("p05_rank", "p95_rank", "top10_probability")
+    if "player_id" not in boot_df.columns:
+        raise ValueError(f"{label} bootstrap DataFrame is missing required column 'player_id'")
+    live_cols = ("p05_rank", "p95_rank", "top10_probability")
+    hist_cols = ("rank_ci_90_low", "rank_ci_90_high", "top10_retention_prob")
+    if all(c in boot_df.columns for c in live_cols):
+        cols = live_cols
+    elif all(c in boot_df.columns for c in hist_cols):
+        cols = hist_cols
+    else:
+        raise ValueError(
+            f"{label} bootstrap DataFrame missing required columns; expected {live_cols} or {hist_cols}, "
+            f"got {list(boot_df.columns)}"
+        )
+    return boot_df.set_index("player_id").to_dict("index"), cols
+
+
+def _format_bootstrap_line(binfo: Dict[str, Any], cols: Tuple[str, str, str]) -> str:
+    lo_col, hi_col, prob_col = cols
+    ci_lo = binfo.get(lo_col, np.nan)
+    ci_hi = binfo.get(hi_col, np.nan)
+    ret = binfo.get(prob_col, np.nan)
+    ci_str = f"`[{float(ci_lo):.1f}, {float(ci_hi):.1f}]`" if pd.notna(ci_lo) and pd.notna(ci_hi) else "N/A"
+    ret_str = f"{float(ret) * 100.0:.1f}%" if pd.notna(ret) else "N/A"
+    return f"- **Bootstrap 90% CI:** {ci_str}, Top 10 retention probability: {ret_str}.\n\n"
+
+
 def write_master_methodology_report(
     batters_df: pd.DataFrame,
     bowlers_df: pd.DataFrame,
@@ -557,20 +595,14 @@ $$\\text{{Tier Multiplier}} = \\frac{{\\sum \\text{{Multiplier}}(\\text{{Tier}})
 
 ![Batting and Bowling Scatter](charts/crpi_vs_impact_scatter.png)
 """)
-        bat_boot_map = bat_boot.set_index("player_id").to_dict("index") if (len(bat_boot) > 0 and "player_id" in bat_boot.columns) else {}
+        bat_boot_map, bat_boot_cols = _build_bootstrap_lookup(bat_boot, "Batting")
         for _, r in top10_bat.iterrows():
-            pid = r["player_id"]
-            binfo = bat_boot_map.get(pid, {})
-            ci_lo = binfo.get("rank_ci_90_low", np.nan)
-            ci_hi = binfo.get("rank_ci_90_high", np.nan)
-            ret = binfo.get("top10_retention_prob", np.nan)
-            ci_str = f"`[{ci_lo:.1f}, {ci_hi:.1f}]`" if pd.notna(ci_lo) and pd.notna(ci_hi) else "N/A"
-            ret_str = f"{float(ret) * 100.0:.1f}%" if pd.notna(ret) else "N/A"
+            binfo = bat_boot_map.get(r["player_id"], {})
             f.write(
                 f"### {int(r['qualified_rank'])}. {r['player_name']} ({r['role']} | CRPI: {r['crpi_score']:.2f} | Rank #{int(r['qualified_rank'])})\n"
                 f"- **Quantitative Profile:** {int(r['hp_balls'])} HP balls, {int(r['hp_matches'])} HP matches, "
                 f"Impact Rate `{r['impact_rate']:+.2f}` runs/100b, Resilience `{r['resilience']:+.2f}`, MAD `{r['mad']:.2f}`.\n"
-                f"- **Bootstrap 90% CI:** {ci_str}, Top 10 retention probability: {ret_str}.\n\n"
+                + _format_bootstrap_line(binfo, bat_boot_cols)
             )
 
         f.write("""---
@@ -579,20 +611,14 @@ $$\\text{{Tier Multiplier}} = \\frac{{\\sum \\text{{Multiplier}}(\\text{{Tier}})
 
 ![Bootstrap Stability](charts/bootstrap_stability.png)
 """)
-        bowl_boot_map = bowl_boot.set_index("player_id").to_dict("index") if (len(bowl_boot) > 0 and "player_id" in bowl_boot.columns) else {}
+        bowl_boot_map, bowl_boot_cols = _build_bootstrap_lookup(bowl_boot, "Bowling")
         for _, r in top10_bowl.iterrows():
-            pid = r["player_id"]
-            binfo = bowl_boot_map.get(pid, {})
-            ci_lo = binfo.get("rank_ci_90_low", np.nan)
-            ci_hi = binfo.get("rank_ci_90_high", np.nan)
-            ret = binfo.get("top10_retention_prob", np.nan)
-            ci_str = f"`[{ci_lo:.1f}, {ci_hi:.1f}]`" if pd.notna(ci_lo) and pd.notna(ci_hi) else "N/A"
-            ret_str = f"{float(ret) * 100.0:.1f}%" if pd.notna(ret) else "N/A"
+            binfo = bowl_boot_map.get(r["player_id"], {})
             f.write(
                 f"### {int(r['qualified_rank'])}. {r['player_name']} ({r['role']} | CRPI: {r['crpi_score']:.2f} | Rank #{int(r['qualified_rank'])})\n"
                 f"- **Quantitative Profile:** {int(r['hp_balls'])} HP balls, {int(r['hp_matches'])} HP matches, "
                 f"Impact Rate `{r['impact_rate']:+.2f}` runs prevented/100b, Resilience `{r['resilience']:+.2f}`, MAD `{r['mad']:.2f}`.\n"
-                f"- **Bootstrap 90% CI:** {ci_str}, Top 10 retention probability: {ret_str}.\n\n"
+                + _format_bootstrap_line(binfo, bowl_boot_cols)
             )
 
         f.write("""---

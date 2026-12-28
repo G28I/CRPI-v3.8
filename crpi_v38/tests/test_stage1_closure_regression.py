@@ -245,7 +245,13 @@ def test_c1_05_reporting_reflects_actual_crossover_and_inputs(tmp_path):
             "qualified_rank": 1, "crpi_score": 65.0, "crpi_final": 1.5, "hp_balls": 150, "hp_matches": 15,
             "impact_rate": 20.0, "resilience": 5.0, "mad": 30.0, "raw_crpi": 1.5,
             "z_impact": 1.5, "z_resilience": 0.5, "z_consistency": 0.5,
-        }
+        },
+        {
+            "player_id": 3, "player_name": "B2_NoBoot", "role": "Finisher", "is_qualified": True,
+            "qualified_rank": 2, "crpi_score": 61.0, "crpi_final": 1.1, "hp_balls": 130, "hp_matches": 13,
+            "impact_rate": 15.0, "resilience": 3.0, "mad": 35.0, "raw_crpi": 1.1,
+            "z_impact": 1.1, "z_resilience": 0.3, "z_consistency": 0.3,
+        },
     ])
     bowl = pd.DataFrame([
         {
@@ -253,7 +259,13 @@ def test_c1_05_reporting_reflects_actual_crossover_and_inputs(tmp_path):
             "qualified_rank": 1, "crpi_score": 62.0, "crpi_final": 1.2, "hp_balls": 160, "hp_matches": 16,
             "impact_rate": 40.0, "resilience": 2.0, "mad": 25.0, "raw_crpi": 1.2,
             "z_impact": 1.2, "z_resilience": 0.4, "z_consistency": 0.6,
-        }
+        },
+        {
+            "player_id": 4, "player_name": "W2_NoBoot", "role": "Death Specialist", "is_qualified": True,
+            "qualified_rank": 2, "crpi_score": 58.0, "crpi_final": 0.8, "hp_balls": 140, "hp_matches": 14,
+            "impact_rate": 30.0, "resilience": 1.5, "mad": 32.0, "raw_crpi": 0.8,
+            "z_impact": 0.8, "z_resilience": 0.2, "z_consistency": 0.4,
+        },
     ])
     ar = pd.DataFrame([
         {
@@ -263,8 +275,11 @@ def test_c1_05_reporting_reflects_actual_crossover_and_inputs(tmp_path):
         }
     ])
     sens = pd.DataFrame()
-    boot = pd.DataFrame()
     ledger = pd.DataFrame()
+
+    # Actual run_match_level_bootstrap() production schema: p05_rank, p95_rank, top10_probability
+    bat_boot_1 = pd.DataFrame([{"player_id": 1, "p05_rank": 1.0, "p95_rank": 4.0, "top10_probability": 0.85}])
+    bowl_boot_1 = pd.DataFrame([{"player_id": 2, "p05_rank": 2.0, "p95_rank": 7.0, "top10_probability": 0.625}])
 
     cross_12 = pd.DataFrame({"player_id": list(range(100, 112))})
     bt1 = {
@@ -272,24 +287,36 @@ def test_c1_05_reporting_reflects_actual_crossover_and_inputs(tmp_path):
         "bowling": {"spearman_rho": 0.234, "spearman_p": 0.05, "kendall_tau": 0.16},
     }
     r1 = tmp_path / "r1.md"
-    write_master_methodology_report(bat, bowl, ar, cross_12, sens, bt1, boot, boot, ledger, output_path=r1)
+    write_master_methodology_report(bat, bowl, ar, cross_12, sens, bt1, bat_boot_1, bowl_boot_1, ledger, output_path=r1)
     txt1 = r1.read_text(encoding="utf-8")
     assert "12 unique players" in txt1
     assert "31 players" not in txt1
     assert "Naman Dhir (Top Order | CRPI: 62.72 | Rank #1)" not in txt1
     assert "1. B1 (Opener | CRPI: 65.00 | Rank #1)" in txt1
+    assert "Bootstrap 90% CI:** `[1.0, 4.0]`, Top 10 retention probability: 85.0%" in txt1
+    assert "Bootstrap 90% CI:** `[2.0, 7.0]`, Top 10 retention probability: 62.5%" in txt1
+    assert "Bootstrap 90% CI:** N/A, Top 10 retention probability: N/A" in txt1
     assert "proving that our competition tier calibration successfully normalizes" not in txt1
     assert "rho = 0.123" in txt1
 
+    # Changed bootstrap & backtest inputs -> report values change cleanly
+    bat_boot_2 = pd.DataFrame([{"player_id": 1, "p05_rank": 2.0, "p95_rank": 9.0, "top10_probability": 0.51}])
+    bowl_boot_2 = pd.DataFrame()
     cross_empty = pd.DataFrame()
     bt2 = {
         "batting": {"spearman_rho": -0.111, "spearman_p": 0.40, "kendall_tau": -0.07},
         "bowling": {"spearman_rho": np.nan, "spearman_p": np.nan, "kendall_tau": np.nan},
     }
     r2 = tmp_path / "r2.md"
-    write_master_methodology_report(bat, bowl, ar, cross_empty, sens, bt2, boot, boot, ledger, output_path=r2)
+    write_master_methodology_report(bat, bowl, ar, cross_empty, sens, bt2, bat_boot_2, bowl_boot_2, ledger, output_path=r2)
     txt2 = r2.read_text(encoding="utf-8")
     assert "0 unique players" in txt2
+    assert "Bootstrap 90% CI:** `[2.0, 9.0]`, Top 10 retention probability: 51.0%" in txt2
     assert "rho = -0.111" in txt2
     assert "rho = N/A" in txt2
     assert txt1 != txt2
+
+    # Missing required bootstrap columns in a non-empty DataFrame must raise ValueError (not silently yield N/A)
+    bad_boot = pd.DataFrame([{"player_id": 1, "wrong_col": 1.0}])
+    with pytest.raises(ValueError, match="missing required columns"):
+        write_master_methodology_report(bat, bowl, ar, cross_12, sens, bt1, bad_boot, bowl_boot_1, ledger, output_path=tmp_path / "bad.md")
