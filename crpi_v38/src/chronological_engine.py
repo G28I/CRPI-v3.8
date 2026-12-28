@@ -130,6 +130,8 @@ def fit_historical_state(
     """
     hist = _prepare_base_cols(raw_df[raw_df["year"] <= cutoff_year].copy(), strip_precomputed_fitted=True)
     if len(hist) == 0:
+        raise ValueError(f"Insufficient historical training data: zero observations with year <= {cutoff_year}")
+    if len(hist) == 0:
         raise ValueError(f"Empty historical slice at cutoff_year={cutoff_year}")
 
     br, wr = determine_player_roles(hist)
@@ -205,6 +207,25 @@ def transform_target_deliveries(raw_fut: pd.DataFrame, state: Dict[str, Any]) ->
     """
     fut = _prepare_base_cols(raw_fut.copy(), strip_precomputed_fitted=True)
     if len(fut) == 0:
+        # Preserve complete transformed schema and compatible dtypes for valid empty target seasons
+        float_cols = [
+            "balls_bin", "expected_remaining_runs", "projected_final_score", "par_score",
+            "par_deficit", "raw_pressure_inn1", "err_benchmark", "raw_pressure_inn2",
+            "pressure_percentile", "pressure_index", "expected_batter_runs",
+            "expected_batter_out", "expected_bowler_runs", "expected_bowler_wkt",
+            "expected_team_runs", "expected_runs",
+        ]
+        bool_cols = ["is_high_pressure", "is_low_pressure", "is_medium_pressure"]
+        str_cols = ["batter_role", "bowler_role"]
+        for c in float_cols:
+            if c not in fut.columns:
+                fut[c] = pd.Series(dtype="float64", index=fut.index)
+        for c in bool_cols:
+            if c not in fut.columns:
+                fut[c] = pd.Series(dtype="bool", index=fut.index)
+        for c in str_cols:
+            if c not in fut.columns:
+                fut[c] = pd.Series(dtype="object", index=fut.index)
         return fut
 
     fut["batter_role"] = fut["striker_id"].map(state["batter_roles"]).fillna("Middle Order")

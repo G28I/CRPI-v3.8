@@ -141,6 +141,41 @@ def extract_historical_features(hist_transformed: pd.DataFrame, recent_year: int
 
 def extract_evaluation_targets(fut_transformed: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Extract future target outcomes strictly from target-window transformed deliveries."""
+    req_cols = {
+        "is_batter_ball_faced", "batter_runs", "expected_batter_runs",
+        "is_batter_out_int", "expected_batter_out", "striker_id",
+        "batter_balls_faced", "is_high_pressure", "bowler_id", "extras_type",
+        "is_legal", "expected_bowler_runs", "bowler_runs_conceded",
+        "is_bowler_wkt_int", "expected_bowler_wkt", "is_legal_int",
+    }
+    missing = sorted(req_cols - set(fut_transformed.columns))
+    if missing:
+        raise ValueError(f"Transformed future DataFrame missing required columns: {missing}")
+
+    if len(fut_transformed) == 0:
+        empty_bat = pd.DataFrame({
+            "player_id": pd.Series(dtype="int64"),
+            "fu_all_balls": pd.Series(dtype="float64"),
+            "fu_all_added": pd.Series(dtype="float64"),
+            "fu_hp_balls": pd.Series(dtype="float64"),
+            "fu_hp_added": pd.Series(dtype="float64"),
+            "target_all_impact": pd.Series(dtype="float64"),
+            "target_hp_impact": pd.Series(dtype="float64"),
+            "fut_observed_role": pd.Series(dtype="object"),
+        })
+        empty_bowl = pd.DataFrame({
+            "player_id": pd.Series(dtype="int64"),
+            "fu_all_balls": pd.Series(dtype="float64"),
+            "fu_all_dir": pd.Series(dtype="float64"),
+            "fu_all_prev": pd.Series(dtype="float64"),
+            "fu_hp_balls": pd.Series(dtype="float64"),
+            "fu_hp_dir": pd.Series(dtype="float64"),
+            "fu_hp_prev": pd.Series(dtype="float64"),
+            "target_all_impact": pd.Series(dtype="float64"),
+            "target_hp_impact": pd.Series(dtype="float64"),
+            "fut_observed_role": pd.Series(dtype="object"),
+        })
+        return empty_bat, empty_bowl
     bf = fut_transformed[fut_transformed["is_batter_ball_faced"]].copy()
     bf["add"] = (bf["batter_runs"] - bf["expected_batter_runs"].fillna(0.0)) - 10.0 * (
         bf["is_batter_out_int"] - bf["expected_batter_out"].fillna(0.0)
@@ -449,6 +484,10 @@ def evaluate_with_paired_bootstrap(
 ):
     """Apply future eligibility filter strictly AFTER predictions are frozen, compute point & paired diffs."""
     fu_gate_col = "fu_hp_balls" if target_col == "target_hp_impact" else "fu_all_balls"
+    req_fut_cols = {"player_id", fu_gate_col, target_col, "fut_observed_role"}
+    missing_fut = sorted(req_fut_cols - set(fut_targets.columns))
+    if missing_fut:
+        raise ValueError(f"fut_targets missing required columns: {missing_fut}")
     merged = preds_df.merge(fut_targets, on="player_id", how="left")
 
     hist_eligible_n = len(preds_df)
