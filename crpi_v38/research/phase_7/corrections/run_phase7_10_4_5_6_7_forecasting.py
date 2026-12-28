@@ -200,6 +200,10 @@ def main():
     paired_df.to_csv(CORR_DIR / "PAIRED_BASELINE_COMPARISON_RESULTS.csv", index=False)
     cov_df.to_csv(CORR_DIR / "FORECASTING_COVERAGE_REPORT.csv", index=False)
 
+    corr_11_dir = ROOT / "crpi_v38" / "outputs" / "phase_7" / "corrections" / "phase_7_10_11"
+    corr_11_dir.mkdir(parents=True, exist_ok=True)
+    paired_df.to_csv(corr_11_dir / "CORRECTED_PAIRED_BASELINE_COMPARISONS.csv", index=False)
+
     # Update phase_7/predictive_research outputs strictly from leakage-free runs (Phase 4 Step 11 prerequisite)
     base_only = perf_df[perf_df["model"].str.startswith("Baseline")].copy()
     exp_only = perf_df[perf_df["model"].str.startswith("Experimental")].copy()

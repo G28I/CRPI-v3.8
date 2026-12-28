@@ -36,6 +36,7 @@ from crpi_v38.src.stat_utils import (
     safe_kendall,
     safe_spearman,
     top_k_player_ids,
+    top_k_player_ranking_detail,
 )
 from crpi_v38.src.chronological_engine import (
     ERR_BENCHMARK,
@@ -398,36 +399,57 @@ def evaluate_with_paired_bootstrap(
     if eval_n < 20:
         return [], [], coverage_info
 
+    assert eval_df["player_id"].notna().all() and eval_df["player_id"].is_unique, (
+        "Evaluation cohort must contain unique non-null player_id rows for identity-aware Top-K"
+    )
+
     y = eval_df[target_col].values
     y_ref = eval_df["pred_conv_stat"].values
-    top10_true = set(np.argsort(-y)[:10])
+    true_t10_detail = top_k_player_ranking_detail(
+        eval_df, target_col, k=10, id_col="player_id", ascending=False
+    )
+    ref_t10_detail = top_k_player_ranking_detail(
+        eval_df, "pred_conv_stat", k=10, id_col="player_id", ascending=False
+    )
+    top10_true = true_t10_detail["top_ids_set"]
+    ref_t10 = int(len(top10_true.intersection(ref_t10_detail["top_ids_set"])))
 
-    # Pre-generate exact paired bootstrap sample indices
+    # Pre-generate exact paired bootstrap sample indices (with replacement: valid for continuous metrics ONLY)
     rng = np.random.default_rng(seed)
     idx_mat = rng.integers(0, eval_n, size=(n_boot, eval_n))
 
-    def _metrics(y_true, y_hat):
+    # Pre-generate without-replacement m-out-of-n unique-player subsamples (valid for identity-aware Top-10)
+    sub_m = max(12, int(round(0.80 * eval_n)))
+    sub_idx_mat = [rng.choice(eval_n, size=sub_m, replace=False) for _ in range(n_boot)]
+
+    def _cont_metrics(y_true, y_hat):
         mae = float(np.mean(np.abs(y_true - y_hat)))
         rmse = float(np.sqrt(np.mean((y_true - y_hat) ** 2)))
         sp = safe_spearman(y_true, y_hat, min_samples=3)
         kd = safe_kendall(y_true, y_hat, min_samples=3)
-        t10 = len(set(np.argsort(-y_true)[:10]).intersection(set(np.argsort(-y_hat)[:10])))
-        return mae, rmse, sp["rho"], kd["tau"], sp["status"], t10
+        return mae, rmse, sp["rho"], kd["tau"], sp["status"]
 
-    ref_mae, ref_rmse, ref_rho, ref_tau, ref_sp_status, ref_t10 = _metrics(y, y_ref)
+    ref_mae, ref_rmse, ref_rho, ref_tau, ref_sp_status = _cont_metrics(y, y_ref)
 
     perf_rows = []
     paired_rows = []
     min_ci_reps = 20 if n_boot >= 20 else max(1, n_boot)
     for m_label, col in MODEL_COL_MAP:
         yh = eval_df[col].values
-        mae, rmse, rho, tau, sp_status, t10 = _metrics(y, yh)
+        mae, rmse, rho, tau, sp_status = _cont_metrics(y, yh)
+        pred_t10_detail = top_k_player_ranking_detail(
+            eval_df, col, k=10, id_col="player_id", ascending=False
+        )
+        t10 = int(len(top10_true.intersection(pred_t10_detail["top_ids_set"])))
+        boundary_tie_present = bool(
+            true_t10_detail["has_boundary_tie"] or pred_t10_detail["has_boundary_tie"]
+        )
 
-        b_rhos, d_maes, d_rmses, d_rhos, d_taus, d_t10s = [], [], [], [], [], []
+        b_rhos, d_maes, d_rmses, d_rhos, d_taus = [], [], [], [], []
         for idx in idx_mat:
             yi, yhi, yri = y[idx], yh[idx], y_ref[idx]
-            m_m, r_m, rh_m, ta_m, _, t_m = _metrics(yi, yhi)
-            m_r, r_r, rh_r, ta_r, _, t_r = _metrics(yi, yri)
+            m_m, r_m, rh_m, ta_m, _ = _cont_metrics(yi, yhi)
+            m_r, r_r, rh_r, ta_r, _ = _cont_metrics(yi, yri)
             if np.isfinite(rh_m):
                 b_rhos.append(rh_m)
             d_maes.append(m_m - m_r)
@@ -436,7 +458,21 @@ def evaluate_with_paired_bootstrap(
                 d_rhos.append(rh_m - rh_r)
             if np.isfinite(ta_m) and np.isfinite(ta_r):
                 d_taus.append(ta_m - ta_r)
-            d_t10s.append(float(t_m - t_r))
+
+        # Identity-preserving without-replacement subsample Top-10 deltas (zero duplicate player_ids)
+        sub_t10_deltas = []
+        sub_pids = eval_df["player_id"].values
+        for s_idx in sub_idx_mat:
+            sub_frame = pd.DataFrame({
+                "player_id": sub_pids[s_idx],
+                "y": y[s_idx],
+                "yh": yh[s_idx],
+                "y_ref": y_ref[s_idx],
+            })
+            t_set = top_k_player_ids(sub_frame, "y", k=10, id_col="player_id", ascending=False)
+            h_set = top_k_player_ids(sub_frame, "yh", k=10, id_col="player_id", ascending=False)
+            r_set = top_k_player_ids(sub_frame, "y_ref", k=10, id_col="player_id", ascending=False)
+            sub_t10_deltas.append(float(len(t_set.intersection(h_set)) - len(t_set.intersection(r_set))))
 
         rho_ci = safe_bootstrap_interval(b_rhos, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
         perf_rows.append({
@@ -456,6 +492,8 @@ def evaluate_with_paired_bootstrap(
             "rho_valid_boot_reps": rho_ci["valid_count"],
             "kendall_tau": round(float(tau), 4) if np.isfinite(tau) else np.nan,
             "top10_overlap": t10,
+            "top10_tie_break": "deterministic_player_id_asc",
+            "top10_boundary_tie_present": boundary_tie_present,
         })
 
         if col != "pred_conv_stat":
@@ -463,13 +501,13 @@ def evaluate_with_paired_bootstrap(
             ci_rmse = safe_bootstrap_interval(d_rmses, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
             ci_rho = safe_bootstrap_interval(d_rhos, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
             ci_tau = safe_bootstrap_interval(d_taus, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
-            ci_t10 = safe_bootstrap_interval(d_t10s, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
+            ci_sub_t10 = safe_bootstrap_interval(sub_t10_deltas, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
 
             d_rho_lo, d_rho_hi = ci_rho["low"], ci_rho["high"]
             d_mae_lo, d_mae_hi = ci_mae["low"], ci_mae["high"]
             d_rmse_lo, d_rmse_hi = ci_rmse["low"], ci_rmse["high"]
             d_tau_lo, d_tau_hi = ci_tau["low"], ci_tau["high"]
-            d_t10_lo, d_t10_hi = ci_t10["low"], ci_t10["high"]
+            d_sub_lo, d_sub_hi = ci_sub_t10["low"], ci_sub_t10["high"]
 
             distinct = bool(
                 (np.isfinite(d_rho_lo) and np.isfinite(d_rho_hi) and d_rho_lo > 0 and d_rho_hi > 0)
@@ -493,7 +531,12 @@ def evaluate_with_paired_bootstrap(
                 "delta_kendall_tau": round(float(tau - ref_tau), 4) if (np.isfinite(tau) and np.isfinite(ref_tau)) else np.nan,
                 "delta_tau_95ci": f"[{d_tau_lo:.4f}, {d_tau_hi:.4f}]" if np.isfinite(d_tau_lo) else "SUPPRESSED",
                 "delta_top10_overlap": t10 - ref_t10,
-                "delta_top10_95ci": f"[{d_t10_lo:.1f}, {d_t10_hi:.1f}]" if np.isfinite(d_t10_lo) else "SUPPRESSED",
+                "top10_boundary_tie_present": boundary_tie_present,
+                "delta_top10_95ci": "SUPPRESSED_WITH_REPLACEMENT_DUPLICATE_ROWS",
+                "top10_with_replacement_ci_status": "SUPPRESSED_DUPLICATE_PLAYER_ROWS",
+                "delta_top10_subsample_80pct_95ci": f"[{d_sub_lo:.1f}, {d_sub_hi:.1f}]" if np.isfinite(d_sub_lo) else "SUPPRESSED",
+                "top10_subsample_m_of_n": f"{sub_m}/{eval_n}",
+                "top10_ci_estimand": f"Without-replacement 80% unique-player subsample (m={sub_m} of n={eval_n}; row-with-replacement Top-10 CI suppressed)",
                 "statistically_distinct_from_conv_at_95pct": distinct,
             })
 
@@ -995,22 +1038,90 @@ def audit_raw_state_provenance(raw_df: pd.DataFrame, cutoff_year: int = 2024) ->
     return pd.DataFrame(audit_rows)
 
 
-def validate_temporal_boundaries(raw_df: pd.DataFrame) -> pd.DataFrame:
-    """Compatibility wrapper returning summary rows for Tests A–E while enforcing full P7-R13 checks."""
-    inv_df, neg_df = validate_complete_temporal_invariance(raw_df)
-    assert bool(inv_df["prediction_invariance"].all() and inv_df["parameter_invariance"].all())
-    assert bool(neg_df["detected_defect"].all())
-    summary_map = [
-        ("Test A", "Outer future perturbation (modify 2025 -> preserve <=2024)", "Train<=2024 -> Test 2025", "PERT-01_future_outcomes"),
-        ("Test B", "Inner future perturbation (modify 2024 -> preserve <=2023 features)", "Inner Cutoff <=2023 (Target 2024)", "INNER_PERT_modify_2024_outcomes_roles_order"),
-        ("Test C", "Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions)", "Train<=2025 -> Test 2026", "PERT-01_future_outcomes"),
-        ("Test D", "Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant)", "Train<=2024 -> Test 2025", "PERT-05_future_player_additions"),
-        ("Test E", "Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant", "Train<=2024 -> Test 2025", "PERT-07_extreme_future_runs"),
-    ]
+def validate_temporal_boundaries(raw_df: pd.DataFrame, full_matrix: bool = False) -> pd.DataFrame:
+    """
+    Execute Tests A–E with full P7-R13 population, feature-matrix, fitted-state, and prediction invariance checks.
+    Set `full_matrix=True` to run all 10 adversarial variants across all folds/targets (84 rows + 3 neg controls).
+    """
+    if full_matrix:
+        inv_df, neg_df = validate_complete_temporal_invariance(raw_df)
+        assert bool(inv_df["prediction_invariance"].all() and inv_df["parameter_invariance"].all())
+        assert bool(neg_df["detected_defect"].all())
+        summary_map = [
+            ("Test A", "Outer future perturbation (modify 2025 -> preserve <=2024)", "Train<=2024 -> Test 2025", "PERT-01_future_outcomes"),
+            ("Test B", "Inner future perturbation (modify 2024 -> preserve <=2023 features)", "Inner Cutoff <=2023 (Target 2024)", "INNER_PERT_modify_2024_outcomes_roles_order"),
+            ("Test C", "Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions)", "Train<=2025 -> Test 2026", "PERT-01_future_outcomes"),
+            ("Test D", "Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant)", "Train<=2024 -> Test 2025", "PERT-05_future_player_additions"),
+            ("Test E", "Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant", "Train<=2024 -> Test 2025", "PERT-07_extreme_future_runs"),
+        ]
+        rows = []
+        for tid, desc, fold_lbl, p_type in summary_map:
+            sub = inv_df[(inv_df["fold"] == fold_lbl) & (inv_df["perturbation_type"] == p_type)]
+            rows.append({
+                "test_id": tid,
+                "description": desc,
+                "max_abs_diff": float(sub["max_numerical_diff"].max()),
+                "invariance_pass": bool((sub["status"] == "VERIFIED_INVARIANT").all()),
+            })
+        return pd.DataFrame(rows)
+
+    def _check_all_targets(in0, out0, in1, out1) -> float:
+        d_st = max(
+            assert_complete_historical_state_invariance(in0["state"], in1["state"], tol=0.0),
+            assert_complete_historical_state_invariance(out0["state"], out1["state"], tol=0.0),
+            assert_complete_feature_invariance(out0["bat_features"], out1["bat_features"], tol=0.0),
+            assert_complete_feature_invariance(out0["bowl_features"], out1["bowl_features"], tol=0.0),
+        )
+        for disc in ("Batting", "Bowling"):
+            for tc in ("target_hp_impact", "target_all_impact"):
+                p0, m0 = fit_and_freeze_predictions(in0, out0, disc, tc)
+                p1, m1 = fit_and_freeze_predictions(in1, out1, disc, tc)
+                d_st = max(
+                    d_st,
+                    assert_complete_historical_state_invariance(out0["state"], out1["state"], m0, m1, tol=0.0),
+                    assert_complete_prediction_invariance(p0, p1, tol=0.0),
+                )
+        return d_st
+
     rows = []
-    for tid, desc, fold_lbl, p_type in summary_map:
-        sub = inv_df[(inv_df["fold"] == fold_lbl) & (inv_df["perturbation_type"] == p_type)]
-        max_d = float(sub["max_numerical_diff"].max())
-        ok = bool((sub["status"] == "VERIFIED_INVARIANT").all())
-        rows.append({"test_id": tid, "description": desc, "max_abs_diff": max_d, "invariance_pass": ok})
+    in_f1_0 = build_inner_fold(raw_df, 2024)
+    out_f1_0 = build_outer_fold(raw_df, 2024, 2025)
+    v_map_f1 = dict(_build_adversarial_raw_variants(raw_df, 2024, 2025))
+
+    # Test A: Future outcomes in 2025
+    raw_a = v_map_f1["PERT-01_future_outcomes"]
+    d_a = _check_all_targets(in_f1_0, out_f1_0, build_inner_fold(raw_a, 2024), build_outer_fold(raw_a, 2024, 2025))
+    rows.append({"test_id": "Test A", "description": "Outer future perturbation (modify 2025 -> preserve <=2024)", "max_abs_diff": d_a, "invariance_pass": d_a == 0.0})
+
+    # Test B: Inner perturbation in 2024
+    raw_b = raw_df.copy()
+    m_24 = raw_b["year"] == 2024
+    for col, val in [("runs", 6), ("batter_runs", 6), ("total_delivery_runs", 6), ("bowler_runs_conceded", 6), ("bowler_chargeable_runs", 6)]:
+        if col in raw_b.columns:
+            raw_b.loc[m_24, col] = val
+    in_f1_b = build_inner_fold(raw_b, 2024)
+    d_b = max(
+        assert_complete_historical_state_invariance(in_f1_0["state"], in_f1_b["state"], tol=0.0),
+        assert_complete_feature_invariance(in_f1_0["bat_features"], in_f1_b["bat_features"], tol=0.0),
+        assert_complete_feature_invariance(in_f1_0["bowl_features"], in_f1_b["bowl_features"], tol=0.0),
+    )
+    rows.append({"test_id": "Test B", "description": "Inner future perturbation (modify 2024 -> preserve <=2023 features)", "max_abs_diff": d_b, "invariance_pass": d_b == 0.0})
+
+    # Test C: Subsequent fold (2026)
+    in_f2_0 = build_inner_fold(raw_df, 2025)
+    out_f2_0 = build_outer_fold(raw_df, 2025, 2026)
+    raw_c = dict(_build_adversarial_raw_variants(raw_df, 2025, 2026))["PERT-01_future_outcomes"]
+    d_c = _check_all_targets(in_f2_0, out_f2_0, build_inner_fold(raw_c, 2025), build_outer_fold(raw_c, 2025, 2026))
+    rows.append({"test_id": "Test C", "description": "Subsequent fold invariance (modify 2026 -> preserve <=2025 predictions)", "max_abs_diff": d_c, "invariance_pass": d_c == 0.0})
+
+    # Test D: Future player add + remove in 2025
+    raw_d = v_map_f1["PERT-05_future_player_additions"]
+    d_d = _check_all_targets(in_f1_0, out_f1_0, build_inner_fold(raw_d, 2024), build_outer_fold(raw_d, 2024, 2025))
+    rows.append({"test_id": "Test D", "description": "Future player add/remove invariance (2025 participation changed -> <=2024 priors/preds invariant)", "max_abs_diff": d_d, "invariance_pass": d_d == 0.0})
+
+    # Test E: Extreme future runs in >=2025
+    raw_e = v_map_f1["PERT-07_extreme_future_runs"]
+    d_e = _check_all_targets(in_f1_0, out_f1_0, build_inner_fold(raw_e, 2024), build_outer_fold(raw_e, 2024, 2025))
+    rows.append({"test_id": "Test E", "description": "Extreme adversarial >=2025 outcomes -> preprocessing, priors & preds invariant", "max_abs_diff": d_e, "invariance_pass": d_e == 0.0})
+
     return pd.DataFrame(rows)

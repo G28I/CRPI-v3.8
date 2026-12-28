@@ -1,0 +1,9 @@
+test_id,scenario,passed,detail
+TOPK-01,Exact Top-10 ID set on known monotonic scores,True,"[11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"
+TOPK-02,Permutation invariance under random row shuffle,True,Identical ID set after shuffle
+TOPK-03,Deterministic tie-breaking at Top-10 boundary + tie flag,True,"[16, 17, 18, 19, 20, 9, 10, 11, 12, 13]"
+TOPK-04,Duplicate player_id rejected with ValueError,True,Rejected duplicates cleanly
+TOPK-05,Null player_id rejected with ValueError,True,Rejected null ID cleanly
+TOPK-06,Insufficient unique players (<10) raises ValueError,True,Rejected <K cleanly
+TOPK-07,Non-finite NaN/Inf scores excluded prior to Top-10 ranking,True,"[9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0]"
+TOPK-08,Paired eval suppresses duplicate-row CI & reports without-replacement m-of-n subsample CI,True,Without-replacement 80% unique-player subsample (m=24 of n=30; row-with-replacement Top-10 CI suppressed)
