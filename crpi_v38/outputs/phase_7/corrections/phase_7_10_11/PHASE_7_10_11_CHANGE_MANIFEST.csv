@@ -1,0 +1,67 @@
+commit_sha,commit_message,git_status,file_path
+3fb03ef994f11674c0d2fa0e0991053933eeef4d,audit: establish Phase 7.10.11 residual scientific integrity baseline,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/LEGACY_TEMPORAL_CALL_GRAPH.csv
+3fb03ef994f11674c0d2fa0e0991053933eeef4d,audit: establish Phase 7.10.11 residual scientific integrity baseline,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_MASTER_PLAN.md
+3fb03ef994f11674c0d2fa0e0991053933eeef4d,audit: establish Phase 7.10.11 residual scientific integrity baseline,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_STATE.md
+3fb03ef994f11674c0d2fa0e0991053933eeef4d,audit: establish Phase 7.10.11 residual scientific integrity baseline,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/RESIDUAL_DEFECT_REGISTER.csv
+3fb03ef994f11674c0d2fa0e0991053933eeef4d,audit: establish Phase 7.10.11 residual scientific integrity baseline,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/UNDEFINED_STATISTICAL_METRIC_AUDIT.csv
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,M,crpi_v38/04_validation_output.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,M,crpi_v38/05_phase5_validator.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/LEGACY_TEMPORAL_CLOSURE_REPORT.md
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,M,crpi_v38/research/phase_7/forecasting/chronological_forecasting.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,A,crpi_v38/src/chronological_engine.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,M,crpi_v38/src/phase5_validation_engine.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,A,crpi_v38/src/stat_utils.py
+43c57b37ff8259519ecce76e89b815f74ee605f7,fix: isolate legacy contaminated temporal validation workflows,M,crpi_v38/src/validation.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/NUMERICAL_EDGE_CASE_VERIFICATION.csv
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/UNDEFINED_STATISTICAL_METRIC_AUDIT.csv
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/competition_calibration/run_phase7_5_calibration.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/corrections/run_phase7_10_4_5_6_7_forecasting.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/forecasting/chronological_forecasting.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/forecasting/run_phase7_6_predictive_validity.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/pressure_models/run_phase7_4_pressure_and_sensitivity.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/temporal_validation/run_phase7_2_temporal_audit.py
+99d7075dbdf40c0ec5404f335ce425c446e98173,fix: handle undefined statistical correlations and invalid bootstrap intervals,M,crpi_v38/research/phase_7/uncertainty/run_phase7_3_bootstrap.py
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/COMPLETE_TEMPORAL_INVARIANCE_RESULTS.csv
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/HISTORICAL_STATE_INVARIANCE_REPORT.md
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/NEGATIVE_CONTROL_TEST_RESULTS.csv
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/RAW_STATE_PROVENANCE_AUDIT.csv
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,A,crpi_v38/research/phase_7/corrections/run_phase7_10_11_invariance.py
+65e4f2190f92b5b81c141d07a3c59d7874c93353,test: enforce complete historical state and prediction population invariance,M,crpi_v38/research/phase_7/forecasting/chronological_forecasting.py
+986fb3d8b27910919316a6be15526bdbdd3004b0,fix: implement identity-aware forecasting top-k evaluation,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/TOP_K_BOOTSTRAP_METHODOLOGY_REPORT.md
+986fb3d8b27910919316a6be15526bdbdd3004b0,fix: implement identity-aware forecasting top-k evaluation,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/TOP_K_ESTIMAND_SPECIFICATION.md
+986fb3d8b27910919316a6be15526bdbdd3004b0,fix: implement identity-aware forecasting top-k evaluation,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/TOP_K_IDENTITY_VERIFICATION.csv
+986fb3d8b27910919316a6be15526bdbdd3004b0,fix: implement identity-aware forecasting top-k evaluation,M,crpi_v38/research/phase_7/corrections/run_phase7_10_4_5_6_7_forecasting.py
+986fb3d8b27910919316a6be15526bdbdd3004b0,fix: implement identity-aware forecasting top-k evaluation,M,crpi_v38/research/phase_7/forecasting/chronological_forecasting.py
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/CORRECTED_FORECASTING_RESULTS.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/HISTORICAL_PREDICTIVE_METRIC_RECONCILIATION.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/PAIRED_BASELINE_COMPARISON_RESULTS.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/CORRECTED_PAIRED_BASELINE_COMPARISONS.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/predictive_research/BASELINE_MODEL_COMPARISON.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/predictive_research/EXPERIMENTAL_MODEL_RESULTS.csv
+0e0d28baeeae48c450d36c4dbadf5c2dd2f227bf,research: regenerate corrected paired statistical comparisons,M,crpi_v38/outputs/phase_7/predictive_research/reported_oot_reproduction.csv
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,M,.github/workflows/ci.yml
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,M,crpi_v38/research/phase_7/corrections/run_phase7_10_9_isolated_ci_verify.py
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,M,crpi_v38/research/phase_7/testing/verify_phase7_8_reproducibility.py
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,M,crpi_v38/tests/test_phase5_validation.py
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,A,crpi_v38/tests/test_phase7_10_11_residual_integrity.py
+66d82be6facc53de492cbab06af1c29172b46ac0,test: replace misclassified artifact checks with live computational verification,M,crpi_v38/tests/test_phase7_research_verification.py
+094576666fce94e795b63dd5daf98d436249112d,test: execute residual scientific integrity regression suite,M,crpi_v38/outputs/phase_7/corrections/phase_7_10/DATA_FREE_CI_VERIFICATION.md
+094576666fce94e795b63dd5daf98d436249112d,test: execute residual scientific integrity regression suite,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/LIVE_COMPUTATIONAL_TEST_INVENTORY.csv
+094576666fce94e795b63dd5daf98d436249112d,test: execute residual scientific integrity regression suite,A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/LIVE_RESEARCH_EXECUTION_RESULTS.md
+094576666fce94e795b63dd5daf98d436249112d,test: execute residual scientific integrity regression suite,M,crpi_v38/outputs/phase_7/testing/AUTHORITATIVE_TEST_INVENTORY.csv
+094576666fce94e795b63dd5daf98d436249112d,test: execute residual scientific integrity regression suite,M,crpi_v38/outputs/phase_7/testing/HISTORICAL_SUBMISSION_INTEGRITY_REPORT.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,README.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/ENVIRONMENT_VERIFICATION_MANIFEST.json
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_EXECUTIVE_SUMMARY.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_FINAL_VERIFICATION.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_MERGE_READINESS_REPORT.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_STATE.md
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",A,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/PHASE_7_10_11_TEST_RESULTS.txt
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/corrections/phase_7_10_11/RESIDUAL_DEFECT_REGISTER.csv
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/professional_release/dashboard/dashboard_data.js
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/professional_release/dashboard/dashboard_data.json
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/professional_release/dashboard/index.html
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/professional_release/dashboard/screenshots/p7_research_tablet.png
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/testing/ENVIRONMENT_MANIFEST.json
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/outputs/phase_7/testing/PHASE_7_TEST_RESULTS.txt
+6e7379f244aefd3429475e07b2f85ba8535a165b,"docs: finalize Phase 7.10.11 verification, readiness reports, and dashboard sync",M,crpi_v38/research/phase_7/dashboard_builder/build_phase7_dashboard.py
