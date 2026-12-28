@@ -51,6 +51,7 @@ def main():
             "crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py",
             "crpi_v38/tests/test_cricket_arithmetic.py",
             "crpi_v38/tests/test_phase7_synthetic_ci.py",
+            "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
         ]
         for rel in copy_files:
             dst = ws / rel
@@ -83,6 +84,7 @@ def main():
                 "pytest",
                 "crpi_v38/tests/test_cricket_arithmetic.py",
                 "crpi_v38/tests/test_phase7_synthetic_ci.py",
+                "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
                 "-m",
                 "synthetic_ci",
                 "-v",

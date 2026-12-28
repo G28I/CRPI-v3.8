@@ -22,22 +22,56 @@ OUT_DIR = ROOT / "crpi_v38" / "outputs" / "phase_7" / "testing"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
+def _extract_marker_names(node_list) -> set:
+    names = set()
+    for dec in node_list:
+        if isinstance(dec, ast.Attribute) and isinstance(dec.value, ast.Attribute) and isinstance(dec.value.value, ast.Name):
+            if dec.value.value.id == "pytest" and dec.value.attr == "mark":
+                names.add(dec.attr)
+        elif isinstance(dec, ast.Call):
+            names.update(_extract_marker_names([dec.func]))
+    return names
+
+
 def build_ast_test_inventory():
     rows = []
     for pyf in sorted(TESTS_DIR.glob("*.py")):
         if pyf.name.startswith("__"):
             continue
-        tree = ast.parse(pyf.read_text(encoding="utf-8"), filename=str(pyf))
         source_txt = pyf.read_text(encoding="utf-8")
-        has_synth_marker = "synthetic_ci" in source_txt
+        tree = ast.parse(source_txt, filename=str(pyf))
+        mod_markers = set()
+        for stmt in tree.body:
+            if isinstance(stmt, ast.Assign):
+                if any(isinstance(t, ast.Name) and t.id == "pytestmark" for t in stmt.targets):
+                    if isinstance(stmt.value, (ast.List, ast.Tuple)):
+                        mod_markers.update(_extract_marker_names(stmt.value.elts))
+                    else:
+                        mod_markers.update(_extract_marker_names([stmt.value]))
+
         defs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
         for d in defs:
             doc = ast.get_docstring(d) or ""
+            fn_markers = mod_markers | _extract_marker_names(d.decorator_list)
+            is_synth = "synthetic_ci" in fn_markers
+            tiers = sorted(
+                m for m in fn_markers
+                if m in (
+                    "synthetic_ci",
+                    "requires_data",
+                    "tier1_unit",
+                    "tier2_synthetic_integration",
+                    "tier3_computational_research",
+                    "tier4_artifact_integrity",
+                    "tier5_full_reproduction",
+                )
+            )
             rows.append({
                 "module": pyf.name,
                 "test_name": d.name,
                 "line_number": d.lineno,
-                "ci_tier": "synthetic_ci (zero proprietary data)" if (has_synth_marker or pyf.name == "test_cricket_arithmetic.py") else "requires_data (local/private fixtures)",
+                "ci_tier": "synthetic_ci (zero proprietary data)" if is_synth else "requires_data (local/private fixtures)",
+                "markers": ";".join(tiers) if tiers else ("synthetic_ci" if is_synth else "requires_data"),
                 "summary": doc.splitlines()[0][:140] if doc else "",
             })
     inv_df = pd.DataFrame(rows)
@@ -84,8 +118,12 @@ def audit_historical_checksums():
             cur_hash = hashlib.sha256(fp.read_bytes()).hexdigest()
             if cur_hash == r["sha256"]:
                 status = "UNCHANGED"
+            elif cat == "src":
+                status = "EXPECTED_DEFECT_FIX"
+            elif rel in ("crpi_v38/04_validation_output.py", "crpi_v38/05_phase5_validator.py"):
+                status = "EXPECTED_P7_R11_CLOSURE"
             else:
-                status = "EXPECTED_DEFECT_FIX" if cat == "src" else "MODIFIED"
+                status = "MODIFIED"
         results.append({"category": cat, "path": rel, "status": status, "baseline_sha": r["sha256"][:12], "current_sha": cur_hash[:12]})
 
     rdf = pd.DataFrame(results)
@@ -97,13 +135,13 @@ def audit_historical_checksums():
         "",
         "## 1. Category-Level SHA-256 Integrity Summary",
         "",
-        "| Category | Total Recorded | Bit-Identical Unchanged | Authorized `src` Defect Fixes | Unexpectedly Modified / Missing |",
+        "| Category | Total Recorded | Bit-Identical Unchanged | Authorized `src` / `P7-R11` Entry Fixes | Unexpectedly Modified / Missing |",
         "|---|---:|---:|---:|---:|",
     ]
     for cat, g in rdf.groupby("category"):
         unch = int((g["status"] == "UNCHANGED").sum())
-        exp = int((g["status"] == "EXPECTED_DEFECT_FIX").sum())
-        unexp = int((~g["status"].isin(["UNCHANGED", "EXPECTED_DEFECT_FIX"])).sum())
+        exp = int(g["status"].isin(["EXPECTED_DEFECT_FIX", "EXPECTED_P7_R11_CLOSURE"]).sum())
+        unexp = int((~g["status"].isin(["UNCHANGED", "EXPECTED_DEFECT_FIX", "EXPECTED_P7_R11_CLOSURE"])).sum())
         lines.append(f"| `{cat}` | {len(g)} | {unch} | {exp} | {unexp} |")
 
     upd = rdf[rdf["status"] != "UNCHANGED"]
@@ -159,6 +197,7 @@ def main():
             "crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py",
             "crpi_v38/tests/test_cricket_arithmetic.py",
             "crpi_v38/tests/test_phase7_synthetic_ci.py",
+            "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
         ]:
             dst = iso_ws / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
@@ -175,6 +214,7 @@ def main():
                 "pytest",
                 "crpi_v38/tests/test_cricket_arithmetic.py",
                 "crpi_v38/tests/test_phase7_synthetic_ci.py",
+                "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
                 "-m",
                 "synthetic_ci",
                 "-v",

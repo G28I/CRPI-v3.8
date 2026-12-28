@@ -33,6 +33,7 @@ BASELINE_PARQUET = PROCESSED_DATA_DIR / "primary_pressure_baseline.parquet"
 
 
 @pytest.mark.skipif(not BASELINE_PARQUET.exists(), reason="Authoritative primary_pressure_baseline.parquet not mounted")
+@pytest.mark.tier3_computational_research
 def test_model_c_exact_parity_with_locked_historical_csvs():
     """Verify code edits (DEF-P7-03..07) preserve 0.0 / machine-precision identity on locked Model C rankings."""
     df = pd.read_parquet(BASELINE_PARQUET)
@@ -53,13 +54,19 @@ def test_model_c_exact_parity_with_locked_historical_csvs():
     assert (mw["qualified_rank_p"] == mw["qualified_rank_l"]).all()
 
 
+@pytest.mark.tier4_artifact_integrity
 def test_historical_submission_immutability_checksums():
     """Verify raw data, processed parquets, pipeline scripts, and ALL 133 final_submission files remain unaltered."""
     chk_path = PHASE7_OUT / "governance" / "HISTORICAL_SUBMISSION_CHECKSUMS.csv"
     assert chk_path.exists(), "HISTORICAL_SUBMISSION_CHECKSUMS.csv missing"
     chk = pd.read_csv(chk_path)
 
-    # All historical categories (including final_submission/dashboard/*) are strictly immutable vs 585ea00
+    # All historical categories (including final_submission/dashboard/*) are strictly immutable vs 585ea00,
+    # except P7-R11 authorized closure of legacy contaminated CLI temporal entry points (04_validation_output.py, 05_phase5_validator.py).
+    authorized_p7_r11_pipeline = {
+        "crpi_v38/04_validation_output.py",
+        "crpi_v38/05_phase5_validator.py",
+    }
     immutable_cats = {"raw_data", "processed_data", "pipeline_script", "outputs_root", "final_submission"}
     checked = 0
     for _, r in chk.iterrows():
@@ -69,7 +76,12 @@ def test_historical_submission_immutability_checksums():
             fp = ROOT / rel
             assert fp.exists(), f"Locked file missing: {rel}"
             h = hashlib.sha256(fp.read_bytes()).hexdigest()
-            assert h == r["sha256"], f"Immutable artifact modified unexpectedly: {rel}"
+            if rel in authorized_p7_r11_pipeline:
+                assert h != r["sha256"], f"Expected P7-R11 temporal closure edit in {rel}"
+                txt = fp.read_text(encoding="utf-8")
+                assert "allow_legacy_contaminated_reproduction=True" in txt and "--legacy-repro" in txt
+            else:
+                assert h == r["sha256"], f"Immutable artifact modified unexpectedly: {rel}"
             checked += 1
     assert checked >= 211
 
@@ -78,6 +90,7 @@ def test_historical_submission_immutability_checksums():
     assert not (OUTPUTS_DIR / "final_submission" / "dashboard" / "charts").exists()
 
 
+@pytest.mark.tier4_artifact_integrity
 def test_phase7_1_and_7_2_audit_deliverables():
     """Verify clean-room audit & temporal future-perturbation invariance logs."""
     p71 = json.loads((PHASE7_OUT / "mathematical_audit" / "phase7_1_audit_results.json").read_text(encoding="utf-8"))
@@ -96,6 +109,7 @@ def test_phase7_1_and_7_2_audit_deliverables():
     assert (safe_rows["max_historical_score_delta"] == 0.0).all()
 
 
+@pytest.mark.tier4_artifact_integrity
 def test_phase7_3_bootstrap_parity_and_convergence():
     """Verify 1,000 baseline-aware + role-aware replicates, parity <= 1e-12, and convergence."""
     p73 = json.loads((PHASE7_OUT / "bootstrap" / "phase7_3_summary.json").read_text(encoding="utf-8"))
@@ -115,6 +129,7 @@ def test_phase7_3_bootstrap_parity_and_convergence():
     assert set(mc["iterations_B"].unique()) == {50, 100, 250, 500, 1000}
 
 
+@pytest.mark.tier4_artifact_integrity
 def test_phase7_4_to_7_7_artifacts_integrity():
     """Verify sensitivity interaction grid, calibration, walk-forward forecasting, and tactical matrices."""
     inter = pd.read_csv(PHASE7_OUT / "sensitivity" / "PARAMETER_INTERACTION_RESULTS.csv")
@@ -133,6 +148,7 @@ def test_phase7_4_to_7_7_artifacts_integrity():
     assert len(mat) == 270
 
 
+@pytest.mark.tier4_artifact_integrity
 def test_phase7_9_upgraded_dashboard_integrity():
     """Verify separate professional release dashboard preserves locked Top-10 rankings without touching historical files."""
     fin_dir = ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard"
@@ -167,7 +183,6 @@ def test_phase7_9_upgraded_dashboard_integrity():
 
 
 @pytest.mark.requires_data
-@pytest.mark.tier3_computational_research
 @pytest.mark.tier4_artifact_integrity
 def test_phase7_10_hardcoded_audit_and_live_sensitivity_recomputation():
     """Verify P7-R03 live Phase 5 sensitivity computations & Phase 7.10.3 errata records."""
@@ -193,7 +208,7 @@ def test_phase7_10_hardcoded_audit_and_live_sensitivity_recomputation():
 
 
 @pytest.mark.requires_data
-@pytest.mark.tier3_computational_research
+@pytest.mark.tier4_artifact_integrity
 def test_phase7_10_temporal_and_paired_forecasting_verification():
     """Verify P7-R04..R07 perturbation invariance (0.0), OOT exact reproduction, and paired diffs."""
     corr_dir = ROOT / "crpi_v38" / "outputs" / "phase_7" / "corrections" / "phase_7_10"
@@ -219,7 +234,6 @@ def test_phase7_10_temporal_and_paired_forecasting_verification():
 
 
 @pytest.mark.requires_data
-@pytest.mark.tier3_computational_research
 @pytest.mark.tier4_artifact_integrity
 def test_phase7_10_extended_bootstrap_10_replicate_parity():
     """Verify P7-R08 10-replicate extended naive-vs-vectorized parity across edge regimes."""
