@@ -127,9 +127,10 @@ def build_p7_payload(base_data: dict) -> dict:
         {"phase_id": "Phase 7.5", "phase_name": "Cross-Competition Calibration & LOCO", "core_mandate": "IPL vs T20I vs Emerging bias & crossover testing", "key_deliverables": "+6.08 IPL vs -10.37 Emg HP bias; weak paired crossover rho=0.13–0.16; 0 ICC World Cups verified."},
         {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A divergence (rho=0.32–0.48 vs conv averages); Track B paired checks (0/36 all-ball superiority vs Conv SR/Econ); GBR rejected."},
         {"phase_id": "Phase 7.7", "phase_name": "Franchise Tactical Matchup Intelligence", "core_mandate": "Observable ball-by-ball Pace/Spin & RHB/LHB splits", "key_deliverables": "270-player evidence matrix & reliability-gated shortlists cleanly separated from point ranks."},
-        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "Tier 1–4 suite (152 tests verified locally) + strict isolated data-free CI (13/13 synthetic pass), SHA-256 locks."},
+        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "Tier 1–4 suite (153 tests across 14 modules) + strict isolated data-free CI (18/18 synthetic pass), SHA-256 locks."},
         {"phase_id": "Phase 7.9", "phase_name": "Executive Release & Research Synthesis", "core_mandate": "Dashboard Clarity Upgrade, Visuals & Final Verification", "key_deliverables": "5 dark-navy publication charts, Research & Evidence deep tables & isolated professional release dashboard."},
-        {"phase_id": "Phase 7.10", "phase_name": "Independent PR Audit & Governance Closure", "core_mandate": "Remediate P7-R01..P7-R10 rigorously across code, tests & docs", "key_deliverables": "133/133 final_submission restored bit-identical, live Phase 5 sweeps, nested chronological Tests A–E (0.0), 10-rep parity, strict CI, P7-R02 PR blocker logged."},
+        {"phase_id": "Phase 7.10", "phase_name": "Independent PR Audit & Governance Closure", "core_mandate": "Remediate P7-R01..P7-R10 rigorously across code, tests & docs", "key_deliverables": "133/133 final_submission restored bit-identical, live Phase 5 sweeps, nested chronological Tests A–E (0.0), 10-rep parity, strict CI."},
+        {"phase_id": "Phase 7.10.11", "phase_name": "Residual Scientific Integrity & Final PR Closure", "core_mandate": "Resolve P7-R11..P7-R16 across legacy OOT, live tests, invariance & Top-K", "key_deliverables": "Gated legacy OOT, stat_utils edge protection, 84/84 invariance + 3/3 neg controls, identity-aware Top-K & live Tier 3 verification."},
     ]
 
     wf_all = pd.concat([wf_base, wf_exp], ignore_index=True)
@@ -178,7 +179,8 @@ def build_p7_payload(base_data: dict) -> dict:
             {"name": "CROSS_COMPETITION_CALIBRATION_REPORT.md", "desc": "IPL (+6.08) vs Emerging (-10.37) HP residual bias, crossover rho=0.13-0.16, and LOCO.", "scope": "Phase 7.5"},
             {"name": "STATISTICAL_CLAIM_RECONCILIATION.md", "desc": "Paired forecasting baselines (0/36 superiority over Conv SR/Econ), P7-R06 & P7-R07 audit.", "scope": "Phase 7.6 / 7.10.7"},
             {"name": "TACTICAL_ROLE_INTELLIGENCE_REPORT.md", "desc": "270-player observable pace/spin, RHB/LHB & Inn1/Inn2 tactical matchup splits.", "scope": "Phase 7.7"},
-            {"name": "DATA_FREE_CI_VERIFICATION.md & ci.yml", "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (13/13 synthetic pass), 133/133 historical lock.", "scope": "Phase 7.8 / 7.10.9"},
+            {"name": "DATA_FREE_CI_VERIFICATION.md & ci.yml", "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (18/18 synthetic pass), 133/133 historical lock.", "scope": "Phase 7.8 / 7.10.9"},
+            {"name": "LIVE_RESEARCH_EXECUTION_RESULTS.md", "desc": "Residual P7-R11..P7-R16 closure: causal CLI gate, stat_utils edge safeguards, 84/84 invariance, identity Top-K, Tier 1-4 verification.", "scope": "Phase 7.10.11"},
             {"name": "CRPI_V3_8_MASTER_FINAL_REPORT.md / .pdf", "desc": "Locked original competition submission report & 133/133 immutable historical deliverables.", "scope": "Historical Lock"},
         ],
     })
