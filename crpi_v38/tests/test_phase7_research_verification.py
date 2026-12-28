@@ -230,7 +230,10 @@ def test_phase7_10_temporal_and_paired_forecasting_verification():
     paired = pd.read_csv(corr_dir / "PAIRED_BASELINE_COMPARISON_RESULTS.csv")
     all_tgt = paired[paired["target"] == "target_all_impact"]
     assert len(all_tgt) == 36
-    assert int(all_tgt["statistically_distinct_from_conv_at_95pct"].sum()) == 0
+    assert int(all_tgt["statistically_superior_to_conv_at_95pct"].sum()) == 0
+    # Two-sided distinction flags significant deteriorations (6 rows), zero improvements
+    assert (all_tgt["delta_spearman_direction"] != "Significant improvement").all()
+    assert (all_tgt["delta_mae_direction"] != "Significant improvement").all()
 
 
 @pytest.mark.requires_data

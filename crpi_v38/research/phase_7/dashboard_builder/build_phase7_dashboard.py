@@ -122,7 +122,7 @@ def build_p7_payload(base_data: dict) -> dict:
         {"phase_id": "Phase 7.0", "phase_name": "Dataset Governance & IP Protection", "core_mandate": "Repository exposure & Cricsheet/RR licensing audit", "key_deliverables": "Confirmed CRPI-01 blocker on public remote; 0 secrets leaked; DATA_GOVERNANCE_REGISTER.csv."},
         {"phase_id": "Phase 7.1", "phase_name": "Clean-Room Mathematical Verification", "core_mandate": "Zero-shared-import scalar implementation parity audit", "key_deliverables": "11/11 synthetic checks, 195,210 deliveries exact, 3.55e-14 Bat / 2.13e-14 Bowl parity, 8 defects logged."},
         {"phase_id": "Phase 7.2", "phase_name": "Temporal Leakage & Feature Provenance", "core_mandate": "Eliminate lookahead bias in OOT player roles", "key_deliverables": "Quantified 2022–26 role leakage (max delta 10.9/34.9) vs 0.0 strict chronological invariance."},
-        {"phase_id": "Phase 7.3", "phase_name": "Baseline-Aware & Role-Aware Bootstrap", "core_mandate": "1,000 exact refitted replicates (<=2.84e-14 parity)", "key_deliverables": "Exposed Rabada 55.9% role switch (23.2%->5.5%), Stubbs 38.6%, Sai Kishore 62.8%; MCSE<=1.58%."},
+        {"phase_id": "Phase 7.3", "phase_name": "Baseline-Aware & Role-Aware Bootstrap", "core_mandate": "1,000 exact refitted replicates (<=2.84e-14 parity)", "key_deliverables": "Exposed Rabada 23.2%->20.7% (baseline refit) -> 5.5% (55.9% role switch), Stubbs 38.6%, Sai Kishore 62.8%; MCSE<=1.58%."},
         {"phase_id": "Phase 7.4", "phase_name": "Dynamic Par, Construct & 36-Cell Sensitivity", "core_mandate": "Test par alternatives, WP leverage & EB variance ratio", "key_deliverables": "Trailing par -1.23 MAE, WP inverse construct rho=-0.27/-0.38, EB implied kp 15.8 Bat / 53.3 Bowl."},
         {"phase_id": "Phase 7.5", "phase_name": "Cross-Competition Calibration & LOCO", "core_mandate": "IPL vs T20I vs Emerging bias & crossover testing", "key_deliverables": "+6.08 IPL vs -10.37 Emg HP bias; weak paired crossover rho=0.13–0.16; 0 ICC World Cups verified."},
         {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A divergence (rho=0.32–0.48 vs conv averages); Track B paired checks (0/36 all-ball superiority vs Conv SR/Econ); GBR rejected."},
@@ -370,7 +370,7 @@ CRPI_score  = clip( 50.0 + 10.0 × CRPI_final, 0.0, 100.0 )
             <h2 class="tech-title">07. 1,000-Replicate Baseline-Aware & Role-Aware Bootstrap</h2>
             <div class="tech-subtitle">Vectorized Match-Multiplicity Engine (2.84e-14 Parity) & Role-Switching Fragility Discovery</div>
             <p class="prose">
-              Historical Phase 6.2.3 bootstrap resampled matches with baselines and player roles frozen. Phase 7.3 built an exact match-multiplicity NumPy engine (<code>354.78 s</code> total, 134x speedup) refitting <code>determine_player_roles()</code>, dynamic par, expanding <code>Q &gt;= 70.0</code>, and 4-level lookups in all 1,000 draws. Re-fitting roles exposes major hidden instability on role-boundary stars such as <strong>Kagiso Rabada (55.9% role switch: Top-10 retention drops 23.2% to 5.5%)</strong> while confirming genuine core anchors (<strong>Abrar Ahmed 68.9%</strong>, <strong>Akeal Hosein Bowling 66.6%</strong>).
+              Historical Phase 6.2.3 bootstrap resampled matches with baselines and player roles frozen. Phase 7.3 built an exact match-multiplicity NumPy engine (<code>354.78 s</code> total, 134x speedup) refitting <code>determine_player_roles()</code>, dynamic par, expanding <code>Q &gt;= 70.0</code>, and 4-level lookups in all 1,000 draws. Across <strong>Kagiso Rabada</strong>, unconditional Top-10 retention shifts from <strong>23.2%</strong> (historical fixed) to <strong>20.7%</strong> (baseline-aware fixed-role, -2.5 pp) and to <strong>5.5%</strong> (baseline-aware dynamic-role, -15.2 pp alongside a <strong>55.9%</strong> role-switch frequency), separating baseline refitting from role-boundary refitting rather than attributing the entire decline solely to role switching; meanwhile core anchors hold firm (<strong>Abrar Ahmed 68.9%</strong>, <strong>Akeal Hosein Bowling 66.6%</strong>).
             </p>
             <div id="p7BootstrapTablesContainer"></div>
             <div id="p7BootChartWrap"></div>
@@ -479,7 +479,7 @@ def main():
             <div class="finding-tag">Phase 7.3 Role Sensitivity</div>
             <div class="finding-title">Dynamic Roles Expose Boundary Fragility</div>
             <div class="finding-body">
-              Refitting roles &amp; baselines across 1,000 replicates holds core anchors firm (Abrar Ahmed 68.9%, Akeal Hosein 66.6%), but cuts Kagiso Rabada retention from 23.2% to 5.5% due to a 55.9% role switch rate.
+              Core anchors hold firm across 1,000 replicates (Abrar Ahmed 68.9%, Akeal Hosein 66.6%), whereas Kagiso Rabada moves from 23.2% (historical fixed) to 20.7% (baseline-aware fixed-role) and 5.5% (baseline-aware dynamic-role, 55.9% role-switch frequency).
             </div>
           </div>
 

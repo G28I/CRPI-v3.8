@@ -361,6 +361,82 @@ MODEL_COL_MAP = [
 ]
 
 
+def classify_ci_direction(
+    ci_low: float,
+    ci_high: float,
+    higher_is_better: bool = True,
+) -> Dict[str, Any]:
+    """
+    Direction-aware two-sided significance classification evaluated prior to rounding.
+
+    Returns:
+      - direction: 'Significant improvement', 'Significant deterioration', or 'Inconclusive'
+      - is_distinct: bool (True iff CI strictly excludes 0)
+      - is_improvement: bool
+      - is_deterioration: bool
+      - status: 'VALID' or 'INVALID_OR_MISSING'
+    """
+    if ci_low is None or ci_high is None or not (np.isfinite(ci_low) and np.isfinite(ci_high)):
+        return {
+            "direction": "Inconclusive",
+            "is_distinct": False,
+            "is_improvement": False,
+            "is_deterioration": False,
+            "status": "INVALID_OR_MISSING",
+        }
+    lo = float(ci_low)
+    hi = float(ci_high)
+    if lo > hi:
+        return {
+            "direction": "Inconclusive",
+            "is_distinct": False,
+            "is_improvement": False,
+            "is_deterioration": False,
+            "status": "INVALID_OR_MISSING",
+        }
+    if higher_is_better:
+        if lo > 0.0:
+            return {
+                "direction": "Significant improvement",
+                "is_distinct": True,
+                "is_improvement": True,
+                "is_deterioration": False,
+                "status": "VALID",
+            }
+        if hi < 0.0:
+            return {
+                "direction": "Significant deterioration",
+                "is_distinct": True,
+                "is_improvement": False,
+                "is_deterioration": True,
+                "status": "VALID",
+            }
+    else:
+        if hi < 0.0:
+            return {
+                "direction": "Significant improvement",
+                "is_distinct": True,
+                "is_improvement": True,
+                "is_deterioration": False,
+                "status": "VALID",
+            }
+        if lo > 0.0:
+            return {
+                "direction": "Significant deterioration",
+                "is_distinct": True,
+                "is_improvement": False,
+                "is_deterioration": True,
+                "status": "VALID",
+            }
+    return {
+        "direction": "Inconclusive",
+        "is_distinct": False,
+        "is_improvement": False,
+        "is_deterioration": False,
+        "status": "VALID",
+    }
+
+
 def evaluate_with_paired_bootstrap(
     preds_df: pd.DataFrame,
     fut_targets: pd.DataFrame,
@@ -509,10 +585,14 @@ def evaluate_with_paired_bootstrap(
             d_tau_lo, d_tau_hi = ci_tau["low"], ci_tau["high"]
             d_sub_lo, d_sub_hi = ci_sub_t10["low"], ci_sub_t10["high"]
 
-            distinct = bool(
-                (np.isfinite(d_rho_lo) and np.isfinite(d_rho_hi) and d_rho_lo > 0 and d_rho_hi > 0)
-                or (np.isfinite(d_mae_lo) and np.isfinite(d_mae_hi) and d_mae_lo < 0 and d_mae_hi < 0)
-            )
+            rho_sig = classify_ci_direction(d_rho_lo, d_rho_hi, higher_is_better=True)
+            mae_sig = classify_ci_direction(d_mae_lo, d_mae_hi, higher_is_better=False)
+            rmse_sig = classify_ci_direction(d_rmse_lo, d_rmse_hi, higher_is_better=False)
+            tau_sig = classify_ci_direction(d_tau_lo, d_tau_hi, higher_is_better=True)
+            sub_t10_sig = classify_ci_direction(d_sub_lo, d_sub_hi, higher_is_better=True)
+
+            distinct = bool(rho_sig["is_distinct"] or mae_sig["is_distinct"])
+            superior = bool(rho_sig["is_improvement"] or mae_sig["is_improvement"])
             paired_rows.append({
                 "fold": fold_label,
                 "discipline": discipline,
@@ -522,22 +602,30 @@ def evaluate_with_paired_bootstrap(
                 "baseline_reference": "Baseline: Conventional Career SR/Econ",
                 "delta_mae": round(mae - ref_mae, 4),
                 "delta_mae_95ci": f"[{d_mae_lo:.3f}, {d_mae_hi:.3f}]" if np.isfinite(d_mae_lo) else "SUPPRESSED",
+                "delta_mae_direction": mae_sig["direction"],
+                "delta_mae_distinct_at_95pct": mae_sig["is_distinct"],
                 "delta_rmse": round(rmse - ref_rmse, 4),
                 "delta_rmse_95ci": f"[{d_rmse_lo:.3f}, {d_rmse_hi:.3f}]" if np.isfinite(d_rmse_lo) else "SUPPRESSED",
+                "delta_rmse_direction": rmse_sig["direction"],
                 "delta_spearman_rho": round(float(rho - ref_rho), 4) if (np.isfinite(rho) and np.isfinite(ref_rho)) else np.nan,
                 "delta_rho_95ci": f"[{d_rho_lo:.4f}, {d_rho_hi:.4f}]" if np.isfinite(d_rho_lo) else "SUPPRESSED",
                 "delta_rho_ci_status": ci_rho["status"],
                 "delta_rho_valid_boot_reps": ci_rho["valid_count"],
+                "delta_spearman_direction": rho_sig["direction"],
+                "delta_spearman_distinct_at_95pct": rho_sig["is_distinct"],
                 "delta_kendall_tau": round(float(tau - ref_tau), 4) if (np.isfinite(tau) and np.isfinite(ref_tau)) else np.nan,
                 "delta_tau_95ci": f"[{d_tau_lo:.4f}, {d_tau_hi:.4f}]" if np.isfinite(d_tau_lo) else "SUPPRESSED",
+                "delta_tau_direction": tau_sig["direction"],
                 "delta_top10_overlap": t10 - ref_t10,
                 "top10_boundary_tie_present": boundary_tie_present,
                 "delta_top10_95ci": "SUPPRESSED_WITH_REPLACEMENT_DUPLICATE_ROWS",
                 "top10_with_replacement_ci_status": "SUPPRESSED_DUPLICATE_PLAYER_ROWS",
                 "delta_top10_subsample_80pct_95ci": f"[{d_sub_lo:.1f}, {d_sub_hi:.1f}]" if np.isfinite(d_sub_lo) else "SUPPRESSED",
+                "delta_top10_subsample_direction": sub_t10_sig["direction"],
                 "top10_subsample_m_of_n": f"{sub_m}/{eval_n}",
                 "top10_ci_estimand": f"Without-replacement 80% unique-player subsample (m={sub_m} of n={eval_n}; row-with-replacement Top-10 CI suppressed)",
                 "statistically_distinct_from_conv_at_95pct": distinct,
+                "statistically_superior_to_conv_at_95pct": superior,
             })
 
     return perf_rows, paired_rows, coverage_info

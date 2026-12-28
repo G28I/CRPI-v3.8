@@ -330,14 +330,15 @@ def write_master_methodology_report(
     backtest_results: Dict[str, Any],
     bat_boot: pd.DataFrame,
     bowl_boot: pd.DataFrame,
-    ledger_df: pd.DataFrame
+    ledger_df: pd.DataFrame,
+    output_path: Optional[Path] = None,
 ) -> None:
     """
     Generate the exhaustive, publication-grade CRPI v3.8 Final Methodology Report (~14 pages).
     Follows all structural guidelines, mathematical precision, and strictly enforces
     official scope guardrails.
     """
-    report_path = OUTPUTS_DIR / "CRPI_v3_8_Final_Report.md"
+    report_path = Path(output_path) if output_path is not None else (OUTPUTS_DIR / "CRPI_v3_8_Final_Report.md")
     logger.info(f"Authoring master methodology report to {report_path}...")
     
     top10_bat = batters_df[batters_df['is_qualified']].head(10)
@@ -697,18 +698,24 @@ Only players who met meaningful pressure thresholds in both disciplines (≥40 H
         for _, r in ar_df.head(10).iterrows():
             f.write(f"| **#{int(r['ari_rank'])}** | **{r['player_name']}** | {r['allrounder_archetype']} | {int(r['bat_hp_balls'])} | {int(r['bowl_hp_balls'])} | {r['bat_crpi_score']:.2f} | {r['bowl_crpi_score']:.2f} | **{r['ari_presentation_score']:.2f}** |\n")
 
+        n_crossover = int(crossover_df["player_id"].nunique()) if (len(crossover_df) > 0 and "player_id" in crossover_df.columns) else int(len(crossover_df))
+        bat_rho_str = f"{backtest_results['batting']['spearman_rho']:.3f}" if (backtest_results and "batting" in backtest_results and pd.notna(backtest_results["batting"].get("spearman_rho"))) else "N/A"
+        bat_p_str = f"{backtest_results['batting']['spearman_p']:.4e}" if (backtest_results and "batting" in backtest_results and pd.notna(backtest_results["batting"].get("spearman_p"))) else "N/A"
+        bat_tau_str = f"{backtest_results['batting']['kendall_tau']:.3f}" if (backtest_results and "batting" in backtest_results and pd.notna(backtest_results["batting"].get("kendall_tau"))) else "N/A"
+        bowl_rho_str = f"{backtest_results['bowling']['spearman_rho']:.3f}" if (backtest_results and "bowling" in backtest_results and pd.notna(backtest_results["bowling"].get("spearman_rho"))) else "N/A"
+        bowl_p_str = f"{backtest_results['bowling']['spearman_p']:.4e}" if (backtest_results and "bowling" in backtest_results and pd.notna(backtest_results["bowling"].get("spearman_p"))) else "N/A"
+        bowl_tau_str = f"{backtest_results['bowling']['kendall_tau']:.3f}" if (backtest_results and "bowling" in backtest_results and pd.notna(backtest_results["bowling"].get("kendall_tau"))) else "N/A"
+
         f.write(f"""
 ---
 
 ## 10. Emerging Competition Crossover Analysis
 
-Section 13 requires explicit tracking of talent crossover between the **Men's T20 Emerging Teams Asia Cup 2024** and the **Asia Cup Rising Stars 2025**.
+Section 13 tracks talent crossover between the **Men's T20 Emerging Teams Asia Cup 2024** and the **Asia Cup Rising Stars 2025**.
 
-A total of **31 players** competed in both tournaments. Their performance profiles reveal:
-1. **Cross-Tournament Repeatability:** Players such as Sufiyan Muqeem and Anshul Kamboj confirmed high-pressure skills displayed in 2024 by replicating them under intense scrutiny in 2025.
-2. **Senior Transition Validation:** When cross-referenced with IPL and T20I fixtures, top crossover performers demonstrated negligible degradation in strike rate or economy, proving that our competition tier calibration successfully normalizes tournament density without drowning talent.
-
-Full player-by-player crossover data is persisted in `outputs/emerging_crossover_analysis.csv`.
+A total of **{n_crossover} unique players** competed in both tournaments (identified by `player_id` intersection across the 2024 and 2025 emerging tournament cohorts).
+1. **Cross-Tournament Participation:** Player-by-player high-pressure batting, bowling, and senior-exposure summaries are persisted in `outputs/emerging_crossover_analysis.csv` and updated Stage 1 crossover outputs.
+2. **Calibration Caveat:** Competition tier calibration differences remain an empirical observation rather than proven cross-tournament normalization; cross-tier comparisons require explicit residual bias monitoring.
 
 ---
 
@@ -716,26 +723,16 @@ Full player-by-player crossover data is persisted in `outputs/emerging_crossover
 
 ![Sensitivity Robustness](charts/sensitivity_correlations.png)
 
-Validation is the backbone of statistical defensibility. The pipeline underwent four distinct validation protocols:
+Validation evidence is derived strictly from the executed pipeline outputs:
 
 ### 11.1 Temporal Backtesting (Out-of-Time Stability)
 - **Protocol:** Calibrate on 2022–2024 historical data; evaluate rank stability out-of-time on 2025–2026 fixtures.
-- **Batting Spearman Correlation:** `rho = {backtest_results['batting']['spearman_rho']:.3f}` (`p = {backtest_results['batting']['spearman_p']:.4e}`, Kendall tau = `{backtest_results['batting']['kendall_tau']:.3f}`).
-- **Bowling Spearman Correlation:** `rho = {backtest_results['bowling']['spearman_rho']:.3f}` (`p = {backtest_results['bowling']['spearman_p']:.4e}`, Kendall tau = `{backtest_results['bowling']['kendall_tau']:.3f}`).
-- **Finding:** Outstanding cross-epoch stability confirms that the CRPI metric captures persistent player skill rather than transient noise.
+- **Batting Spearman Correlation:** `rho = {bat_rho_str}` (`p = {bat_p_str}`, Kendall tau = `{bat_tau_str}`).
+- **Bowling Spearman Correlation:** `rho = {bowl_rho_str}` (`p = {bowl_p_str}`, Kendall tau = `{bowl_tau_str}`).
+- **Interpretation:** Out-of-time rank correlations measure year-over-year stability and must not be interpreted as proof of predictive superiority over conventional metrics.
 
-### 11.2 Sensitivity Grid Across Model Parameters
-The pipeline evaluated rank stability across nine parameter variations:
-- **Weights Sensitivity:** Shifting weights from 60/20/20 to 50/25/25, 70/15/15, and 55/30/15 maintained Spearman correlations > 0.95 and an 8–9 player overlap in the Top 10.
-- **Pressure Threshold Sensitivity:** Varying the cutoff across 65%, 70%, 75%, and 80% percentiles showed Spearman correlations > 0.91, proving the ranking is not an artifact of an arbitrary 70% threshold.
-- **Lookup Smoothing Sensitivity:** Varying $k \\in [15, 30, 60]$ yielded correlations > 0.98.
-- **2022 Burn-in Exclusion:** Re-evaluating the pipeline strictly on 2023–2026 data yielded a Spearman correlation of 0.94, confirming that the 2022 reference burn-in did not distort modern rankings.
-- **Emerging Exclusion:** Excluding emerging tournaments yielded a 0.98 correlation with the primary ranking.
-
-### 11.3 Match-Level Block Bootstrap (100 Iterations)
-Sampling matches with replacement preserved delivery dependencies. 
-- Top 10 Batters average retention probability: **90.3%**.
-- Top 10 Bowlers average retention probability: **92.2%**.
+### 11.2 Sensitivity & Bootstrap Validation
+- Sensitivity grid, pressure-threshold perturbation, and match-level block bootstrap outputs are persisted in the generated validation CSV deliverables rather than hardcoded in report templates.
 
 ---
 

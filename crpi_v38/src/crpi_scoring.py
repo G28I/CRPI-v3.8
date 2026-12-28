@@ -816,6 +816,78 @@ def compute_allrounder_intelligence(
     return ar_df
 
 
+def compute_bowling_economy(
+    deliveries: pd.DataFrame,
+    min_legal_balls: int = 1,
+) -> float:
+    """
+    Compute bowling economy = 6 * Total Bowler-Chargeable Runs / Total Legal Deliveries.
+
+    Numerator includes all bowler-chargeable runs across legal and illegal deliveries
+    (wides, no-balls, and batter runs off legal balls) while excluding non-bowler-chargeable
+    extras (byes, legbyes, Penalty). Denominator counts legal deliveries only.
+    """
+    if len(deliveries) == 0:
+        return np.nan
+    legal_series = deliveries["is_legal"] if "is_legal" in deliveries.columns else pd.Series(True, index=deliveries.index)
+    legal_balls = int(legal_series.astype(bool).sum())
+    if legal_balls <= 0 or legal_balls < int(min_legal_balls):
+        return np.nan
+    if "extras_type" in deliveries.columns:
+        is_neutral = deliveries["extras_type"].isin(["byes", "legbyes", "Penalty"])
+    else:
+        is_neutral = pd.Series(False, index=deliveries.index)
+    chargeable_runs = np.where(
+        is_neutral,
+        0.0,
+        deliveries["bowler_runs_conceded"].fillna(0.0).to_numpy(dtype=float),
+    ).sum()
+    return float(chargeable_runs / legal_balls * 6.0)
+
+
+def compute_bowling_tactical_impact(
+    deliveries: pd.DataFrame,
+    min_legal_balls: int = 15,
+    wicket_valuation: float = WICKET_VALUATION_RUNS,
+) -> float:
+    """
+    Compute bowling impact per 100 direct-impact legal deliveries consistently with
+    calculate_bowling_crpi(), without pre-filtering illegal deliveries.
+    """
+    if len(deliveries) == 0:
+        return np.nan
+    legal_series = deliveries["is_legal"] if "is_legal" in deliveries.columns else pd.Series(True, index=deliveries.index)
+    legal_mask = legal_series.astype(bool)
+    legal_balls = int(legal_mask.sum())
+    if legal_balls <= 0 or legal_balls < int(min_legal_balls):
+        return np.nan
+
+    if "extras_type" in deliveries.columns:
+        is_neutral = deliveries["extras_type"].isin(["byes", "legbyes", "Penalty"])
+    else:
+        is_neutral = pd.Series(False, index=deliveries.index)
+
+    direct_balls = int((legal_mask & (~is_neutral)).sum())
+    if direct_balls <= 0:
+        return np.nan
+
+    exp_runs = (
+        deliveries["expected_bowler_runs"].fillna(0.0)
+        if "expected_bowler_runs" in deliveries.columns
+        else deliveries["expected_runs"].fillna(0.0)
+    )
+    exp_wkts = deliveries["expected_bowler_wkt"].fillna(0.0) if "expected_bowler_wkt" in deliveries.columns else 0.0
+    actual_runs = deliveries["bowler_runs_conceded"].fillna(0.0)
+    actual_wkts = deliveries["is_bowler_wkt_int"].fillna(0.0)
+
+    prevented = np.where(
+        is_neutral,
+        0.0,
+        (exp_runs - actual_runs) + float(wicket_valuation) * (actual_wkts - exp_wkts),
+    )
+    return float(prevented.sum() / direct_balls * 100.0)
+
+
 def analyze_emerging_crossover(
     df: pd.DataFrame,
     batters_df: Optional[pd.DataFrame] = None,
@@ -871,23 +943,29 @@ def analyze_emerging_crossover(
         b25_boundaries = ((b25['batter_runs'] >= 4).sum() / b25_balls * 100.0) if b25_balls > 0 else np.nan
         b25_impact = ((b25_runs - b25_exp_runs) / b25_balls * 100.0) if b25_balls > 0 else np.nan
 
-        # 2024 Bowling under pressure
-        w24 = c24[(c24['bowler_id'] == pid) & (c24['is_high_pressure']) & (c24.get('is_legal', True))]
-        w24_balls = len(w24)
-        w24_conceded = w24['bowler_runs_conceded'].sum() if w24_balls > 0 else 0
-        w24_exp_conceded = w24['expected_runs'].sum() if w24_balls > 0 else 0.0
-        w24_wkts = w24['is_bowler_wkt_int'].sum() if w24_balls > 0 else 0
-        w24_econ = (w24_conceded / w24_balls * 6.0) if w24_balls > 0 else np.nan
-        w24_impact = ((w24_exp_conceded - w24_conceded + 10.0 * w24_wkts) / w24_balls * 100.0) if w24_balls > 0 else np.nan
+        # 2024 Bowling under pressure (do not drop illegal deliveries before summing conceded runs)
+        w24 = c24[(c24['bowler_id'] == pid) & (c24['is_high_pressure'])]
+        w24_legal_series = w24['is_legal'].astype(bool) if 'is_legal' in w24.columns else pd.Series(True, index=w24.index)
+        w24_balls = int(w24_legal_series.sum())
+        w24_neutral = w24['extras_type'].isin(['byes', 'legbyes', 'Penalty']) if 'extras_type' in w24.columns else pd.Series(False, index=w24.index)
+        w24_conceded = float(np.where(w24_neutral, 0.0, w24['bowler_runs_conceded'].fillna(0.0)).sum()) if len(w24) > 0 else 0.0
+        w24_exp_col = 'expected_bowler_runs' if 'expected_bowler_runs' in w24.columns else 'expected_runs'
+        w24_exp_conceded = float(np.where(w24_neutral, 0.0, w24[w24_exp_col].fillna(0.0)).sum()) if len(w24) > 0 else 0.0
+        w24_wkts = int(w24['is_bowler_wkt_int'].sum()) if len(w24) > 0 else 0
+        w24_econ = compute_bowling_economy(w24, min_legal_balls=1)
+        w24_impact = compute_bowling_tactical_impact(w24, min_legal_balls=1)
 
-        # 2025 Bowling under pressure
-        w25 = c25[(c25['bowler_id'] == pid) & (c25['is_high_pressure']) & (c25.get('is_legal', True))]
-        w25_balls = len(w25)
-        w25_conceded = w25['bowler_runs_conceded'].sum() if w25_balls > 0 else 0
-        w25_exp_conceded = w25['expected_runs'].sum() if w25_balls > 0 else 0.0
-        w25_wkts = w25['is_bowler_wkt_int'].sum() if w25_balls > 0 else 0
-        w25_econ = (w25_conceded / w25_balls * 6.0) if w25_balls > 0 else np.nan
-        w25_impact = ((w25_exp_conceded - w25_conceded + 10.0 * w25_wkts) / w25_balls * 100.0) if w25_balls > 0 else np.nan
+        # 2025 Bowling under pressure (do not drop illegal deliveries before summing conceded runs)
+        w25 = c25[(c25['bowler_id'] == pid) & (c25['is_high_pressure'])]
+        w25_legal_series = w25['is_legal'].astype(bool) if 'is_legal' in w25.columns else pd.Series(True, index=w25.index)
+        w25_balls = int(w25_legal_series.sum())
+        w25_neutral = w25['extras_type'].isin(['byes', 'legbyes', 'Penalty']) if 'extras_type' in w25.columns else pd.Series(False, index=w25.index)
+        w25_conceded = float(np.where(w25_neutral, 0.0, w25['bowler_runs_conceded'].fillna(0.0)).sum()) if len(w25) > 0 else 0.0
+        w25_exp_col = 'expected_bowler_runs' if 'expected_bowler_runs' in w25.columns else 'expected_runs'
+        w25_exp_conceded = float(np.where(w25_neutral, 0.0, w25[w25_exp_col].fillna(0.0)).sum()) if len(w25) > 0 else 0.0
+        w25_wkts = int(w25['is_bowler_wkt_int'].sum()) if len(w25) > 0 else 0
+        w25_econ = compute_bowling_economy(w25, min_legal_balls=1)
+        w25_impact = compute_bowling_tactical_impact(w25, min_legal_balls=1)
 
         # Senior cricket exposure (IPL + T20I)
         senior_ipl = len(df[((df['striker_id'] == pid) | (df['bowler_id'] == pid)) & (df['comp_tier'] == 'IPL')])

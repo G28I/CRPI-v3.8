@@ -16,18 +16,30 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "crpi_v38"))
 
 from crpi_v38.src.config import PROCESSED_DATA_DIR, OUTPUTS_DIR
-from crpi_v38.src.crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+from crpi_v38.src.crpi_scoring import (
+    calculate_batting_crpi,
+    calculate_bowling_crpi,
+    compute_bowling_economy,
+    compute_bowling_tactical_impact,
+)
 
 OUT_DIR = ROOT / "crpi_v38" / "outputs" / "phase_7" / "tactical_intelligence"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def compute_player_intelligence_matrix(df: pd.DataFrame):
+def compute_player_intelligence_matrix(df: pd.DataFrame, out_dir: Path = OUT_DIR):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     # primary_pressure_baseline.parquet already carries pace_or_spin, batting_type, and bowling_type
     m_df = df
 
     bat_c = calculate_batting_crpi(df, use_tier_multiplier=False)
     bowl_c = calculate_bowling_crpi(df, use_tier_multiplier=False)
+
+    # Primary uncertainty source: Phase 7.3 dynamic-role baseline-aware bootstrap
+    p7_boot = pd.read_csv(OUTPUTS_DIR / "phase_7" / "bootstrap" / "CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv")
+    p7_boot_map = p7_boot.set_index(["discipline", "player_id"]).to_dict("index")
+
+    # Historical fixed-role comparison metrics (Phase 6.2.3)
     boot_bat = pd.read_csv(OUTPUTS_DIR / "final_submission" / "phase_6_2_3" / "corrected_model_c_bootstrap_batters.csv").set_index("player_id")
     boot_bowl = pd.read_csv(OUTPUTS_DIR / "final_submission" / "phase_6_2_3" / "corrected_model_c_bootstrap_bowlers.csv").set_index("player_id")
     denom_df = pd.read_csv(OUTPUTS_DIR / "final_submission" / "phase_6_2_3" / "bootstrap_retention_denominator_reconciliation.csv")
@@ -41,6 +53,7 @@ def compute_player_intelligence_matrix(df: pd.DataFrame):
         sub = m_df[(m_df["striker_id"] == pid) & (m_df["is_high_pressure"]) & (m_df["is_batter_ball_faced"])]
         bu = boot_bat.loc[pid] if pid in boot_bat.index else {}
         dm = denom_map.get(("Batting", pid), {})
+        p7b = p7_boot_map.get(("Batting", pid), {})
 
         # Matchup: vs Pace vs Spin
         pace_sub = sub[sub["pace_or_spin"].astype(str).str.lower().str.contains("pace|fast|seam|medium", na=False)]
@@ -78,11 +91,21 @@ def compute_player_intelligence_matrix(df: pd.DataFrame):
             "crpi_score": round(float(r["crpi_score"]), 2),
             "hp_balls": int(r["hp_balls"]),
             "hp_matches": int(r["hp_matches"]),
-            "uncond_retention_pct": round(float(dm.get("unconditional_top10_probability", 0.0)) * 100.0, 1),
-            "cond_retention_pct": round(float(dm.get("conditional_top10_probability", 0.0)) * 100.0, 1),
-            "median_rank": float(bu.get("median_rank", np.nan)) if isinstance(bu, pd.Series) else np.nan,
-            "ci_90_low": float(bu.get("rank_ci_90_low", np.nan)) if isinstance(bu, pd.Series) else np.nan,
-            "ci_90_high": float(bu.get("rank_ci_90_high", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "bootstrap_source": "Phase 7.3 Dynamic-Role Baseline-Aware (1,000 reps)",
+            "uncond_retention_pct": round(float(p7b["dr_ba_uncond_top10_pct"]), 1) if pd.notna(p7b.get("dr_ba_uncond_top10_pct")) else np.nan,
+            "cond_retention_pct": round(float(p7b["dr_ba_cond_top10_pct"]), 1) if pd.notna(p7b.get("dr_ba_cond_top10_pct")) else np.nan,
+            "qual_prob_pct": round(float(p7b["dr_ba_eval_pct"]), 1) if pd.notna(p7b.get("dr_ba_eval_pct")) else np.nan,
+            "median_rank": float(p7b["dr_ba_median_rank"]) if pd.notna(p7b.get("dr_ba_median_rank")) else np.nan,
+            "ci_90_low": float(p7b["dr_ba_ci90_low"]) if pd.notna(p7b.get("dr_ba_ci90_low")) else np.nan,
+            "ci_90_high": float(p7b["dr_ba_ci90_high"]) if pd.notna(p7b.get("dr_ba_ci90_high")) else np.nan,
+            "role_switch_pct": round(float(p7b["dr_ba_role_switch_pct"]), 1) if pd.notna(p7b.get("dr_ba_role_switch_pct")) else np.nan,
+            "p6_fixed_uncond_retention_pct": round(float(dm["unconditional_top10_probability"]) * 100.0, 1) if pd.notna(dm.get("unconditional_top10_probability")) else np.nan,
+            "p6_fixed_cond_retention_pct": round(float(dm["conditional_top10_probability"]) * 100.0, 1) if pd.notna(dm.get("conditional_top10_probability")) else np.nan,
+            "p6_fixed_median_rank": float(bu.get("median_rank", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "p6_fixed_ci_90_low": float(bu.get("rank_ci_90_low", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "p6_fixed_ci_90_high": float(bu.get("rank_ci_90_high", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "historical_p6_fixed_role_reliability_tier": dm.get("reliability_tier", "Unclassified"),
+            "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY",
             "reliability_tier": dm.get("reliability_tier", "Unclassified"),
             "pp_share_pct": round(pp_b / n_b * 100.0, 1),
             "mid_share_pct": round(mid_b / n_b * 100.0, 1),
@@ -103,30 +126,31 @@ def compute_player_intelligence_matrix(df: pd.DataFrame):
     qw = bowl_c[bowl_c["is_qualified"]].sort_values("qualified_rank")
     for _, r in qw.iterrows():
         pid = r["player_id"]
-        sub = m_df[(m_df["bowler_id"] == pid) & (m_df["is_high_pressure"]) & (m_df["is_legal"])]
+        # Do NOT filter out illegal deliveries before numerator calculations (wides/no-balls carry bowler-chargeable runs)
+        sub = m_df[(m_df["bowler_id"] == pid) & (m_df["is_high_pressure"])]
+        sub_legal = sub[sub["is_legal"].astype(bool)]
         bu = boot_bowl.loc[pid] if pid in boot_bowl.index else {}
         dm = denom_map.get(("Bowling", pid), {})
+        p7b = p7_boot_map.get(("Bowling", pid), {})
 
         rhb_sub = sub[sub["batting_type"].astype(str).str.upper().str.contains("RHB|RIGHT", na=False)]
         lhb_sub = sub[sub["batting_type"].astype(str).str.upper().str.contains("LHB|LEFT", na=False)]
         inn1 = sub[sub["innings"] == 1]
         inn2 = sub[sub["innings"] == 2]
 
-        pp_b = int((sub["phase"] == "powerplay").sum())
-        mid_b = int((sub["phase"] == "middle").sum())
-        dth_b = int((sub["phase"] == "death").sum())
-        n_b = max(1, len(sub))
+        # Preserve legal-ball-based phase exposure percentages
+        pp_b = int((sub_legal["phase"] == "powerplay").sum())
+        mid_b = int((sub_legal["phase"] == "middle").sum())
+        dth_b = int((sub_legal["phase"] == "death").sum())
+        n_b = max(1, len(sub_legal))
 
         def econ_of(s):
-            return round(float(s["bowler_runs_conceded"].sum() / len(s) * 6.0), 2) if len(s) >= 15 else np.nan
+            val = compute_bowling_economy(s, min_legal_balls=15)
+            return round(float(val), 2) if pd.notna(val) else np.nan
 
         def bowl_imp_of(s):
-            if len(s) < 15:
-                return np.nan
-            is_n = s["extras_type"].isin(["byes", "legbyes", "Penalty"])
-            dir_b = max(1, int((s["is_legal"] & (~is_n)).sum()))
-            prev = np.where(is_n, 0.0, (s["expected_bowler_runs"].fillna(0) - s["bowler_runs_conceded"]) + 10.0 * (s["is_bowler_wkt_int"] - s["expected_bowler_wkt"].fillna(0)))
-            return round(float(prev.sum() / dir_b * 100.0), 1)
+            val = compute_bowling_tactical_impact(s, min_legal_balls=15)
+            return round(float(val), 1) if pd.notna(val) else np.nan
 
         btype = sub["bowling_type"].dropna().mode()
         bstyle = str(btype.iloc[0]) if len(btype) else "Unknown"
@@ -141,52 +165,78 @@ def compute_player_intelligence_matrix(df: pd.DataFrame):
             "crpi_score": round(float(r["crpi_score"]), 2),
             "hp_balls": int(r["hp_balls"]),
             "hp_matches": int(r["hp_matches"]),
-            "uncond_retention_pct": round(float(dm.get("unconditional_top10_probability", 0.0)) * 100.0, 1),
-            "cond_retention_pct": round(float(dm.get("conditional_top10_probability", 0.0)) * 100.0, 1),
-            "median_rank": float(bu.get("median_rank", np.nan)) if isinstance(bu, pd.Series) else np.nan,
-            "ci_90_low": float(bu.get("rank_ci_90_low", np.nan)) if isinstance(bu, pd.Series) else np.nan,
-            "ci_90_high": float(bu.get("rank_ci_90_high", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "bootstrap_source": "Phase 7.3 Dynamic-Role Baseline-Aware (1,000 reps)",
+            "uncond_retention_pct": round(float(p7b["dr_ba_uncond_top10_pct"]), 1) if pd.notna(p7b.get("dr_ba_uncond_top10_pct")) else np.nan,
+            "cond_retention_pct": round(float(p7b["dr_ba_cond_top10_pct"]), 1) if pd.notna(p7b.get("dr_ba_cond_top10_pct")) else np.nan,
+            "qual_prob_pct": round(float(p7b["dr_ba_eval_pct"]), 1) if pd.notna(p7b.get("dr_ba_eval_pct")) else np.nan,
+            "median_rank": float(p7b["dr_ba_median_rank"]) if pd.notna(p7b.get("dr_ba_median_rank")) else np.nan,
+            "ci_90_low": float(p7b["dr_ba_ci90_low"]) if pd.notna(p7b.get("dr_ba_ci90_low")) else np.nan,
+            "ci_90_high": float(p7b["dr_ba_ci90_high"]) if pd.notna(p7b.get("dr_ba_ci90_high")) else np.nan,
+            "role_switch_pct": round(float(p7b["dr_ba_role_switch_pct"]), 1) if pd.notna(p7b.get("dr_ba_role_switch_pct")) else np.nan,
+            "p6_fixed_uncond_retention_pct": round(float(dm["unconditional_top10_probability"]) * 100.0, 1) if pd.notna(dm.get("unconditional_top10_probability")) else np.nan,
+            "p6_fixed_cond_retention_pct": round(float(dm["conditional_top10_probability"]) * 100.0, 1) if pd.notna(dm.get("conditional_top10_probability")) else np.nan,
+            "p6_fixed_median_rank": float(bu.get("median_rank", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "p6_fixed_ci_90_low": float(bu.get("rank_ci_90_low", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "p6_fixed_ci_90_high": float(bu.get("rank_ci_90_high", np.nan)) if isinstance(bu, pd.Series) else np.nan,
+            "historical_p6_fixed_role_reliability_tier": dm.get("reliability_tier", "Unclassified"),
+            "dynamic_reliability_classification": "NOT_DEFINED_HISTORICAL_P6_TIER_ONLY",
             "reliability_tier": dm.get("reliability_tier", "Unclassified"),
             "pp_share_pct": round(pp_b / n_b * 100.0, 1),
             "mid_share_pct": round(mid_b / n_b * 100.0, 1),
             "death_share_pct": round(dth_b / n_b * 100.0, 1),
-            "vs_pace_or_rhb_balls": len(rhb_sub),
+            "vs_pace_or_rhb_balls": int(rhb_sub["is_legal"].astype(bool).sum()),
             "vs_pace_or_rhb_rate": econ_of(rhb_sub),
             "vs_pace_or_rhb_impact": bowl_imp_of(rhb_sub),
-            "vs_spin_or_lhb_balls": len(lhb_sub),
+            "vs_spin_or_lhb_balls": int(lhb_sub["is_legal"].astype(bool).sum()),
             "vs_spin_or_lhb_rate": econ_of(lhb_sub),
             "vs_spin_or_lhb_impact": bowl_imp_of(lhb_sub),
-            "inn1_balls": len(inn1),
+            "inn1_balls": int(inn1["is_legal"].astype(bool).sum()),
             "inn1_impact": bowl_imp_of(inn1),
-            "inn2_balls": len(inn2),
+            "inn2_balls": int(inn2["is_legal"].astype(bool).sum()),
             "inn2_impact": bowl_imp_of(inn2),
         })
 
     mat = pd.DataFrame(rows)
-    mat.to_csv(OUT_DIR / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv", index=False)
+    mat.to_csv(out_dir / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv", index=False)
 
-    # Reliability-aware shortlist analysis: Top 10 Point Estimate vs Reliability Shortlist vs Sample-Qualified Role Leaders
+    # Reliability-aware shortlist analysis using Phase 7.3 dynamic-role baseline-aware retention + deterministic tie-breaking
     short_rows = []
     for disc in ["Batting", "Bowling"]:
         sub = mat[mat["discipline"] == disc].copy()
-        # Sort by composite of retention, median rank, and CRPI score (reliability-first)
-        rel_sorted = sub.sort_values(["uncond_retention_pct", "crpi_score"], ascending=[False, False]).head(15)
+        rel_sorted = sub.sort_values(
+            ["uncond_retention_pct", "crpi_score", "player_id"],
+            ascending=[False, False, True],
+            na_position="last",
+        ).head(15)
         for rank_rel, (_, rr) in enumerate(rel_sorted.iterrows(), start=1):
+            ci_str = (
+                f"[{rr['ci_90_low']:.0f}, {rr['ci_90_high']:.0f}]"
+                if pd.notna(rr["ci_90_low"]) and pd.notna(rr["ci_90_high"])
+                else "NA"
+            )
             short_rows.append({
                 "discipline": disc,
                 "reliability_order": rank_rel,
                 "point_rank": int(rr["qualified_rank"]),
+                "player_id": int(rr["player_id"]),
                 "player_name": rr["player_name"],
                 "role": rr["role"],
                 "crpi_score": rr["crpi_score"],
                 "hp_matches": rr["hp_matches"],
                 "hp_balls": rr["hp_balls"],
+                "bootstrap_source": rr["bootstrap_source"],
                 "uncond_retention_pct": rr["uncond_retention_pct"],
+                "cond_retention_pct": rr["cond_retention_pct"],
+                "qual_prob_pct": rr["qual_prob_pct"],
                 "median_rank": rr["median_rank"],
-                "ci_90": f"[{rr['ci_90_low']:.0f}, {rr['ci_90_high']:.0f}]",
+                "ci_90": ci_str,
+                "role_switch_pct": rr["role_switch_pct"],
+                "p6_fixed_uncond_retention_pct": rr["p6_fixed_uncond_retention_pct"],
+                "historical_p6_fixed_role_reliability_tier": rr["historical_p6_fixed_role_reliability_tier"],
+                "dynamic_reliability_classification": rr["dynamic_reliability_classification"],
                 "reliability_tier": rr["reliability_tier"],
             })
-    pd.DataFrame(short_rows).to_csv(OUT_DIR / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv", index=False)
+    pd.DataFrame(short_rows).to_csv(out_dir / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv", index=False)
     return mat
 
 
