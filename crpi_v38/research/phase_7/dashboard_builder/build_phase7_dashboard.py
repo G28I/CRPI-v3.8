@@ -14,12 +14,19 @@ Upgrades the CRPI v3.8 Interactive Intelligence Dashboard using verified Phase 7
 """
 
 import json
+import re
 import shutil
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[4]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from crpi_v38.research.phase_7.testing.verify_phase7_8_reproducibility import build_ast_test_inventory
+
 OUT_P7 = ROOT / "crpi_v38" / "outputs" / "phase_7"
 SRC_DASH = ROOT / "crpi_v38" / "outputs" / "final_submission" / "dashboard"
 REL_DASH = OUT_P7 / "professional_release" / "dashboard"
@@ -67,10 +74,12 @@ def build_p7_payload(base_data: dict) -> dict:
     repro_oot = pd.read_csv(OUT_P7 / "predictive_research" / "reported_oot_reproduction.csv")
     wf_base = pd.read_csv(OUT_P7 / "predictive_research" / "BASELINE_MODEL_COMPARISON.csv")
     wf_exp = pd.read_csv(OUT_P7 / "predictive_research" / "EXPERIMENTAL_MODEL_RESULTS.csv")
-    paired_csv = OUT_P7 / "corrections" / "phase_7_10" / "PAIRED_BASELINE_COMPARISON_RESULTS.csv"
+    paired_csv = OUT_P7 / "corrections" / "phase_7_10_11" / "CORRECTED_PAIRED_BASELINE_COMPARISONS.csv"
+    if not paired_csv.exists():
+        paired_csv = OUT_P7 / "corrections" / "phase_7_10" / "PAIRED_BASELINE_COMPARISON_RESULTS.csv"
     paired_cmp = pd.read_csv(paired_csv) if paired_csv.exists() else pd.DataFrame()
     ext_par_csv = OUT_P7 / "corrections" / "phase_7_10" / "BOOTSTRAP_EXTENDED_PARITY_RESULTS.csv"
-    ext_par_n = int(len(pd.read_csv(ext_par_csv))) if ext_par_csv.exists() else 2
+    ext_par_n = int(len(pd.read_csv(ext_par_csv))) if ext_par_csv.exists() else 0
 
     tact = pd.read_csv(OUT_P7 / "tactical_intelligence" / "PLAYER_INTELLIGENCE_EVIDENCE_MATRIX.csv")
     shortlist = pd.read_csv(OUT_P7 / "tactical_intelligence" / "RELIABILITY_AWARE_SHORTLIST_ANALYSIS.csv")
@@ -80,7 +89,27 @@ def build_p7_payload(base_data: dict) -> dict:
     defects = pd.read_csv(OUT_P7 / "governance" / "PHASE_7_CONFIRMED_DEFECTS.csv")
     pert = pd.read_csv(OUT_P7 / "temporal_validation" / "FUTURE_PERTURBATION_TEST_RESULTS.csv")
     orig_vs_safe = pd.read_csv(OUT_P7 / "temporal_validation" / "ORIGINAL_VS_LEAKAGE_SAFE_COMPARISON.csv")
-    inv = pd.read_csv(OUT_P7 / "testing" / "AUTHORITATIVE_TEST_INVENTORY.csv")
+
+    # Refresh authoritative AST test inventory directly from current crpi_v38/tests/*.py
+    inv = build_ast_test_inventory()
+    collected_total = int(len(inv))
+    collected_synth = int((inv["ci_tier"].str.contains("synthetic_ci")).sum())
+    collected_req = int((inv["ci_tier"].str.contains("requires_data")).sum())
+    collected_mods = int(inv["module"].nunique())
+
+    # Separate collected tests from verified execution evidence (never assume collected == passed)
+    exec_summary_path = OUT_P7 / "testing" / "LATEST_PYTEST_SUMMARY.json"
+    exec_ev = {}
+    if exec_summary_path.exists():
+        exec_ev = json.loads(exec_summary_path.read_text(encoding="utf-8"))
+    full_matches_collection = bool(exec_ev.get("collected") == collected_total and exec_ev.get("passed") is not None)
+    ci_md_path = OUT_P7 / "corrections" / "phase_7_10" / "DATA_FREE_CI_VERIFICATION.md"
+    ci_passed = ci_deselected = None
+    if ci_md_path.exists():
+        m_ci = re.search(r"(\d+)\s+passed,\s+(\d+)\s+deselected", ci_md_path.read_text(encoding="utf-8"))
+        if m_ci:
+            ci_passed, ci_deselected = int(m_ci.group(1)), int(m_ci.group(2))
+    ci_matches_collection = bool(ci_passed is not None and ci_passed == collected_synth)
 
     # Build lookup maps keyed by (discipline, player_id)
     boot_map = boot.set_index(["discipline", "player_id"]).to_dict("index")
@@ -164,10 +193,20 @@ def build_p7_payload(base_data: dict) -> dict:
         "leakage_diff": orig_vs_safe.to_dict("records"),
         "cleanroom": p71["real_data_parity"],
         "test_summary": {
-            "total": int(len(inv)),
-            "synthetic_ci": int((inv["ci_tier"].str.contains("synthetic_ci")).sum()),
-            "requires_data": int((inv["ci_tier"].str.contains("requires_data")).sum()),
-            "modules": int(inv["module"].nunique()),
+            "collected_total": collected_total,
+            "synthetic_ci_collected": collected_synth,
+            "requires_data_collected": collected_req,
+            "modules": collected_mods,
+            "executed_passed": int(exec_ev["passed"]) if full_matches_collection else None,
+            "executed_failed": int(exec_ev.get("failed", 0)) if full_matches_collection else None,
+            "executed_skipped": int(exec_ev.get("skipped", 0)) if full_matches_collection else None,
+            "full_suite_status": (
+                "VERIFIED" if (full_matches_collection and int(exec_ev.get("failed", 0)) == 0)
+                else ("FAILED" if full_matches_collection else "UNVERIFIED")
+            ),
+            "ci_executed_passed": ci_passed if ci_matches_collection else None,
+            "ci_executed_deselected": ci_deselected if ci_matches_collection else None,
+            "ci_status": "VERIFIED" if ci_matches_collection else "UNVERIFIED",
         },
         "artifact_catalog": [
             {"name": "PHASE_7_10_MERGE_READINESS_REPORT.md", "desc": "Independent PR #1 audit closure gate & P7-R02 public exposure blocker report.", "scope": "Phase 7.10 Closure"},
@@ -194,18 +233,33 @@ EXTRA_CSS = """
     .p7-card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rr-pink-light); margin-bottom: 8px; }
     .p7-stat-big { font-size: 24px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
     .p7-stat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
-    .p7-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+    .p7-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; }
+    .p7-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .p7-table th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-medium); color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(11,17,32,0.7); }
     .p7-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     .p7-table tr:hover td { background: rgba(255,255,255,0.03); }
-    .p7-num-pill { font-size: 10px; font-weight: 800; color: var(--rr-pink-light); background: rgba(233,30,99,0.14); padding: 2px 7px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+    .p7-num-pill { font-size: 10px; font-weight: 800; color: var(--rr-pink-light); background: rgba(233,30,99,0.14); padding: 2px 7px; border-radius: 4px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
     .p7-pill-ok { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(16,185,129,0.16); color: #34D399; }
     .p7-pill-warn { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(245,158,11,0.16); color: #FBBF24; }
-    .p7-chart-box { margin-top: 16px; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px; background: rgba(8,14,30,0.85); }
+    .p7-chart-box { margin-top: 16px; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px; background: rgba(8,14,30,0.85); max-width: 100%; }
     .p7-chart-box img { width: 100%; height: auto; border-radius: 6px; display: block; }
-    .p7-callout { border-left: 3px solid var(--rr-pink); background: rgba(233,30,99,0.06); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+    .p7-callout { border-left: 3px solid var(--rr-pink); background: rgba(233,30,99,0.06); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; overflow-wrap: anywhere; }
     #scatterTooltip { position: fixed; pointer-events: none; z-index: 500; background: rgba(8, 14, 30, 0.96); border: 1px solid var(--rr-pink); border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.65); display: none; min-width: 180px; }
-    @media (max-width: 900px) { .p7-grid-2, .p7-grid-3 { grid-template-columns: 1fr; } }
+    .research-layout > *, .research-content, .p7-card, .p7-grid-2 > *, .p7-grid-3 > *, .lab-workspace-grid > *, .hero-section > *, .top-performers-grid > *, .findings-grid > * { min-width: 0; }
+    .p7-card, .p7-card code, #artifactLibraryContainer, #artifactLibraryContainer strong, #artifactLibraryContainer div { overflow-wrap: anywhere; word-break: break-word; }
+    .p7-artifact-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: rgba(22,34,61,0.35); border: 1px solid var(--border-subtle); border-radius: 6px; }
+    @media (max-width: 900px) {
+      .p7-grid-2, .p7-grid-3 { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
+      .nav-links { flex-wrap: wrap; gap: 4px; }
+      .nav-controls { width: 100%; justify-content: flex-end; }
+    }
+    @media (max-width: 768px) {
+      .main-content, .page-destination, .research-layout, .research-sidebar, .research-content { max-width: 100%; min-width: 0; }
+      .principal-stats-grid, .findings-grid { grid-template-columns: 1fr; }
+      .profile-drawer { width: 100vw; max-width: 100vw; }
+      canvas { max-width: 100%; }
+    }
 """
 
 NEW_RESEARCH_HTML = """    <!-- ====================================================================
@@ -458,6 +512,16 @@ def main():
     html = (SRC_DASH / "index.html").read_text(encoding="utf-8")
     assert "window.CRPI_P7 =" not in html, "Immutable final_submission/dashboard/index.html must remain unpatched"
 
+    # 0. Remove external Google Fonts links for offline reliability (C4-07) and use local system fallbacks
+    for font_link in [
+        '  <link rel="preconnect" href="https://fonts.googleapis.com">\n',
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n',
+        '  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">\n',
+    ]:
+        html = html.replace(font_link, "")
+    html = html.replace("'Plus Jakarta Sans'", "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui")
+    html = html.replace("'JetBrains Mono'", "'Consolas', 'SFMono-Regular', 'Cascadia Mono'")
+
     # 1. Inject EXTRA_CSS
     assert "    @media (max-width: 1024px) {" in html
     html = html.replace("    @media (max-width: 1024px) {", EXTRA_CSS + "\n    @media (max-width: 1024px) {", 1)
@@ -467,7 +531,13 @@ def main():
     html = html.replace('<div class="discipline-icon-badge bowling-badge">🎯</div>', '<div class="discipline-icon-badge bowling-badge" style="font-size:11px;font-weight:800;">BOWL</div>')
     html = html.replace('made by Ch Ramakrishna with <span class="footer-heart">❤️</span>', 'made by Ch Ramakrishna with <span style="color:var(--rr-pink);font-weight:800;">Love</span>')
     html = html.replace('<div class="glance-title">12 Architectural Decisions</div>', '<div class="glance-title">Architectural Decisions & P7</div>')
-    html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', '<div class="glance-sub">136 / 136 verified (8 synthetic CI)</div>')
+    ts = p7["test_summary"]
+    glance_txt = (
+        f"{ts['executed_passed']} / {ts['collected_total']} passed ({ts['synthetic_ci_collected']} synthetic CI)"
+        if ts["full_suite_status"] == "VERIFIED"
+        else f"{ts['collected_total']} collected ({ts['synthetic_ci_collected']} synthetic CI; run pytest to verify)"
+    )
+    html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', f'<div class="glance-sub">{glance_txt}</div>')
 
     # Update Overview 4 Key Analytical Findings cards cleanly with honest Phase 7 truth
     old_findings_start = '<div class="findings-grid">'
@@ -552,35 +622,46 @@ def main():
         {decision_id: 'P7-3', title: 'Clean Code Defect Remediation (Zero Drift)', phase_governing: '7.1 / 7.8', adopted_choice: 'Fixed DEF-P7-03..08 & DEF-P7-10 in src/ with <= 1e-13 identity check', rationale: 'Fixed empty-reference NaNs, >1.0 unseen-phase probability fallbacks, wide/Overstep raw fallbacks, lazy CI config imports.'},
         {decision_id: 'P7-4', title: 'P7-R02 / Owner Push Authorization & Lock', phase_governing: '7.0 / 7.10.2', adopted_choice: 'Preserve 133/133 final_submission bit-identically; update Draft PR #1 per owner authorization', rationale: 'Owner affirmed dataset ownership and directed pushing feat/phase-7-franchise-grade-scientific-validation to PR #1 without merging to main; historical deliverables remain immutable.'}
       ];
-      decContainer.innerHTML = allDecs.map(d => `
+      decContainer.innerHTML = allDecs.map(d => {
+        const title = d.title ?? d.area ?? 'Decision Record';
+        const badge = d.phase_governing ? `Phase ${d.phase_governing}` : (d.status || 'Historical Record');
+        const choice = d.adopted_choice ?? d.selected_approach ?? 'Not recorded';
+        const rationale = d.rationale ?? d.reason ?? '';
+        const evidenceHtml = d.evidence ? `<div style="font-size:11px; color:var(--text-muted); margin-top:4px;"><strong>Evidence:</strong> ${d.evidence}</div>` : '';
+        return `
         <div class="p7-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:var(--rr-pink-light); font-size:12px;">DECISION #${d.decision_id}: ${d.title}</strong>
-            <span style="font-size:10.5px; color:var(--text-muted);">Phase ${d.phase_governing}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="color:var(--rr-pink-light); font-size:12px;">DECISION #${d.decision_id}: ${title}</strong>
+            <span style="font-size:10.5px; color:var(--text-muted);">${badge}</span>
           </div>
-          <div style="font-size:12px; color:#FFFFFF; margin-bottom:4px;"><strong>Adopted Choice:</strong> ${d.adopted_choice}</div>
-          <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.45;">${d.rationale}</div>
-        </div>
-      `).join('');
+          <div style="font-size:12px; color:#FFFFFF; margin-bottom:4px;"><strong>Adopted Choice:</strong> ${choice}</div>
+          <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.45;">${rationale}</div>
+          ${evidenceHtml}
+        </div>`;
+      }).join('');
 
       const timeContainer = document.getElementById('timelineContainer');
       const allPhases = [...(D.project_phases || []), ...(P7.p7_milestones || [])];
-      timeContainer.innerHTML = allPhases.map(ph => `
-        <div style="border-left:3px solid ${ph.phase_id.includes('7') ? '#38BDF8' : 'var(--rr-pink)'}; padding-left:14px; margin-bottom:8px;">
-          <div style="font-size:11px; font-weight:700; color:${ph.phase_id.includes('7') ? '#38BDF8' : 'var(--rr-pink-light)'};">${ph.phase_id} • ${ph.phase_name}</div>
-          <div style="font-size:12.5px; font-weight:600; color:#FFFFFF; margin:2px 0;">${ph.core_mandate}</div>
-          <div style="font-size:11.5px; color:var(--text-secondary);">${ph.key_deliverables}</div>
-        </div>
-      `).join('');
+      timeContainer.innerHTML = allPhases.map(ph => {
+        const phaseName = ph.phase_name ?? ph.title ?? '';
+        const mandate = ph.core_mandate ?? ph.objective ?? ph.problem_solved ?? '';
+        const deliverables = ph.key_deliverables ?? ([ph.outputs, ph.validation].filter(Boolean).join(' • ') || ph.work_performed || '');
+        return `
+        <div style="border-left:3px solid ${String(ph.phase_id).includes('7') ? '#38BDF8' : 'var(--rr-pink)'}; padding-left:14px; margin-bottom:8px;">
+          <div style="font-size:11px; font-weight:700; color:${String(ph.phase_id).includes('7') ? '#38BDF8' : 'var(--rr-pink-light)'};">${ph.phase_id} • ${phaseName}</div>
+          <div style="font-size:12.5px; font-weight:600; color:#FFFFFF; margin:2px 0;">${mandate}</div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">${deliverables}</div>
+        </div>`;
+      }).join('');
 
       // Section 1 EB Table
       if (P7.eb_review) {
         document.getElementById('p7EbTableContainer').innerHTML = `
           <div class="p7-card-title" style="margin-top:18px;">Variance-Components Empirical Bayes Shrinkage Audit (Phase 7.4)</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Discipline</th><th>Within-Player Match Var</th><th>True Skill tau^2</th><th>Data-Implied kp_EB</th><th>Locked kp</th><th>Spearman vs Model C</th><th>Top-10 Overlap</th></tr></thead>
             <tbody>${P7.eb_review.map(r => `<tr><td><strong>${r.discipline}</strong></td><td>${r.median_within_player_match_var}</td><td>${r.estimated_tau2_true}</td><td><strong>${r.implied_data_estimated_kp}</strong></td><td>${r.fixed_kp_model_c}</td><td>${r.spearman_rho_eb_vs_model_c}</td><td>${r.top10_overlap_eb_vs_model_c} / 10</td></tr>`).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Section 3 Construct & Dynamic Par Tables
@@ -589,17 +670,17 @@ def main():
         const wpl = P7.pressure_construct.wp_leverage_correlation;
         document.getElementById('p7ConstructTableContainer').innerHTML = `
           <div class="p7-card-title" style="margin-top:12px;">Empirical Cricket Pressure Strata (195,210 Deliveries) & Win-Prob Leverage Check</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Pressure Stratum</th><th>Deliveries (%)</th><th>Mean Wkts Down</th><th>Death Share</th><th>Inn2 Mean RRR</th><th>Runs/Ball</th><th>Wicket Rate</th></tr></thead>
             <tbody>${Object.entries(csc).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v.deliveries.toLocaleString()} (${v.pct_of_primary}%)</td><td>${v.mean_pre_wickets}</td><td>${v.pct_death_overs}%</td><td>${v.mean_inn2_rrr} RPO</td><td>${v.mean_team_runs_per_ball}</td><td><strong>${v.wicket_rate_pct}%</strong></td></tr>`).join('')}</tbody>
-          </table>
+          </table></div>
           <div class="p7-callout"><strong>Win-Probability Leverage Correlation (OOT 2025–2026):</strong> Inn1 (Brier ${wpl[0].oot_wp_brier}, n=${wpl[0].oot_deliveries.toLocaleString()}): Spearman(Q, |dWP|) = <strong>${wpl[0].spearman_q_vs_wp_leverage}</strong>. Inn2 (Brier ${wpl[1].oot_wp_brier}, n=${wpl[1].oot_deliveries.toLocaleString()}): Spearman(Q, |dWP|) = <strong>${wpl[1].spearman_q_vs_wp_leverage}</strong>. Why negative? Q measures deep adversity (18.75 RPO, 5.17 wkts) where WP nears flat tails, whereas single-ball WP swing peaks in balanced 50-50 states (Moderate Q).</div>`;
         document.getElementById('p7DynParTableContainer').innerHTML = `
           <div class="p7-card-title" style="margin-top:14px;">Causal Dynamic Par Alternatives vs Fixed Tier Constants (2023–2026 OOT)</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Par Architecture</th><th>OOT Inn1 Par MAE</th><th>Projected Final MAE</th><th>HP Agreement</th><th>Bat rho vs Base (Overlap)</th><th>Bowl rho vs Base (Overlap)</th></tr></thead>
             <tbody>${P7.dynamic_par.map(r => `<tr><td><strong>${r.par_model}</strong></td><td>${r.oot_2023_2026_inn1_par_mae_runs}</td><td>${r.oot_projected_final_score_mae_runs}</td><td>${r.hp_classification_agreement_pct}%</td><td>${r.batting_rho_vs_base} (${r.batting_top10_overlap}/10)</td><td>${r.bowling_rho_vs_base} (${r.bowling_top10_overlap}/10)</td></tr>`).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Section 6 Sensitivity, Competition Bias & LOCO
@@ -608,42 +689,42 @@ def main():
           <div class="p7-grid-2">
             <div class="p7-card">
               <div class="p7-card-title">Genuine Lookup Smoothing (DEF-P7-01 Fixed)</div>
-              <table class="p7-table"><thead><tr><th>k</th><th>Bat rho</th><th>Bowl rho</th><th>Top10</th></tr></thead>
+              <div class="p7-table-wrap"><table class="p7-table"><thead><tr><th>k</th><th>Bat rho</th><th>Bowl rho</th><th>Top10</th></tr></thead>
                 <tbody>${P7.smoothing_real.map(s => `<tr><td>${s.smoothing_k}</td><td>${s.batting_rho}</td><td>${s.bowling_rho}</td><td>${s.batting_top10_overlap}/${s.bowling_top10_overlap}</td></tr>`).join('')}</tbody>
-              </table>
+              </table></div>
             </div>
             <div class="p7-card">
               <div class="p7-card-title">Competition HP Residual Bias (m=1.00)</div>
-              <table class="p7-table"><thead><tr><th>Tier (Matches)</th><th>Runs/Ball</th><th>Bat HP Residual</th><th>Bowl HP Residual</th></tr></thead>
+              <div class="p7-table-wrap"><table class="p7-table"><thead><tr><th>Tier (Matches)</th><th>Runs/Ball</th><th>Bat HP Residual</th><th>Bowl HP Residual</th></tr></thead>
                 <tbody>${P7.comp_residuals.slice(0,3).map(c => `<tr><td><strong>${c.comp_tier}</strong> (${c.matches})</td><td>${c.mean_team_runs_per_ball}</td><td>${c.mean_batter_residual_hp > 0 ? '+' : ''}${c.mean_batter_residual_hp}</td><td>${c.mean_bowler_run_residual_hp > 0 ? '+' : ''}${c.mean_bowler_run_residual_hp}</td></tr>`).join('')}</tbody>
-              </table>
+              </table></div>
             </div>
           </div>
           <div class="p7-card-title" style="margin-top:16px;">Leave-One-Competition-Out (LOCO) Stress Test (0 ICC World Cups Present)</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Scenario</th><th>Matches (Gate)</th><th>Bat rho (Overlap)</th><th>Bowl rho (Overlap)</th></tr></thead>
             <tbody>${P7.loco.map(l => `<tr><td><strong>${l.scenario}</strong></td><td>${l.matches} (${l.qual_gate})</td><td>${l.batting_rho_vs_base} (${l.batting_top10_overlap}/10)</td><td>${l.bowling_rho_vs_base} (${l.bowling_top10_overlap}/10)</td></tr>`).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Section 7 Bootstrap & Role Switching
       if (P7.bootstrap_stability && P7.bootstrap_top10_compare && P7.bootstrap_mc) {
         document.getElementById('p7BootstrapTablesContainer').innerHTML = `
           <div class="p7-card-title" style="margin-top:12px;">Phase 6.2.3 Fixed vs Phase 7.3 Baseline-Aware & Dynamic-Role Top-10 Cohort</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Cohort (N)</th><th>P6 Fixed Ret %</th><th>P7.3 Fixed-Role BA %</th><th>P7.3 Dynamic-Role BA %</th><th>Mean Role Switch %</th><th>P6 vs DR Width Ratio</th></tr></thead>
             <tbody>${P7.bootstrap_stability.map(s => `<tr><td><strong>${s.discipline}: ${s.cohort}</strong></td><td>${s.p6_mean_uncond_ret_pct}%</td><td>${s.fr_ba_mean_uncond_ret_pct}%</td><td><strong>${s.dr_ba_mean_uncond_ret_pct}%</strong></td><td>${s.mean_role_switch_pct}%</td><td>${s.median_width_ratio_dr_vs_p6}x</td></tr>`).join('')}</tbody>
-          </table>
+          </table></div>
           <div class="p7-card-title" style="margin-top:16px;">Top-20 Official Leaders: Role-Switch Fragility & Conditional vs Baseline-Aware Retention</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Disc #</th><th>Player</th><th>P6 Uncond %</th><th>FR-BA %</th><th>DR-BA %</th><th>DR Eval %</th><th>Role Switch %</th><th>Cond CI90 (P7.3)</th></tr></thead>
             <tbody>${P7.bootstrap_top10_compare.map(r => `<tr><td>${r.discipline.slice(0,3)} #${r.base_rank}</td><td><strong>${r.player_name}</strong></td><td>${r.p6_uncond_top10_pct}%</td><td>${r.fr_ba_uncond_top10_pct}%</td><td><strong>${r.dr_ba_uncond_top10_pct}%</strong></td><td>${r.dr_ba_eval_pct}%</td><td style="color:${r.dr_ba_role_switch_pct >= 20 ? '#FBBF24' : 'inherit'}"><strong>${r.dr_ba_role_switch_pct}%</strong></td><td>[${r.dr_ba_ci90_low.toFixed(0)}, ${r.dr_ba_ci90_high.toFixed(0)}]</td></tr>`).join('')}</tbody>
-          </table>
+          </table></div>
           <div class="p7-card-title" style="margin-top:16px;">Monte Carlo Convergence (Seed=42, Split-Half rho: Bat 0.979 / Bowl 0.950)</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>Disc</th><th>B Replicates</th><th>Top10 Mean Uncond %</th><th>Top10 Mean CI90 Width</th><th>Drift vs Final</th><th>Max MCSE %</th></tr></thead>
             <tbody>${P7.bootstrap_mc.map(m => `<tr><td>${m.discipline}</td><td><strong>${m.iterations_B}</strong></td><td>${m.top10_mean_uncond_ret_pct}%</td><td>${m.top10_mean_ci90_width}</td><td>${m.max_ret_prob_drift_vs_final_pct}%</td><td>${m.max_mcse_pct}%</td></tr>`).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Section 8 Track A/B Forecasting
@@ -653,31 +734,39 @@ def main():
         document.getElementById('p7ForecastTablesContainer').innerHTML = `
           <div class="p7-callout"><strong>Track A Retrospective Rank Divergence:</strong> Batters (n=${P7.track_a.batting_n}) CRPI vs Conv SR <strong>rho=${P7.track_a.batting_crpi_vs_conv_sr_spearman}</strong>, vs Conv Avg <strong>${P7.track_a.batting_crpi_vs_conv_avg_spearman}</strong>. Bowlers (n=${P7.track_a.bowling_n}) CRPI vs -Econ <strong>rho=${P7.track_a.bowling_crpi_vs_neg_conv_econ_spearman}</strong>, vs -SR <strong>${P7.track_a.bowling_crpi_vs_neg_conv_sr_spearman}</strong>. Note: low rank correlation indicates context conditioning differs from averages, not verified predictive skill.</div>
           <div class="p7-card-title" style="margin-top:12px;">Track B Leakage-Free Walk-Forward Forecasting Paired Against Conventional Career SR/Econ (Target B: Future All-Delivery Impact)</div>
-          <table class="p7-table">
-            <thead><tr><th>Fold</th><th>Disc (n)</th><th>Model</th><th>MAE</th><th>Spearman rho [95% CI]</th><th>Paired Delta rho vs Conv</th></tr></thead>
+          <div class="p7-table-wrap"><table class="p7-table">
+            <thead><tr><th>Fold</th><th>Disc (n)</th><th>Model</th><th>MAE</th><th>Spearman rho [95% CI]</th><th>Paired Delta rho vs Conv (Direction)</th></tr></thead>
             <tbody>${P7.wf_all_impact.filter(w => ['Baseline: Conventional Career SR/Econ','Baseline: Role-Mean Prior (Constant)','Baseline: Historical Model C CRPI','Baseline: Empirical Bayes (k=300 balls)','Experimental: Ridge (alpha=50, scaled)','Experimental: Lasso (alpha=0.5, scaled)','Experimental: Shallow GBR (depth=2)'].includes(w.model)).map(w => {
               const pr = pairedLookup[`${w.fold}|${w.discipline}|${w.model}`];
-              const pTxt = w.model === 'Baseline: Conventional Career SR/Econ' ? 'Reference Baseline' : (pr ? `${pr.delta_spearman_rho >= 0 ? '+' : ''}${pr.delta_spearman_rho} ${pr.delta_rho_95ci}` : '—');
+              const dirTxt = pr && pr.delta_spearman_direction ? ` (${pr.delta_spearman_direction})` : '';
+              const pTxt = w.model === 'Baseline: Conventional Career SR/Econ' ? 'Reference Baseline' : (pr ? `${pr.delta_spearman_rho >= 0 ? '+' : ''}${pr.delta_spearman_rho} ${pr.delta_rho_95ci}${dirTxt}` : '—');
               return `<tr><td>${w.fold}</td><td>${w.discipline} (${w.eval_n})</td><td><strong>${w.model}</strong></td><td>${w.mae}</td><td style="color:${w.spearman_rho >= 0.16 ? '#34D399' : (w.spearman_rho < 0 ? '#F87171' : 'inherit')}"><strong>${w.spearman_rho}</strong> [${w.rho_95ci_low}, ${w.rho_95ci_high}]</td><td>${pTxt}</td></tr>`;
             }).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Section 9 Defects, Temporal Audit & Tests
       if (P7.defects && P7.perturbation && P7.test_summary) {
-        const isoCount = P7.test_summary.synthetic_ci || 13;
-        const nExt = P7.ext_bootstrap_reps || 10;
+        const ts = P7.test_summary;
+        const fullBig = ts.full_suite_status === 'VERIFIED' ? `${ts.executed_passed} / ${ts.collected_total} Passed` : `${ts.collected_total} Collected (${ts.full_suite_status})`;
+        const fullSub = ts.full_suite_status === 'VERIFIED'
+          ? `Executed across ${ts.modules} modules (failed: ${ts.executed_failed}, skipped: ${ts.executed_skipped}; ${P7.ext_bootstrap_reps} extended bootstrap reps).`
+          : `AST collected across ${ts.modules} modules (${ts.synthetic_ci_collected} synthetic_ci, ${ts.requires_data_collected} requires_data). Run full pytest to record current execution.`;
+        const ciBig = ts.ci_status === 'VERIFIED' ? `${ts.ci_executed_passed} / ${ts.synthetic_ci_collected} Passed` : `${ts.synthetic_ci_collected} Collected (${ts.ci_status})`;
+        const ciSub = ts.ci_status === 'VERIFIED'
+          ? `Isolated workspace (<code>CRPI_STRICT_DATA_DIR=1</code>, deselected: ${ts.ci_executed_deselected}, locked <code>requirements-lock.txt</code>).`
+          : `Isolated data-free CI execution status not matched to current collection.`;
         document.getElementById('p7DefectsAndQaContainer').innerHTML = `
           <div class="p7-grid-3">
-            <div class="p7-card"><div class="p7-card-title">Full Local Verification</div><div class="p7-stat-big">${P7.test_summary.total} / ${P7.test_summary.total}</div><div class="p7-stat-sub">Pass rate across ${P7.test_summary.modules} test modules (plus ${nExt}/${nExt} extended bootstrap parity reps).</div></div>
-            <div class="p7-card"><div class="p7-card-title">Isolated Data-Free CI</div><div class="p7-stat-big">${isoCount} / ${isoCount} Pass</div><div class="p7-stat-sub">Executes cleanly in isolated workspace with <code>CRPI_STRICT_DATA_DIR=1</code> &amp; locked <code>requirements-lock.txt</code>.</div></div>
+            <div class="p7-card"><div class="p7-card-title">Full Local Verification</div><div class="p7-stat-big">${fullBig}</div><div class="p7-stat-sub">${fullSub}</div></div>
+            <div class="p7-card"><div class="p7-card-title">Isolated Data-Free CI</div><div class="p7-stat-big">${ciBig}</div><div class="p7-stat-sub">${ciSub}</div></div>
             <div class="p7-card"><div class="p7-card-title">Nested Temporal Tests A–E</div><div class="p7-stat-big">0.0 Delta</div><div class="p7-stat-sub">All 5 outer/inner future-perturbation &amp; prior invariance tests passed strictly at 0.0.</div></div>
           </div>
           <div class="p7-card-title" style="margin-top:16px;">Phase 7 Confirmed Defect & Remediation Register</div>
-          <table class="p7-table">
+          <div class="p7-table-wrap"><table class="p7-table">
             <thead><tr><th>ID</th><th>Location</th><th>Severity</th><th>Summary & Resolution Status</th></tr></thead>
             <tbody>${P7.defects.map(d => `<tr><td><strong>${d.defect_id}</strong></td><td><code>${d.source_location}</code></td><td><span class="${d.severity === 'High' ? 'p7-pill-warn' : 'p7-pill-ok'}">${d.severity}</span></td><td>${d.description} <strong>[${d.status}]</strong></td></tr>`).join('')}</tbody>
-          </table>`;
+          </table></div>`;
       }
 
       // Optional chart embeds cleanly in professional_release or relative charts path
@@ -699,8 +788,8 @@ def main():
       const artContainer = document.getElementById('artifactLibraryContainer');
       const artifacts = P7.artifact_catalog || [];
       artContainer.innerHTML = artifacts.map(a => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(22,34,61,0.35); border:1px solid var(--border-subtle); border-radius:6px;">
-          <div>
+        <div class="p7-artifact-row">
+          <div style="min-width:0; flex:1 1 240px;">
             <strong style="color:#FFFFFF; font-size:12.5px;">${a.name}</strong>
             <div style="font-size:11px; color:var(--text-muted);">${a.desc}</div>
           </div>
@@ -747,81 +836,105 @@ def main():
     canvas_start = html.index("    function drawHeroPressureCanvas() {")
     canvas_end = html.rindex("  </script>")
     assert canvas_end > canvas_start, "Invalid script closing tag slice boundary"
-    new_canvases = r"""    function drawHeroPressureCanvas() {
+    new_canvases = r"""    function _computeScatterDomains() {
+      const allPts = [...(D.batters || []), ...(D.bowlers || [])];
+      const maxBalls = Math.max(900, ...allPts.map(p => Number(p.hp_balls) || 0));
+      const minScore = Math.min(...allPts.map(p => Number(p.crpi_score) || 50));
+      const maxScore = Math.max(...allPts.map(p => Number(p.crpi_score) || 50));
+      const xMin = 0;
+      const xMax = Math.ceil(maxBalls / 50) * 50;
+      const yMin = Math.floor(minScore - 1);
+      const yMax = Math.ceil(maxScore + 1);
+      window._crpiScatterDomains = { xMin, xMax, yMin, yMax };
+      return { xMin, xMax, yMin, yMax };
+    }
+
+    function drawHeroPressureCanvas() {
       const cvs = document.getElementById('heroPressureCanvas');
-      if (!cvs) return;
+      if (!cvs || cvs.offsetWidth <= 0 || cvs.offsetHeight <= 0) return;
       const ctx = cvs.getContext('2d');
-      const w = cvs.width = cvs.offsetWidth * 2;
-      const h = cvs.height = cvs.offsetHeight * 2;
-      ctx.scale(2, 2);
-      const width = w / 2, height = h / 2;
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const width = cvs.offsetWidth, height = cvs.offsetHeight;
+      cvs.width = Math.round(width * dpr);
+      cvs.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
+      const { xMin, xMax, yMin, yMax } = _computeScatterDomains();
       const padL = 42, padR = 18, padT = 22, padB = 28;
+      const plotW = width - padL - padR, plotH = height - padT - padB;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       for (let x = padL; x < width - padR; x += 55) { ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, height - padB); ctx.stroke(); }
       for (let y = padT; y < height - padB; y += 36) { ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(width - padR, y); ctx.stroke(); }
 
-      const gateX = padL + (120 / 900) * (width - padL - padR);
+      const gateX = padL + ((120 - xMin) / (xMax - xMin)) * plotW;
       ctx.strokeStyle = 'rgba(233, 30, 99, 0.45)';
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(gateX, padT); ctx.lineTo(gateX, height - padB); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#FF4081';
-      ctx.font = '600 9.5px Plus Jakarta Sans';
+      ctx.font = '600 9.5px sans-serif';
       ctx.fillText('120-BALL QUAL GATE | Q >= 70.0', gateX + 6, height - padB - 8);
 
       ctx.fillStyle = '#94A3B8';
-      ctx.fillText('HP Balls (120 -> 900)', width / 2 - 42, height - 8);
+      ctx.fillText(`HP Balls (${xMin} -> ${xMax})`, Math.max(padL, width / 2 - 48), height - 8);
 
       const mapPt = (p) => ({
-        x: padL + Math.min(p.hp_balls / 900, 1) * (width - padL - padR),
-        y: (height - padB) - Math.max(0, Math.min((p.crpi_score - 38) / 26, 1)) * (height - padT - padB),
+        x: padL + ((p.hp_balls - xMin) / (xMax - xMin)) * plotW,
+        y: (height - padB) - ((p.crpi_score - yMin) / (yMax - yMin)) * plotH,
       });
 
+      const heroPts = [];
       D.batters.forEach(p => {
         const pt = mapPt(p);
+        heroPts.push({ player_id: p.player_id, player_name: p.player_name, hp_balls: p.hp_balls, crpi_score: p.crpi_score, x: pt.x, y: pt.y });
         ctx.fillStyle = p.is_official_top10 ? '#E91E63' : 'rgba(233, 30, 99, 0.35)';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, p.is_official_top10 ? 4.5 : 2.3, 0, Math.PI * 2); ctx.fill();
         if (p.is_official_top10) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1.2; ctx.stroke(); }
       });
       D.bowlers.forEach(p => {
         const pt = mapPt(p);
+        heroPts.push({ player_id: p.player_id, player_name: p.player_name, hp_balls: p.hp_balls, crpi_score: p.crpi_score, x: pt.x, y: pt.y });
         ctx.fillStyle = p.is_official_top10 ? '#38BDF8' : 'rgba(56, 189, 248, 0.35)';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, p.is_official_top10 ? 4.5 : 2.3, 0, Math.PI * 2); ctx.fill();
         if (p.is_official_top10) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1.2; ctx.stroke(); }
       });
+      window._heroScatterPts = heroPts;
+      window._heroScatterPlotRect = { padL, padR, padT, padB, width, height };
     }
 
     let scatterScreenPts = [];
     function drawPlayerScatterCanvas() {
       const cvs = document.getElementById('playerScatterCanvas');
-      if (!cvs) return;
+      if (!cvs || cvs.offsetWidth <= 0 || cvs.offsetHeight <= 0) return;
       const ctx = cvs.getContext('2d');
-      const w = cvs.width = cvs.offsetWidth * 2;
-      const h = cvs.height = cvs.offsetHeight * 2;
-      ctx.scale(2, 2);
-      const width = w / 2, height = h / 2;
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const width = cvs.offsetWidth, height = cvs.offsetHeight;
+      cvs.width = Math.round(width * dpr);
+      cvs.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
+      const { xMin, xMax, yMin, yMax } = _computeScatterDomains();
       const padL = 45, padR = 20, padT = 20, padB = 30;
+      const plotW = width - padL - padR, plotH = height - padT - padB;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
       for (let y = padT; y <= height - padB; y += 40) { ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(width - padR, y); ctx.stroke(); }
       for (let x = padL; x <= width - padR; x += 60) { ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, height - padB); ctx.stroke(); }
 
       ctx.fillStyle = '#64748B';
-      ctx.font = '600 10px Plus Jakarta Sans';
-      ctx.fillText('HP Balls Faced / Bowled (0 -> 900)', width / 2 - 55, height - 10);
-      ctx.save(); ctx.translate(15, height / 2 + 30); ctx.rotate(-Math.PI / 2); ctx.fillText('CRPI Model C Score (35 -> 65)', 0, 0); ctx.restore();
+      ctx.font = '600 10px sans-serif';
+      ctx.fillText(`HP Balls Faced / Bowled (${xMin} -> ${xMax})`, Math.max(padL, width / 2 - 75), height - 10);
+      ctx.save(); ctx.translate(15, height / 2 + 45); ctx.rotate(-Math.PI / 2); ctx.fillText(`CRPI Model C Score (${yMin} -> ${yMax})`, 0, 0); ctx.restore();
 
       scatterScreenPts = [];
       filteredPlayers.forEach(p => {
-        const nx = Math.min(p.hp_balls / 900, 1);
-        const ny = Math.max(0, Math.min((p.crpi_score - 35) / 30, 1));
-        const px = padL + nx * (width - padL - padR);
-        const py = (height - padB) - ny * (height - padT - padB);
+        const nx = (p.hp_balls - xMin) / (xMax - xMin);
+        const ny = (p.crpi_score - yMin) / (yMax - yMin);
+        const px = padL + nx * plotW;
+        const py = (height - padB) - ny * plotH;
         scatterScreenPts.push({ px, py, p });
 
         ctx.fillStyle = p.discipline === 'Batting' ? 'rgba(233, 30, 99, 0.72)' : 'rgba(14, 165, 233, 0.72)';
@@ -831,6 +944,8 @@ def main():
           ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.stroke();
         }
       });
+      window._labScatterPts = scatterScreenPts.map(it => ({ player_id: it.p.player_id, player_name: it.p.player_name, discipline: it.p.discipline, hp_balls: it.p.hp_balls, crpi_score: it.p.crpi_score, x: it.px, y: it.py }));
+      window._labScatterPlotRect = { padL, padR, padT, padB, width, height };
 
       if (!cvs._p7Bound) {
         cvs._p7Bound = true;
@@ -846,8 +961,8 @@ def main():
           if (best && tip) {
             const p = best.p;
             tip.style.display = 'block';
-            tip.style.left = (ev.clientX + 12) + 'px';
-            tip.style.top = (ev.clientY - 10) + 'px';
+            tip.style.left = Math.min(window.innerWidth - 200, ev.clientX + 12) + 'px';
+            tip.style.top = Math.max(8, ev.clientY - 10) + 'px';
             tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b • Ret ${(p.unconditional_retention_prob*100).toFixed(1)}%`;
             cvs.style.cursor = 'pointer';
           } else if (tip) {
@@ -867,6 +982,10 @@ def main():
           if (best) openPlayerProfile(String(best.p.player_id), best.p.discipline.toLowerCase());
         });
       }
+    }
+    if (!window._crpiResizeBound) {
+      window._crpiResizeBound = true;
+      window.addEventListener('resize', () => { drawHeroPressureCanvas(); drawPlayerScatterCanvas(); });
     }
 """
     html = html[:canvas_start] + new_canvases + html[canvas_end:]

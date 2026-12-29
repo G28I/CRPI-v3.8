@@ -1,9 +1,10 @@
 # DASHBOARD_VALIDATION_REPORT.md — Phase 7 Dashboard Playwright Verification
 
 - **Professional Release Target:** `crpi_v38/outputs/phase_7/professional_release/dashboard/index.html`
-- **Historical Baseline Checked Read-Only:** `crpi_v38/outputs/final_submission/dashboard/index.html` (pristine untouched historical template confirmed)
+- **Offline Execution:** `True` (`0` external requests, `0` network failures)
 - **Uncaught Page Errors:** `0`
 - **Console Errors:** `0`
-- **Attribution Verified:** `made by Ch Ramakrishna with Love`
-- **Loaded Phase 7 Embedded Charts:** `5/5` (`professional_release`) (`naturalWidth > 100`)
-- **Interactive Checks Passed:** Overview real 270-player canvas plot, Player Lab search filter (`Rabada`), Slide-over Drawer (`55.9%` role switch + Phase 7.7 tactical splits), Research Tabs `01–11`, Desktop (`1440x900`) & Tablet (`820x1024`) viewports.
+- **Decision Register & Timeline `undefined` Count:** `0`
+- **Loaded Phase 7 Embedded Charts:** `5/5` (`naturalWidth > 100`)
+- **Shortlist Export:** `30` records (`15` Batting, `15` Bowling)
+- **Viewports Verified (`scrollWidth <= innerWidth`):** 360x800 (360/360), 390x844 (390/390), 412x915 (412/412), 768x1024 (768/768), 1024x768 (1024/1024), 1366x768 (1366/1366), 1440x900 (1440/1440), 1920x1080 (1920/1920)

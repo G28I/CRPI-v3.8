@@ -31802,10 +31802,17 @@
       "zero_direct_impact_with_ge6_legal_matches": 0
     },
     "test_summary": {
-      "total": 153,
-      "synthetic_ci": 18,
-      "requires_data": 135,
-      "modules": 14
+      "collected_total": 169,
+      "synthetic_ci_collected": 32,
+      "requires_data_collected": 137,
+      "modules": 18,
+      "executed_passed": 169,
+      "executed_failed": 0,
+      "executed_skipped": 0,
+      "full_suite_status": "VERIFIED",
+      "ci_executed_passed": 32,
+      "ci_executed_deselected": 3,
+      "ci_status": "VERIFIED"
     },
     "artifact_catalog": [
       {
