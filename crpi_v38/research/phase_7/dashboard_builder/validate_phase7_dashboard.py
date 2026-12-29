@@ -127,10 +127,87 @@ def main():
         tip_txt = page.locator("#scatterTooltip").inner_text()
         assert "Rashid Khan" in tip_txt, f"Tooltip mismatch: {tip_txt}"
 
+        # C4-R06: Unfiltered and filtered Player Lab table record count parity
+        assert page.locator("#labTableBody tr").count() == 270, "Unfiltered Player Lab must render all 270 rows"
+        assert "Showing 270 Records" in page.locator("#labTableCount").inner_text()
+        page.click('.disc-pill[data-disc="batting"]')
+        page.wait_for_timeout(120)
+        assert page.locator("#labTableBody tr").count() == 129
+        page.click('.disc-pill[data-disc="bowling"]')
+        page.wait_for_timeout(120)
+        assert page.locator("#labTableBody tr").count() == 141
+        page.click('.disc-pill[data-disc="all"]')
+        page.wait_for_timeout(120)
+        assert page.locator("#labTableBody tr").count() == 270
+
+        # C4-R07: Verify ALL 10 sortable columns (asc & desc) against independent source sorting
+        sort_cols = [
+            "qualified_rank", "player_name", "discipline", "role", "crpi_score",
+            "hp_balls", "resilience", "mad", "unconditional_retention_prob", "reliability_tier",
+        ]
+        for col in sort_cols:
+            for pass_idx in range(2):
+                page.evaluate(f'sortTableBy("{col}")')
+                dom_ids = page.evaluate("""() => Array.from(document.querySelectorAll('#labTableBody tr')).map(tr => {
+                    const oc = tr.getAttribute('onclick') || '';
+                    const m = oc.match(/openPlayerProfile\\('([^']+)',\\s*'([^']+)'\\)/);
+                    return m ? m[2] + '|' + m[1] : '';
+                })""")
+                is_asc = page.evaluate("() => labSortAsc")
+                exp_ids = page.evaluate(f"""([col, asc]) => {{
+                    const isTxt = ['player_name','discipline','role','reliability_tier'].includes(col);
+                    const all = [
+                        ...window.CRPI_DATA.batters.map(p => ({{...p, discipline: 'Batting'}})),
+                        ...window.CRPI_DATA.bowlers.map(p => ({{...p, discipline: 'Bowling'}})),
+                    ];
+                    const getV = (p) => {{
+                        if (col === 'unconditional_retention_prob') return getPrimaryDrRet(p, p.discipline);
+                        if (col === 'resilience') return p.delta_sr !== undefined ? p.delta_sr : p.delta_econ;
+                        return p[col];
+                    }};
+                    all.sort((a, b) => {{
+                        const va = getV(a), vb = getV(b);
+                        const am = (va === null || va === undefined || (!isTxt && !Number.isFinite(Number(va))));
+                        const bm = (vb === null || vb === undefined || (!isTxt && !Number.isFinite(Number(vb))));
+                        if (am && bm) return 0;
+                        if (am) return 1;
+                        if (bm) return -1;
+                        const c = isTxt ? String(va).localeCompare(String(vb)) : (Number(va) - Number(vb));
+                        if (c === 0) return Number(a.qualified_rank) - Number(b.qualified_rank);
+                        return asc ? c : -c;
+                    }});
+                    return all.map(p => p.discipline.toLowerCase() + '|' + p.player_id);
+                }}""", [col, is_asc])
+                assert dom_ids == exp_ids, f"Sort mismatch on {col} (asc={is_asc})"
+        # Reset default sort
+        page.select_option("#labSortSelect", "crpi_score")
+        page.wait_for_timeout(120)
+
+        # C4-R08: Negative-control test for missing, null, and NaN DR-BA retention
+        neg_ctrl = page.evaluate("""() => {
+            const miss = getPrimaryDrRet({player_id: -999, unconditional_retention_prob: 0.77}, 'bowling');
+            window.CRPI_P7.player_extra['Bowling|-998'] = {dr_ba_uncond_top10_pct: null};
+            const nul = getPrimaryDrRet({player_id: -998, unconditional_retention_prob: 0.66}, 'bowling');
+            window.CRPI_P7.player_extra['Bowling|-997'] = {dr_ba_uncond_top10_pct: Number.NaN};
+            const nanv = getPrimaryDrRet({player_id: -997, unconditional_retention_prob: 0.55}, 'bowling');
+            delete window.CRPI_P7.player_extra['Bowling|-998'];
+            delete window.CRPI_P7.player_extra['Bowling|-997'];
+            return {
+                miss, nul, nanv,
+                fmtMiss: fmtPctOrNA(miss, 1),
+                fmtNul: fmtPctOrNA(nul, 1),
+                fmtNan: fmtPctOrNA(nanv, 1),
+            };
+        }""")
+        assert neg_ctrl["miss"] is None and neg_ctrl["nul"] is None and neg_ctrl["nanv"] is None
+        assert neg_ctrl["fmtMiss"] == "N/A" and neg_ctrl["fmtNul"] == "N/A" and neg_ctrl["fmtNan"] == "N/A"
+
         page.fill("#labSearchInput", "Rabada")
         page.wait_for_timeout(250)
+        assert page.locator("#labTableBody tr").count() == 2, "Filtered Rabada search across ALL disciplines must render 2 rows (Batting + Bowling)"
+        assert "Showing 2 Records" in page.locator("#labTableCount").inner_text()
         page.screenshot(path=str(SHOTS / "p7_player_lab_filter.png"), full_page=False)
-        page.click("#labTableBody tr:first-child")
+        page.click('#labTableBody tr:has-text("Bowling")')
         page.wait_for_timeout(350)
         drawer_txt = page.locator("#drawerBody").inner_text()
         assert "55.9%" in drawer_txt and "phase 7.7 observable matchup" in drawer_txt.lower()

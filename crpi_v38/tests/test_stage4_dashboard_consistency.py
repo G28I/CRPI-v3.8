@@ -87,6 +87,10 @@ def test_stage4_dashboard_html_offline_fonts_and_embedded_payload():
     assert "+${p.delta_sr" not in html and "+${p.delta_econ" not in html and "+${p.impact_rate" not in html
     assert "DR-BA Ret % (P7.3)" in html and "Hist. P6.2.3 Ret" in html
     assert "Historical Phase 7.8 snapshot" in html
+    assert "filteredPlayers.slice(0, 50)" not in html
+    assert "onLabSortSelectChange" in html
+    assert "function fmtPctOrNA(" in html
+    assert "#timelineContainer" in html and "overflow-wrap: anywhere" in html
     assert re.search(r"window\.CRPI_P7\s*=", html) is not None
 
 

@@ -246,7 +246,7 @@ EXTRA_CSS = """
     .p7-callout { border-left: 3px solid var(--rr-pink); background: rgba(233,30,99,0.06); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; overflow-wrap: anywhere; }
     #scatterTooltip { position: fixed; pointer-events: none; z-index: 500; background: rgba(8, 14, 30, 0.96); border: 1px solid var(--rr-pink); border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.65); display: none; min-width: 180px; }
     .research-layout > *, .research-content, .p7-card, .p7-grid-2 > *, .p7-grid-3 > *, .lab-workspace-grid > *, .hero-section > *, .top-performers-grid > *, .findings-grid > * { min-width: 0; }
-    .p7-card, .p7-card code, #artifactLibraryContainer, #artifactLibraryContainer strong, #artifactLibraryContainer div { overflow-wrap: anywhere; word-break: break-word; }
+    .p7-card, .p7-card code, #artifactLibraryContainer, #artifactLibraryContainer strong, #artifactLibraryContainer div, #timelineContainer, #timelineContainer > div, #timelineContainer > div > div { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
     .p7-artifact-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: rgba(22,34,61,0.35); border: 1px solid var(--border-subtle); border-radius: 6px; }
     /* C4-R01 Responsive Layout Containment (Zero global overflow-x:hidden) */
     .app-container, .page-destination, .hero-section, .hero-visual-card, .top-performers-panel, .scatter-plot-card, .comparison-card, .lab-table-container, .filter-input-group, .player-rank-card, .performer-row { max-width: 100%; min-width: 0; box-sizing: border-box; }
@@ -557,6 +557,7 @@ def main():
     )
     html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', f'<div class="glance-sub">{glance_txt}</div>')
     html = html.replace('<option value="unconditional_retention_prob">Retention Probability</option>', '<option value="unconditional_retention_prob">Phase 7.3 DR-BA Retention %</option>')
+    html = html.replace('id="labSortSelect" class="select-input" onchange="applyLabFilters()"', 'id="labSortSelect" class="select-input" onchange="onLabSortSelectChange()"')
     html = html.replace('<th onclick="sortTableBy(\'unconditional_retention_prob\')">Retention %</th>', '<th onclick="sortTableBy(\'unconditional_retention_prob\')">DR-BA Ret % (P7.3)</th><th>Hist. P6.2.3 Ret</th>')
 
     # Update Overview 4 Key Analytical Findings cards cleanly with honest Phase 7 truth
@@ -643,12 +644,19 @@ def main():
       return (P7.player_extra && P7.player_extra[`${discCap}|${p.player_id}`]) ? P7.player_extra[`${discCap}|${p.player_id}`] : null;
     }
 
+    function fmtPctOrNA(v, d=1) {
+      if (v === null || v === undefined) return 'N/A';
+      const n = Number(v);
+      return Number.isFinite(n) ? `${n.toFixed(d)}%` : 'N/A';
+    }
+
     function getPrimaryDrRet(p, disc) {
       const ex = getP7Extra(p, disc);
-      if (ex && ex.dr_ba_uncond_top10_pct !== null && ex.dr_ba_uncond_top10_pct !== undefined && Number.isFinite(Number(ex.dr_ba_uncond_top10_pct))) {
-        return Number(ex.dr_ba_uncond_top10_pct);
+      if (ex && ex.dr_ba_uncond_top10_pct !== null && ex.dr_ba_uncond_top10_pct !== undefined) {
+        const n = Number(ex.dr_ba_uncond_top10_pct);
+        if (Number.isFinite(n)) return n;
       }
-      return Number(p.unconditional_retention_prob) * 100;
+      return null;
     }
 
     function renderOverviewPerformers() {
@@ -738,7 +746,7 @@ def main():
           </div>
           <div class="player-stat-col">
             <div class="p-stat-val tabular">${p.hp_balls} HP Balls (${p.hp_matches}m)</div>
-            <div class="p-stat-lbl">DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
+            <div class="p-stat-lbl">DR-BA Ret: <strong>${fmtPctOrNA(drRet, 1)}</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
           </div>
           <div class="crpi-score-badge">
             <div class="crpi-score-val tabular">${p.crpi_score.toFixed(2)}</div>
@@ -779,7 +787,7 @@ def main():
           </div>
           <div class="player-stat-col">
             <div class="p-stat-val tabular">${p.hp_balls} HP Balls (${p.hp_matches}m)</div>
-            <div class="p-stat-lbl">DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
+            <div class="p-stat-lbl">DR-BA Ret: <strong>${fmtPctOrNA(drRet, 1)}</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
           </div>
           <div class="crpi-score-badge" style="background:rgba(14,165,233,0.08); border-color:rgba(14,165,233,0.25);">
             <div class="crpi-score-val tabular">${p.crpi_score.toFixed(2)}</div>
@@ -819,11 +827,23 @@ def main():
       applyLabFilters();
     }
 
+    function onLabSortSelectChange() {
+      const sel = document.getElementById('labSortSelect');
+      labSortCol = sel.value;
+      labSortAsc = (labSortCol === 'mad' || labSortCol === 'qualified_rank');
+      applyLabFilters();
+    }
+
+    function _getSortValue(p, col) {
+      if (col === 'unconditional_retention_prob') return getPrimaryDrRet(p, p.discipline);
+      if (col === 'resilience') return p.delta_sr !== undefined ? p.delta_sr : p.delta_econ;
+      return p[col];
+    }
+
     function applyLabFilters() {
       const query = document.getElementById('labSearchInput').value.toLowerCase().trim();
       const roleFilter = document.getElementById('labRoleSelect').value;
       const tierFilter = document.getElementById('labTierSelect').value;
-      labSortCol = document.getElementById('labSortSelect').value;
 
       let list = [];
       if (labDiscipline === 'batting' || labDiscipline === 'all') {
@@ -840,14 +860,23 @@ def main():
         return true;
       });
 
+      const isTextCol = (labSortCol === 'player_name' || labSortCol === 'discipline' || labSortCol === 'role' || labSortCol === 'reliability_tier');
       filteredPlayers.sort((a, b) => {
-        if (labSortCol === 'unconditional_retention_prob') {
-          return getPrimaryDrRet(b, b.discipline) - getPrimaryDrRet(a, a.discipline);
+        const va = _getSortValue(a, labSortCol);
+        const vb = _getSortValue(b, labSortCol);
+        const aMissing = (va === null || va === undefined || (!isTextCol && !Number.isFinite(Number(va))));
+        const bMissing = (vb === null || vb === undefined || (!isTextCol && !Number.isFinite(Number(vb))));
+        if (aMissing && bMissing) return 0;
+        if (aMissing) return 1;
+        if (bMissing) return -1;
+        let cmp = 0;
+        if (isTextCol) {
+          cmp = String(va).localeCompare(String(vb));
+        } else {
+          cmp = Number(va) - Number(vb);
         }
-        let va = a[labSortCol];
-        let vb = b[labSortCol];
-        if (labSortCol === 'mad') return va - vb;
-        return vb - va;
+        if (cmp === 0) return Number(a.qualified_rank) - Number(b.qualified_rank);
+        return labSortAsc ? cmp : -cmp;
       });
 
       renderLabTable();
@@ -859,9 +888,7 @@ def main():
       const countEl = document.getElementById('labTableCount');
       countEl.innerText = `Showing ${filteredPlayers.length} Records (${labDiscipline.toUpperCase()})`;
 
-      const displayList = filteredPlayers.slice(0, 50);
-
-      tbody.innerHTML = displayList.map(p => {
+      tbody.innerHTML = filteredPlayers.map(p => {
         const drRet = getPrimaryDrRet(p, p.discipline);
         const histRet = p.unconditional_retention_prob * 100;
         const resTxt = p.delta_sr !== undefined ? fmtSigned(p.delta_sr, 1, ' SR') : fmtSigned(p.delta_econ, 2, ' RPO');
@@ -876,7 +903,7 @@ def main():
           <td class="tabular">${p.hp_balls} b</td>
           <td class="tabular" style="color:${resVal >= 0 ? 'var(--tier-high)' : 'var(--text-muted)'};">${resTxt}</td>
           <td class="tabular">${p.mad.toFixed(1)}</td>
-          <td class="tabular"><strong>${drRet.toFixed(1)}%</strong></td>
+          <td class="tabular"><strong>${fmtPctOrNA(drRet, 1)}</strong></td>
           <td class="tabular" style="color:var(--text-muted);">${histRet.toFixed(1)}%</td>
           <td><span class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}">${p.reliability_tier} (Hist. P6.2.3)</span></td>
         </tr>
@@ -889,7 +916,11 @@ def main():
         labSortAsc = !labSortAsc;
       } else {
         labSortCol = col;
-        labSortAsc = false;
+        labSortAsc = (col === 'mad' || col === 'qualified_rank' || col === 'player_name' || col === 'discipline' || col === 'role' || col === 'reliability_tier');
+      }
+      const sel = document.getElementById('labSortSelect');
+      if (sel && Array.from(sel.options).some(o => o.value === col)) {
+        sel.value = col;
       }
       applyLabFilters();
     }
@@ -931,7 +962,7 @@ def main():
         { label: 'Situational Impact', a: fmtSigned(pA.impact_rate, 1), b: fmtSigned(pB.impact_rate, 1), win: pA.impact_rate > pB.impact_rate ? 'a' : 'b' },
         { label: 'Role Resilience', a: pA.delta_sr !== undefined ? fmtSigned(resA, 1, ' SR') : fmtSigned(resA, 2, ' RPO'), b: pB.delta_sr !== undefined ? fmtSigned(resB, 1, ' SR') : fmtSigned(resB, 2, ' RPO'), win: resA > resB ? 'a' : 'b' },
         { label: 'Repeatability MAD', a: pA.mad.toFixed(1), b: pB.mad.toFixed(1), win: pA.mad < pB.mad ? 'a' : 'b' },
-        { label: 'DR-BA Ret (P7.3)', a: drA.toFixed(1) + '%', b: drB.toFixed(1) + '%', win: drA > drB ? 'a' : 'b' },
+        { label: 'DR-BA Ret (P7.3)', a: fmtPctOrNA(drA, 1), b: fmtPctOrNA(drB, 1), win: (drA !== null && drB !== null && drA !== drB) ? (drA > drB ? 'a' : 'b') : '' },
         { label: 'Hist. P6.2.3 Ret', a: histA.toFixed(1) + '%', b: histB.toFixed(1) + '%', win: histA > histB ? 'a' : 'b' }
       ];
 
@@ -1181,7 +1212,7 @@ def main():
           </div>
           <div style="text-align:right;">
             <div style="font-size:11px; font-weight:700; color:var(--rr-pink-light); text-transform:uppercase;">Phase 7.3 DR-BA Retention</div>
-            <div style="font-size:24px; font-weight:800; color:var(--tier-high);" class="tabular">${drRet.toFixed(1)}%</div>
+            <div style="font-size:24px; font-weight:800; color:var(--tier-high);" class="tabular">${fmtPctOrNA(drRet, 1)}</div>
             <div style="font-size:11px; color:var(--text-muted);">Hist. P6.2.3: ${histRet.toFixed(1)}% (Cond: ${(p.conditional_retention_prob * 100).toFixed(1)}%, ${p.top10_appearances}/${p.evaluations})</div>
           </div>
         </div>
@@ -1394,7 +1425,7 @@ def main():
             tip.style.top = Math.max(8, ev.clientY - 10) + 'px';
             const drRet = getPrimaryDrRet(p, p.discipline);
             const histRet = p.unconditional_retention_prob * 100;
-            tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b<br/>DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist P6.2.3: ${histRet.toFixed(1)}%`;
+            tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b<br/>DR-BA Ret: <strong>${fmtPctOrNA(drRet, 1)}</strong> • Hist P6.2.3: ${histRet.toFixed(1)}%`;
             cvs.style.cursor = 'pointer';
           } else if (tip) {
             tip.style.display = 'none';
