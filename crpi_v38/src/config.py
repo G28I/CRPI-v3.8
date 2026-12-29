@@ -60,8 +60,10 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
                 f"CRPI_STRICT_DATA_DIR is enabled, but CRPI_DATA_DIR is not set for '{filename}'. "
                 "Set CRPI_DATA_DIR to an authorized dataset directory."
             )
-        search_dirs.append(Path(env_dir).resolve())
+        auth_root = Path(env_dir).resolve()
+        search_dirs.append(auth_root)
     else:
+        auth_root = None
         if env_dir:
             search_dirs.append(Path(env_dir).resolve())
         search_dirs.extend([
@@ -80,8 +82,16 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
             continue
         for fn in filenames_to_check:
             candidate = d / fn
-            if candidate.is_file():
-                return candidate.resolve()
+            if candidate.is_file() or candidate.is_symlink():
+                resolved_candidate = candidate.resolve()
+                if strict_mode and auth_root is not None:
+                    if not resolved_candidate.is_relative_to(auth_root):
+                        raise FileNotFoundError(
+                            f"Strict data isolation violation: '{candidate}' resolves to "
+                            f"'{resolved_candidate}' outside authorized CRPI_DATA_DIR '{auth_root}'."
+                        )
+                if resolved_candidate.is_file():
+                    return resolved_candidate
 
     searched_paths_str = "\n  - " + "\n  - ".join(str(d) for d in search_dirs)
     raise FileNotFoundError(
@@ -95,7 +105,8 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
 def find_data_file_or_default(filename: str, alternative_names: Optional[List[str]] = None) -> Path:
     """
     Lazy-safe variant for module-level RAW_DATA_PATHS so imports work without proprietary Data/*.csv.
-    Under CRPI_STRICT_DATA_DIR=1, NEVER falls back to PROJECT_ROOT / 'Data' / filename.
+    Under CRPI_STRICT_DATA_DIR=1, NEVER falls back to PROJECT_ROOT / 'Data' / filename
+    and NEVER returns a symlink path escaping CRPI_DATA_DIR.
     """
     try:
         return find_data_file(filename, alternative_names)
@@ -103,8 +114,8 @@ def find_data_file_or_default(filename: str, alternative_names: Optional[List[st
         if is_strict_data_dir():
             env_dir = os.environ.get("CRPI_DATA_DIR", "").strip()
             if env_dir:
-                return Path(env_dir).resolve() / filename
-            return BASE_DIR / "_strict_data_dir_unset_" / filename
+                return Path(env_dir).resolve() / "_strict_isolation_blocked_" / Path(filename).name
+            return BASE_DIR / "_strict_data_dir_unset_" / Path(filename).name
         return PROJECT_ROOT / "Data" / filename
 
 

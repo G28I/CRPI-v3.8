@@ -11,7 +11,7 @@ try:
 except ImportError as exc:
     raise SystemExit(
         "Playwright is not installed. Install optional browser dependencies with:\n"
-        "  python -m pip install playwright>=1.50.0\n"
+        '  python -m pip install "playwright>=1.50.0"\n'
         "  python -m playwright install chromium\n"
         "(On Linux, run: python -m playwright install-deps chromium)"
     ) from exc

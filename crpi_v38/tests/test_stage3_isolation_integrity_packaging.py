@@ -40,7 +40,27 @@ def test_c3_02_strict_dataset_isolation_and_load_raw_data(monkeypatch, tmp_path)
         monkeypatch.setenv("CRPI_DATA_DIR", str(empty_dir))
         importlib.reload(cfg)
         assert not str(cfg.RAW_DATA_PATHS["matches"]).startswith(str(cfg.PROJECT_ROOT / "Data"))
-        assert cfg.find_data_file_or_default("matches.csv") == empty_dir.resolve() / "matches.csv"
+        default_p = cfg.find_data_file_or_default("matches.csv")
+        assert default_p.is_relative_to(empty_dir.resolve()) and not default_p.exists()
+
+        # 2b. Path traversal & external symlink escaping CRPI_DATA_DIR must be rejected under strict mode
+        outside_file = tmp_path / "outside_secret.csv"
+        outside_file.write_text("match_id,year\n999,2026\n", encoding="utf-8")
+        with pytest.raises(FileNotFoundError, match="Strict data isolation violation"):
+            cfg.find_data_file("../outside_secret.csv")
+
+        symlink_path = empty_dir / "matches.csv"
+        try:
+            os.symlink(outside_file, symlink_path)
+            symlink_created = True
+        except OSError:
+            symlink_created = False
+        if symlink_created:
+            with pytest.raises(FileNotFoundError, match="Strict data isolation violation"):
+                cfg.find_data_file("matches.csv")
+            fallback_p = cfg.find_data_file_or_default("matches.csv")
+            assert not fallback_p.exists()
+            symlink_path.unlink()
 
         # 3. Empty external directory must fail even if repository Data/ exists
         with pytest.raises(FileNotFoundError, match="strict isolation mode"):
