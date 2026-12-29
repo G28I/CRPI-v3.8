@@ -538,10 +538,10 @@ To prevent comparing apples to oranges, $P_{{1,\\text{{raw}}}}$ and $P_{{2,\\tex
 Rather than relying on uninterpretable black-box gradient-boosted models, CRPI v3.8 employs a transparent hierarchical expected-value engine governed by empirical Bayes parent-mean smoothing ($k = 30$ deliveries).
 
 ### The Four-Tier Hierarchy
-- **Level 0:** Global T20 Phase Baseline ($\mu_0$).
-- **Level 1:** Competition Tier $\\times$ Phase Baseline ($\mu_1$).
-- **Level 2:** Competition Tier $\\times$ Innings $\\times$ Phase Baseline ($\mu_2$).
-- **Level 3:** Competition Tier $\\times$ Innings $\\times$ Phase $\\times$ Wicket Resource State ($\mu_3$).
+- **Level 0:** Global T20 Phase Baseline ($\\mu_0$).
+- **Level 1:** Competition Tier $\\times$ Phase Baseline ($\\mu_1$).
+- **Level 2:** Competition Tier $\\times$ Innings $\\times$ Phase Baseline ($\\mu_2$).
+- **Level 3:** Competition Tier $\\times$ Innings $\\times$ Phase $\\times$ Wicket Resource State ($\\mu_3$).
 
 ### Fixed Empirical Bayes Smoothing ($k = 30$)
 $$\\hat{{\\mu}}_2 = \\frac{{n_2 \\cdot \\mu_2 + 30 \\cdot \\mu_1}}{{n_2 + 30}}, \\quad \\hat{{\\mu}}_3 = \\frac{{n_3 \\cdot \\mu_3 + 30 \\cdot \\hat{{\\mu}}_2}}{{n_3 + 30}}$$
@@ -568,8 +568,8 @@ Measures net runs contributed (batting) or prevented (bowling) above situational
 Resilience measures whether a player maintains or elevates their baseline performance when pressure arrives, benchmarked against peers in the identical role:
 $$\\Delta_{{\\text{{player}}}} = \\text{{Metric}}_{{\\text{{High Pressure}}}} - \\text{{Metric}}_{{\\text{{Low Pressure}}}}$$
 $$\\text{{Resilience}}_{{\\text{{player}}}} = \\Delta_{{\\text{{player}}}} - \\text{{Mean}}_{{\\text{{role peers}}}}(\\Delta)$$
-- Batters: Evaluated on Strike Rate differential ($\Delta \\text{{SR}}$).
-- Bowlers: Evaluated on Economy Rate differential ($\Delta \\text{{Econ}} = \\text{{Econ}}_{{\\text{{low}}}} - \\text{{Econ}}_{{\\text{{high}}}}$; positive is tighter under pressure).
+- Batters: Evaluated on Strike Rate differential ($\\Delta \\text{{SR}}$).
+- Bowlers: Evaluated on Economy Rate differential ($\\Delta \\text{{Econ}} = \\text{{Econ}}_{{\\text{{low}}}} - \\text{{Econ}}_{{\\text{{high}}}}$; positive is tighter under pressure).
 
 ### 6.3 Dimension 3: Match Repeatability & Inverted MAD (20% Weight)
 To banish "one-match wonders," CRPI measures the match-to-match dispersion of impact rates across independent fixtures where the player experienced significant pressure action (≥5 balls faced for batters, ≥6 balls bowled for bowlers):

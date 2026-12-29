@@ -30,9 +30,8 @@ Because initial commit `585ea00a` was pushed to a `PUBLIC` GitHub repository wit
 
 ---
 
-## 2. Phase 7 Publication & PR Blocker Decision
+## 2. Phase 7 Publication & PR Status (Reconciled via Stage 5)
 
-In strict compliance with Section 3 (*GitHub Development Governance*):
-1. `G28I/CRPI-v3.8` was verified as **PUBLIC** with **unresolved redistribution rights** for the proprietary Rajasthan Royals competition datasets.
-2. **Action Taken:** All Phase 7 development, experiments, audits, and deliverables are developed and cleanly committed locally on branch `feat/phase-7-franchise-grade-scientific-validation`. **Zero newly generated competition-derived artifacts or branch refs are pushed to the public remote**, and no PR is opened on the public remote while exposure remains unresolved.
-3. **Resolution Path for Project Owner:** Either switch `G28I/CRPI-v3.8` visibility to `PRIVATE`, push `feat/phase-7-franchise-grade-scientific-validation`, and open the Draft PR — OR authorize purging restricted data from public history before publishing a sanitized PR containing synthetic-data CI only.
+1. `G28I/CRPI-v3.8` remains **`PUBLIC`** (`isPrivate: false`) with raw `Data/*.csv`, `crpi_v38/data/processed/*.parquet`, and competition-derived Markdown, PDF, PPTX, PNG, CSV, JSON, JavaScript, and HTML artifacts present on `main@585ea00a` and Draft PR #1 (`#1`).
+2. **Owner Push Authorization (`2026-12-09`):** The repository owner asserted dataset ownership and explicitly authorized pushing `feat/phase-7-franchise-grade-scientific-validation` to Draft PR #1 (`#1`) without merging to `main`.
+3. **Distinction from Third-Party Licensing:** Owner push authorization permits updating Draft PR #1, but does **not** establish a third-party open-source/Cricsheet/RR redistribution license. For full governance remediation, follow **Option A** (switch `G28I/CRPI-v3.8` to `PRIVATE`) or **Option B** (owner-executed history purge across all restricted formats: Markdown, PDF, PPTX, PNG, CSV, JSON, JavaScript, HTML, and Parquet) in `DATA_GOVERNANCE_REMEDIATION_PLAN.md`.

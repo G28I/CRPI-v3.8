@@ -22,8 +22,8 @@
 |---|---|---|
 | Local private analytical execution & research | **PERMITTED (Submission Scope)** | Directly aligned with developing and validating the SupeRR Selector Season 2 analytical methodology. |
 | Preparing local commits on Phase 7 / 7.10 branch | **PERMITTED** | Keeps all scientific validation reproducible locally without expanding public exposure. |
-| Public GitHub redistribution of raw `Data/*.csv` | **OWNER_AUTHORIZED (NO REPO LICENSE FILE)** | Project owner asserted ownership and authorized public repository publication; no separate third-party open license file is included in the repository. |
-| Pushing Phase 7.10 outputs to Draft PR #1 (`feat/phase-7-franchise-grade-scientific-validation`) | **OWNER_AUTHORIZED_PUSH** | Explicitly directed by project owner (`"Then push and I am the owner of the dataset so there is no issue"`) to update Draft PR #1 (`#1`) without merging to `main`. |
+| Public GitHub redistribution of raw `Data/*.csv` and competition-derived artifacts (Markdown, PDF, PPTX, PNG, CSV, JSON, JavaScript, HTML, Parquet) | **OWNER_AUTHORIZED_PUSH / THIRD_PARTY_UNVERIFIED** | Project owner asserted ownership (`2026-12-09`) and authorized pushing Draft PR #1; however, no third-party RR/Unstop open-source redistribution license file exists in the repository. |
+| Pushing Phase 7 / Stage 1–5 outputs to Draft PR #1 (`feat/phase-7-franchise-grade-scientific-validation`) | **OWNER_AUTHORIZED_PUSH** | Explicitly directed by project owner (`"Then push and I am the owner of the dataset so there is no issue"`) to update Draft PR #1 (`#1`) without merging to `main`. |
 | Commercial reuse or external monetization of competition datasets | **PROHIBITED / UNVERIFIED** | Proprietary dataset supplied solely for educational/analytical competition use without commercial grant. |
 | Publishing synthetic-data unit tests & pure Python algorithmic code | **PERMITTED WITH SEPARATION** | Pure methodology source code written by the author contains no proprietary CSV rows; however, publishing the Phase 7 PR on a public repo containing competition-derived findings/CSVs remains held pending owner visibility decision. |
 

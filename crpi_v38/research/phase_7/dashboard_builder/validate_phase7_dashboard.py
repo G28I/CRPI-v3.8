@@ -142,18 +142,18 @@ def main():
 
         # C4-R07: Verify ALL 10 sortable columns via actual browser clicks (asc & desc), row order, and visible labels
         sort_cols = [
-            ("qualified_rank", "Rank"),
-            ("player_name", "Player Name"),
-            ("discipline", "Discipline"),
-            ("role", "Tactical Role"),
-            ("crpi_score", "CRPI Score"),
-            ("hp_balls", "HP Sample"),
-            ("resilience", "Resilience"),
-            ("mad", "Match MAD"),
-            ("unconditional_retention_prob", "DR-BA Ret % (P7.3)"),
-            ("reliability_tier", "Reliability Tier"),
+            ("qualified_rank", "Rank", "Qualified Rank"),
+            ("player_name", "Player Name", "Player Name"),
+            ("discipline", "Discipline", "Discipline"),
+            ("role", "Tactical Role", "Tactical Role"),
+            ("crpi_score", "CRPI Score", "CRPI Score"),
+            ("hp_balls", "HP Sample", "HP Balls Faced/Bowled"),
+            ("resilience", "Resilience", "Resilience Delta"),
+            ("mad", "Match MAD", "Repeatability (MAD)"),
+            ("unconditional_retention_prob", "DR-BA Ret % (P7.3)", "Phase 7.3 DR-BA Retention %"),
+            ("reliability_tier", "Reliability Tier", "Reliability Tier"),
         ]
-        for col, col_label in sort_cols:
+        for col, col_label, opt_label in sort_cols:
             for pass_idx in range(2):
                 page.click(f'.crpi-data-table thead th[onclick*="\'{col}\'"]')
                 dom_ids = page.evaluate("""() => Array.from(document.querySelectorAll('#labTableBody tr')).map(tr => {
@@ -164,6 +164,8 @@ def main():
                 is_asc = page.evaluate("() => labSortAsc")
                 sel_val = page.locator("#labSortSelect").input_value()
                 assert sel_val == col, f"Dropdown #labSortSelect={sel_val} != {col}"
+                sel_text = page.evaluate("() => { const s = document.getElementById('labSortSelect'); return s.selectedOptions[0] ? s.selectedOptions[0].textContent.trim() : ''; }")
+                assert sel_text == opt_label, f"Visible dropdown text '{sel_text}' != '{opt_label}'"
                 exp_dir = "Asc ↑" if is_asc else "Desc ↓"
                 count_txt = page.locator("#labTableCount").inner_text()
                 assert f"Sorted by {col_label} ({exp_dir})" in count_txt, f"Missing sort label in '{count_txt}'"

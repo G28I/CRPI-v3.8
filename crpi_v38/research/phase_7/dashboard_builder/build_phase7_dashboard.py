@@ -556,6 +556,8 @@ def main():
         else f"{ts['collected_total']} collected ({ts['synthetic_ci_collected']} synthetic CI; run pytest to verify)"
     )
     html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', f'<div class="glance-sub">{glance_txt}</div>')
+    html = html.replace('<option value="crpi_score">CRPI Score (High to Low)</option>', '<option value="crpi_score">CRPI Score</option>')
+    html = html.replace('<option value="mad">Repeatability (Lowest MAD)</option>', '<option value="mad">Repeatability (MAD)</option>')
     html = html.replace('<option value="unconditional_retention_prob">Retention Probability</option>', '<option value="unconditional_retention_prob">Phase 7.3 DR-BA Retention %</option>\n            <option value="qualified_rank">Qualified Rank</option>\n            <option value="player_name">Player Name</option>\n            <option value="discipline">Discipline</option>\n            <option value="role">Tactical Role</option>\n            <option value="reliability_tier">Reliability Tier</option>')
     html = html.replace('id="labSortSelect" class="select-input" onchange="applyLabFilters()"', 'id="labSortSelect" class="select-input" onchange="onLabSortSelectChange()"')
     html = html.replace('<th onclick="sortTableBy(\'unconditional_retention_prob\')">Retention %</th>', '<th onclick="sortTableBy(\'unconditional_retention_prob\')">DR-BA Ret % (P7.3)</th><th>Hist. P6.2.3 Ret</th>')
