@@ -1,0 +1,9 @@
+{
+  "collected": 170,
+  "passed": 170,
+  "failed": 0,
+  "skipped": 0,
+  "modules": 18,
+  "duration_seconds": 228.25,
+  "command": "python -m pytest crpi_v38/tests -v --tb=short"
+}

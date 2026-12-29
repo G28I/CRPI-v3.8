@@ -1,0 +1,3 @@
+discipline,median_within_player_match_var,between_player_observed_var,estimated_tau2_true,implied_data_estimated_kp,fixed_kp_model_c,spearman_rho_eb_vs_model_c,top10_overlap_eb_vs_model_c
+Batting,8601.21,851.99,544.8,15.79,5.0,0.99702,10
+Bowling,12228.64,663.74,229.31,53.33,5.0,0.99229,8

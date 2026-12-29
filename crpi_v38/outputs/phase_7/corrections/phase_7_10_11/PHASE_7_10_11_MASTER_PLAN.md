@@ -1,0 +1,16 @@
+# CRPI v3.8 — Phase 7.10.11 Residual Scientific Integrity Master Plan
+
+**Repository:** `https://github.com/G28I/CRPI-v3.8`  
+**Branch:** `feat/phase-7-franchise-grade-scientific-validation`  
+**Existing Draft PR:** `https://github.com/G28I/CRPI-v3.8/pull/1`  
+**Reviewed PR Commit SHA:** `6e67a401a6ce1c9e468e6265eb9808eb87093c55`  
+**Immutable Historical Baseline:** `585ea00a46012ca14b13c56f336af3ee034103eb` (`133/133` historical submission files unchanged)  
+**Scope Mandate:** Remediate residual scientific integrity findings `P7-R11` through `P7-R16` rigorously without feature expansion, dashboard redesign, new predictive model families, or modification of locked historical Model C competition deliverables.
+
+## Remediation Sequence
+1. **Preflight & Call-Graph Audit:** Document complete call graph for `run_temporal_backtest`, `run_temporal_and_oot_validation`, `primary_pressure_baseline.parquet`, and all `spearmanr`/`kendalltau`/bootstrap Top-K sites.
+2. **Correction 1 (`P7-R11` — Legacy Temporal Leakage Closure):** Disable silent execution of contaminated historical temporal paths in `validation.py`, `phase5_validation_engine.py`, `04_validation_output.py`, and `05_phase5_validator.py`; route genuine temporal evaluation through `chronological_forecasting.py` starting from raw match-state observations (`primary_state.parquet`) while isolating historical contaminated reproduction behind explicit opt-in (`allow_legacy_contaminated_reproduction=True`) labelled `LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE`.
+3. **Correction 4 (`P7-R14` — Undefined Statistical Metric Handling):** Introduce `crpi_v38/src/stat_utils.py` (`safe_spearman`, `safe_kendall`, `safe_bootstrap_interval`) eliminating all `(1.0, 0.0)` and silent `0.0` constant-array/insufficient-sample fallbacks across `phase5_validation_engine.py`, `validation.py`, `chronological_forecasting.py`, and Phase 7 scripts.
+4. **Correction 3 & 5 (`P7-R13` Full State/Feature/Identity Invariance + Negative Controls; `P7-R15` Identity-Aware Top-K):** Strip precomputed career roles (`batter_role`/`bowler_role`) at chronological entry, enforce `assert_identical_player_population()`, full feature matrix equality, complete fitted historical state equality, and full prediction invariance across both `target_hp_impact` and `target_all_impact` on 13 adversarial tests (`10` future perturbations + `3` negative controls); replace positional `np.argsort` Top-K overlap with identity-aware `top_k_player_ids()` and defensible estimand handling (`CORRECTED_PAIRED_BASELINE_COMPARISONS.csv`).
+5. **Correction 2 (`P7-R12` — Genuine Live Computational Testing):** Correctly classify pure CSV/JSON checks strictly under `@pytest.mark.tier4_artifact_integrity`; build genuine executable `@pytest.mark.tier3_computational_research` & `@pytest.mark.tier2_synthetic_integration` tests running bootstrap, nested forecasting, live sensitivity variations, negative controls, and isolated temporary outputs.
+6. **Correction 6 (`P7-R16` — Complete End-to-End Reconciliation, PR #1 Update & Push):** Refresh affected Phase 7 research CSVs/docs cleanly, record direct/transitive environment dependencies, execute fresh `compileall`, `pytest --collect-only`, `pytest -v --durations=15`, isolated CI, and 10-rep parity, update PR #1 cleanly, push commits, and report verified GitHub Actions URLs.

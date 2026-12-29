@@ -1,0 +1,11 @@
+discipline,iterations_B,top10_mean_uncond_ret_pct,top10_mean_ci90_width,max_ret_prob_drift_vs_prev_pct,max_ret_prob_drift_vs_final_pct,max_mcse_pct
+Batting,50,34.6,58.99,,13.5,7.07
+Batting,100,34.8,62.6,11.0,8.0,5.0
+Batting,250,33.72,60.51,7.2,4.0,3.16
+Batting,500,34.34,60.12,5.0,4.2,2.23
+Batting,1000,34.08,62.31,4.2,0.0,1.57
+Bowling,50,42.0,52.17,,17.1,7.02
+Bowling,100,42.5,52.94,6.0,11.1,4.98
+Bowling,250,42.92,54.75,5.6,5.9,3.16
+Bowling,500,43.96,54.11,5.2,2.1,2.23
+Bowling,1000,44.27,54.57,2.1,0.0,1.58

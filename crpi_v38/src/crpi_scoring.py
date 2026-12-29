@@ -41,6 +41,7 @@ def calculate_batting_crpi(
     min_matches_qualify: int = MIN_PRESSURE_MATCHES_QUALIFY_BATTER,
     resilience_smoothing_k: float = 15.0,
     resilience_min_balls: int = 20,
+    resilience_cutoff_mode: str = "role_stratified",
     use_tier_multiplier: bool = True,
     use_shrinkage: bool = True,
 ) -> pd.DataFrame:
@@ -72,13 +73,15 @@ def calculate_batting_crpi(
         b_df['batter_role'] = 'Middle Order'
     if 'is_batter_ball_faced' not in b_df.columns:
         if 'extras_type' in b_df.columns:
-            b_df['is_batter_ball_faced'] = (b_df['extras_type'] != 'wides')
+            b_df['is_batter_ball_faced'] = ~b_df['extras_type'].isin(['wide', 'wides'])
         else:
             b_df['is_batter_ball_faced'] = True
     if 'batter_balls_faced' not in b_df.columns:
         b_df['batter_balls_faced'] = b_df['is_batter_ball_faced'].astype(int)
+    if 'batter_runs' not in b_df.columns:
+        b_df['batter_runs'] = b_df['runs'] if 'runs' in b_df.columns else 0
     if 'is_batter_out_int' not in b_df.columns:
-        b_df['is_batter_out_int'] = b_df.get('is_wicket', 0).astype(int)
+        b_df['is_batter_out_int'] = b_df['is_wicket'].astype(int) if 'is_wicket' in b_df.columns else 0
     if 'expected_batter_out' not in b_df.columns:
         b_df['expected_batter_out'] = 0.05
     if 'expected_runs' not in b_df.columns:
@@ -133,23 +136,42 @@ def calculate_batting_crpi(
     b_faced['role'] = b_faced['striker_id'].map(player_roles).fillna('Middle Order')
 
     # DEF-13: Role-Stratified Resilience Baseline condition
-    # Finishers & Lower/Tail: General Non-High Pressure (Q < 70)
-    # Top Order & Middle Order: Ordinary Low Pressure (Q < 30)
+    # "role_stratified": Finishers & Lower/Tail Q < 70; Top & Middle Order Q < 30
+    # "rigid_q30": Uniform Q < 30 across all roles
+    # "uniform_q50": Uniform Q < 50 across all roles
     is_finisher_or_lower = b_faced['role'].isin(['Finisher', 'Lower/Tail'])
-    if 'pressure_index' in b_faced.columns:
-        cond_finisher = b_faced['pressure_index'] < 70.0
-        cond_top_mid = b_faced['pressure_index'] < 30.0
-    elif 'pressure_percentile' in b_faced.columns:
-        cond_finisher = b_faced['pressure_percentile'] < 70.0
-        cond_top_mid = b_faced['pressure_percentile'] < 30.0
-    elif 'is_low_pressure' in b_faced.columns:
-        cond_finisher = ~b_faced['is_high_pressure']
-        cond_top_mid = b_faced['is_low_pressure']
+    if resilience_cutoff_mode == "role_stratified":
+        if 'pressure_index' in b_faced.columns:
+            cond_finisher = b_faced['pressure_index'] < 70.0
+            cond_top_mid = b_faced['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_faced.columns:
+            cond_finisher = b_faced['pressure_percentile'] < 70.0
+            cond_top_mid = b_faced['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_faced.columns:
+            cond_finisher = ~b_faced['is_high_pressure']
+            cond_top_mid = b_faced['is_low_pressure']
+        else:
+            cond_finisher = ~b_faced['is_high_pressure']
+            cond_top_mid = ~b_faced['is_high_pressure']
+        b_faced['is_resilience_base'] = np.where(is_finisher_or_lower, cond_finisher, cond_top_mid)
+    elif resilience_cutoff_mode == "rigid_q30":
+        if 'pressure_index' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['is_low_pressure']
+        else:
+            b_faced['is_resilience_base'] = ~b_faced['is_high_pressure']
+    elif resilience_cutoff_mode == "uniform_q50":
+        if 'pressure_index' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_index'] < 50.0
+        elif 'pressure_percentile' in b_faced.columns:
+            b_faced['is_resilience_base'] = b_faced['pressure_percentile'] < 50.0
+        else:
+            b_faced['is_resilience_base'] = ~b_faced['is_high_pressure']
     else:
-        cond_finisher = ~b_faced['is_high_pressure']
-        cond_top_mid = ~b_faced['is_high_pressure']
-
-    b_faced['is_resilience_base'] = np.where(is_finisher_or_lower, cond_finisher, cond_top_mid)
+        raise ValueError(f"Unsupported resilience_cutoff_mode: {resilience_cutoff_mode}")
     base_faced = b_faced[b_faced['is_resilience_base']].copy()
 
     base_agg = base_faced.groupby('striker_id').agg(
@@ -196,12 +218,12 @@ def calculate_batting_crpi(
     # Empirical Bayes baseline smoothing (k_res = 15) when base_balls < 20
     k_res = resilience_smoothing_k
     batters['base_sr_adj'] = np.where(
-        batters['base_balls'] >= resilience_min_balls,
-        batters['base_sr_raw'],
+        batters['base_balls'] <= 0,
+        batters['role_base_sr'],
         np.where(
-            batters['base_balls'] > 0,
-            (batters['base_balls'] * batters['base_sr_raw'] + k_res * batters['role_base_sr']) / (batters['base_balls'] + k_res),
-            batters['role_base_sr']
+            batters['base_balls'] >= resilience_min_balls,
+            batters['base_sr_raw'],
+            (batters['base_balls'] * batters['base_sr_raw'] + k_res * batters['role_base_sr']) / np.maximum(1e-12, batters['base_balls'] + k_res)
         )
     )
 
@@ -377,6 +399,7 @@ def calculate_bowling_crpi(
     min_matches_qualify: int = MIN_PRESSURE_MATCHES_QUALIFY_BOWLER,
     resilience_smoothing_k: float = 15.0,
     resilience_min_balls: int = 20,
+    resilience_cutoff_mode: str = "role_stratified",
     use_tier_multiplier: bool = True,
     use_shrinkage: bool = True,
 ) -> pd.DataFrame:
@@ -388,7 +411,7 @@ def calculate_bowling_crpi(
     2. Role-Relative Resilience (20%): Delta of economy rate under high vs role-stratified baseline vs role peers.
        - Death Specialists benchmarked against General Non-High Pressure (Q < 70).
        - Powerplay, Middle, Multi-Phase Specialists benchmarked against Ordinary Low Pressure (Q < 30).
-       - Sparse baseline smoothing with k_res = 15 when n_base < 24 balls.
+       - Sparse baseline smoothing with k_res = 15 when n_base < 20 balls.
     3. Match Repeatability (20%): Median Absolute Deviation (MAD) across independent matches (inverted).
        - Matches with >= 6 legal balls bowled under pressure.
        - Directional inversion: -0.20 * Z_MAD. Fallback to role-population median MAD for < 3 matches.
@@ -409,15 +432,15 @@ def calculate_bowling_crpi(
         b_df['bowler_role'] = 'Middle Specialist'
     if 'is_legal' not in b_df.columns:
         if 'extras_type' in b_df.columns:
-            b_df['is_legal'] = ~b_df['extras_type'].isin(['wides', 'noballs'])
+            b_df['is_legal'] = ~b_df['extras_type'].isin(['wide', 'Overstep', 'other', 'wides', 'noballs'])
         else:
             b_df['is_legal'] = True
     if 'is_legal_int' not in b_df.columns:
         b_df['is_legal_int'] = b_df['is_legal'].astype(int)
     if 'bowler_runs_conceded' not in b_df.columns:
-        b_df['bowler_runs_conceded'] = b_df.get('total_delivery_runs', 0)
+        b_df['bowler_runs_conceded'] = b_df['total_delivery_runs'] if 'total_delivery_runs' in b_df.columns else 0
     if 'is_bowler_wkt_int' not in b_df.columns:
-        b_df['is_bowler_wkt_int'] = b_df.get('is_wicket', 0).astype(int)
+        b_df['is_bowler_wkt_int'] = b_df['is_wicket'].astype(int) if 'is_wicket' in b_df.columns else 0
     if 'expected_bowler_wkt' not in b_df.columns:
         b_df['expected_bowler_wkt'] = 0.05
     if 'expected_runs' not in b_df.columns:
@@ -489,20 +512,38 @@ def calculate_bowling_crpi(
     # DEF-13: Death Specialists benchmarked against General Non-High Pressure (Q < 70)
     # Powerplay, Middle, Multi-Phase benchmarked against Ordinary Low Pressure (Q < 30)
     is_death_spec = b_legal['role'] == 'Death Specialist'
-    if 'pressure_index' in b_legal.columns:
-        cond_death = b_legal['pressure_index'] < 70.0
-        cond_other = b_legal['pressure_index'] < 30.0
-    elif 'pressure_percentile' in b_legal.columns:
-        cond_death = b_legal['pressure_percentile'] < 70.0
-        cond_other = b_legal['pressure_percentile'] < 30.0
-    elif 'is_low_pressure' in b_legal.columns:
-        cond_death = ~b_legal['is_high_pressure']
-        cond_other = b_legal['is_low_pressure']
+    if resilience_cutoff_mode == "role_stratified":
+        if 'pressure_index' in b_legal.columns:
+            cond_death = b_legal['pressure_index'] < 70.0
+            cond_other = b_legal['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_legal.columns:
+            cond_death = b_legal['pressure_percentile'] < 70.0
+            cond_other = b_legal['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_legal.columns:
+            cond_death = ~b_legal['is_high_pressure']
+            cond_other = b_legal['is_low_pressure']
+        else:
+            cond_death = ~b_legal['is_high_pressure']
+            cond_other = ~b_legal['is_high_pressure']
+        b_legal['is_resilience_base'] = np.where(is_death_spec, cond_death, cond_other)
+    elif resilience_cutoff_mode == "rigid_q30":
+        if 'pressure_index' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_index'] < 30.0
+        elif 'pressure_percentile' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_percentile'] < 30.0
+        elif 'is_low_pressure' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['is_low_pressure']
+        else:
+            b_legal['is_resilience_base'] = ~b_legal['is_high_pressure']
+    elif resilience_cutoff_mode == "uniform_q50":
+        if 'pressure_index' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_index'] < 50.0
+        elif 'pressure_percentile' in b_legal.columns:
+            b_legal['is_resilience_base'] = b_legal['pressure_percentile'] < 50.0
+        else:
+            b_legal['is_resilience_base'] = ~b_legal['is_high_pressure']
     else:
-        cond_death = ~b_legal['is_high_pressure']
-        cond_other = ~b_legal['is_high_pressure']
-
-    b_legal['is_resilience_base'] = np.where(is_death_spec, cond_death, cond_other)
+        raise ValueError(f"Unsupported resilience_cutoff_mode: {resilience_cutoff_mode}")
     base_legal = b_legal[b_legal['is_resilience_base']].copy()
 
     base_agg = base_legal.groupby('bowler_id').agg(
@@ -542,15 +583,15 @@ def calculate_bowling_crpi(
     )
     bowlers['role_base_econ'] = bowlers['role'].map(role_base_econ).fillna(8.0)
 
-    # Baseline smoothing (k_res = 15) when base_balls < 24
+    # Baseline smoothing (k_res = 15) when base_balls < 20
     k_res = resilience_smoothing_k
     bowlers['base_econ_adj'] = np.where(
-        bowlers['base_balls'] >= resilience_min_balls,
-        bowlers['base_econ_raw'],
+        bowlers['base_balls'] <= 0,
+        bowlers['role_base_econ'],
         np.where(
-            bowlers['base_balls'] > 0,
-            (bowlers['base_balls'] * bowlers['base_econ_raw'] + k_res * bowlers['role_base_econ']) / (bowlers['base_balls'] + k_res),
-            bowlers['role_base_econ']
+            bowlers['base_balls'] >= resilience_min_balls,
+            bowlers['base_econ_raw'],
+            (bowlers['base_balls'] * bowlers['base_econ_raw'] + k_res * bowlers['role_base_econ']) / np.maximum(1e-12, bowlers['base_balls'] + k_res)
         )
     )
 
@@ -775,6 +816,78 @@ def compute_allrounder_intelligence(
     return ar_df
 
 
+def compute_bowling_economy(
+    deliveries: pd.DataFrame,
+    min_legal_balls: int = 1,
+) -> float:
+    """
+    Compute bowling economy = 6 * Total Bowler-Chargeable Runs / Total Legal Deliveries.
+
+    Numerator includes all bowler-chargeable runs across legal and illegal deliveries
+    (wides, no-balls, and batter runs off legal balls) while excluding non-bowler-chargeable
+    extras (byes, legbyes, Penalty). Denominator counts legal deliveries only.
+    """
+    if len(deliveries) == 0:
+        return np.nan
+    legal_series = deliveries["is_legal"] if "is_legal" in deliveries.columns else pd.Series(True, index=deliveries.index)
+    legal_balls = int(legal_series.astype(bool).sum())
+    if legal_balls <= 0 or legal_balls < int(min_legal_balls):
+        return np.nan
+    if "extras_type" in deliveries.columns:
+        is_neutral = deliveries["extras_type"].isin(["byes", "legbyes", "Penalty"])
+    else:
+        is_neutral = pd.Series(False, index=deliveries.index)
+    chargeable_runs = np.where(
+        is_neutral,
+        0.0,
+        deliveries["bowler_runs_conceded"].fillna(0.0).to_numpy(dtype=float),
+    ).sum()
+    return float(chargeable_runs / legal_balls * 6.0)
+
+
+def compute_bowling_tactical_impact(
+    deliveries: pd.DataFrame,
+    min_legal_balls: int = 15,
+    wicket_valuation: float = WICKET_VALUATION_RUNS,
+) -> float:
+    """
+    Compute bowling impact per 100 direct-impact legal deliveries consistently with
+    calculate_bowling_crpi(), without pre-filtering illegal deliveries.
+    """
+    if len(deliveries) == 0:
+        return np.nan
+    legal_series = deliveries["is_legal"] if "is_legal" in deliveries.columns else pd.Series(True, index=deliveries.index)
+    legal_mask = legal_series.astype(bool)
+    legal_balls = int(legal_mask.sum())
+    if legal_balls <= 0 or legal_balls < int(min_legal_balls):
+        return np.nan
+
+    if "extras_type" in deliveries.columns:
+        is_neutral = deliveries["extras_type"].isin(["byes", "legbyes", "Penalty"])
+    else:
+        is_neutral = pd.Series(False, index=deliveries.index)
+
+    direct_balls = int((legal_mask & (~is_neutral)).sum())
+    if direct_balls <= 0:
+        return np.nan
+
+    exp_runs = (
+        deliveries["expected_bowler_runs"].fillna(0.0)
+        if "expected_bowler_runs" in deliveries.columns
+        else deliveries["expected_runs"].fillna(0.0)
+    )
+    exp_wkts = deliveries["expected_bowler_wkt"].fillna(0.0) if "expected_bowler_wkt" in deliveries.columns else 0.0
+    actual_runs = deliveries["bowler_runs_conceded"].fillna(0.0)
+    actual_wkts = deliveries["is_bowler_wkt_int"].fillna(0.0)
+
+    prevented = np.where(
+        is_neutral,
+        0.0,
+        (exp_runs - actual_runs) + float(wicket_valuation) * (actual_wkts - exp_wkts),
+    )
+    return float(prevented.sum() / direct_balls * 100.0)
+
+
 def analyze_emerging_crossover(
     df: pd.DataFrame,
     batters_df: Optional[pd.DataFrame] = None,
@@ -830,23 +943,29 @@ def analyze_emerging_crossover(
         b25_boundaries = ((b25['batter_runs'] >= 4).sum() / b25_balls * 100.0) if b25_balls > 0 else np.nan
         b25_impact = ((b25_runs - b25_exp_runs) / b25_balls * 100.0) if b25_balls > 0 else np.nan
 
-        # 2024 Bowling under pressure
-        w24 = c24[(c24['bowler_id'] == pid) & (c24['is_high_pressure']) & (c24.get('is_legal', True))]
-        w24_balls = len(w24)
-        w24_conceded = w24['bowler_runs_conceded'].sum() if w24_balls > 0 else 0
-        w24_exp_conceded = w24['expected_runs'].sum() if w24_balls > 0 else 0.0
-        w24_wkts = w24['is_bowler_wkt_int'].sum() if w24_balls > 0 else 0
-        w24_econ = (w24_conceded / w24_balls * 6.0) if w24_balls > 0 else np.nan
-        w24_impact = ((w24_exp_conceded - w24_conceded + 10.0 * w24_wkts) / w24_balls * 100.0) if w24_balls > 0 else np.nan
+        # 2024 Bowling under pressure (do not drop illegal deliveries before summing conceded runs)
+        w24 = c24[(c24['bowler_id'] == pid) & (c24['is_high_pressure'])]
+        w24_legal_series = w24['is_legal'].astype(bool) if 'is_legal' in w24.columns else pd.Series(True, index=w24.index)
+        w24_balls = int(w24_legal_series.sum())
+        w24_neutral = w24['extras_type'].isin(['byes', 'legbyes', 'Penalty']) if 'extras_type' in w24.columns else pd.Series(False, index=w24.index)
+        w24_conceded = float(np.where(w24_neutral, 0.0, w24['bowler_runs_conceded'].fillna(0.0)).sum()) if len(w24) > 0 else 0.0
+        w24_exp_col = 'expected_bowler_runs' if 'expected_bowler_runs' in w24.columns else 'expected_runs'
+        w24_exp_conceded = float(np.where(w24_neutral, 0.0, w24[w24_exp_col].fillna(0.0)).sum()) if len(w24) > 0 else 0.0
+        w24_wkts = int(w24['is_bowler_wkt_int'].sum()) if len(w24) > 0 else 0
+        w24_econ = compute_bowling_economy(w24, min_legal_balls=1)
+        w24_impact = compute_bowling_tactical_impact(w24, min_legal_balls=1)
 
-        # 2025 Bowling under pressure
-        w25 = c25[(c25['bowler_id'] == pid) & (c25['is_high_pressure']) & (c25.get('is_legal', True))]
-        w25_balls = len(w25)
-        w25_conceded = w25['bowler_runs_conceded'].sum() if w25_balls > 0 else 0
-        w25_exp_conceded = w25['expected_runs'].sum() if w25_balls > 0 else 0.0
-        w25_wkts = w25['is_bowler_wkt_int'].sum() if w25_balls > 0 else 0
-        w25_econ = (w25_conceded / w25_balls * 6.0) if w25_balls > 0 else np.nan
-        w25_impact = ((w25_exp_conceded - w25_conceded + 10.0 * w25_wkts) / w25_balls * 100.0) if w25_balls > 0 else np.nan
+        # 2025 Bowling under pressure (do not drop illegal deliveries before summing conceded runs)
+        w25 = c25[(c25['bowler_id'] == pid) & (c25['is_high_pressure'])]
+        w25_legal_series = w25['is_legal'].astype(bool) if 'is_legal' in w25.columns else pd.Series(True, index=w25.index)
+        w25_balls = int(w25_legal_series.sum())
+        w25_neutral = w25['extras_type'].isin(['byes', 'legbyes', 'Penalty']) if 'extras_type' in w25.columns else pd.Series(False, index=w25.index)
+        w25_conceded = float(np.where(w25_neutral, 0.0, w25['bowler_runs_conceded'].fillna(0.0)).sum()) if len(w25) > 0 else 0.0
+        w25_exp_col = 'expected_bowler_runs' if 'expected_bowler_runs' in w25.columns else 'expected_runs'
+        w25_exp_conceded = float(np.where(w25_neutral, 0.0, w25[w25_exp_col].fillna(0.0)).sum()) if len(w25) > 0 else 0.0
+        w25_wkts = int(w25['is_bowler_wkt_int'].sum()) if len(w25) > 0 else 0
+        w25_econ = compute_bowling_economy(w25, min_legal_balls=1)
+        w25_impact = compute_bowling_tactical_impact(w25, min_legal_balls=1)
 
         # Senior cricket exposure (IPL + T20I)
         senior_ipl = len(df[((df['striker_id'] == pid) | (df['bowler_id'] == pid)) & (df['comp_tier'] == 'IPL')])

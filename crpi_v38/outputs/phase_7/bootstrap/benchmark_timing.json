@@ -1,0 +1,8 @@
+{
+  "cpu_count": 12,
+  "n_bench_replicates": 5,
+  "elapsed_sec": 237.55,
+  "sec_per_replicate": 47.51,
+  "estimated_1000_serial_sec": 47509.7,
+  "estimated_1000_parallel_sec": 5938.7
+}

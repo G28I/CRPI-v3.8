@@ -1,0 +1,10 @@
+change_id,category,target_path,change_type,rationale,verified_impact
+CHG-P7-01,Defect Fix,crpi_v38/src/config.py,Modified (lazy fallback),Resolve DEF-P7-07 eager Data/*.csv failure in CI,0.0 diff local; imports cleanly with empty CRPI_DATA_DIR
+CHG-P7-02,Defect Fix,crpi_v38/src/pressure_engine.py,Modified (guards & fallbacks),Resolve DEF-P7-03 (unseen prob 0.05/0.30) & DEF-P7-04 (empty ref guard + empty slice),0.0 diff Policy A; 0 RuntimeWarnings on sparse inputs
+CHG-P7-03,Defect Fix,crpi_v38/src/crpi_scoring.py,Modified (schema fallbacks & doc),Resolve DEF-P7-05 ('wide'/'Overstep'/'other'), DEF-P7-10, and DEF-P7-06 (20-ball doc),0.0 diff Policy A; raw canonical schema supported
+CHG-P7-04,Test Hygiene,crpi_v38/tests/test_bowler_refined.py -> research/archive/,Relocated,Resolve DEF-P7-08 non-pytest script running CSV load during collection,Collection overhead eliminated
+CHG-P7-05,Test Hygiene,crpi_v38/tests/test_bowler_rules.py -> research/archive/,Relocated,Resolve DEF-P7-08 non-pytest script running CSV load during collection,Collection overhead eliminated
+CHG-P7-06,Engineering & CI,.gitignore / pyproject.toml / requirements-lock.txt / .github/workflows/ci.yml,Added,Clean repo hygiene + pinned deps + synthetic-only CI,46 cached .pyc untracked; 8/8 empty-data CI pass
+CHG-P7-07,Testing,crpi_v38/tests/test_phase7_synthetic_ci.py & test_phase7_research_verification.py,Added,Comprehensive synthetic & full-data verification suites,136/136 local suite pass; 8/8 empty-data CI pass
+CHG-P7-08,Research Modules,crpi_v38/research/phase_7/* & crpi_v38/outputs/phase_7/*,Added,Complete Phases 7.0–7.9 scientific audits & artifacts,0 impact on locked Model C rankings
+CHG-P7-09,Dashboard & Docs,crpi_v38/outputs/phase_7/professional_release/dashboard/ & final_submission/dashboard/index.html & README.md,Added / UI Synchronized,Complete Research & Evidence depth + Phase 7 player splits & charts,100% locked Model C rankings preserved

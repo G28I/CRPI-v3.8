@@ -1,0 +1,10 @@
+feature_name,source_module,fit_scope_in_production,leakage_status,safe_fit_boundary
+batter_role / bowler_role,etl_utils.py:determine_player_roles,Full Policy A (2022-2026),CONFIRMED TEMPORAL LEAKAGE FOR OOT,Chronological expanding window <= T_eval only
+expected_remaining_runs (Innings 1),pressure_engine.py:compute_dynamic_par_and_chase,2022 burn-in (uses 2022 inn1_total),IN-SAMPLE 2022 BURN-IN ONLY (no post-2022 leak),Fit on 2022 burn-in; strictly prior to 2023+
+venue_tier_par / match_totals,pressure_engine.py:31-32,"Full 2022-2026 computed, NEVER USED",DEAD CODE (0 actual leak; fixed tier_par used instead),Historical expanding venue totals <= year-1
+par_score (172/165/155),pressure_engine.py:72,Fixed domain heuristic constants,No data leakage (heuristic constant),Historical expanding par or documented heuristic
+err_benchmark (Chase 9-cell rates),pressure_engine.py:47-57,Fixed domain heuristic constants,No data leakage (heuristic constant),Historical expanding ERRs or documented heuristic
+pressure_percentile / is_high_pressure,pressure_engine.py:normalize_pressure_expanding,2022 full-year; 2023-2026 uses year < y,YEAR-LEVEL SAFE (within-2022 burn-in exception),Exclude 2022 from OOT claims; use year < y (or match_date < t)
+expected_batter_runs / expected_bowler_runs / wkt,pressure_engine.py:build_hierarchical_lookups,2022 full-year; 2023-2026 uses year < y,YEAR-LEVEL SAFE (within-2022 burn-in exception),Exclude 2022 from OOT claims; strictly year < y
+"role_mean_delta / Z-score mu,sigma / role_mu_raw",crpi_scoring.py:213-339,Computed cross-sectionally on scored window,RETROSPECTIVE OK; FOR OOT MUST FREEZE ON TRAIN,Freeze role means/stds on historical train slice before scoring future deliveries
+"Model C Selection & Hyperparameters (kp=5, Q=70, weights)",06_phase6_final_submission_builder.py & config.py,Model C selected in Phase 6 after full 2022-2026 review,POST-HOC MODEL SELECTION OVERLAP,Do not market 2025-2026 as untouched holdout for Model C selection

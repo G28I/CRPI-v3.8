@@ -129,6 +129,8 @@ def test_bootstrap_retention_prob_calculation():
 
 
 # 5. Output file completeness in phase5_experimental
+@pytest.mark.requires_data
+@pytest.mark.tier4_artifact_integrity
 def test_phase5_deliverables_existence():
     """Verify all required Phase 5 experimental CSV files exist and are non-empty."""
     req_files = [

@@ -14,6 +14,21 @@ SRC_DIR = CONFIG_FILE_PATH.parent
 BASE_DIR = SRC_DIR.parent
 PROJECT_ROOT = BASE_DIR.parent
 
+RAW_DATA_SPECS = (
+    ("ball_by_ball", "ball_by_ball.csv", ["6af855c0e8386_ball_by_ball.csv"]),
+    ("matches", "matches.csv", None),
+    ("competitions", "competitions.csv", None),
+    ("teams", "teams.csv", None),
+    ("competition_team_player_mapping", "competition_team_player_mapping.csv", None),
+    ("playing_eleven", "playing_eleven.csv", None),
+)
+
+
+def is_strict_data_dir() -> bool:
+    """Return True when CRPI_STRICT_DATA_DIR is explicitly enabled."""
+    return os.environ.get("CRPI_STRICT_DATA_DIR", "").strip().lower() in ("1", "true", "yes")
+
+
 # Robust Raw Data File Resolver
 def find_data_file(filename: str, alternative_names: Optional[List[str]] = None) -> Path:
     """
@@ -21,71 +36,100 @@ def find_data_file(filename: str, alternative_names: Optional[List[str]] = None)
     
     Searches candidate directories in strict priority order:
       1. CRPI_DATA_DIR environment variable (if explicitly configured)
-      2. PROJECT_ROOT / "Data" / filename (canonical dataset directory)
-      3. PROJECT_ROOT / "data" / "raw" / filename
-      4. PROJECT_ROOT / "data" / filename
-      5. PROJECT_ROOT / filename
-      6. BASE_DIR / "Data" / filename
-      7. BASE_DIR / "data" / "raw" / filename
-      8. BASE_DIR / "data" / filename
-      9. BASE_DIR / filename
-      
-    Also checks alternative filename variants (e.g. '6af855c0e8386_ball_by_ball.csv' for 'ball_by_ball.csv').
-    
-    Returns:
-        Path: Resolved absolute Path object pointing to the existing file.
-        
-    Raises:
-        FileNotFoundError: If the required dataset cannot be found in any candidate location.
+      2. When CRPI_STRICT_DATA_DIR is NOT enabled, falls back to canonical
+         project-relative locations (Data/, data/raw/, etc.).
+
+    Under CRPI_STRICT_DATA_DIR=1:
+      - CRPI_DATA_DIR must be explicitly set and non-empty.
+      - Only CRPI_DATA_DIR is searched; repository Data/ and all project-relative
+        fallbacks are strictly forbidden.
     """
     filenames_to_check = [filename]
     if alternative_names:
         for a in alternative_names:
             if a not in filenames_to_check:
                 filenames_to_check.append(a)
-                
+
+    strict_mode = is_strict_data_dir()
+    env_dir = os.environ.get("CRPI_DATA_DIR", "").strip()
     search_dirs: List[Path] = []
-    
-    # 1. Environment variable override
-    env_dir = os.environ.get("CRPI_DATA_DIR")
-    if env_dir:
-        search_dirs.append(Path(env_dir).resolve())
-        
-    # 2. Canonical and standard project-relative locations
-    search_dirs.extend([
-        PROJECT_ROOT / "Data",
-        PROJECT_ROOT / "data" / "raw",
-        PROJECT_ROOT / "data",
-        PROJECT_ROOT,
-        BASE_DIR / "Data",
-        BASE_DIR / "data" / "raw",
-        BASE_DIR / "data",
-        BASE_DIR,
-    ])
-    
+
+    if strict_mode:
+        if not env_dir:
+            raise FileNotFoundError(
+                f"CRPI_STRICT_DATA_DIR is enabled, but CRPI_DATA_DIR is not set for '{filename}'. "
+                "Set CRPI_DATA_DIR to an authorized dataset directory."
+            )
+        auth_root = Path(env_dir).resolve()
+        search_dirs.append(auth_root)
+    else:
+        auth_root = None
+        if env_dir:
+            search_dirs.append(Path(env_dir).resolve())
+        search_dirs.extend([
+            PROJECT_ROOT / "Data",
+            PROJECT_ROOT / "data" / "raw",
+            PROJECT_ROOT / "data",
+            PROJECT_ROOT,
+            BASE_DIR / "Data",
+            BASE_DIR / "data" / "raw",
+            BASE_DIR / "data",
+            BASE_DIR,
+        ])
+
     for d in search_dirs:
         if not d.exists():
             continue
         for fn in filenames_to_check:
             candidate = d / fn
-            if candidate.is_file():
-                return candidate.resolve()
-                
-    # If not found after exhaustive search, raise actionable diagnostic error
+            if candidate.is_file() or candidate.is_symlink():
+                resolved_candidate = candidate.resolve()
+                if strict_mode and auth_root is not None:
+                    if not resolved_candidate.is_relative_to(auth_root):
+                        raise FileNotFoundError(
+                            f"Strict data isolation violation: '{candidate}' resolves to "
+                            f"'{resolved_candidate}' outside authorized CRPI_DATA_DIR '{auth_root}'."
+                        )
+                if resolved_candidate.is_file():
+                    return resolved_candidate
+
     searched_paths_str = "\n  - " + "\n  - ".join(str(d) for d in search_dirs)
     raise FileNotFoundError(
-        f"Required dataset '{filename}' (or alternatives {alternative_names}) not found.\n"
+        f"Required dataset '{filename}' (or alternatives {alternative_names}) not found"
+        f"{' (strict isolation mode)' if strict_mode else ''}.\n"
         f"Searched candidate directories:{searched_paths_str}\n"
-        f"Please verify raw datasets exist in '{PROJECT_ROOT / 'Data'}' or set the 'CRPI_DATA_DIR' environment variable."
+        f"Please verify raw datasets exist or set the 'CRPI_DATA_DIR' environment variable."
     )
 
+
+def find_data_file_or_default(filename: str, alternative_names: Optional[List[str]] = None) -> Path:
+    """
+    Lazy-safe variant for module-level RAW_DATA_PATHS so imports work without proprietary Data/*.csv.
+    Under CRPI_STRICT_DATA_DIR=1, NEVER falls back to PROJECT_ROOT / 'Data' / filename
+    and NEVER returns a symlink path escaping CRPI_DATA_DIR.
+    """
+    try:
+        return find_data_file(filename, alternative_names)
+    except FileNotFoundError:
+        if is_strict_data_dir():
+            env_dir = os.environ.get("CRPI_DATA_DIR", "").strip()
+            if env_dir:
+                return Path(env_dir).resolve() / "_strict_isolation_blocked_" / Path(filename).name
+            return BASE_DIR / "_strict_data_dir_unset_" / Path(filename).name
+        return PROJECT_ROOT / "Data" / filename
+
+
+def get_raw_data_paths() -> Dict[str, Path]:
+    """Dynamically resolve all 6 raw dataset paths respecting current CRPI_DATA_DIR and CRPI_STRICT_DATA_DIR."""
+    return {
+        key: find_data_file(fn, alts)
+        for key, fn, alts in RAW_DATA_SPECS
+    }
+
+
 RAW_DATA_PATHS: Dict[str, Path] = {
-    "ball_by_ball": find_data_file("ball_by_ball.csv", ["6af855c0e8386_ball_by_ball.csv"]),
-    "matches": find_data_file("matches.csv"),
-    "competitions": find_data_file("competitions.csv"),
-    "teams": find_data_file("teams.csv"),
-    "competition_team_player_mapping": find_data_file("competition_team_player_mapping.csv"),
-    "playing_eleven": find_data_file("playing_eleven.csv"),
+    key: find_data_file_or_default(fn, alts)
+    for key, fn, alts in RAW_DATA_SPECS
 }
 
 PROCESSED_DATA_DIR = BASE_DIR / "data" / "processed"

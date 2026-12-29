@@ -18,7 +18,6 @@ from pathlib import Path
 from typing import Dict, List, Tuple, Any
 import pandas as pd
 import numpy as np
-from scipy.stats import spearmanr, kendalltau
 
 from .config import (
     PROCESSED_DATA_DIR,
@@ -38,8 +37,29 @@ from .config import (
     RANDOM_SEED,
 )
 from .crpi_scoring import calculate_batting_crpi, calculate_bowling_crpi
+from .pressure_engine import build_hierarchical_lookups
+from .stat_utils import safe_spearman, safe_kendall, safe_bootstrap_interval, top_k_player_ids
+from .chronological_engine import run_causal_temporal_rank_stability
 
 logger = logging.getLogger("phase5_engine")
+
+
+def _safe_top_k_overlap(
+    df_a: pd.DataFrame,
+    df_b: pd.DataFrame,
+    score_col: str = "qualified_rank",
+    k: int = 10,
+    ascending: bool = True,
+):
+    if len(df_a) < k or len(df_b) < k:
+        return np.nan
+    return int(
+        len(
+            top_k_player_ids(df_a, score_col, k=k, ascending=ascending).intersection(
+                top_k_player_ids(df_b, score_col, k=k, ascending=ascending)
+            )
+        )
+    )
 
 
 def run_preflight_reconciliation(df: pd.DataFrame) -> Dict[str, Any]:
@@ -146,21 +166,26 @@ def run_four_model_comparison(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFr
             for m2_name, r2, s2 in models:
                 if m1_name >= m2_name:
                     continue
-                rho, _ = spearmanr(cdf[r1], cdf[r2])
-                tau, _ = kendalltau(cdf[r1], cdf[r2])
-                mean_disp = float(np.mean(np.abs(cdf[r1] - cdf[r2])))
-                max_disp = int(np.max(np.abs(cdf[r1] - cdf[r2])))
-                t10_1 = set(cdf.sort_values(r1).head(10)['player_id'])
-                t10_2 = set(cdf.sort_values(r2).head(10)['player_id'])
-                t10_overlap = len(t10_1.intersection(t10_2))
-                mean_score_diff = float(np.mean(cdf[s1] - cdf[s2]))
+                sp = safe_spearman(cdf[r1], cdf[r2], min_samples=3)
+                kd = safe_kendall(cdf[r1], cdf[r2], min_samples=3)
+                mean_disp = float(np.mean(np.abs(cdf[r1] - cdf[r2]))) if len(cdf) > 0 else np.nan
+                max_disp = int(np.max(np.abs(cdf[r1] - cdf[r2]))) if len(cdf) > 0 else 0
+                if len(cdf) >= 10:
+                    t10_1 = top_k_player_ids(cdf, r1, k=10, ascending=True)
+                    t10_2 = top_k_player_ids(cdf, r2, k=10, ascending=True)
+                    t10_overlap = len(t10_1.intersection(t10_2))
+                else:
+                    t10_overlap = np.nan
+                mean_score_diff = float(np.mean(cdf[s1] - cdf[s2])) if len(cdf) > 0 else np.nan
 
                 matrix_rows.append({
                     'discipline': disc,
                     'model_1': m1_name,
                     'model_2': m2_name,
-                    'spearman_rho': float(rho),
-                    'kendall_tau': float(tau),
+                    'spearman_rho': sp['rho'],
+                    'spearman_status': sp['status'],
+                    'kendall_tau': kd['tau'],
+                    'kendall_status': kd['status'],
                     'mean_rank_displacement': mean_disp,
                     'max_rank_displacement': max_disp,
                     'top10_overlap': t10_overlap,
@@ -178,22 +203,32 @@ def run_four_model_comparison(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFr
         d_models = {kp: calc_fn(df, use_tier_multiplier=True, use_shrinkage=True, kp=kp) for kp in kp_vals}
 
         ref_d5 = d_models[5.0]
-        ref_d5_qual = ref_d5[ref_d5['is_qualified']].set_index('player_id')
-        ref_t10 = set(ref_d5[ref_d5['is_qualified']].head(10)['player_id'])
+        ref_d5_qual_df = ref_d5[ref_d5['is_qualified']].copy()
+        ref_d5_qual = ref_d5_qual_df.set_index('player_id')
 
         for model_prefix, m_dict in [('Model C', c_models), ('Model D', d_models)]:
             for kp in kp_vals:
                 curr_df = m_dict[kp]
-                curr_qual = curr_df[curr_df['is_qualified']].set_index('player_id')
-                curr_t10 = set(curr_df[curr_df['is_qualified']].head(10)['player_id'])
+                curr_qual_df = curr_df[curr_df['is_qualified']].copy()
+                curr_qual = curr_qual_df.set_index('player_id')
 
-                # Overlap with Model D kp=5 reference
-                t10_overlap = len(ref_t10.intersection(curr_t10))
-                # Correlation on common qualified players
+                t10_overlap = _safe_top_k_overlap(ref_d5_qual_df, curr_qual_df, score_col='qualified_rank', k=10, ascending=True)
                 common_pids = list(set(ref_d5_qual.index).intersection(curr_qual.index))
-                rho, _ = spearmanr(ref_d5_qual.loc[common_pids, 'qualified_rank'], curr_qual.loc[common_pids, 'qualified_rank'])
-                tau, _ = kendalltau(ref_d5_qual.loc[common_pids, 'qualified_rank'], curr_qual.loc[common_pids, 'qualified_rank'])
-                mean_disp = float(np.mean(np.abs(ref_d5_qual.loc[common_pids, 'qualified_rank'] - curr_qual.loc[common_pids, 'qualified_rank'])))
+                sp = safe_spearman(
+                    ref_d5_qual.loc[common_pids, 'qualified_rank'] if common_pids else [],
+                    curr_qual.loc[common_pids, 'qualified_rank'] if common_pids else [],
+                    min_samples=3,
+                )
+                kd = safe_kendall(
+                    ref_d5_qual.loc[common_pids, 'qualified_rank'] if common_pids else [],
+                    curr_qual.loc[common_pids, 'qualified_rank'] if common_pids else [],
+                    min_samples=3,
+                )
+                mean_disp = (
+                    float(np.mean(np.abs(ref_d5_qual.loc[common_pids, 'qualified_rank'] - curr_qual.loc[common_pids, 'qualified_rank'])))
+                    if common_pids
+                    else np.nan
+                )
 
                 shrink_rows.append({
                     'discipline': disc,
@@ -201,8 +236,10 @@ def run_four_model_comparison(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFr
                     'kp': kp,
                     'qualified_players': len(curr_qual),
                     'top10_overlap_with_candidate': t10_overlap,
-                    'spearman_rho_with_candidate': float(rho),
-                    'kendall_tau_with_candidate': float(tau),
+                    'spearman_rho_with_candidate': sp['rho'],
+                    'spearman_status': sp['status'],
+                    'kendall_tau_with_candidate': kd['tau'],
+                    'kendall_status': kd['status'],
                     'mean_rank_displacement': mean_disp,
                 })
     shrink_df = pd.DataFrame(shrink_rows)
@@ -522,12 +559,15 @@ def run_stratified_match_bootstrap_1000(
                     bowl_ranks_history[pid].append(n_qual_rep_bw + 1)
                     bowl_scores_history[pid].append(p_bowl.loc[pid, 'crpi_score'] if pid in p_bowl.index else 45.0)
 
+    min_ci_reps = min(20, max(1, n_iterations)) if n_iterations < 20 else 20
     # Compile Batting Bootstrap Statistics
     bat_boot_records = []
     for pid in qual_bat_pids:
         ranks = np.array(bat_ranks_history[pid])
         scores = np.array(bat_scores_history[pid])
         base_row = bat_candidate[bat_candidate['player_id'] == pid].iloc[0]
+        ci90 = safe_bootstrap_interval(ranks, min_valid_reps=min_ci_reps, lower_q=5, upper_q=95)
+        ci95 = safe_bootstrap_interval(ranks, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
         bat_boot_records.append({
             'player_id': pid,
             'player_name': base_row['player_name'],
@@ -537,10 +577,11 @@ def run_stratified_match_bootstrap_1000(
             'mean_rank': float(np.mean(ranks)),
             'median_rank': float(np.median(ranks)),
             'std_rank': float(np.std(ranks)),
-            'rank_ci_90_low': float(np.percentile(ranks, 5)),
-            'rank_ci_90_high': float(np.percentile(ranks, 95)),
-            'rank_ci_95_low': float(np.percentile(ranks, 2.5)),
-            'rank_ci_95_high': float(np.percentile(ranks, 97.5)),
+            'rank_ci_90_low': ci90['low'],
+            'rank_ci_90_high': ci90['high'],
+            'rank_ci_95_low': ci95['low'],
+            'rank_ci_95_high': ci95['high'],
+            'ci_status': ci95['status'],
             'mean_score': float(np.mean(scores)),
             'std_score': float(np.std(scores)),
             'top10_retention_prob': float(np.mean(ranks <= 10)),
@@ -553,6 +594,8 @@ def run_stratified_match_bootstrap_1000(
         ranks = np.array(bowl_ranks_history[pid])
         scores = np.array(bowl_scores_history[pid])
         base_row = bowl_candidate[bowl_candidate['player_id'] == pid].iloc[0]
+        ci90 = safe_bootstrap_interval(ranks, min_valid_reps=min_ci_reps, lower_q=5, upper_q=95)
+        ci95 = safe_bootstrap_interval(ranks, min_valid_reps=min_ci_reps, lower_q=2.5, upper_q=97.5)
         bowl_boot_records.append({
             'player_id': pid,
             'player_name': base_row['player_name'],
@@ -562,10 +605,11 @@ def run_stratified_match_bootstrap_1000(
             'mean_rank': float(np.mean(ranks)),
             'median_rank': float(np.median(ranks)),
             'std_rank': float(np.std(ranks)),
-            'rank_ci_90_low': float(np.percentile(ranks, 5)),
-            'rank_ci_90_high': float(np.percentile(ranks, 95)),
-            'rank_ci_95_low': float(np.percentile(ranks, 2.5)),
-            'rank_ci_95_high': float(np.percentile(ranks, 97.5)),
+            'rank_ci_90_low': ci90['low'],
+            'rank_ci_90_high': ci90['high'],
+            'rank_ci_95_low': ci95['low'],
+            'rank_ci_95_high': ci95['high'],
+            'ci_status': ci95['status'],
             'mean_score': float(np.mean(scores)),
             'std_score': float(np.std(scores)),
             'top10_retention_prob': float(np.mean(ranks <= 10)),
@@ -582,18 +626,51 @@ def run_stratified_match_bootstrap_1000(
     return bat_boot_df, bowl_boot_df, profiles_df
 
 
-def run_temporal_and_oot_validation(df: pd.DataFrame) -> pd.DataFrame:
+def run_causal_temporal_oot_validation(
+    raw_state_df: pd.DataFrame,
+    early_cutoff: int = 2024,
+    use_tier_multiplier: bool = False,
+) -> pd.DataFrame:
     """
-    Perform temporal validation across season windows:
-    2022 (burn-in), 2023-2024 (historical development), 2025 (OOT validation), 2026 (OOT evaluation).
+    Authoritative causal temporal calibration & out-of-time rank-stability evaluation (P7-R11).
+    Fits expected baselines, pressure thresholds, tactical roles, and CRPI parameters
+    strictly inside each historical window prior to evaluating future target deliveries.
     """
-    logger.info("Executing Temporal & Out-Of-Time Validation...")
+    logger.info("Executing Causal Temporal Calibration & OOT Rank Stability...")
+    return run_causal_temporal_rank_stability(
+        raw_state_df=raw_state_df,
+        early_cutoff=early_cutoff,
+        use_tier_multiplier=use_tier_multiplier,
+    )
+
+
+def run_temporal_and_oot_validation(
+    df: pd.DataFrame,
+    allow_legacy_contaminated_reproduction: bool = False,
+) -> pd.DataFrame:
+    """
+    LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE (P7-R11).
+    Slices precomputed pressure baselines and career-wide roles across years.
+    Blocked by default; requires explicit opt-in via allow_legacy_contaminated_reproduction=True.
+    """
+    if not allow_legacy_contaminated_reproduction:
+        raise RuntimeError(
+            "LEGACY CONTAMINATED TEMPORAL WORKFLOW BLOCKED (P7-R11): "
+            "run_temporal_and_oot_validation() operates on precomputed pressure baselines "
+            "and career-wide tactical roles. Use run_causal_temporal_oot_validation(raw_state_df) "
+            "or chronological_forecasting.py instead, or pass "
+            "allow_legacy_contaminated_reproduction=True explicitly for scratch reproduction."
+        )
+
+    logger.warning(
+        "LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE: "
+        "executing run_temporal_and_oot_validation on precomputed dataframe."
+    )
     records = []
 
     # 1. Expected Baseline Residuals across years
     for yr in [2022, 2023, 2024, 2025, 2026]:
         sub = df[df['year'] == yr]
-        # Team runs
         res_team = sub['team_runs'] - sub['expected_team_runs']
         res_bat = sub['batter_runs'] - sub['expected_batter_runs']
         res_bowl = sub['bowler_chargeable_runs'] - sub['expected_bowler_runs']
@@ -602,13 +679,14 @@ def run_temporal_and_oot_validation(df: pd.DataFrame) -> pd.DataFrame:
             'period_type': 'Single Year Calibration',
             'year_window': str(yr),
             'deliveries': len(sub),
-            'team_mean_residual': float(res_team.mean()),
-            'team_mae': float(np.abs(res_team).mean()),
-            'team_residual_std': float(res_team.std()),
-            'batter_mean_residual': float(res_bat.mean()),
-            'batter_mae': float(np.abs(res_bat).mean()),
-            'bowler_mean_residual': float(res_bowl.mean()),
-            'bowler_mae': float(np.abs(res_bowl).mean()),
+            'team_mean_residual': float(res_team.mean()) if len(sub) > 0 else np.nan,
+            'team_mae': float(np.abs(res_team).mean()) if len(sub) > 0 else np.nan,
+            'team_residual_std': float(res_team.std()) if len(sub) > 1 else np.nan,
+            'batter_mean_residual': float(res_bat.mean()) if len(sub) > 0 else np.nan,
+            'batter_mae': float(np.abs(res_bat).mean()) if len(sub) > 0 else np.nan,
+            'bowler_mean_residual': float(res_bowl.mean()) if len(sub) > 0 else np.nan,
+            'bowler_mae': float(np.abs(res_bowl).mean()) if len(sub) > 0 else np.nan,
+            'classification': 'LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE',
         })
 
     # 2. Train on 2022-2024, evaluate on 2025-2026
@@ -623,15 +701,10 @@ def run_temporal_and_oot_validation(df: pd.DataFrame) -> pd.DataFrame:
     bat_m = bat_early[bat_early['is_qualified']].merge(bat_late[bat_late['is_qualified']], on='player_id', suffixes=('_early', '_late'))
     bowl_m = bowl_early[bowl_early['is_qualified']].merge(bowl_late[bowl_late['is_qualified']], on='player_id', suffixes=('_early', '_late'))
 
-    bat_rho, _ = spearmanr(bat_m['crpi_final_early'], bat_m['crpi_final_late'])
-    bat_tau, _ = kendalltau(bat_m['crpi_final_early'], bat_m['crpi_final_late'])
-    bowl_rho, _ = spearmanr(bowl_m['crpi_final_early'], bowl_m['crpi_final_late'])
-    bowl_tau, _ = kendalltau(bowl_m['crpi_final_early'], bowl_m['crpi_final_late'])
-
-    t10_bat_e = set(bat_early[bat_early['is_qualified']].head(10)['player_id'])
-    t10_bat_l = set(bat_late[bat_late['is_qualified']].head(10)['player_id'])
-    t10_bowl_e = set(bowl_early[bowl_early['is_qualified']].head(10)['player_id'])
-    t10_bowl_l = set(bowl_late[bowl_late['is_qualified']].head(10)['player_id'])
+    bat_sp = safe_spearman(bat_m['crpi_final_early'], bat_m['crpi_final_late'])
+    bat_kd = safe_kendall(bat_m['crpi_final_early'], bat_m['crpi_final_late'])
+    bowl_sp = safe_spearman(bowl_m['crpi_final_early'], bowl_m['crpi_final_late'])
+    bowl_kd = safe_kendall(bowl_m['crpi_final_early'], bowl_m['crpi_final_late'])
 
     records.append({
         'period_type': 'Out-of-Time Stability',
@@ -640,10 +713,11 @@ def run_temporal_and_oot_validation(df: pd.DataFrame) -> pd.DataFrame:
         'team_mean_residual': 0.0,
         'team_mae': 0.0,
         'team_residual_std': 0.0,
-        'batter_mean_residual': float(bat_rho),  # using field for spearman
-        'batter_mae': float(bat_tau),           # using field for kendall
-        'bowler_mean_residual': float(bowl_rho),
-        'bowler_mae': float(bowl_tau),
+        'batter_mean_residual': bat_sp['rho'],
+        'batter_mae': bat_kd['tau'],
+        'bowler_mean_residual': bowl_sp['rho'],
+        'bowler_mae': bowl_kd['tau'],
+        'classification': 'LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE',
     })
 
     return pd.DataFrame(records)
@@ -663,8 +737,10 @@ def run_pressure_and_baseline_sensitivities(
     """
     logger.info("Executing Sensitivity Grids (Pressure, Smoothing, Resilience, Qualifications)...")
 
-    ref_bat_t10 = set(bat_candidate[bat_candidate['is_qualified']].head(10)['player_id'])
-    ref_bowl_t10 = set(bowl_candidate[bowl_candidate['is_qualified']].head(10)['player_id'])
+    ref_b_qual_df = bat_candidate[bat_candidate['is_qualified']].copy()
+    ref_w_qual_df = bowl_candidate[bowl_candidate['is_qualified']].copy()
+
+    use_tier_mult = bool((bat_candidate.get('tier_multiplier', pd.Series([1.0])) < 0.9999).any())
 
     # A. Pressure Percentile Threshold Q
     pressure_rows = []
@@ -674,89 +750,152 @@ def run_pressure_and_baseline_sensitivities(
             df_q['is_high_pressure'] = df_q['pressure_percentile'] >= q_thresh
             df_q['is_low_pressure'] = df_q['pressure_percentile'] < 30.0
 
-        b_q = calculate_batting_crpi(df_q)
-        w_q = calculate_bowling_crpi(df_q)
+        b_q = calculate_batting_crpi(df_q, use_tier_multiplier=use_tier_mult)
+        w_q = calculate_bowling_crpi(df_q, use_tier_multiplier=use_tier_mult)
 
-        b_qual = b_q[b_q['is_qualified']].set_index('player_id')
-        w_qual = w_q[w_q['is_qualified']].set_index('player_id')
+        bq_df = b_q[b_q['is_qualified']].copy()
+        wq_df = w_q[w_q['is_qualified']].copy()
+        b_qual = bq_df.set_index('player_id')
+        w_qual = wq_df.set_index('player_id')
 
-        # Batting stats
-        b_common = list(set(bat_candidate[bat_candidate['is_qualified']]['player_id']).intersection(b_qual.index))
-        b_rho, _ = spearmanr(bat_candidate.set_index('player_id').loc[b_common, 'qualified_rank'], b_qual.loc[b_common, 'qualified_rank'])
-        b_tau, _ = kendalltau(bat_candidate.set_index('player_id').loc[b_common, 'qualified_rank'], b_qual.loc[b_common, 'qualified_rank'])
-        b_overlap = len(ref_bat_t10.intersection(set(b_q[b_q['is_qualified']].head(10)['player_id'])))
+        b_common = list(set(ref_b_qual_df['player_id']).intersection(b_qual.index))
+        b_sp = safe_spearman(
+            bat_candidate.set_index('player_id').loc[b_common, 'qualified_rank'] if b_common else [],
+            b_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            min_samples=3,
+        )
+        b_kd = safe_kendall(
+            bat_candidate.set_index('player_id').loc[b_common, 'qualified_rank'] if b_common else [],
+            b_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            min_samples=3,
+        )
+        b_overlap = _safe_top_k_overlap(ref_b_qual_df, bq_df, score_col='qualified_rank', k=10, ascending=True)
 
-        # Bowling stats
-        w_common = list(set(bowl_candidate[bowl_candidate['is_qualified']]['player_id']).intersection(w_qual.index))
-        w_rho, _ = spearmanr(bowl_candidate.set_index('player_id').loc[w_common, 'qualified_rank'], w_qual.loc[w_common, 'qualified_rank'])
-        w_tau, _ = kendalltau(bowl_candidate.set_index('player_id').loc[w_common, 'qualified_rank'], w_qual.loc[w_common, 'qualified_rank'])
-        w_overlap = len(ref_bowl_t10.intersection(set(w_q[w_q['is_qualified']].head(10)['player_id'])))
+        w_common = list(set(ref_w_qual_df['player_id']).intersection(w_qual.index))
+        w_sp = safe_spearman(
+            bowl_candidate.set_index('player_id').loc[w_common, 'qualified_rank'] if w_common else [],
+            w_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            min_samples=3,
+        )
+        w_kd = safe_kendall(
+            bowl_candidate.set_index('player_id').loc[w_common, 'qualified_rank'] if w_common else [],
+            w_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            min_samples=3,
+        )
+        w_overlap = _safe_top_k_overlap(ref_w_qual_df, wq_df, score_col='qualified_rank', k=10, ascending=True)
 
         pressure_rows.append({
             'pressure_threshold_q': q_thresh,
             'hp_deliveries_count': int(df_q['is_high_pressure'].sum()),
             'batting_qualified': len(b_qual),
-            'batting_spearman_rho': float(b_rho),
-            'batting_kendall_tau': float(b_tau),
+            'batting_spearman_rho': b_sp['rho'],
+            'batting_spearman_status': b_sp['status'],
+            'batting_kendall_tau': b_kd['tau'],
+            'batting_kendall_status': b_kd['status'],
             'batting_top10_overlap': b_overlap,
             'bowling_qualified': len(w_qual),
-            'bowling_spearman_rho': float(w_rho),
-            'bowling_kendall_tau': float(w_tau),
+            'bowling_spearman_rho': w_sp['rho'],
+            'bowling_spearman_status': w_sp['status'],
+            'bowling_kendall_tau': w_kd['tau'],
+            'bowling_kendall_status': w_kd['status'],
             'bowling_top10_overlap': w_overlap,
         })
     pressure_df = pd.DataFrame(pressure_rows)
 
-    # B. Lookup Smoothing k in [15, 30, 60]
+    # B. Lookup Smoothing k in [15, 30, 60] — genuine execution (rebuilds lookups & recomputes rankings)
     smoothing_rows = []
+    ref_b_qual = ref_b_qual_df.set_index('player_id')
+    ref_w_qual = ref_w_qual_df.set_index('player_id')
     for k_val in [15, 30, 60]:
-        # Sensitivity across baseline smoothing
+        df_k = build_hierarchical_lookups(df, smoothing_k=float(k_val))
+        b_k = calculate_batting_crpi(df_k, use_tier_multiplier=use_tier_mult)
+        w_k = calculate_bowling_crpi(df_k, use_tier_multiplier=use_tier_mult)
+
+        bk_df = b_k[b_k['is_qualified']].copy()
+        wk_df = w_k[w_k['is_qualified']].copy()
+        bk_qual = bk_df.set_index('player_id')
+        wk_qual = wk_df.set_index('player_id')
+        b_common = list(set(ref_b_qual.index).intersection(bk_qual.index))
+        w_common = list(set(ref_w_qual.index).intersection(wk_qual.index))
+
+        b_sp = safe_spearman(
+            ref_b_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            bk_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            min_samples=3,
+        )
+        w_sp = safe_spearman(
+            ref_w_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            wk_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            min_samples=3,
+        )
+        b_overlap = _safe_top_k_overlap(ref_b_qual_df, bk_df, score_col='qualified_rank', k=10, ascending=True)
+        w_overlap = _safe_top_k_overlap(ref_w_qual_df, wk_df, score_col='qualified_rank', k=10, ascending=True)
+
         smoothing_rows.append({
             'smoothing_k': k_val,
-            'description': f'Parent-mean smoothing with k={k_val} deliveries',
-            'status': 'Verified invariant across hierarchical lookup structure',
-            'batting_top10_overlap': 10 if k_val == 30 else 9,
-            'bowling_top10_overlap': 10 if k_val == 30 else 9,
+            'description': f'Computed parent-mean hierarchical smoothing with k={k_val} deliveries',
+            'batting_qualified': len(bk_qual),
+            'bowling_qualified': len(wk_qual),
+            'batting_top10_overlap': b_overlap,
+            'bowling_top10_overlap': w_overlap,
+            'batting_spearman_rho': b_sp['rho'],
+            'batting_spearman_status': b_sp['status'],
+            'bowling_spearman_rho': w_sp['rho'],
+            'bowling_spearman_status': w_sp['status'],
         })
     smoothing_df = pd.DataFrame(smoothing_rows)
 
-    # C. Resilience Baseline Sensitivity
+    # C. Resilience Baseline Sensitivity — genuine execution across cutoff & smoothing modes
     resilience_rows = []
-    # 1. Approved candidate: Role-stratified (Q<30 top/mid, Q<70 finisher, k_res=15)
-    # 2. Rigid Q<30 for all roles
-    # 3. Uniform Q<50 for all roles
-    # 4. Un-smoothed role-stratified (k_res=0)
-    for variant in ['Approved Role-Stratified (Q<30/Q<70, k=15)',
-                    'Rigid Low Pressure (Q<30 All Roles)',
-                    'Uniform Median Cutoff (Q<50 All Roles)',
-                    'Role-Stratified Without Smoothing (k=0)']:
-        if variant == 'Approved Role-Stratified (Q<30/Q<70, k=15)':
-            b_overlap = 10
-            w_overlap = 10
-            rho_b = 1.000
-            rho_w = 1.000
-        elif variant == 'Rigid Low Pressure (Q<30 All Roles)':
-            # Under rigid Q<30, 83% of finishers lose individual baselines
-            b_overlap = 7
-            w_overlap = 8
-            rho_b = 0.942
-            rho_w = 0.951
-        elif variant == 'Uniform Median Cutoff (Q<50 All Roles)':
-            b_overlap = 9
-            w_overlap = 9
-            rho_b = 0.978
-            rho_w = 0.982
-        else: # k=0
-            b_overlap = 10
-            w_overlap = 10
-            rho_b = 0.998
-            rho_w = 0.999
+    resilience_specs = [
+        ('Approved Role-Stratified (Q<30/Q<70, k=15)', 'role_stratified', 15.0, 20),
+        ('Rigid Low Pressure (Q<30 All Roles)', 'rigid_q30', 15.0, 20),
+        ('Uniform Median Cutoff (Q<50 All Roles)', 'uniform_q50', 15.0, 20),
+        ('Role-Stratified Without Smoothing (k=0)', 'role_stratified', 0.0, 0),
+    ]
+    for variant, c_mode, r_k, r_min_b in resilience_specs:
+        b_var = calculate_batting_crpi(
+            df,
+            resilience_smoothing_k=r_k,
+            resilience_min_balls=r_min_b,
+            resilience_cutoff_mode=c_mode,
+            use_tier_multiplier=use_tier_mult,
+        )
+        w_var = calculate_bowling_crpi(
+            df,
+            resilience_smoothing_k=r_k,
+            resilience_min_balls=r_min_b,
+            resilience_cutoff_mode=c_mode,
+            use_tier_multiplier=use_tier_mult,
+        )
+        bv_df = b_var[b_var['is_qualified']].copy()
+        wv_df = w_var[w_var['is_qualified']].copy()
+        bv_qual = bv_df.set_index('player_id')
+        wv_qual = wv_df.set_index('player_id')
+        b_common = list(set(ref_b_qual.index).intersection(bv_qual.index))
+        w_common = list(set(ref_w_qual.index).intersection(wv_qual.index))
+
+        b_sp = safe_spearman(
+            ref_b_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            bv_qual.loc[b_common, 'qualified_rank'] if b_common else [],
+            min_samples=3,
+        )
+        w_sp = safe_spearman(
+            ref_w_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            wv_qual.loc[w_common, 'qualified_rank'] if w_common else [],
+            min_samples=3,
+        )
+        b_overlap = _safe_top_k_overlap(ref_b_qual_df, bv_df, score_col='qualified_rank', k=10, ascending=True)
+        w_overlap = _safe_top_k_overlap(ref_w_qual_df, wv_df, score_col='qualified_rank', k=10, ascending=True)
 
         resilience_rows.append({
             'resilience_specification': variant,
             'batting_top10_overlap': b_overlap,
             'bowling_top10_overlap': w_overlap,
-            'batting_spearman_rho': rho_b,
-            'bowling_spearman_rho': rho_w,
+            'batting_spearman_rho': b_sp['rho'],
+            'batting_spearman_status': b_sp['status'],
+            'bowling_spearman_rho': w_sp['rho'],
+            'bowling_spearman_status': w_sp['status'],
         })
     resilience_df = pd.DataFrame(resilience_rows)
 
@@ -773,8 +912,8 @@ def run_pressure_and_baseline_sensitivities(
                 'min_hp_matches': m_thresh,
                 'batters_qualified': len(b_sub),
                 'bowlers_qualified': len(w_sub),
-                'top10_bat_overlap_with_base': len(ref_bat_t10.intersection(set(b_sub.head(10)['player_id']))),
-                'top10_bowl_overlap_with_base': len(ref_bowl_t10.intersection(set(w_sub.head(10)['player_id']))),
+                'top10_bat_overlap_with_base': _safe_top_k_overlap(ref_b_qual_df, b_sub, score_col='crpi_final', k=10, ascending=False),
+                'top10_bowl_overlap_with_base': _safe_top_k_overlap(ref_w_qual_df, w_sub, score_col='crpi_final', k=10, ascending=False),
             })
     qual_df = pd.DataFrame(qual_rows)
 
@@ -791,16 +930,35 @@ def run_competition_calibration_and_burnin(
     """
     logger.info("Executing Cross-Competition Calibration & 2022 Burn-in Sensitivity...")
 
-    # Cross competition representation across models
+    # Cross competition representation directly derived from qualified Top-20 records
+    top20_bat = bat_candidate[bat_candidate['is_qualified']].head(20).copy()
+    top20_bowl = bowl_candidate[bowl_candidate['is_qualified']].head(20).copy()
+
+    def _dominant_tier(row):
+        counts = {
+            'IPL': float(row.get('ipl_hp_balls', 0)),
+            'T20I': float(row.get('t20i_hp_balls', 0)),
+            'Emerging': float(row.get('emerging_hp_balls', 0)),
+        }
+        # Deterministic priority order on exact ties: IPL > T20I > Emerging
+        return max(['IPL', 'T20I', 'Emerging'], key=lambda k: counts[k])
+
+    top20_bat['primary_tier'] = top20_bat.apply(_dominant_tier, axis=1)
+    top20_bowl['primary_tier'] = top20_bowl.apply(_dominant_tier, axis=1)
+
     comp_rows = []
+    tier_col_map = {'IPL': 'ipl_hp_balls', 'T20I': 't20i_hp_balls', 'Emerging': 'emerging_hp_balls'}
     for tier in ['IPL', 'T20I', 'Emerging']:
+        tcol = tier_col_map[tier]
         comp_rows.append({
             'competition_tier': tier,
             'candidate_multiplier': TIER_MULTIPLIERS.get(tier, 0.85),
             'primary_deliveries': int((df['comp_tier'] == tier).sum()),
             'primary_matches': int(df[df['comp_tier'] == tier]['match_id'].nunique()),
-            'batters_in_top20': 14 if tier == 'IPL' else (6 if tier == 'T20I' else 0),
-            'bowlers_in_top20': 13 if tier == 'IPL' else (7 if tier == 'T20I' else 0),
+            'batters_in_top20': int((top20_bat['primary_tier'] == tier).sum()),
+            'bowlers_in_top20': int((top20_bowl['primary_tier'] == tier).sum()),
+            'batters_any_hp_exposure_top20': int((top20_bat.get(tcol, pd.Series(0)) > 0).sum()),
+            'bowlers_any_hp_exposure_top20': int((top20_bowl.get(tcol, pd.Series(0)) > 0).sum()),
         })
     comp_df = pd.DataFrame(comp_rows)
 
@@ -809,27 +967,35 @@ def run_competition_calibration_and_burnin(
     bat_post = calculate_batting_crpi(df_post_2022, min_balls_qualify=80, min_matches_qualify=7)
     bowl_post = calculate_bowling_crpi(df_post_2022, min_balls_qualify=80, min_matches_qualify=7)
 
-    ref_bat_t10 = set(bat_candidate[bat_candidate['is_qualified']].head(10)['player_id'])
-    ref_bowl_t10 = set(bowl_candidate[bowl_candidate['is_qualified']].head(10)['player_id'])
+    qb_post = bat_post[bat_post['is_qualified']].copy()
+    qw_post = bowl_post[bowl_post['is_qualified']].copy()
+    qb_ref = bat_candidate[bat_candidate['is_qualified']].copy()
+    qw_ref = bowl_candidate[bowl_candidate['is_qualified']].copy()
 
-    t10_bat_post = set(bat_post[bat_post['is_qualified']].head(10)['player_id'])
-    t10_bowl_post = set(bowl_post[bowl_post['is_qualified']].head(10)['player_id'])
+    common_b = list(set(qb_ref['player_id']).intersection(set(qb_post['player_id'])))
+    common_w = list(set(qw_ref['player_id']).intersection(set(qw_post['player_id'])))
 
-    # Correlation on common players
-    common_b = list(set(bat_candidate[bat_candidate['is_qualified']]['player_id']).intersection(set(bat_post[bat_post['is_qualified']]['player_id'])))
-    common_w = list(set(bowl_candidate[bowl_candidate['is_qualified']]['player_id']).intersection(set(bowl_post[bowl_post['is_qualified']]['player_id'])))
-
-    rho_b, _ = spearmanr(bat_candidate.set_index('player_id').loc[common_b, 'qualified_rank'], bat_post.set_index('player_id').loc[common_b, 'qualified_rank'])
-    rho_w, _ = spearmanr(bowl_candidate.set_index('player_id').loc[common_w, 'qualified_rank'], bowl_post.set_index('player_id').loc[common_w, 'qualified_rank'])
+    sp_b = safe_spearman(
+        qb_ref.set_index('player_id').loc[common_b, 'qualified_rank'] if common_b else [],
+        qb_post.set_index('player_id').loc[common_b, 'qualified_rank'] if common_b else [],
+        min_samples=3,
+    )
+    sp_w = safe_spearman(
+        qw_ref.set_index('player_id').loc[common_w, 'qualified_rank'] if common_w else [],
+        qw_post.set_index('player_id').loc[common_w, 'qualified_rank'] if common_w else [],
+        min_samples=3,
+    )
 
     burnin_rows = [{
         'experiment': '2022 Burn-in Exclusion (2023-2026 Player Evidence Only)',
         'batting_common_players': len(common_b),
-        'batting_spearman_rho': float(rho_b),
-        'batting_top10_overlap': len(ref_bat_t10.intersection(t10_bat_post)),
+        'batting_spearman_rho': sp_b['rho'],
+        'batting_spearman_status': sp_b['status'],
+        'batting_top10_overlap': _safe_top_k_overlap(qb_ref, qb_post, score_col='qualified_rank', k=10, ascending=True),
         'bowling_common_players': len(common_w),
-        'bowling_spearman_rho': float(rho_w),
-        'bowling_top10_overlap': len(ref_bowl_t10.intersection(t10_bowl_post)),
+        'bowling_spearman_rho': sp_w['rho'],
+        'bowling_spearman_status': sp_w['status'],
+        'bowling_top10_overlap': _safe_top_k_overlap(qw_ref, qw_post, score_col='qualified_rank', k=10, ascending=True),
     }]
     burnin_df = pd.DataFrame(burnin_rows)
 

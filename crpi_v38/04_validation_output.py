@@ -4,6 +4,7 @@ Stage 04: Validation Suite, Sensitivity Testing, Bootstrap, Profiles, and Master
 Cricket Pressure Reliability Intelligence (CRPI v3.8) - Rajasthan Royals SupeRR Selector S2.
 """
 
+import argparse
 import sys
 import json
 import logging
@@ -20,6 +21,7 @@ from src.config import (
     VALIDATION_DIR,
 )
 from src.validation import (
+    run_causal_temporal_backtest,
     run_temporal_backtest,
     run_sensitivity_grid,
     run_match_level_bootstrap,
@@ -38,10 +40,19 @@ logger = logging.getLogger("04_validation_output")
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Stage 04 CRPI Validation Pipeline")
+    parser.add_argument(
+        "--legacy-repro",
+        action="store_true",
+        help="Explicitly opt into reproducing legacy precomputed-frame temporal backtest into legacy_reproduction/",
+    )
+    args = parser.parse_args()
+
     logger.info("Starting Stage 04: Validation and Comprehensive Output Generation...")
     
     # 1. Load Data
     input_path = PROCESSED_DATA_DIR / "pressure_baseline.parquet"
+    raw_state_path = PROCESSED_DATA_DIR / "primary_state.parquet"
     logger.info(f"Loading pressure baseline dataset from {input_path}...")
     df = pd.read_parquet(input_path)
     
@@ -57,10 +68,19 @@ def main():
     crossover_df = pd.read_csv(crossover_path)
     ledger_df = pd.read_csv(ledger_path)
     
-    # 2. Temporal Backtesting
-    logger.info("Executing Temporal Backtesting (2022-2024 vs 2025-2026)...")
-    backtest_results = run_temporal_backtest(df)
-    backtest_path = VALIDATION_DIR / "temporal_backtest.json"
+    # 2. Causal Temporal Rank-Stability Evaluation (P7-R11 compliant)
+    if args.legacy_repro:
+        legacy_dir = OUTPUTS_DIR / "legacy_reproduction"
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        logger.warning("LEGACY HISTORICAL REPRODUCTION — NOT LEAKAGE-FREE (--legacy-repro opt-in)")
+        backtest_results = run_temporal_backtest(df, allow_legacy_contaminated_reproduction=True)
+        backtest_path = legacy_dir / "legacy_temporal_backtest.json"
+    else:
+        logger.info("Executing Causal Chronological Temporal Rank-Stability Evaluation from primary_state.parquet...")
+        raw_state_df = pd.read_parquet(raw_state_path)
+        backtest_results = run_causal_temporal_backtest(raw_state_df, early_cutoff=2024)
+        backtest_path = VALIDATION_DIR / "causal_temporal_backtest.json"
+
     with open(backtest_path, 'w') as f:
         json.dump(backtest_results, f, indent=2)
     logger.info(f"Saved temporal backtest results to {backtest_path}")

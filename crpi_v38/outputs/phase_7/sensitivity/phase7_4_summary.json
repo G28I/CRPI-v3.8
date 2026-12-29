@@ -1,0 +1,180 @@
+{
+  "dynamic_par": [
+    {
+      "par_model": "fixed_tier",
+      "oot_2023_2026_inn1_par_mae_runs": 31.376,
+      "oot_2023_2026_inn1_par_rmse_runs": 40.747,
+      "oot_projected_final_score_mae_runs": 18.875,
+      "hp_classification_agreement_pct": 100.0,
+      "qualified_batters": 129,
+      "qualified_bowlers": 141,
+      "batting_rho_vs_base": 1.0,
+      "bowling_rho_vs_base": 1.0,
+      "batting_top10_overlap": 10,
+      "bowling_top10_overlap": 10
+    },
+    {
+      "par_model": "exp_comp",
+      "oot_2023_2026_inn1_par_mae_runs": 30.424,
+      "oot_2023_2026_inn1_par_rmse_runs": 39.618,
+      "oot_projected_final_score_mae_runs": 18.875,
+      "hp_classification_agreement_pct": 98.0,
+      "qualified_batters": 127,
+      "qualified_bowlers": 139,
+      "batting_rho_vs_base": 0.9501,
+      "bowling_rho_vs_base": 0.94876,
+      "batting_top10_overlap": 7,
+      "bowling_top10_overlap": 9
+    },
+    {
+      "par_model": "exp_venue",
+      "oot_2023_2026_inn1_par_mae_runs": 30.904,
+      "oot_2023_2026_inn1_par_rmse_runs": 39.935,
+      "oot_projected_final_score_mae_runs": 18.875,
+      "hp_classification_agreement_pct": 98.0,
+      "qualified_batters": 132,
+      "qualified_bowlers": 141,
+      "batting_rho_vs_base": 0.95849,
+      "bowling_rho_vs_base": 0.95645,
+      "batting_top10_overlap": 6,
+      "bowling_top10_overlap": 9
+    },
+    {
+      "par_model": "trailing_tier",
+      "oot_2023_2026_inn1_par_mae_runs": 30.145,
+      "oot_2023_2026_inn1_par_rmse_runs": 39.409,
+      "oot_projected_final_score_mae_runs": 18.875,
+      "hp_classification_agreement_pct": 97.9,
+      "qualified_batters": 128,
+      "qualified_bowlers": 140,
+      "batting_rho_vs_base": 0.95035,
+      "bowling_rho_vs_base": 0.94276,
+      "batting_top10_overlap": 6,
+      "bowling_top10_overlap": 9
+    },
+    {
+      "par_model": "hier_venue_comp",
+      "oot_2023_2026_inn1_par_mae_runs": 30.887,
+      "oot_2023_2026_inn1_par_rmse_runs": 39.914,
+      "oot_projected_final_score_mae_runs": 18.875,
+      "hp_classification_agreement_pct": 97.86,
+      "qualified_batters": 131,
+      "qualified_bowlers": 139,
+      "batting_rho_vs_base": 0.95423,
+      "bowling_rho_vs_base": 0.95672,
+      "batting_top10_overlap": 6,
+      "bowling_top10_overlap": 9
+    },
+    {
+      "par_model": "expanding_rem_plus_hier",
+      "oot_2023_2026_inn1_par_mae_runs": 30.887,
+      "oot_2023_2026_inn1_par_rmse_runs": 39.914,
+      "oot_projected_final_score_mae_runs": 18.592,
+      "hp_classification_agreement_pct": 98.0,
+      "qualified_batters": 131,
+      "qualified_bowlers": 141,
+      "batting_rho_vs_base": 0.96672,
+      "bowling_rho_vs_base": 0.97237,
+      "batting_top10_overlap": 6,
+      "bowling_top10_overlap": 9
+    }
+  ],
+  "pressure_construct": {
+    "wp_leverage_correlation": [
+      {
+        "innings": 1,
+        "oot_deliveries": 40771,
+        "oot_wp_brier": 0.2271,
+        "oot_wp_logloss": 0.6457,
+        "spearman_q_vs_wp_leverage": -0.3785,
+        "spearman_q_vs_wp_closeness": -0.2411
+      },
+      {
+        "innings": 2,
+        "oot_deliveries": 36882,
+        "oot_wp_brier": 0.1367,
+        "oot_wp_logloss": 0.4188,
+        "spearman_q_vs_wp_leverage": -0.2664,
+        "spearman_q_vs_wp_closeness": -0.1558
+      }
+    ],
+    "cricket_state_contrast": {
+      "High Pressure (Q >= 70)": {
+        "deliveries": 60219,
+        "pct_of_primary": 30.85,
+        "mean_pre_wickets": 5.17,
+        "pct_death_overs": 45.96,
+        "mean_inn2_rrr": 18.75,
+        "mean_inn1_par_deficit": 11.96,
+        "mean_team_runs_per_ball": 1.3669,
+        "wicket_rate_pct": 6.86
+      },
+      "Low Pressure (Q < 30)": {
+        "deliveries": 47453,
+        "pct_of_primary": 24.31,
+        "mean_pre_wickets": 0.58,
+        "pct_death_overs": 5.15,
+        "mean_inn2_rrr": 6.64,
+        "mean_inn1_par_deficit": -10.68,
+        "mean_team_runs_per_ball": 1.3926,
+        "wicket_rate_pct": 4.32
+      },
+      "Moderate (30 <= Q < 70)": {
+        "deliveries": 87538,
+        "pct_of_primary": 44.84,
+        "mean_pre_wickets": 2.12,
+        "pct_death_overs": 15.79,
+        "mean_inn2_rrr": 9.61,
+        "mean_inn1_par_deficit": -19.62,
+        "mean_team_runs_per_ball": 1.4537,
+        "wicket_rate_pct": 4.9
+      }
+    }
+  },
+  "real_smoothing_k": [
+    {
+      "smoothing_k": 15,
+      "batting_rho": 0.999911,
+      "bowling_rho": 0.999846,
+      "batting_top10_overlap": 10,
+      "bowling_top10_overlap": 10
+    },
+    {
+      "smoothing_k": 30,
+      "batting_rho": 1.0,
+      "bowling_rho": 1.0,
+      "batting_top10_overlap": 10,
+      "bowling_top10_overlap": 10
+    },
+    {
+      "smoothing_k": 60,
+      "batting_rho": 0.999832,
+      "bowling_rho": 0.999726,
+      "batting_top10_overlap": 10,
+      "bowling_top10_overlap": 10
+    }
+  ],
+  "eb_variance_review": [
+    {
+      "discipline": "Batting",
+      "median_within_player_match_var": 8601.21,
+      "between_player_observed_var": 851.99,
+      "estimated_tau2_true": 544.8,
+      "implied_data_estimated_kp": 15.79,
+      "fixed_kp_model_c": 5.0,
+      "spearman_rho_eb_vs_model_c": 0.99702,
+      "top10_overlap_eb_vs_model_c": 10
+    },
+    {
+      "discipline": "Bowling",
+      "median_within_player_match_var": 12228.64,
+      "between_player_observed_var": 663.74,
+      "estimated_tau2_true": 229.31,
+      "implied_data_estimated_kp": 53.33,
+      "fixed_kp_model_c": 5.0,
+      "spearman_rho_eb_vs_model_c": 0.99229,
+      "top10_overlap_eb_vs_model_c": 8
+    }
+  ],
+  "elapsed_sec": 606.59
+}

@@ -1,0 +1,13 @@
+# CRPI v3.8 — Stage 1 Closure Executive Summary
+
+**Branch:** `feat/phase-7-franchise-grade-scientific-validation` | **Base Commit:** `84206b3a69f2ab29a0d3664d41d6439ad9896658` | **Status:** `STAGE 1 COMPLETE (LOCAL — UNCOMMITTED FOR INDEPENDENT REVIEW)`
+
+All five Stage 1 defects (`C1-01` through `C1-05`) were independently reproduced against `primary_pressure_baseline.parquet` and `primary_state.parquet`, corrected in code, verified in isolated temporary workspaces, and tested via `159 / 159` passing pytest cases (`0` failed, `0` skipped), `10 / 10` extended bootstrap parity checks (`max_diff = 4.97e-14`), isolated data-free CI (`18 / 18`), and Playwright dashboard QA (`0` errors).
+
+## Key Corrections Applied
+
+1. **`C1-01` Bowling Matchup Economy & Impact:** Removed `is_legal` pre-filtering in `run_phase7_7_tactical_intelligence.py` using shared `compute_bowling_economy()` and `compute_bowling_tactical_impact()` in `crpi_v38/src/crpi_scoring.py`. Reconciled all `141` bowlers (`268 / 282` matchup economies, `268 / 282` handedness impacts, `272 / 281` innings impacts; Sai Kishore `6.16->6.37` & `7.96->8.19`; Rabada `+26.4->+18.4` & `-16.0->-31.9`).
+2. **`C1-02` Emerging Crossover Economy & Expectations:** Updated `analyze_emerging_crossover()` to include bowler-chargeable illegal deliveries in economy numerators (`6 / 22` in 2024, `9 / 24` in 2025) and use `expected_bowler_runs` / `expected_bowler_wkt` + neutral extra handling; published `EMERGING_CROSSOVER_CORRECTED.csv`.
+3. **`C1-03` Direction-Aware Statistical Significance:** Added `classify_ci_direction()` in `chronological_forecasting.py` (evaluated before rounding), surfacing all `7` Spearman and `4` MAE significant deteriorations (`2 -> 11` distinct rows) while confirming `0 / 36` `target_all_impact` significant improvements and lower Model C rank correlation across all `8 / 8` comparisons.
+4. **`C1-04` Shortlist Uncertainty & Rabada Interpretation:** Switched tactical shortlists in `run_phase7_7_tactical_intelligence.py` to Phase 7.3 DR-BA retention with deterministic tie-breaking (`2` Batting & `4` Bowling shortlist changes), explicitly labelled historical P6 tiers, and corrected `build_phase7_dashboard.py` to distinguish baseline refitting (`23.2% -> 20.7%`) from role refitting (`20.7% -> 5.5%`, `55.9%` switch).
+5. **`C1-05` Dynamic Report Claims:** Updated `crpi_v38/src/reporting.py` to compute unique crossover players dynamically (`44` vs hardcoded `31`) and removed unsupported calibration/stability claims while preserving immutable `outputs_root` & `final_submission/` (`133 / 133` bit-identical to `585ea00a`).

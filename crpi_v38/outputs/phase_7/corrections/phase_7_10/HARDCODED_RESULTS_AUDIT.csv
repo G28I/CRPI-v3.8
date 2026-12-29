@@ -1,0 +1,29 @@
+module,experiment,historical_hardcoded_value,recomputed_model_d_value,recomputed_model_c_value,difference_model_d,difference_model_c,correction_status
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=15 (Batting Top-10 overlap),9.0,10.0,10.0,1.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=15 (Bowling Top-10 overlap),9.0,10.0,10.0,1.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=30 (Batting Top-10 overlap),10.0,10.0,10.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=30 (Bowling Top-10 overlap),10.0,10.0,10.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=60 (Batting Top-10 overlap),9.0,10.0,10.0,1.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Lookup smoothing k=60 (Bowling Top-10 overlap),9.0,10.0,10.0,1.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,"Resilience [Approved Role-Stratified (Q<30/Q<70, k=15)] :: batting_top10_overlap",10.0,10.0,10.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,"Resilience [Approved Role-Stratified (Q<30/Q<70, k=15)] :: bowling_top10_overlap",10.0,10.0,10.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,"Resilience [Approved Role-Stratified (Q<30/Q<70, k=15)] :: batting_spearman_rho",1.0,1.0,1.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,"Resilience [Approved Role-Stratified (Q<30/Q<70, k=15)] :: bowling_spearman_rho",1.0,1.0,1.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Rigid Low Pressure (Q<30 All Roles)] :: batting_top10_overlap,7.0,8.0,8.0,1.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Rigid Low Pressure (Q<30 All Roles)] :: bowling_top10_overlap,8.0,10.0,10.0,2.0,2.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Rigid Low Pressure (Q<30 All Roles)] :: batting_spearman_rho,0.942,0.9663,0.9658,0.0243,0.0238,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Rigid Low Pressure (Q<30 All Roles)] :: bowling_spearman_rho,0.951,0.9984,0.9985,0.0474,0.0475,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Uniform Median Cutoff (Q<50 All Roles)] :: batting_top10_overlap,9.0,6.0,6.0,-3.0,-3.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Uniform Median Cutoff (Q<50 All Roles)] :: bowling_top10_overlap,9.0,10.0,9.0,1.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Uniform Median Cutoff (Q<50 All Roles)] :: batting_spearman_rho,0.978,0.9426,0.9428,-0.0354,-0.0352,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Uniform Median Cutoff (Q<50 All Roles)] :: bowling_spearman_rho,0.982,0.9808,0.9807,-0.0012,-0.0013,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Role-Stratified Without Smoothing (k=0)] :: batting_top10_overlap,10.0,9.0,9.0,-1.0,-1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Role-Stratified Without Smoothing (k=0)] :: bowling_top10_overlap,10.0,10.0,10.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Role-Stratified Without Smoothing (k=0)] :: batting_spearman_rho,0.998,0.973,0.9742,-0.025,-0.0238,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_pressure_and_baseline_sensitivities,Resilience [Role-Stratified Without Smoothing (k=0)] :: bowling_spearman_rho,0.999,0.9997,0.9997,0.0007,0.0007,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [IPL] :: batters_in_top20,14.0,14.0,13.0,0.0,-1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [IPL] :: bowlers_in_top20,13.0,8.0,8.0,-5.0,-5.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [T20I] :: batters_in_top20,6.0,6.0,7.0,0.0,1.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [T20I] :: bowlers_in_top20,7.0,12.0,12.0,5.0,5.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [Emerging] :: batters_in_top20,0.0,0.0,0.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION
+phase5_validation_engine.py:run_competition_calibration_and_burnin,Primary-HP-Tier Top-20 Count [Emerging] :: bowlers_in_top20,0.0,0.0,0.0,0.0,0.0,REPLACED_WITH_LIVE_COMPUTATION

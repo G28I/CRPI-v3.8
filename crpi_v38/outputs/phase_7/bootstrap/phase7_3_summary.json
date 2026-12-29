@@ -1,0 +1,61 @@
+{
+  "n_replicates": 1000,
+  "elapsed_sec": 354.78,
+  "sec_per_replicate": 0.3548,
+  "parity_verification": [
+    {
+      "replicate": 0,
+      "bat_max_score_diff": 2.842170943040401e-14,
+      "bat_rank_diffs": 0,
+      "bowl_max_score_diff": 1.4210854715202004e-14,
+      "bowl_rank_diffs": 0
+    },
+    {
+      "replicate": 1,
+      "bat_max_score_diff": 2.1316282072803006e-14,
+      "bat_rank_diffs": 0,
+      "bowl_max_score_diff": 2.842170943040401e-14,
+      "bowl_rank_diffs": 0
+    }
+  ],
+  "split_half_convergence": {
+    "Batting": {
+      "split_half_retention_spearman": 0.97884,
+      "max_abs_retention_diff_pct": 8.4
+    },
+    "Bowling": {
+      "split_half_retention_spearman": 0.95001,
+      "max_abs_retention_diff_pct": 4.2
+    }
+  },
+  "top10_summary": [
+    {
+      "discipline": "Batting",
+      "cohort": "Top 10 Point Estimate",
+      "n_players": 10,
+      "p6_mean_uncond_ret_pct": 36.64,
+      "fr_ba_mean_uncond_ret_pct": 34.29,
+      "dr_ba_mean_uncond_ret_pct": 34.08,
+      "p6_mean_ci90_width": 68.7,
+      "fr_ba_mean_ci90_width": 60.36,
+      "dr_ba_mean_ci90_width": 62.31,
+      "mean_role_switch_pct": 6.87,
+      "median_width_ratio_dr_vs_p6": 1.081,
+      "rho_p6_vs_dr_median_rank": 0.9758
+    },
+    {
+      "discipline": "Bowling",
+      "cohort": "Top 10 Point Estimate",
+      "n_players": 10,
+      "p6_mean_uncond_ret_pct": 48.71,
+      "fr_ba_mean_uncond_ret_pct": 46.47,
+      "dr_ba_mean_uncond_ret_pct": 44.27,
+      "p6_mean_ci90_width": 67.2,
+      "fr_ba_mean_ci90_width": 52.36,
+      "dr_ba_mean_ci90_width": 54.57,
+      "mean_role_switch_pct": 7.97,
+      "median_width_ratio_dr_vs_p6": 0.976,
+      "rho_p6_vs_dr_median_rank": 0.9451
+    }
+  ]
+}

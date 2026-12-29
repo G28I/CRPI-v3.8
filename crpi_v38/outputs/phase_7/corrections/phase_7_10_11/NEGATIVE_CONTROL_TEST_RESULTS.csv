@@ -1,0 +1,4 @@
+control_id,defect_injected,expected_verifier_behavior,detected_defect,diagnostic_excerpt,status
+NEG-01,Removed last row from historical predictions,FAIL_DETECTED (AssertionError),True,"{'error': 'Player population mismatch', 'missing_players': [42811], 'unexpected_players': []}",PASS_DETECTED
+NEG-02,Duplicated historical player row in predictions,FAIL_DETECTED (AssertionError),True,Duplicate identifiers found in perturbed['player_id'],PASS_DETECTED
+NEG-03,Perturbed fitted ridge_coef[0] by +0.05,FAIL_DETECTED (AssertionError),True,Numeric invariant exceeded tol=0.0 for meta:ridge_coef: max_diff=0.050000000000000044,PASS_DETECTED

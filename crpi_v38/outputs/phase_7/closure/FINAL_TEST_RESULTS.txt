@@ -1,0 +1,40 @@
+CRPI v3.8 — STAGE 5 FINAL TEST & VERIFICATION RESULTS
+======================================================
+Baseline HEAD: 0536bf09cb3aa6bc2432858532d6228eddc9f1eb
+Branch: feat/phase-7-franchise-grade-scientific-validation
+Historical Reference: 585ea00a46012ca14b13c56f336af3ee034103eb
+
+1. COMPLETE PYTEST SUITE (Full Data + Synthetic + Integrity)
+   Command: python -m pytest crpi_v38/tests -v --tb=short
+   Result: 170 passed in 1097.03s (0:18:17) across 18 test modules (0 failed, 0 skipped)
+
+2. ISOLATED DATA-FREE SYNTHETIC CI
+   Command: python -u crpi_v38/research/phase_7/corrections/run_phase7_10_9_isolated_ci_verify.py
+   Environment: CRPI_STRICT_DATA_DIR=1 (isolated temp workspace without Data/)
+   Result: 32 passed, 3 deselected in 186.68s (0:03:06)
+
+3. CLEAN VIRTUAL ENVIRONMENT & PACKAGING VERIFICATION
+   Command: python -m venv %TEMP%\crpi_stage5_venv && pip install -r requirements-lock.txt setuptools && pip install -e . --no-deps --no-build-isolation && pip check
+   Package Built: crpi_v38-3.8.7
+   pip check: No broken requirements found.
+   Outside-repo import (cwd=%TEMP%): CLEAN_VENV_IMPORT_OK
+
+4. OFFLINE PLAYWRIGHT DASHBOARD VERIFICATION
+   Command: python -u crpi_v38/research/phase_7/dashboard_builder/validate_phase7_dashboard.py
+   Result: PASSED (0 console errors, 0 page errors, 0 network errors, 0 external requests)
+   Checks:
+     - Viewport x Destination/Tab Matrix: 120/120 passed (8 viewports x 15 views, scrollWidth <= innerWidth)
+     - Player Profiles Audited: 270/270 clean (0 +-, --, undefined, NaN, Infinity)
+     - Sortable Column Header Clicks: 20/20 passed (all 10 columns asc/desc, visible dropdown text + header arrows + aria-sort)
+     - DR-BA N/A Profile Edge Cases: 6/6 passed (missing, undefined, null, NaN, +Infinity, -Infinity -> N/A without %)
+     - Embedded Charts Loaded Offline: 5/5 (naturalWidth > 100)
+
+5. HISTORICAL SUBMISSION & MODEL C PARITY
+   Command: git diff 585ea00a46012ca14b13c56f336af3ee034103eb HEAD -- crpi_v38/outputs/final_submission/
+   Result: 0 differences across all 133 historical files
+   Player & Score Parity: 129 batters, 141 bowlers, 15+15 tactical shortlist, exact ID & Model C score parity
+   Forecasting Totals: 80 forecasting rows, 72 paired comparisons, 36 all-delivery comparisons, 0 significant all-delivery improvements, 2 exploratory HP improvements, 8/8 lower Model C rank correlation vs Conventional Career SR/Econ
+
+6. REPORTING SYNTAX WARNING CHECK
+   Command: python -W error::SyntaxWarning -m py_compile crpi_v38/src/reporting.py
+   Result: Exit code 0 (0 SyntaxWarnings)

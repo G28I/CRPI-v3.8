@@ -147,11 +147,14 @@ def normalize_pressure_expanding(
                     ref_vals = df[(df['innings'] == inn) & (df['year'] < y)][raw_col].dropna().values
                 ref_sorted = np.sort(ref_vals)
                 
-            # Compute empirical percentile
+            # Compute empirical percentile (guard empty reference slice on sparse inputs)
             curr_vals = df.loc[mask, raw_col].values
-            ranks = np.searchsorted(ref_sorted, curr_vals, side='right')
-            pcts = (ranks / len(ref_sorted)) * 100.0
-            df.loc[mask, 'pressure_percentile'] = np.clip(pcts, 0.0, 100.0)
+            if len(ref_sorted) == 0:
+                df.loc[mask, 'pressure_percentile'] = 50.0
+            else:
+                ranks = np.searchsorted(ref_sorted, curr_vals, side='right')
+                pcts = (ranks / len(ref_sorted)) * 100.0
+                df.loc[mask, 'pressure_percentile'] = np.clip(pcts, 0.0, 100.0)
             
     # Assign pressure classifications
     df['is_high_pressure'] = df['pressure_percentile'] >= threshold
@@ -199,35 +202,38 @@ def build_hierarchical_lookups(
     df['is_bowler_wkt_int'] = df['is_bowler_wicket'].astype(int)
     df['bowler_chargeable_runs'] = df['bowler_runs_conceded']
     
-    # 2. Metric Configurations: (output_col, source_col, ref_filter, target_filter, illegal_val)
+    # 2. Metric Configurations: (output_col, source_col, ref_filter, target_filter, illegal_val, unseen_fallback)
     metric_configs = [
-        ('expected_team_runs', 'team_runs', None, None, None),
-        ('expected_batter_runs', 'batter_runs', 'is_batter_ball_faced', 'is_batter_ball_faced', np.nan),
-        ('expected_bowler_runs', 'bowler_chargeable_runs', 'is_legal', 'is_legal', 0.0),
-        ('expected_batter_out', 'is_batter_out_int', 'is_batter_ball_faced', 'is_batter_ball_faced', np.nan),
-        ('expected_bowler_wkt', 'is_bowler_wkt_int', 'is_legal', 'is_legal', 0.0),
-        ('expected_dot', 'is_dot', 'is_legal', 'is_legal', 0.0),
+        ('expected_team_runs', 'team_runs', None, None, None, 1.3),
+        ('expected_batter_runs', 'batter_runs', 'is_batter_ball_faced', 'is_batter_ball_faced', np.nan, 1.3),
+        ('expected_bowler_runs', 'bowler_chargeable_runs', 'is_legal', 'is_legal', 0.0, 1.3),
+        ('expected_batter_out', 'is_batter_out_int', 'is_batter_ball_faced', 'is_batter_ball_faced', np.nan, 0.05),
+        ('expected_bowler_wkt', 'is_bowler_wkt_int', 'is_legal', 'is_legal', 0.0, 0.05),
+        ('expected_dot', 'is_dot', 'is_legal', 'is_legal', 0.0, 0.30),
     ]
     
-    for col_name, _, _, _, _ in metric_configs:
+    for col_name, _, _, _, _, _ in metric_configs:
         df[col_name] = np.nan
         
     years = sorted(df['year'].unique())
     
-    def _fit_lookups(ref_slice: pd.DataFrame, src_col: str, k: int):
+    def _fit_lookups(ref_slice: pd.DataFrame, src_col: str, k: int, fallback: float = 1.3):
+        if len(ref_slice) == 0:
+            return {}, {}, {}, {}
         l0 = ref_slice.groupby('phase')[src_col].mean().to_dict()
         
         l1_grp = ref_slice.groupby(['comp_tier', 'phase'])[src_col].agg(['sum', 'count'])
-        l1_mean = (l1_grp['sum'] + k * l1_grp.index.get_level_values('phase').map(l0)) / (l1_grp['count'] + k)
+        l1_parent = np.array([l0.get(p, fallback) for p in l1_grp.index.get_level_values('phase')], dtype=float)
+        l1_mean = (l1_grp['sum'] + k * l1_parent) / (l1_grp['count'] + k)
         l1_dict = l1_mean.to_dict()
         
         l2_grp = ref_slice.groupby(['comp_tier', 'innings', 'phase'])[src_col].agg(['sum', 'count'])
-        l2_parent = [l1_dict.get((t, p), l0.get(p, 1.3)) for t, i, p in l2_grp.index]
+        l2_parent = [l1_dict.get((t, p), l0.get(p, fallback)) for t, i, p in l2_grp.index]
         l2_mean = (l2_grp['sum'] + k * np.array(l2_parent)) / (l2_grp['count'] + k)
         l2_dict = l2_mean.to_dict()
         
         l3_grp = ref_slice.groupby(['comp_tier', 'innings', 'phase', 'resource_state'])[src_col].agg(['sum', 'count'])
-        l3_parent = [l2_dict.get((t, i, p), l1_dict.get((t, p), l0.get(p, 1.3))) for t, i, p, rs in l3_grp.index]
+        l3_parent = [l2_dict.get((t, i, p), l1_dict.get((t, p), l0.get(p, fallback))) for t, i, p, rs in l3_grp.index]
         l3_mean = (l3_grp['sum'] + k * np.array(l3_parent)) / (l3_grp['count'] + k)
         l3_dict = l3_mean.to_dict()
         
@@ -249,18 +255,18 @@ def build_hierarchical_lookups(
             
         curr_slice = df.loc[mask_y]
         
-        for col_name, src_col, ref_filter, target_filter, illegal_val in metric_configs:
+        for col_name, src_col, ref_filter, target_filter, illegal_val, fallback in metric_configs:
             if ref_filter is not None:
                 ref_slice = base_ref[base_ref[ref_filter]]
             else:
                 ref_slice = base_ref
                 
-            l0, l1_dict, l2_dict, l3_dict = _fit_lookups(ref_slice, src_col, smoothing_k)
+            l0, l1_dict, l2_dict, l3_dict = _fit_lookups(ref_slice, src_col, smoothing_k, fallback=fallback)
             
             lookup_vals = [
                 l3_dict.get(
                     (t, i, p, rs),
-                    l2_dict.get((t, i, p), l1_dict.get((t, p), l0.get(p, 1.3)))
+                    l2_dict.get((t, i, p), l1_dict.get((t, p), l0.get(p, fallback)))
                 )
                 for t, i, p, rs in zip(curr_slice['comp_tier'], curr_slice['innings'], curr_slice['phase'], curr_slice['resource_state'])
             ]

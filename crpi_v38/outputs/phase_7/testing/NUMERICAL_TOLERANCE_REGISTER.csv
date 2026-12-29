@@ -1,0 +1,6 @@
+component,scope,measured_max_abs_diff,tolerance_threshold,status
+Clean-Room Scalar Batting CRPI vs Production,881 Batters (129 Qualified),3.55e-14,1.00e-12,PASS
+Clean-Room Scalar Bowling CRPI vs Production,640 Bowlers (141 Qualified),2.13e-14,1.00e-12,PASS
+Production vs Locked Historical Rankings CSV,129 Batters & 141 Bowlers,7.11e-15,1.00e-12,PASS
+Vectorized Baseline-Aware Bootstrap vs Naive Engine (10 Stress Reps),Dynamic-Role + Baseline Refit,4.97e-14,1.00e-12,PASS
+Nested Chronological Leakage-Safe Perturbation Tests (Tests A-E),Outer <=2024/2025 & Inner <=2023,0.00e+00,0.00e+00,PASS

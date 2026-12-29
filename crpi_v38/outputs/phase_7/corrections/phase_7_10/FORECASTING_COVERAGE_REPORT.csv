@@ -1,0 +1,9 @@
+fold,discipline,target,hist_eligible_prediction_n,missing_from_future_n,below_future_ball_gate_n,eval_qualified_n,eval_coverage_pct,role_changed_in_eval_n
+Train<= 2024 -> Test 2025,Batting,target_hp_impact,241,63,74,104,43.15,42
+Train<= 2024 -> Test 2025,Batting,target_all_impact,241,63,41,137,56.85,44
+Train<= 2024 -> Test 2025,Bowling,target_hp_impact,245,69,53,123,50.2,35
+Train<= 2024 -> Test 2025,Bowling,target_all_impact,245,69,38,138,56.33,38
+Train<= 2025 -> Test 2026,Batting,target_hp_impact,291,111,87,93,31.96,32
+Train<= 2025 -> Test 2026,Batting,target_all_impact,291,111,62,118,40.55,35
+Train<= 2025 -> Test 2026,Bowling,target_hp_impact,305,134,59,112,36.72,37
+Train<= 2025 -> Test 2026,Bowling,target_all_impact,305,134,51,120,39.34,35

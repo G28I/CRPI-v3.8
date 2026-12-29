@@ -1,0 +1,7 @@
+discipline,cohort,n_players,p6_mean_uncond_ret_pct,fr_ba_mean_uncond_ret_pct,dr_ba_mean_uncond_ret_pct,p6_mean_ci90_width,fr_ba_mean_ci90_width,dr_ba_mean_ci90_width,mean_role_switch_pct,median_width_ratio_dr_vs_p6,rho_p6_vs_dr_median_rank
+Batting,Top 10 Point Estimate,10,36.64,34.29,34.08,68.7,60.36,62.31,6.87,1.081,0.9758
+Batting,Ranks 11-25 Bubble,15,14.39,14.3,12.98,90.0,85.43,86.61,11.09,1.001,0.423
+Batting,All Qualified (n=129),129,6.57,6.57,6.51,90.19,85.61,87.17,11.48,1.0,0.9782
+Bowling,Top 10 Point Estimate,10,48.71,46.47,44.27,67.2,52.36,54.57,7.97,0.976,0.9451
+Bowling,Ranks 11-25 Bubble,15,9.29,9.86,10.52,87.87,76.51,76.57,3.86,0.986,0.6535
+Bowling,All Qualified (n=141),141,5.74,5.8,5.76,94.23,90.34,90.47,6.56,0.987,0.9734

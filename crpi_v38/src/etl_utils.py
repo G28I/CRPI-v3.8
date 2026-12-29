@@ -9,6 +9,7 @@ from typing import Tuple, Dict, Any, List, Optional
 import logging
 
 from .config import (
+    get_raw_data_paths,
     RAW_DATA_PATHS,
     SCHEDULED_PRIMARY_BALLS_PER_INNINGS,
     SCHEDULED_MIN_BALLS_PER_INNINGS,
@@ -24,9 +25,10 @@ logger = logging.getLogger(__name__)
 
 
 def load_raw_data() -> Dict[str, pd.DataFrame]:
-    """Load raw datasets and perform basic structural checks."""
+    """Load raw datasets dynamically, enforcing CRPI_DATA_DIR and CRPI_STRICT_DATA_DIR."""
     datasets = {}
-    for name, path in RAW_DATA_PATHS.items():
+    raw_paths = get_raw_data_paths()
+    for name, path in raw_paths.items():
         try:
             df = pd.read_csv(path, low_memory=False)
             datasets[name] = df
