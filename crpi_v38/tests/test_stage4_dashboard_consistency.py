@@ -83,4 +83,22 @@ def test_stage4_dashboard_html_offline_fonts_and_embedded_payload():
     assert "Math.min(p.hp_balls / 900, 1)" not in html
     assert "_computeScatterDomains" in html
     assert "p7-table-wrap" in html
+    assert "function fmtSigned(" in html
+    assert "+${p.delta_sr" not in html and "+${p.delta_econ" not in html and "+${p.impact_rate" not in html
+    assert "DR-BA Ret % (P7.3)" in html and "Hist. P6.2.3 Ret" in html
+    assert "Historical Phase 7.8 snapshot" in html
     assert re.search(r"window\.CRPI_P7\s*=", html) is not None
+
+
+@pytest.mark.tier4_artifact_integrity
+def test_stage4_uncertainty_reconciles_against_bootstrap_csv():
+    import pandas as pd
+    data_json = json.loads((REL_DASH / "dashboard_data.json").read_text(encoding="utf-8"), parse_constant=_reject_non_finite)
+    boot_csv = ROOT / "crpi_v38" / "outputs" / "phase_7" / "bootstrap" / "CONDITIONAL_VS_BASELINE_AWARE_BOOTSTRAP.csv"
+    df = pd.read_csv(boot_csv)
+    rabada_row = df[(df["player_id"] == 3628) & (df["discipline"] == "Bowling")].iloc[0]
+    rabada_extra = data_json["phase7"]["player_extra"]["Bowling|3628"]
+    assert abs(float(rabada_extra["dr_ba_uncond_top10_pct"]) - float(rabada_row["dr_ba_uncond_top10_pct"])) < 1e-6
+    rabada_hist = next(b for b in data_json["bowlers"] if b["player_id"] == 3628)
+    assert round(rabada_hist["unconditional_retention_prob"] * 100, 1) == 23.2
+    assert round(float(rabada_extra["dr_ba_uncond_top10_pct"]), 1) == 5.5

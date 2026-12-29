@@ -26683,7 +26683,7 @@
         "phase_id": "Phase 7.8",
         "phase_name": "Clean-Environment Reproducibility & CI",
         "core_mandate": "Defect fixes, dependency locks & synthetic CI",
-        "key_deliverables": "Tier 1\u20134 suite (153 tests across 14 modules) + strict isolated data-free CI (18/18 synthetic pass), SHA-256 locks."
+        "key_deliverables": "Historical Phase 7.8 snapshot: Tier 1\u20134 suite (153 tests across 14 modules) & 18/18 synthetic CI pass, SHA-256 locks (see QA Suite tab for live counts)."
       },
       {
         "phase_id": "Phase 7.9",
@@ -31802,11 +31802,11 @@
       "zero_direct_impact_with_ge6_legal_matches": 0
     },
     "test_summary": {
-      "collected_total": 169,
+      "collected_total": 170,
       "synthetic_ci_collected": 32,
-      "requires_data_collected": 137,
+      "requires_data_collected": 138,
       "modules": 18,
-      "executed_passed": 169,
+      "executed_passed": 170,
       "executed_failed": 0,
       "executed_skipped": 0,
       "full_suite_status": "VERIFIED",
@@ -31862,7 +31862,7 @@
       },
       {
         "name": "DATA_FREE_CI_VERIFICATION.md & ci.yml",
-        "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (18/18 synthetic pass), 133/133 historical lock.",
+        "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (historical Phase 7.8 snapshot: 18/18 synthetic pass; live counts in QA Suite tab), 133/133 historical lock.",
         "scope": "Phase 7.8 / 7.10.9"
       },
       {

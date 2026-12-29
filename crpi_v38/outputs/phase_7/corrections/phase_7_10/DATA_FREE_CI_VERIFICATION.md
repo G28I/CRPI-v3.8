@@ -36,7 +36,7 @@ Because `numpy==2.5.3` and `scipy==1.18.1` declare `Requires-Python: >=3.12`, `p
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-rootdir: C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_l5m7ac29\ws
+rootdir: C:\Users\ramak\AppData\Local\Temp\crpi_7_10_ci_iso_e4jjukr5\ws
 configfile: pyproject.toml
 plugins: anyio-4.15.1, asyncio-1.4.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -49,7 +49,7 @@ crpi_v38\tests\test_stage1_closure_regression.py ......                  [ 75%]
 crpi_v38\tests\test_stage2_temporal_forecasting.py .....                 [ 90%]
 crpi_v38\tests\test_stage3_isolation_integrity_packaging.py ...          [100%]
 
-====================== 32 passed, 3 deselected in 55.87s ======================
+====================== 32 passed, 3 deselected in 30.43s ======================
 ```
 
 **Boundary Statement (`P7-R09`):** Passing isolated synthetic CI proves pure cricket arithmetic, Model C formula alignment, zero-variance/empty-slice edge guards, nested chronological perturbation invariance (`Tests A–E`), and small-sample synthetic bootstrap parity without proprietary data. It does **not** substitute for full-dataset (`826`-match Policy A) verification run locally under `@pytest.mark.requires_data`.

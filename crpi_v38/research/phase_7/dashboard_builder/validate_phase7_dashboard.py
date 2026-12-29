@@ -6,6 +6,7 @@ all 5 primary destinations, all 11 research tabs, 8 responsive viewports, and cr
 """
 
 import json
+import re
 from pathlib import Path
 
 try:
@@ -26,8 +27,9 @@ INDEX_URI = (DASH_DIR / "index.html").resolve().as_uri()
 
 
 def _check_clean_text(txt: str, context: str) -> None:
-    for bad in ("undefined", "[object Object]", "Infinity"):
+    for bad in ("undefined", "[object Object]", "Infinity", "+-", "--"):
         assert bad not in txt, f"Found unintended '{bad}' in {context}"
+    assert re.search(r"\bNaN\b", txt) is None, f"Found unintended 'NaN' in {context}"
 
 
 def main():
@@ -168,23 +170,65 @@ def main():
         for im in img_stats:
             assert im["complete"] and im["w"] > 100, f"Chart failed to load offline: {im}"
 
-        # 6. Responsive Viewports (8 required sizes, zero document horizontal overflow)
+        # Verify all 270 player profiles programmatically (C4-R02, C4-R03)
+        profile_audit = page.evaluate("""() => {
+            const bad = [];
+            let rabadaTxt = '';
+            const all = [
+                ...window.CRPI_DATA.batters.map(p => ({d: 'batting', id: p.player_id, n: p.player_name})),
+                ...window.CRPI_DATA.bowlers.map(p => ({d: 'bowling', id: p.player_id, n: p.player_name})),
+            ];
+            for (const item of all) {
+                openPlayerProfile(String(item.id), item.d);
+                const txt = (document.getElementById('drawerBody').textContent || '') + ' ' + (document.getElementById('drawerBadges').textContent || '');
+                for (const tok of ['+-', '--', 'undefined', 'NaN', 'Infinity', '[object Object]']) {
+                    if (txt.includes(tok)) bad.push({name: item.n, disc: item.d, token: tok});
+                }
+                if (Number(item.id) === 3628 && item.d === 'bowling') rabadaTxt = txt;
+            }
+            closeProfileDrawer();
+            return {count: all.length, bad, rabadaTxt};
+        }""")
+        assert profile_audit["count"] == 270, f"Expected 270 profiles, checked {profile_audit['count']}"
+        assert len(profile_audit["bad"]) == 0, f"Malformed tokens in player profiles: {profile_audit['bad'][:5]}"
+        assert "5.5%" in profile_audit["rabadaTxt"] and "23.2%" in profile_audit["rabadaTxt"], "Rabada must distinguish DR-BA 5.5% from Hist. P6.2.3 23.2%"
+        assert "Hist. P6.2.3" in profile_audit["rabadaTxt"], "Historical reliability tier label missing"
+
+        # 6. Responsive Viewports: EVERY destination (5) + EVERY research tab (11) at EVERY viewport (8)
         viewports = [
             (360, 800), (390, 844), (412, 915), (768, 1024),
             (1024, 768), (1366, 768), (1440, 900), (1920, 1080),
         ]
+        destinations = ["overview", "batting", "bowling", "player-lab", "research"]
         overflow_results = {}
-        page.click('.research-tab-link[onclick*="tech-artifacts"]')
-        page.wait_for_timeout(200)
+        overflow_failures = []
         for vw, vh in viewports:
             page.set_viewport_size({"width": vw, "height": vh})
-            page.wait_for_timeout(150)
-            sw = page.evaluate("() => document.documentElement.scrollWidth")
-            iw = page.evaluate("() => window.innerWidth")
-            overflow_results[f"{vw}x{vh}"] = (sw, iw)
-            assert sw <= iw, f"Document horizontal overflow at {vw}x{vh}: scrollWidth={sw} > innerWidth={iw}"
-            if vw == 390:
-                page.screenshot(path=str(SHOTS / "p7_artifact_library_mobile.png"), full_page=False)
+            vp_key = f"{vw}x{vh}"
+            overflow_results[vp_key] = {}
+            for dest in destinations:
+                page.click(f'a.nav-item[data-dest="{dest}"]')
+                page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                page.wait_for_timeout(120)
+                if dest != "research":
+                    sw = page.evaluate("() => document.documentElement.scrollWidth")
+                    iw = page.evaluate("() => window.innerWidth")
+                    overflow_results[vp_key][dest] = (sw, iw)
+                    if sw > iw:
+                        overflow_failures.append(f"{vp_key} {dest}: {sw} > {iw}")
+                else:
+                    for tid in tabs:
+                        page.click(f'.research-tab-link[onclick*="{tid}"]')
+                        page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                        page.wait_for_timeout(80)
+                        sw = page.evaluate("() => document.documentElement.scrollWidth")
+                        iw = page.evaluate("() => window.innerWidth")
+                        overflow_results[vp_key][tid] = (sw, iw)
+                        if sw > iw:
+                            overflow_failures.append(f"{vp_key} {tid}: {sw} > {iw}")
+                        if vw == 390 and tid == "tech-artifacts":
+                            page.screenshot(path=str(SHOTS / "p7_artifact_library_mobile.png"), full_page=False)
+        assert not overflow_failures, "Document horizontal overflow detected:\n" + "\n".join(overflow_failures)
 
         page.set_viewport_size({"width": 390, "height": 844})
         page.click('a.nav-item[data-dest="overview"]')
@@ -214,11 +258,15 @@ def main():
         "- **Console Errors:** `0`",
         "- **Decision Register & Timeline `undefined` Count:** `0`",
         "- **Loaded Phase 7 Embedded Charts:** `5/5` (`naturalWidth > 100`)",
-        f"- **Shortlist Export:** `{len(sl)}` records (`15` Batting, `15` Bowling)",
-        "- **Viewports Verified (`scrollWidth <= innerWidth`):** " + ", ".join(f"{k} ({sw}/{iw})" for k, (sw, iw) in overflow_results.items()),
+        "- **Shortlist Export:** `{}` records (`15` Batting, `15` Bowling)".format(len(sl)),
+        "- **All 270 Player Profiles Audited:** `270/270` clean (`0` `+-`, `--`, `undefined`, `NaN`, `Infinity`)",
+        "- **Viewport x Destination Matrix (`scrollWidth <= innerWidth`):** " + ", ".join(
+            f"{vp} ({len(res)}/{len(res)} max {max(sw for sw, _ in res.values())}/{next(iw for _, iw in res.values())})"
+            for vp, res in overflow_results.items()
+        ),
     ]
     (DASH_DIR / "DASHBOARD_VALIDATION_REPORT.md").write_text("\n".join(report), encoding="utf-8")
-    print("Dashboard Playwright validation PASSED: 0 errors, 0 overflows across 8 viewports, 5/5 charts offline.")
+    print("Dashboard Playwright validation PASSED: 0 errors, 0 overflows across all 8 viewports x 15 views, 270/270 profiles clean, 5/5 charts offline.")
 
 
 if __name__ == "__main__":

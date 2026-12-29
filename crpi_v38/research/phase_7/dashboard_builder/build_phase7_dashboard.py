@@ -156,7 +156,7 @@ def build_p7_payload(base_data: dict) -> dict:
         {"phase_id": "Phase 7.5", "phase_name": "Cross-Competition Calibration & LOCO", "core_mandate": "IPL vs T20I vs Emerging bias & crossover testing", "key_deliverables": "+6.08 IPL vs -10.37 Emg HP bias; weak paired crossover rho=0.13–0.16; 0 ICC World Cups verified."},
         {"phase_id": "Phase 7.6", "phase_name": "Track A / Track B Predictive Validity", "core_mandate": "Distinguish retrospective eval vs walk-forward OOT", "key_deliverables": "Track A divergence (rho=0.32–0.48 vs conv averages); Track B paired checks (0/36 all-ball superiority vs Conv SR/Econ); GBR rejected."},
         {"phase_id": "Phase 7.7", "phase_name": "Franchise Tactical Matchup Intelligence", "core_mandate": "Observable ball-by-ball Pace/Spin & RHB/LHB splits", "key_deliverables": "270-player evidence matrix & reliability-gated shortlists cleanly separated from point ranks."},
-        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "Tier 1–4 suite (153 tests across 14 modules) + strict isolated data-free CI (18/18 synthetic pass), SHA-256 locks."},
+        {"phase_id": "Phase 7.8", "phase_name": "Clean-Environment Reproducibility & CI", "core_mandate": "Defect fixes, dependency locks & synthetic CI", "key_deliverables": "Historical Phase 7.8 snapshot: Tier 1–4 suite (153 tests across 14 modules) & 18/18 synthetic CI pass, SHA-256 locks (see QA Suite tab for live counts)."},
         {"phase_id": "Phase 7.9", "phase_name": "Executive Release & Research Synthesis", "core_mandate": "Dashboard Clarity Upgrade, Visuals & Final Verification", "key_deliverables": "5 dark-navy publication charts, Research & Evidence deep tables & isolated professional release dashboard."},
         {"phase_id": "Phase 7.10", "phase_name": "Independent PR Audit & Governance Closure", "core_mandate": "Remediate P7-R01..P7-R10 rigorously across code, tests & docs", "key_deliverables": "133/133 final_submission restored bit-identical, live Phase 5 sweeps, nested chronological Tests A–E (0.0), 10-rep parity, strict CI."},
         {"phase_id": "Phase 7.10.11", "phase_name": "Residual Scientific Integrity & Final PR Closure", "core_mandate": "Resolve P7-R11..P7-R16 across legacy OOT, live tests, invariance & Top-K", "key_deliverables": "Gated legacy OOT, stat_utils edge protection, 84/84 invariance + 3/3 neg controls, identity-aware Top-K & live Tier 3 verification."},
@@ -218,7 +218,7 @@ def build_p7_payload(base_data: dict) -> dict:
             {"name": "CROSS_COMPETITION_CALIBRATION_REPORT.md", "desc": "IPL (+6.08) vs Emerging (-10.37) HP residual bias, crossover rho=0.13-0.16, and LOCO.", "scope": "Phase 7.5"},
             {"name": "STATISTICAL_CLAIM_RECONCILIATION.md", "desc": "Paired forecasting baselines (0/36 superiority over Conv SR/Econ), P7-R06 & P7-R07 audit.", "scope": "Phase 7.6 / 7.10.7"},
             {"name": "TACTICAL_ROLE_INTELLIGENCE_REPORT.md", "desc": "270-player observable pace/spin, RHB/LHB & Inn1/Inn2 tactical matchup splits.", "scope": "Phase 7.7"},
-            {"name": "DATA_FREE_CI_VERIFICATION.md & ci.yml", "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (18/18 synthetic pass), 133/133 historical lock.", "scope": "Phase 7.8 / 7.10.9"},
+            {"name": "DATA_FREE_CI_VERIFICATION.md & ci.yml", "desc": "Locked requirements-lock (>=3.12), CRPI_STRICT_DATA_DIR=1 isolation (historical Phase 7.8 snapshot: 18/18 synthetic pass; live counts in QA Suite tab), 133/133 historical lock.", "scope": "Phase 7.8 / 7.10.9"},
             {"name": "LIVE_RESEARCH_EXECUTION_RESULTS.md", "desc": "Residual P7-R11..P7-R16 closure: causal CLI gate, stat_utils edge safeguards, 84/84 invariance, identity Top-K, Tier 1-4 verification.", "scope": "Phase 7.10.11"},
             {"name": "CRPI_V3_8_MASTER_FINAL_REPORT.md / .pdf", "desc": "Locked original competition submission report & 133/133 immutable historical deliverables.", "scope": "Historical Lock"},
         ],
@@ -248,15 +248,33 @@ EXTRA_CSS = """
     .research-layout > *, .research-content, .p7-card, .p7-grid-2 > *, .p7-grid-3 > *, .lab-workspace-grid > *, .hero-section > *, .top-performers-grid > *, .findings-grid > * { min-width: 0; }
     .p7-card, .p7-card code, #artifactLibraryContainer, #artifactLibraryContainer strong, #artifactLibraryContainer div { overflow-wrap: anywhere; word-break: break-word; }
     .p7-artifact-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: rgba(22,34,61,0.35); border: 1px solid var(--border-subtle); border-radius: 6px; }
+    /* C4-R01 Responsive Layout Containment (Zero global overflow-x:hidden) */
+    .app-container, .page-destination, .hero-section, .hero-visual-card, .top-performers-panel, .scatter-plot-card, .comparison-card, .lab-table-container, .filter-input-group, .player-rank-card, .performer-row { max-width: 100%; min-width: 0; box-sizing: border-box; }
+    .lab-table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .h2h-selectors { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+    .select-input, .text-input, #h2hPlayerA, #h2hPlayerB { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; }
+    .nav-links, .hero-actions, .discipline-pills, .decomp-labels, .player-tags { flex-wrap: wrap; }
+    .pipeline-track { flex-wrap: wrap; gap: 10px; }
     @media (max-width: 900px) {
       .p7-grid-2, .p7-grid-3 { grid-template-columns: 1fr; }
       .nav-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
       .nav-links { flex-wrap: wrap; gap: 4px; }
       .nav-controls { width: 100%; justify-content: flex-end; }
+      .player-rank-card { grid-template-columns: 1fr !important; gap: 12px; align-items: flex-start; }
+      .component-decomp-wrap { width: 100% !important; min-width: 0 !important; }
+      .h2h-selectors { grid-template-columns: 1fr; }
+      .vs-badge { justify-self: center; }
+      .lab-filters-panel, .filter-controls-bar { grid-template-columns: 1fr !important; flex-direction: column !important; align-items: stretch !important; }
+      .pipeline-stages, .glance-grid { grid-template-columns: repeat(2, 1fr) !important; }
     }
     @media (max-width: 768px) {
       .main-content, .page-destination, .research-layout, .research-sidebar, .research-content { max-width: 100%; min-width: 0; }
-      .principal-stats-grid, .findings-grid { grid-template-columns: 1fr; }
+      .principal-stats-grid, .findings-grid, .pipeline-stages, .glance-grid { grid-template-columns: 1fr !important; }
+      .pipeline-node, .glance-card { min-width: 0; max-width: 100%; }
+      .performer-row { grid-template-columns: auto minmax(0, 1fr) auto !important; flex-wrap: wrap; gap: 8px; }
+      .performer-tier-badge, .performer-metric { justify-self: start; }
+      .app-container { padding: 16px 14px 40px; }
+      .hero-content, .hero-visual-card { padding: 18px; }
       .profile-drawer { width: 100vw; max-width: 100vw; }
       canvas { max-width: 100%; }
     }
@@ -538,6 +556,8 @@ def main():
         else f"{ts['collected_total']} collected ({ts['synthetic_ci_collected']} synthetic CI; run pytest to verify)"
     )
     html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', f'<div class="glance-sub">{glance_txt}</div>')
+    html = html.replace('<option value="unconditional_retention_prob">Retention Probability</option>', '<option value="unconditional_retention_prob">Phase 7.3 DR-BA Retention %</option>')
+    html = html.replace('<th onclick="sortTableBy(\'unconditional_retention_prob\')">Retention %</th>', '<th onclick="sortTableBy(\'unconditional_retention_prob\')">DR-BA Ret % (P7.3)</th><th>Hist. P6.2.3 Ret</th>')
 
     # Update Overview 4 Key Analytical Findings cards cleanly with honest Phase 7 truth
     old_findings_start = '<div class="findings-grid">'
@@ -607,6 +627,335 @@ def main():
     assert "    const D = window.CRPI_DATA;" in html, "CRPI_DATA const anchor missing"
     p7_script_inject = f"    window.CRPI_P7 = {json.dumps(p7)};\n"
     html = html.replace("    const D = window.CRPI_DATA;", p7_script_inject + "    const D = window.CRPI_DATA;\n    const P7 = (window.CRPI_P7 || {});", 1)
+
+    # Upgrade renderOverviewPerformers, Batting/Bowling Cards, Lab Table, H2H Comparison, ResearchData, and openPlayerProfile cleanly
+    perf_start = html.index("    function renderOverviewPerformers() {")
+    r_start = html.index("    function renderResearchData() {")
+    new_ui_renderers = r"""    function fmtSigned(v, d=1, suffix='') {
+      const n = Number(v);
+      if (v === null || v === undefined || !Number.isFinite(n)) return 'N/A';
+      const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+      return `${sign}${Math.abs(n).toFixed(d)}${suffix}`;
+    }
+
+    function getP7Extra(p, disc) {
+      const discCap = String(disc || p.discipline || '').toLowerCase().startsWith('bat') ? 'Batting' : 'Bowling';
+      return (P7.player_extra && P7.player_extra[`${discCap}|${p.player_id}`]) ? P7.player_extra[`${discCap}|${p.player_id}`] : null;
+    }
+
+    function getPrimaryDrRet(p, disc) {
+      const ex = getP7Extra(p, disc);
+      if (ex && ex.dr_ba_uncond_top10_pct !== null && ex.dr_ba_uncond_top10_pct !== undefined && Number.isFinite(Number(ex.dr_ba_uncond_top10_pct))) {
+        return Number(ex.dr_ba_uncond_top10_pct);
+      }
+      return Number(p.unconditional_retention_prob) * 100;
+    }
+
+    function renderOverviewPerformers() {
+      const bList = document.getElementById('overviewBattingList');
+      const wList = document.getElementById('overviewBowlingList');
+
+      const batPlayers = overviewBattingExpanded ? D.top10_batters : D.top10_batters.slice(0, 5);
+      const bowlPlayers = overviewBowlingExpanded ? D.top10_bowlers : D.top10_bowlers.slice(0, 5);
+
+      bList.innerHTML = batPlayers.map(p => `
+        <div class="performer-row" onclick="openPlayerProfile('${p.player_id}', 'batting')">
+          <div class="performer-rank ${p.qualified_rank === 1 ? 'rank-1' : (p.qualified_rank <= 3 ? 'rank-2' : '')}">${p.qualified_rank}</div>
+          <div class="performer-identity">
+            <div class="performer-name">${p.player_name}</div>
+            <div class="performer-role">${p.role}</div>
+          </div>
+          <div class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}" title="Historical Phase 6.2.3 Tier">${p.reliability_tier} (Hist. P6.2.3)</div>
+          <div class="performer-metric">
+            <div class="metric-main tabular">${fmtSigned(p.delta_sr, 1, ' SR')}</div>
+            <div class="metric-sub tabular">${p.hp_balls} balls</div>
+          </div>
+          <div class="performer-score-badge">
+            <div class="score-number tabular">${p.crpi_score.toFixed(2)}</div>
+            <div class="score-label">CRPI</div>
+          </div>
+        </div>
+      `).join('');
+
+      wList.innerHTML = bowlPlayers.map(p => `
+        <div class="performer-row" onclick="openPlayerProfile('${p.player_id}', 'bowling')">
+          <div class="performer-rank ${p.qualified_rank === 1 ? 'rank-1' : (p.qualified_rank <= 3 ? 'rank-2' : '')}">${p.qualified_rank}</div>
+          <div class="performer-identity">
+            <div class="performer-name">${p.player_name}</div>
+            <div class="performer-role">${p.role}</div>
+          </div>
+          <div class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}" title="Historical Phase 6.2.3 Tier">${p.reliability_tier} (Hist. P6.2.3)</div>
+          <div class="performer-metric">
+            <div class="metric-main tabular">${fmtSigned(p.delta_econ, 2, ' RPO')}</div>
+            <div class="metric-sub tabular">${p.hp_balls} balls</div>
+          </div>
+          <div class="performer-score-badge">
+            <div class="score-number tabular">${p.crpi_score.toFixed(2)}</div>
+            <div class="score-label">CRPI</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleOverviewBatting() {
+      overviewBattingExpanded = !overviewBattingExpanded;
+      document.getElementById('btnToggleBattingExpand').innerText = overviewBattingExpanded ? 'Show Top 5 Batters ↑' : 'Show Full Top 10 Batters ↓';
+      renderOverviewPerformers();
+    }
+
+    function toggleOverviewBowling() {
+      overviewBowlingExpanded = !overviewBowlingExpanded;
+      document.getElementById('btnToggleBowlingExpand').innerText = overviewBowlingExpanded ? 'Show Top 5 Bowlers ↑' : 'Show Full Top 10 Bowlers ↓';
+      renderOverviewPerformers();
+    }
+
+    function renderBattingCards() {
+      const container = document.getElementById('battingRankingCards');
+      container.innerHTML = D.top10_batters.map(p => {
+        const drRet = getPrimaryDrRet(p, 'batting');
+        const histRet = p.unconditional_retention_prob * 100;
+        return `
+        <div class="player-rank-card" onclick="openPlayerProfile('${p.player_id}', 'batting')">
+          <div class="rank-box ${p.qualified_rank === 1 ? 'r1' : ''}">#${p.qualified_rank}</div>
+          <div class="player-main-info">
+            <div class="player-name-large">${p.player_name}</div>
+            <div class="player-tags">
+              <span class="role-badge">${p.role}</span>
+              <span class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}">${p.reliability_tier} (Hist. P6.2.3)</span>
+            </div>
+          </div>
+          <div class="component-decomp-wrap">
+            <div class="decomp-labels">
+              <span>Impact: <strong>${fmtSigned(p.impact_rate, 1)}</strong></span>
+              <span>Resilience: <strong>${fmtSigned(p.delta_sr, 1, ' SR')}</strong></span>
+              <span>MAD: <strong>${p.mad.toFixed(1)}</strong></span>
+            </div>
+            <div class="decomp-bar">
+              <div class="bar-seg-impact" style="width: 60%;"></div>
+              <div class="bar-seg-resilience" style="width: 25%;"></div>
+              <div class="bar-seg-repeatability" style="width: 15%;"></div>
+            </div>
+          </div>
+          <div class="player-stat-col">
+            <div class="p-stat-val tabular">${p.hp_balls} HP Balls (${p.hp_matches}m)</div>
+            <div class="p-stat-lbl">DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
+          </div>
+          <div class="crpi-score-badge">
+            <div class="crpi-score-val tabular">${p.crpi_score.toFixed(2)}</div>
+            <div class="crpi-score-lbl">Model C</div>
+          </div>
+          <div class="action-arrow">Inspect Dossier →</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderBowlingCards() {
+      const container = document.getElementById('bowlingRankingCards');
+      container.innerHTML = D.top10_bowlers.map(p => {
+        const drRet = getPrimaryDrRet(p, 'bowling');
+        const histRet = p.unconditional_retention_prob * 100;
+        return `
+        <div class="player-rank-card" onclick="openPlayerProfile('${p.player_id}', 'bowling')">
+          <div class="rank-box ${p.qualified_rank === 1 ? 'r1' : ''}">#${p.qualified_rank}</div>
+          <div class="player-main-info">
+            <div class="player-name-large">${p.player_name}</div>
+            <div class="player-tags">
+              <span class="role-badge">${p.role}</span>
+              <span class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}">${p.reliability_tier} (Hist. P6.2.3)</span>
+            </div>
+          </div>
+          <div class="component-decomp-wrap">
+            <div class="decomp-labels">
+              <span>Impact: <strong>${fmtSigned(p.impact_rate, 1)}</strong></span>
+              <span>Resilience: <strong>${fmtSigned(p.delta_econ, 2, ' RPO')}</strong></span>
+              <span>MAD: <strong>${p.mad.toFixed(1)}</strong></span>
+            </div>
+            <div class="decomp-bar">
+              <div class="bar-seg-impact" style="width: 60%; background:var(--rr-blue-light);"></div>
+              <div class="bar-seg-resilience" style="width: 25%; background:var(--tier-high);"></div>
+              <div class="bar-seg-repeatability" style="width: 15%; background:var(--gold-rank1);"></div>
+            </div>
+          </div>
+          <div class="player-stat-col">
+            <div class="p-stat-val tabular">${p.hp_balls} HP Balls (${p.hp_matches}m)</div>
+            <div class="p-stat-lbl">DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist. P6.2.3: ${histRet.toFixed(1)}%</div>
+          </div>
+          <div class="crpi-score-badge" style="background:rgba(14,165,233,0.08); border-color:rgba(14,165,233,0.25);">
+            <div class="crpi-score-val tabular">${p.crpi_score.toFixed(2)}</div>
+            <div class="crpi-score-lbl" style="color:var(--rr-blue-light);">Model C</div>
+          </div>
+          <div class="action-arrow">Inspect Dossier →</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    let filteredPlayers = [];
+
+    function initPlayerLab() {
+      populateLabRoleDropdown();
+      populateH2HDropdowns();
+      applyLabFilters();
+      updateH2HComparison();
+    }
+
+    function populateLabRoleDropdown() {
+      const select = document.getElementById('labRoleSelect');
+      const roles = new Set([...D.batters.map(b => b.role), ...D.bowlers.map(w => w.role)]);
+      roles.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r;
+        opt.innerText = r;
+        select.appendChild(opt);
+      });
+    }
+
+    function setLabDiscipline(disc) {
+      labDiscipline = disc;
+      document.querySelectorAll('.disc-pill').forEach(el => {
+        el.classList.toggle('active', el.dataset.disc === disc);
+      });
+      applyLabFilters();
+    }
+
+    function applyLabFilters() {
+      const query = document.getElementById('labSearchInput').value.toLowerCase().trim();
+      const roleFilter = document.getElementById('labRoleSelect').value;
+      const tierFilter = document.getElementById('labTierSelect').value;
+      labSortCol = document.getElementById('labSortSelect').value;
+
+      let list = [];
+      if (labDiscipline === 'batting' || labDiscipline === 'all') {
+        list = list.concat(D.batters.map(p => ({ ...p, discipline: 'Batting' })));
+      }
+      if (labDiscipline === 'bowling' || labDiscipline === 'all') {
+        list = list.concat(D.bowlers.map(p => ({ ...p, discipline: 'Bowling' })));
+      }
+
+      filteredPlayers = list.filter(p => {
+        if (query && !p.player_name.toLowerCase().includes(query)) return false;
+        if (roleFilter !== 'all' && p.role !== roleFilter) return false;
+        if (tierFilter !== 'all' && p.reliability_tier !== tierFilter) return false;
+        return true;
+      });
+
+      filteredPlayers.sort((a, b) => {
+        if (labSortCol === 'unconditional_retention_prob') {
+          return getPrimaryDrRet(b, b.discipline) - getPrimaryDrRet(a, a.discipline);
+        }
+        let va = a[labSortCol];
+        let vb = b[labSortCol];
+        if (labSortCol === 'mad') return va - vb;
+        return vb - va;
+      });
+
+      renderLabTable();
+      drawPlayerScatterCanvas();
+    }
+
+    function renderLabTable() {
+      const tbody = document.getElementById('labTableBody');
+      const countEl = document.getElementById('labTableCount');
+      countEl.innerText = `Showing ${filteredPlayers.length} Records (${labDiscipline.toUpperCase()})`;
+
+      const displayList = filteredPlayers.slice(0, 50);
+
+      tbody.innerHTML = displayList.map(p => {
+        const drRet = getPrimaryDrRet(p, p.discipline);
+        const histRet = p.unconditional_retention_prob * 100;
+        const resTxt = p.delta_sr !== undefined ? fmtSigned(p.delta_sr, 1, ' SR') : fmtSigned(p.delta_econ, 2, ' RPO');
+        const resVal = p.delta_sr !== undefined ? p.delta_sr : p.delta_econ;
+        return `
+        <tr onclick="openPlayerProfile('${p.player_id}', '${p.discipline.toLowerCase()}')">
+          <td class="tabular"><strong>#${p.qualified_rank}</strong></td>
+          <td style="font-weight:700; color:#FFFFFF;">${p.player_name}</td>
+          <td><span class="role-badge" style="color:${p.discipline === 'Batting' ? 'var(--rr-pink-light)' : 'var(--rr-blue-light)'};">${p.discipline}</span></td>
+          <td>${p.role}</td>
+          <td class="tabular" style="font-weight:700; color:#FFFFFF;">${p.crpi_score.toFixed(2)}</td>
+          <td class="tabular">${p.hp_balls} b</td>
+          <td class="tabular" style="color:${resVal >= 0 ? 'var(--tier-high)' : 'var(--text-muted)'};">${resTxt}</td>
+          <td class="tabular">${p.mad.toFixed(1)}</td>
+          <td class="tabular"><strong>${drRet.toFixed(1)}%</strong></td>
+          <td class="tabular" style="color:var(--text-muted);">${histRet.toFixed(1)}%</td>
+          <td><span class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}">${p.reliability_tier} (Hist. P6.2.3)</span></td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    function sortTableBy(col) {
+      if (labSortCol === col) {
+        labSortAsc = !labSortAsc;
+      } else {
+        labSortCol = col;
+        labSortAsc = false;
+      }
+      applyLabFilters();
+    }
+
+    function populateH2HDropdowns() {
+      const selA = document.getElementById('h2hPlayerA');
+      const selB = document.getElementById('h2hPlayerB');
+      const allP = [...D.batters.map(p => ({ ...p, tag: '[BAT]' })), ...D.bowlers.map(p => ({ ...p, tag: '[BOWL]' }))];
+      allP.forEach(p => {
+        const optA = document.createElement('option');
+        optA.value = p.player_id + '|' + (p.tag.includes('BAT') ? 'batting' : 'bowling');
+        optA.innerText = `${p.tag} #${p.qualified_rank} ${p.player_name} (${p.crpi_score.toFixed(2)})`;
+        const optB = optA.cloneNode(true);
+        selA.appendChild(optA);
+        selB.appendChild(optB);
+      });
+      selA.selectedIndex = 0;
+      selB.selectedIndex = 1;
+    }
+
+    function updateH2HComparison() {
+      const valA = document.getElementById('h2hPlayerA').value.split('|');
+      const valB = document.getElementById('h2hPlayerB').value.split('|');
+      const pA = (valA[1] === 'batting' ? D.batters : D.bowlers).find(x => x.player_id == valA[0]);
+      const pB = (valB[1] === 'batting' ? D.batters : D.bowlers).find(x => x.player_id == valB[0]);
+      if (!pA || !pB) return;
+
+      const drA = getPrimaryDrRet(pA, valA[1]);
+      const drB = getPrimaryDrRet(pB, valB[1]);
+      const histA = pA.unconditional_retention_prob * 100;
+      const histB = pB.unconditional_retention_prob * 100;
+      const resA = pA.delta_sr !== undefined ? pA.delta_sr : pA.delta_econ;
+      const resB = pB.delta_sr !== undefined ? pB.delta_sr : pB.delta_econ;
+
+      const container = document.getElementById('h2hMetricsContainer');
+      const metrics = [
+        { label: 'CRPI Score', a: pA.crpi_score.toFixed(2), b: pB.crpi_score.toFixed(2), win: pA.crpi_score > pB.crpi_score ? 'a' : 'b' },
+        { label: 'HP Sample (Balls)', a: pA.hp_balls, b: pB.hp_balls, win: pA.hp_balls > pB.hp_balls ? 'a' : 'b' },
+        { label: 'Situational Impact', a: fmtSigned(pA.impact_rate, 1), b: fmtSigned(pB.impact_rate, 1), win: pA.impact_rate > pB.impact_rate ? 'a' : 'b' },
+        { label: 'Role Resilience', a: pA.delta_sr !== undefined ? fmtSigned(resA, 1, ' SR') : fmtSigned(resA, 2, ' RPO'), b: pB.delta_sr !== undefined ? fmtSigned(resB, 1, ' SR') : fmtSigned(resB, 2, ' RPO'), win: resA > resB ? 'a' : 'b' },
+        { label: 'Repeatability MAD', a: pA.mad.toFixed(1), b: pB.mad.toFixed(1), win: pA.mad < pB.mad ? 'a' : 'b' },
+        { label: 'DR-BA Ret (P7.3)', a: drA.toFixed(1) + '%', b: drB.toFixed(1) + '%', win: drA > drB ? 'a' : 'b' },
+        { label: 'Hist. P6.2.3 Ret', a: histA.toFixed(1) + '%', b: histB.toFixed(1) + '%', win: histA > histB ? 'a' : 'b' }
+      ];
+
+      container.innerHTML = metrics.map(m => `
+        <div class="h2h-metric-row">
+          <div class="h2h-val val-left tabular" style="color:${m.win === 'a' ? 'var(--tier-high)' : 'var(--text-secondary)'};">${m.a}</div>
+          <div class="h2h-lbl">${m.label}</div>
+          <div class="h2h-val val-right tabular" style="color:${m.win === 'b' ? 'var(--tier-high)' : 'var(--text-secondary)'};">${m.b}</div>
+        </div>
+      `).join('');
+    }
+
+    function switchResearchTab(tabId) {
+      switchNav('research');
+      document.querySelectorAll('.research-tab-link').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('onclick').includes(tabId));
+      });
+      document.querySelectorAll('.tech-sub-section').forEach(el => {
+        el.classList.toggle('active', el.id === tabId);
+      });
+    }
+
+"""
+    html = html[:perf_start] + new_ui_renderers + html[r_start:]
 
     # Upgrade renderResearchData, openPlayerProfile, drawHeroPressureCanvas, drawPlayerScatterCanvas cleanly
     r_start = html.index("    function renderResearchData() {")
@@ -801,10 +1150,88 @@ def main():
 """
     html = html[:r_start] + new_render_research + html[r_end:]
 
-    # Upgrade openPlayerProfile to include Phase 7.3 Dynamic-Role & Phase 7.7 Tactical Splits
-    op_anchor = "      document.getElementById('profileDrawerOverlay').classList.add('active');"
-    p7_drawer_block = """      const discCap = discipline === 'batting' ? 'Batting' : 'Bowling';
-      const ex = (P7.player_extra && P7.player_extra[`${discCap}|${p.player_id}`]) ? P7.player_extra[`${discCap}|${p.player_id}`] : null;
+    # Upgrade openPlayerProfile to fix signed formatting, DR-BA primary vs Historical P6.2.3 uncertainty, and Phase 7.7 tactical splits
+    op_start = html.index("    function openPlayerProfile(playerId, discipline) {")
+    op_end = html.index("    function closeProfileDrawer(e) {")
+    new_open_profile = r"""    function openPlayerProfile(playerId, discipline) {
+      const pool = discipline === 'batting' ? D.batters : D.bowlers;
+      const p = pool.find(x => x.player_id == playerId);
+      if (!p) return;
+
+      const discCap = discipline === 'batting' ? 'Batting' : 'Bowling';
+      const ex = getP7Extra(p, discipline);
+      const drRet = getPrimaryDrRet(p, discipline);
+      const histRet = p.unconditional_retention_prob * 100;
+
+      document.getElementById('drawerBadges').innerHTML = `
+        <span class="role-badge" style="background:rgba(233,30,99,0.15); color:var(--rr-pink-light);">${p.role}</span>
+        <span class="performer-tier-badge tier-${p.reliability_tier.replace(/ /g, '-')}">${p.reliability_tier} (Hist. P6.2.3)</span>
+        <span style="font-size:11px; font-weight:700; color:#FFFFFF;">Rank #${p.qualified_rank}</span>
+      `;
+      document.getElementById('drawerPlayerName').innerText = p.player_name;
+      document.getElementById('drawerPlayerSub').innerText = `${discipline.toUpperCase()} DISCIPLINE • PLAYER ID: ${p.player_id} • HP DELIVERIES: ${p.hp_balls}`;
+
+      const body = document.getElementById('drawerBody');
+      body.innerHTML = `
+        <div style="background:rgba(22,34,61,0.6); border:1px solid var(--border-medium); border-radius:12px; padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Model C CRPI Score</div>
+            <div style="font-size:36px; font-weight:800; color:#FFFFFF;" class="tabular">${p.crpi_score.toFixed(2)}</div>
+            <div style="font-size:11.5px; color:var(--text-secondary);">Raw: ${p.crpi_raw.toFixed(2)} • Shrunk (kp=5.0): ${p.crpi_shrunk.toFixed(2)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; font-weight:700; color:var(--rr-pink-light); text-transform:uppercase;">Phase 7.3 DR-BA Retention</div>
+            <div style="font-size:24px; font-weight:800; color:var(--tier-high);" class="tabular">${drRet.toFixed(1)}%</div>
+            <div style="font-size:11px; color:var(--text-muted);">Hist. P6.2.3: ${histRet.toFixed(1)}% (Cond: ${(p.conditional_retention_prob * 100).toFixed(1)}%, ${p.top10_appearances}/${p.evaluations})</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(11,17,32,0.8); border:1px solid var(--border-subtle); border-radius:10px; padding:16px;">
+          <div style="font-size:12px; font-weight:700; color:#FFFFFF; margin-bottom:12px; text-transform:uppercase;">Score Component Decomposition</div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; text-align:center;">
+            <div style="background:rgba(22,34,61,0.4); padding:10px; border-radius:6px;">
+              <div style="font-size:10px; color:var(--text-muted); font-weight:700;">IMPACT (60%)</div>
+              <div style="font-size:16px; font-weight:700; color:var(--rr-pink-light);" class="tabular">${fmtSigned(p.impact_rate, 1)}</div>
+              <div style="font-size:10px; color:var(--text-dim);">Z = ${fmtSigned(p.z_impact, 2)}</div>
+            </div>
+            <div style="background:rgba(22,34,61,0.4); padding:10px; border-radius:6px;">
+              <div style="font-size:10px; color:var(--text-muted); font-weight:700;">RESILIENCE (20%)</div>
+              <div style="font-size:16px; font-weight:700; color:var(--rr-blue-light);" class="tabular">
+                ${p.delta_sr !== undefined ? fmtSigned(p.delta_sr, 1, ' SR') : fmtSigned(p.delta_econ, 2, ' RPO')}
+              </div>
+              <div style="font-size:10px; color:var(--text-dim);">Z = ${fmtSigned(p.z_resilience, 2)}</div>
+            </div>
+            <div style="background:rgba(22,34,61,0.4); padding:10px; border-radius:6px;">
+              <div style="font-size:10px; color:var(--text-muted); font-weight:700;">REPEATABILITY (-20%)</div>
+              <div style="font-size:16px; font-weight:700; color:var(--tier-high);" class="tabular">${p.mad.toFixed(1)} MAD</div>
+              <div style="font-size:10px; color:var(--text-dim);">Z = ${fmtSigned(p.z_mad, 2)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(11,17,32,0.8); border:1px solid var(--border-subtle); border-radius:10px; padding:16px;">
+          <div style="font-size:12px; font-weight:700; color:#FFFFFF; margin-bottom:10px; text-transform:uppercase;">Historical Phase 6.2.3 Fixed-Role Bootstrap (1,000 Reps)</div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; margin-bottom:8px;">
+            <span>Median Rank: <strong style="color:#FFFFFF;">#${p.median_rank.toFixed(1)}</strong></span>
+            <span>90% CI: <strong>[${p.rank_ci_90_low.toFixed(0)}, ${p.rank_ci_90_high.toFixed(0)}]</strong></span>
+            <span>95% CI: <strong>[${p.rank_ci_95_low.toFixed(0)}, ${p.rank_ci_95_high.toFixed(0)}]</strong></span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.4;">
+            Std Error of Rank: <strong>${p.std_rank.toFixed(1)}</strong> • Std Error of Score: <strong>${p.std_score.toFixed(2)}</strong> • Failed qualification draws: <strong>${p.failed_iterations}</strong>/1,000.
+          </div>
+        </div>
+
+        <div style="background:rgba(11,17,32,0.8); border:1px solid var(--border-subtle); border-radius:10px; padding:16px;">
+          <div style="font-size:12px; font-weight:700; color:#FFFFFF; margin-bottom:10px; text-transform:uppercase;">Situational Sample &amp; Match Leverage</div>
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; font-size:12px;">
+            <div>High-Pressure Balls: <strong>${p.hp_balls}</strong></div>
+            <div>High-Pressure Matches: <strong>${p.hp_matches}</strong></div>
+            <div>${p.delta_sr !== undefined ? 'HP Strike Rate: <strong>' + p.hp_sr.toFixed(1) + '</strong>' : 'HP Economy: <strong>' + p.hp_econ.toFixed(2) + '</strong>'}</div>
+            <div>${p.delta_sr !== undefined ? 'Base Expected SR: <strong>' + p.base_sr_adj.toFixed(1) + '</strong>' : 'Base Expected Econ: <strong>' + p.base_econ_adj.toFixed(2) + '</strong>'}</div>
+          </div>
+        </div>
+      `;
+
       if (ex) {
         const mALbl = discCap === 'Batting' ? 'vs Pace HP Impact' : 'vs RHB HP Impact';
         const mBLbl = discCap === 'Batting' ? 'vs Spin HP Impact' : 'vs LHB HP Impact';
@@ -822,15 +1249,17 @@ def main():
             <div style="font-size:12px; font-weight:700; color:#38BDF8; margin-bottom:10px; text-transform:uppercase;">Phase 7.7 Observable Matchup &amp; Phase Intelligence (${ex.handed_or_style || 'N/A'})</div>
             <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:12px;">
               <div>Phase Mix: <strong>PP ${_fmt(ex.pp_share_pct)}% • Mid ${_fmt(ex.mid_share_pct)}% • Death ${_fmt(ex.death_share_pct)}%</strong></div>
-              <div>Setting vs Chasing: <strong>Inn1 ${_fmt(ex.inn1_impact)} • Inn2 ${_fmt(ex.inn2_impact)}</strong></div>
-              <div>${mALbl}: <strong>${_fmt(ex.vs_pace_or_rhb_impact)}</strong> (${rateUnit} ${_fmt(ex.vs_pace_or_rhb_rate)} / ${ex.vs_pace_or_rhb_balls}b)</div>
-              <div>${mBLbl}: <strong>${_fmt(ex.vs_spin_or_lhb_impact)}</strong> (${rateUnit} ${_fmt(ex.vs_spin_or_lhb_rate)} / ${ex.vs_spin_or_lhb_balls}b)</div>
+              <div>Setting vs Chasing: <strong>Inn1 ${fmtSigned(ex.inn1_impact, 1)} • Inn2 ${fmtSigned(ex.inn2_impact, 1)}</strong></div>
+              <div>${mALbl}: <strong>${fmtSigned(ex.vs_pace_or_rhb_impact, 1)}</strong> (${rateUnit} ${_fmt(ex.vs_pace_or_rhb_rate)} / ${ex.vs_pace_or_rhb_balls}b)</div>
+              <div>${mBLbl}: <strong>${fmtSigned(ex.vs_spin_or_lhb_impact, 1)}</strong> (${rateUnit} ${_fmt(ex.vs_spin_or_lhb_rate)} / ${ex.vs_spin_or_lhb_balls}b)</div>
             </div>
           </div>`;
       }
-      document.getElementById('profileDrawerOverlay').classList.add('active');"""
-    assert op_anchor in html
-    html = html.replace(op_anchor, p7_drawer_block, 1)
+      document.getElementById('profileDrawerOverlay').classList.add('active');
+    }
+
+"""
+    html = html[:op_start] + new_open_profile + html[op_end:]
 
     # Upgrade Hero Canvas (true 270-player real scatter plot instead of evenly-spaced schematic dots) + interactive Player Lab Scatter hover/click!
     canvas_start = html.index("    function drawHeroPressureCanvas() {")
@@ -963,7 +1392,9 @@ def main():
             tip.style.display = 'block';
             tip.style.left = Math.min(window.innerWidth - 200, ev.clientX + 12) + 'px';
             tip.style.top = Math.max(8, ev.clientY - 10) + 'px';
-            tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b • Ret ${(p.unconditional_retention_prob*100).toFixed(1)}%`;
+            const drRet = getPrimaryDrRet(p, p.discipline);
+            const histRet = p.unconditional_retention_prob * 100;
+            tip.innerHTML = `<strong>#${p.qualified_rank} ${p.player_name}</strong><br/><span style="color:#94A3B8;">${p.discipline} • ${p.role}</span><br/>CRPI: <strong>${p.crpi_score.toFixed(2)}</strong> • ${p.hp_balls}b<br/>DR-BA Ret: <strong>${drRet.toFixed(1)}%</strong> • Hist P6.2.3: ${histRet.toFixed(1)}%`;
             cvs.style.cursor = 'pointer';
           } else if (tip) {
             tip.style.display = 'none';
