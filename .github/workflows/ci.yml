@@ -56,13 +56,13 @@ jobs:
                    "$ISO_WS/crpi_v38/tests" \
                    "$EMPTY_DATA"
 
-          cp pyproject.toml requirements-lock.txt "$ISO_WS/"
+          cp pyproject.toml requirements.txt requirements-lock.txt "$ISO_WS/"
           cp -r crpi_v38/src "$ISO_WS/crpi_v38/src"
           cp crpi_v38/research/phase_7/mathematical_audit/independent_reference.py "$ISO_WS/crpi_v38/research/phase_7/mathematical_audit/"
           cp crpi_v38/research/phase_7/forecasting/chronological_forecasting.py "$ISO_WS/crpi_v38/research/phase_7/forecasting/"
           cp crpi_v38/research/phase_7/tactical_intelligence/run_phase7_7_tactical_intelligence.py "$ISO_WS/crpi_v38/research/phase_7/tactical_intelligence/"
           cp crpi_v38/research/phase_7/uncertainty/benchmark_phase7_3_bootstrap.py "$ISO_WS/crpi_v38/research/phase_7/uncertainty/"
-          cp crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py crpi_v38/tests/test_phase7_10_11_residual_integrity.py crpi_v38/tests/test_stage1_closure_regression.py crpi_v38/tests/test_stage2_temporal_forecasting.py "$ISO_WS/crpi_v38/tests/"
+          cp crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py crpi_v38/tests/test_phase7_10_11_residual_integrity.py crpi_v38/tests/test_phase7_research_verification.py crpi_v38/tests/test_stage1_closure_regression.py crpi_v38/tests/test_stage2_temporal_forecasting.py crpi_v38/tests/test_stage3_isolation_integrity_packaging.py "$ISO_WS/crpi_v38/tests/"
 
           cd "$ISO_WS"
           export CRPI_DATA_DIR="$EMPTY_DATA"
@@ -77,4 +77,4 @@ jobs:
           except FileNotFoundError as exc:
               print('Verified strict data isolation:', exc)
           "
-          python -m pytest crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py crpi_v38/tests/test_phase7_10_11_residual_integrity.py crpi_v38/tests/test_stage1_closure_regression.py crpi_v38/tests/test_stage2_temporal_forecasting.py -m synthetic_ci -v --tb=short
+          python -m pytest crpi_v38/tests/test_cricket_arithmetic.py crpi_v38/tests/test_phase7_synthetic_ci.py crpi_v38/tests/test_phase7_10_11_residual_integrity.py crpi_v38/tests/test_stage1_closure_regression.py crpi_v38/tests/test_stage2_temporal_forecasting.py crpi_v38/tests/test_stage3_isolation_integrity_packaging.py -m synthetic_ci -v --tb=short

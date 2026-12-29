@@ -45,6 +45,7 @@ def main():
 
         copy_files = [
             "pyproject.toml",
+            "requirements.txt",
             "requirements-lock.txt",
             "crpi_v38/research/phase_7/mathematical_audit/independent_reference.py",
             "crpi_v38/research/phase_7/forecasting/chronological_forecasting.py",
@@ -53,8 +54,10 @@ def main():
             "crpi_v38/tests/test_cricket_arithmetic.py",
             "crpi_v38/tests/test_phase7_synthetic_ci.py",
             "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
+            "crpi_v38/tests/test_phase7_research_verification.py",
             "crpi_v38/tests/test_stage1_closure_regression.py",
             "crpi_v38/tests/test_stage2_temporal_forecasting.py",
+            "crpi_v38/tests/test_stage3_isolation_integrity_packaging.py",
         ]
         for rel in copy_files:
             dst = ws / rel
@@ -90,6 +93,7 @@ def main():
                 "crpi_v38/tests/test_phase7_10_11_residual_integrity.py",
                 "crpi_v38/tests/test_stage1_closure_regression.py",
                 "crpi_v38/tests/test_stage2_temporal_forecasting.py",
+                "crpi_v38/tests/test_stage3_isolation_integrity_packaging.py",
                 "-m",
                 "synthetic_ci",
                 "-v",

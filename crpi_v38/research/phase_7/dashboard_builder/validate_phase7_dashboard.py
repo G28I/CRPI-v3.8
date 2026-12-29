@@ -6,7 +6,15 @@ loaded chart images, and saves screenshots for visual inspection.
 """
 
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError as exc:
+    raise SystemExit(
+        "Playwright is not installed. Install optional browser dependencies with:\n"
+        "  python -m pip install playwright>=1.50.0\n"
+        "  python -m playwright install chromium\n"
+        "(On Linux, run: python -m playwright install-deps chromium)"
+    ) from exc
 
 ROOT = Path(__file__).resolve().parents[4]
 DASH_DIR = ROOT / "crpi_v38" / "outputs" / "phase_7" / "professional_release" / "dashboard"
@@ -19,7 +27,15 @@ def main():
     console_errs = []
     page_errs = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        try:
+            browser = p.chromium.launch(headless=True)
+        except Exception as exc:
+            raise RuntimeError(
+                "Failed to launch Playwright Chromium browser. Install Chromium with:\n"
+                "  python -m playwright install chromium\n"
+                "(On Linux, also install OS libraries: python -m playwright install-deps chromium)\n"
+                f"Original error: {exc}"
+            ) from exc
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on("console", lambda msg: console_errs.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errs.append(str(err)))

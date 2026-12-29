@@ -54,6 +54,54 @@ def test_model_c_exact_parity_with_locked_historical_csvs():
     assert (mw["qualified_rank_p"] == mw["qualified_rank_l"]).all()
 
 
+TEXT_ARTIFACT_EXTENSIONS = {".csv", ".html", ".js", ".json", ".md", ".py", ".txt"}
+BINARY_ARTIFACT_EXTENSIONS = {".parquet", ".pdf", ".png", ".pptx"}
+
+# Exact LF-canonicalized SHA-256 checksums for P7-R11 authorized pipeline entry updates
+APPROVED_P7_R11_LF_SHA256 = {
+    "crpi_v38/04_validation_output.py": "bb8e64d15260b72fc085f189305c45f5181c19562e7f7ee8f3d51ecbe7cb7c63",
+    "crpi_v38/05_phase5_validator.py": "7e8f7f21a019d94f2aceba22adac97b22bfc413de5b2982a0c335cc4eb167894",
+}
+
+
+def verify_artifact_checksum_record(fp: Path, expected_sha256: str, rel: str) -> None:
+    """
+    Deterministic cross-platform integrity verifier (C3-03):
+      - Binary files (and any unknown extension) require exact byte-level SHA-256 match.
+      - Approved text extensions match exact byte SHA-256 or pure line-ending canonicalization
+        (LF <-> CRLF), preserving whitespace, BOM, trailing spaces, and final newline.
+      - P7-R11 authorized pipeline edits must match their exact approved LF-canonicalized SHA-256.
+    """
+    assert fp.exists(), f"Locked file missing: {rel}"
+    raw = fp.read_bytes()
+    h_raw = hashlib.sha256(raw).hexdigest()
+    ext = fp.suffix.lower()
+
+    if rel in APPROVED_P7_R11_LF_SHA256:
+        assert h_raw != expected_sha256, f"Expected P7-R11 temporal closure edit in {rel}"
+        h_lf = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+        assert h_lf == APPROVED_P7_R11_LF_SHA256[rel], (
+            f"Unauthorized modification to P7-R11 exception {rel}: LF sha256 {h_lf} != {APPROVED_P7_R11_LF_SHA256[rel]}"
+        )
+        return
+
+    if ext in TEXT_ARTIFACT_EXTENSIONS:
+        if h_raw == expected_sha256:
+            return
+        lf_bytes = raw.replace(b"\r\n", b"\n")
+        crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+        h_lf = hashlib.sha256(lf_bytes).hexdigest()
+        h_crlf = hashlib.sha256(crlf_bytes).hexdigest()
+        assert expected_sha256 in (h_raw, h_lf, h_crlf), (
+            f"Immutable text artifact modified unexpectedly: {rel} "
+            f"(raw={h_raw}, lf={h_lf}, expected={expected_sha256})"
+        )
+    else:
+        assert h_raw == expected_sha256, (
+            f"Immutable binary artifact modified unexpectedly: {rel} (got={h_raw}, expected={expected_sha256})"
+        )
+
+
 @pytest.mark.tier4_artifact_integrity
 def test_historical_submission_immutability_checksums():
     """Verify raw data, processed parquets, pipeline scripts, and ALL 133 final_submission files remain unaltered."""
@@ -61,32 +109,27 @@ def test_historical_submission_immutability_checksums():
     assert chk_path.exists(), "HISTORICAL_SUBMISSION_CHECKSUMS.csv missing"
     chk = pd.read_csv(chk_path)
 
-    # All historical categories (including final_submission/dashboard/*) are strictly immutable vs 585ea00,
-    # except P7-R11 authorized closure of legacy contaminated CLI temporal entry points (04_validation_output.py, 05_phase5_validator.py).
-    authorized_p7_r11_pipeline = {
-        "crpi_v38/04_validation_output.py",
-        "crpi_v38/05_phase5_validator.py",
-    }
     immutable_cats = {"raw_data", "processed_data", "pipeline_script", "outputs_root", "final_submission"}
     checked = 0
+    expected_fin_paths = set()
     for _, r in chk.iterrows():
         rel = str(r["path"]).replace("\\", "/")
         cat = str(r["category"])
         if cat in immutable_cats:
             fp = ROOT / rel
-            assert fp.exists(), f"Locked file missing: {rel}"
-            h = hashlib.sha256(fp.read_bytes()).hexdigest()
-            if rel in authorized_p7_r11_pipeline:
-                assert h != r["sha256"], f"Expected P7-R11 temporal closure edit in {rel}"
-                txt = fp.read_text(encoding="utf-8")
-                assert "allow_legacy_contaminated_reproduction=True" in txt and "--legacy-repro" in txt
-            else:
-                assert h == r["sha256"], f"Immutable artifact modified unexpectedly: {rel}"
+            verify_artifact_checksum_record(fp, str(r["sha256"]), rel)
             checked += 1
+            if cat == "final_submission":
+                expected_fin_paths.add(rel)
     assert checked >= 211
 
     fin_files = sorted(p for p in (OUTPUTS_DIR / "final_submission").rglob("*") if p.is_file())
+    actual_fin_paths = {p.relative_to(ROOT).as_posix() for p in fin_files}
     assert len(fin_files) == 133, f"Expected exact 133 historical submission files, found {len(fin_files)}"
+    assert actual_fin_paths == expected_fin_paths, (
+        f"final_submission membership mismatch: missing={expected_fin_paths - actual_fin_paths}, "
+        f"extra={actual_fin_paths - expected_fin_paths}"
+    )
     assert not (OUTPUTS_DIR / "final_submission" / "dashboard" / "charts").exists()
 
 
