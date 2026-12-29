@@ -140,20 +140,37 @@ def main():
         page.wait_for_timeout(120)
         assert page.locator("#labTableBody tr").count() == 270
 
-        # C4-R07: Verify ALL 10 sortable columns (asc & desc) against independent source sorting
+        # C4-R07: Verify ALL 10 sortable columns via actual browser clicks (asc & desc), row order, and visible labels
         sort_cols = [
-            "qualified_rank", "player_name", "discipline", "role", "crpi_score",
-            "hp_balls", "resilience", "mad", "unconditional_retention_prob", "reliability_tier",
+            ("qualified_rank", "Rank"),
+            ("player_name", "Player Name"),
+            ("discipline", "Discipline"),
+            ("role", "Tactical Role"),
+            ("crpi_score", "CRPI Score"),
+            ("hp_balls", "HP Sample"),
+            ("resilience", "Resilience"),
+            ("mad", "Match MAD"),
+            ("unconditional_retention_prob", "DR-BA Ret % (P7.3)"),
+            ("reliability_tier", "Reliability Tier"),
         ]
-        for col in sort_cols:
+        for col, col_label in sort_cols:
             for pass_idx in range(2):
-                page.evaluate(f'sortTableBy("{col}")')
+                page.click(f'.crpi-data-table thead th[onclick*="\'{col}\'"]')
                 dom_ids = page.evaluate("""() => Array.from(document.querySelectorAll('#labTableBody tr')).map(tr => {
                     const oc = tr.getAttribute('onclick') || '';
                     const m = oc.match(/openPlayerProfile\\('([^']+)',\\s*'([^']+)'\\)/);
                     return m ? m[2] + '|' + m[1] : '';
                 })""")
                 is_asc = page.evaluate("() => labSortAsc")
+                sel_val = page.locator("#labSortSelect").input_value()
+                assert sel_val == col, f"Dropdown #labSortSelect={sel_val} != {col}"
+                exp_dir = "Asc ↑" if is_asc else "Desc ↓"
+                count_txt = page.locator("#labTableCount").inner_text()
+                assert f"Sorted by {col_label} ({exp_dir})" in count_txt, f"Missing sort label in '{count_txt}'"
+                active_th_txt = page.locator(f'.crpi-data-table thead th[onclick*="\'{col}\'"]').inner_text()
+                expected_arrow = "↑" if is_asc else "↓"
+                assert active_th_txt.endswith(expected_arrow), f"Header '{active_th_txt}' missing '{expected_arrow}'"
+                assert page.locator('.crpi-data-table thead th[aria-sort]').count() == 1
                 exp_ids = page.evaluate(f"""([col, asc]) => {{
                     const isTxt = ['player_name','discipline','role','reliability_tier'].includes(col);
                     const all = [
@@ -179,28 +196,45 @@ def main():
                     return all.map(p => p.discipline.toLowerCase() + '|' + p.player_id);
                 }}""", [col, is_asc])
                 assert dom_ids == exp_ids, f"Sort mismatch on {col} (asc={is_asc})"
-        # Reset default sort
+        # Reset default sort via dropdown
         page.select_option("#labSortSelect", "crpi_score")
         page.wait_for_timeout(120)
+        assert "Sorted by CRPI Score (Desc ↓)" in page.locator("#labTableCount").inner_text()
 
-        # C4-R08: Negative-control test for missing, null, and NaN DR-BA retention
-        neg_ctrl = page.evaluate("""() => {
-            const miss = getPrimaryDrRet({player_id: -999, unconditional_retention_prob: 0.77}, 'bowling');
-            window.CRPI_P7.player_extra['Bowling|-998'] = {dr_ba_uncond_top10_pct: null};
-            const nul = getPrimaryDrRet({player_id: -998, unconditional_retention_prob: 0.66}, 'bowling');
-            window.CRPI_P7.player_extra['Bowling|-997'] = {dr_ba_uncond_top10_pct: Number.NaN};
-            const nanv = getPrimaryDrRet({player_id: -997, unconditional_retention_prob: 0.55}, 'bowling');
-            delete window.CRPI_P7.player_extra['Bowling|-998'];
-            delete window.CRPI_P7.player_extra['Bowling|-997'];
-            return {
-                miss, nul, nanv,
-                fmtMiss: fmtPctOrNA(miss, 1),
-                fmtNul: fmtPctOrNA(nul, 1),
-                fmtNan: fmtPctOrNA(nanv, 1),
-            };
+        # C4-R08: Test missing, undefined, null, NaN, +Infinity, and -Infinity through the actual rendered player profile
+        rendered_na_checks = page.evaluate("""() => {
+            const orig = Object.assign({}, window.CRPI_P7.player_extra['Bowling|3628']);
+            const cases = [
+                ['missing', () => { delete window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct; }],
+                ['undefined', () => { window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct = undefined; }],
+                ['null', () => { window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct = null; }],
+                ['NaN', () => { window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct = Number.NaN; }],
+                ['+Infinity', () => { window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct = Number.POSITIVE_INFINITY; }],
+                ['-Infinity', () => { window.CRPI_P7.player_extra['Bowling|3628'].dr_ba_uncond_top10_pct = Number.NEGATIVE_INFINITY; }],
+            ];
+            const out = [];
+            for (const [label, mut] of cases) {
+                window.CRPI_P7.player_extra['Bowling|3628'] = Object.assign({}, orig);
+                mut();
+                openPlayerProfile('3628', 'bowling');
+                const txt = document.getElementById('drawerBody').textContent || '';
+                out.push({
+                    label,
+                    hasNA: txt.includes('N/A'),
+                    hasNAPct: txt.includes('N/A%'),
+                    hasDashPct: txt.includes('—%'),
+                    hasHist: txt.includes('Hist. P6.2.3: 23.2%'),
+                });
+            }
+            window.CRPI_P7.player_extra['Bowling|3628'] = orig;
+            closeProfileDrawer();
+            return out;
         }""")
-        assert neg_ctrl["miss"] is None and neg_ctrl["nul"] is None and neg_ctrl["nanv"] is None
-        assert neg_ctrl["fmtMiss"] == "N/A" and neg_ctrl["fmtNul"] == "N/A" and neg_ctrl["fmtNan"] == "N/A"
+        for rc in rendered_na_checks:
+            assert rc["hasNA"], f"Missing N/A in rendered profile for {rc['label']}"
+            assert not rc["hasNAPct"], f"Found trailing % on N/A% for {rc['label']}"
+            assert not rc["hasDashPct"], f"Found trailing % on —% for {rc['label']}"
+            assert rc["hasHist"], f"Historical retention missing for {rc['label']}"
 
         page.fill("#labSearchInput", "Rabada")
         page.wait_for_timeout(250)

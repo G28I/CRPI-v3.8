@@ -556,7 +556,7 @@ def main():
         else f"{ts['collected_total']} collected ({ts['synthetic_ci_collected']} synthetic CI; run pytest to verify)"
     )
     html = html.replace('<div class="glance-sub">136 / 136 tests passed (100%)</div>', f'<div class="glance-sub">{glance_txt}</div>')
-    html = html.replace('<option value="unconditional_retention_prob">Retention Probability</option>', '<option value="unconditional_retention_prob">Phase 7.3 DR-BA Retention %</option>')
+    html = html.replace('<option value="unconditional_retention_prob">Retention Probability</option>', '<option value="unconditional_retention_prob">Phase 7.3 DR-BA Retention %</option>\n            <option value="qualified_rank">Qualified Rank</option>\n            <option value="player_name">Player Name</option>\n            <option value="discipline">Discipline</option>\n            <option value="role">Tactical Role</option>\n            <option value="reliability_tier">Reliability Tier</option>')
     html = html.replace('id="labSortSelect" class="select-input" onchange="applyLabFilters()"', 'id="labSortSelect" class="select-input" onchange="onLabSortSelectChange()"')
     html = html.replace('<th onclick="sortTableBy(\'unconditional_retention_prob\')">Retention %</th>', '<th onclick="sortTableBy(\'unconditional_retention_prob\')">DR-BA Ret % (P7.3)</th><th>Hist. P6.2.3 Ret</th>')
 
@@ -886,7 +886,36 @@ def main():
     function renderLabTable() {
       const tbody = document.getElementById('labTableBody');
       const countEl = document.getElementById('labTableCount');
-      countEl.innerText = `Showing ${filteredPlayers.length} Records (${labDiscipline.toUpperCase()})`;
+      const sortLabels = {
+        qualified_rank: 'Rank',
+        player_name: 'Player Name',
+        discipline: 'Discipline',
+        role: 'Tactical Role',
+        crpi_score: 'CRPI Score',
+        hp_balls: 'HP Sample',
+        resilience: 'Resilience',
+        mad: 'Match MAD',
+        unconditional_retention_prob: 'DR-BA Ret % (P7.3)',
+        reliability_tier: 'Reliability Tier',
+      };
+      const dirLabel = labSortAsc ? 'Asc ↑' : 'Desc ↓';
+      countEl.innerText = `Showing ${filteredPlayers.length} Records (${labDiscipline.toUpperCase()}) • Sorted by ${sortLabels[labSortCol] || labSortCol} (${dirLabel})`;
+
+      document.querySelectorAll('.crpi-data-table thead th[onclick^="sortTableBy"]').forEach(th => {
+        if (!th.dataset.baseLabel) {
+          th.dataset.baseLabel = th.innerText.replace(/\s*[↑↓]$/, '').trim();
+        }
+        const oc = th.getAttribute('onclick') || '';
+        const m = oc.match(/sortTableBy\('([^']+)'\)/);
+        const col = m ? m[1] : '';
+        if (col === labSortCol) {
+          th.innerText = `${th.dataset.baseLabel} ${labSortAsc ? '↑' : '↓'}`;
+          th.setAttribute('aria-sort', labSortAsc ? 'ascending' : 'descending');
+        } else {
+          th.innerText = th.dataset.baseLabel;
+          th.removeAttribute('aria-sort');
+        }
+      });
 
       tbody.innerHTML = filteredPlayers.map(p => {
         const drRet = getPrimaryDrRet(p, p.discipline);
@@ -1271,7 +1300,7 @@ def main():
           <div style="background:rgba(16,25,45,0.85); border:1px solid var(--border-medium); border-radius:10px; padding:16px;">
             <div style="font-size:12px; font-weight:700; color:var(--rr-pink-light); margin-bottom:10px; text-transform:uppercase;">Phase 7.3 Dynamic-Role &amp; Baseline-Aware Stress Test</div>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; font-size:12px;">
-              <div><div style="font-size:10px;color:var(--text-muted);">DR-BA UNCOND</div><strong style="color:#FFFFFF;font-size:15px;">${_fmt(ex.dr_ba_uncond_top10_pct)}%</strong></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">DR-BA UNCOND</div><strong style="color:#FFFFFF;font-size:15px;">${fmtPctOrNA(ex.dr_ba_uncond_top10_pct, 1)}</strong></div>
               <div><div style="font-size:10px;color:var(--text-muted);">ROLE SWITCH</div><strong style="color:${(ex.dr_ba_role_switch_pct||0)>=20?'#FBBF24':'#34D399'};font-size:15px;">${_fmt(ex.dr_ba_role_switch_pct)}%</strong></div>
               <div><div style="font-size:10px;color:var(--text-muted);">DR COND CI90</div><strong style="color:#FFFFFF;font-size:15px;">[${_fmt(ex.dr_ba_ci90_low,0)}, ${_fmt(ex.dr_ba_ci90_high,0)}]</strong></div>
             </div>

@@ -90,6 +90,9 @@ def test_stage4_dashboard_html_offline_fonts_and_embedded_payload():
     assert "filteredPlayers.slice(0, 50)" not in html
     assert "onLabSortSelectChange" in html
     assert "function fmtPctOrNA(" in html
+    assert "${_fmt(ex.dr_ba_uncond_top10_pct)}%" not in html
+    assert "${fmtPctOrNA(ex.dr_ba_uncond_top10_pct, 1)}" in html
+    assert "Sorted by ${sortLabels[labSortCol]" in html
     assert "#timelineContainer" in html and "overflow-wrap: anywhere" in html
     assert re.search(r"window\.CRPI_P7\s*=", html) is not None
 
